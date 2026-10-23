@@ -87,6 +87,7 @@ public class ModConfig {
     @SerialEntry public int pocket_dimension_width = 3;
     @SerialEntry public int pocket_dimension_length = 3;
     @SerialEntry public int pocket_dimension_height = 3;
+    @SerialEntry public int xp_command_price = 50;
 
     // ── Lightning Attractor ─────────────────────────────────────────────────────────────
     @SerialEntry public int lightning_attractor_min_threshold = 20 * 3;

@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.screen;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.network.ExecuteCommandPayload;
 import com.matibi.potionsnrituals.util.CommandPricing;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -111,7 +112,7 @@ public class CommandWriteScreen extends Screen {
                 graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HALF_HEART_TEXTURE, startX + (fullHearts * 9), heartsY, 9, 9);
             }
 
-            String xpText = "100 x ";
+            String xpText = ModConfig.get().xp_command_price + " x ";
             int xpTextWidth = this.font.width(xpText);
             int xpY = centerY + 14;
             int totalWidth = xpTextWidth + 16;

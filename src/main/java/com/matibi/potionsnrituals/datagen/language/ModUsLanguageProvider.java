@@ -218,6 +218,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         // screen
         t.add("screen.potions-n-rituals.command_write.title", "Engrave a Command");
         t.add("screen.potions-n-rituals.command_write.placeholder", "Command");
+        t.add("screen.potions-n-rituals.command_write.lack_of_xp", "You lack xp level");
         t.add("screen.potions-n-rituals.command_write.execute", "Pay the Price");
     }
 

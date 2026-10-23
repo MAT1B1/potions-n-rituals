@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.network;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.datacomponent.PersonalBookmark;
 import com.matibi.potionsnrituals.item.ModItems;
@@ -9,6 +10,7 @@ import com.matibi.potionsnrituals.util.AttributeUtils;
 import com.matibi.potionsnrituals.util.CommandPricing;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.world.item.ItemStack;
@@ -56,8 +58,11 @@ public final class ModNetworking {
             float cost = CommandPricing.cost(player,  baseCommand, payload.command());
 
             if (cost > 0) {
-                if (player.experienceLevel < 100) return;
-                player.setExperienceLevels(player.experienceLevel - 100);
+                if (player.experienceLevel < ModConfig.get().xp_command_price) {
+                    player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.lack_of_xp"));
+                    return;
+                }
+                player.setExperienceLevels(player.experienceLevel - ModConfig.get().xp_command_price);
             }
 
             ItemStack mainHandStack = player.getMainHandItem();

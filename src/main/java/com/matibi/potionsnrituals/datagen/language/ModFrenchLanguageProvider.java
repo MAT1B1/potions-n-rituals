@@ -215,6 +215,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         // screen
         t.add("screen.potions-n-rituals.command_write.title", "Graver une commande");
         t.add("screen.potions-n-rituals.command_write.placeholder", "Commande");
+        t.add("screen.potions-n-rituals.command_write.lack_of_xp", "Vous manquez de niveau d'xp");
         t.add("screen.potions-n-rituals.command_write.execute", "Payer le Prix");
     }
 
