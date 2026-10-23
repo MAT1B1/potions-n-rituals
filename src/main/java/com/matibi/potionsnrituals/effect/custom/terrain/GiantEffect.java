@@ -74,6 +74,11 @@ public class GiantEffect extends MobEffect implements TerrainEffect {
         var state = world.getBlockState(pos);
         var block = state.getBlock();
         var rand = world.getRandom();
+        // Ces blocs ont une propriété "age" qui n'est pas une croissance (feu, fleur de chorus tuée, glace givrée).
+        if (block instanceof net.minecraft.world.level.block.BaseFireBlock
+                || block instanceof net.minecraft.world.level.block.ChorusFlowerBlock
+                || block instanceof net.minecraft.world.level.block.FrostedIceBlock)
+            return;
 
         var ageOpt = state.getProperties().stream()
                 .filter(p -> p instanceof IntegerProperty && p.getName().equals("age"))

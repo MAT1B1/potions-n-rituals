@@ -7,17 +7,19 @@ import net.minecraft.world.entity.monster.Monster;
 public class DisorientMobHandler {
 
     public static void register() {
-        ServerTickEvents.END_LEVEL_TICK.register(world ->
-                world.getAllEntities().forEach(entity -> {
-            if (entity instanceof Monster mob) {
-                if (!mob.hasEffect(ModEffects.BRAINWASHING)) return;
+        ServerTickEvents.END_LEVEL_TICK.register(world -> {
+            if (world.getGameTime() % 5 != 0) return;
+
+            world.getAllEntities().forEach(entity -> {
+                if (!(entity instanceof Monster mob) || !mob.hasEffect(ModEffects.BRAINWASHING)) return;
 
                 world.getEntitiesOfClass(Monster.class,
                         mob.getBoundingBox().inflate(16),
-                        m -> m != mob
-                ).stream().findFirst().ifPresent(mob::setTarget);
-
-            }
-        }));
+                        m -> m != mob && m.isAlive()
+                ).stream()
+                        .min(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(mob)))
+                        .ifPresent(mob::setTarget);
+            });
+        });
     }
 }

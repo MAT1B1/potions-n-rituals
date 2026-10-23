@@ -30,21 +30,31 @@ import java.util.UUID;
 public class ResurrectionEffect extends MobEffect implements TerrainEffect {
 
     private static boolean applying = false;
-    private static boolean first = false;
-    private static final Map<UUID, Vec3> ANCHOR_POSITIONS = new HashMap<>();
+    private static final Set<UUID> FIRST_APPLICATION = new java.util.HashSet<>();
+    private record Anchor(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension, Vec3 pos) {}
+    private static final Map<UUID, Anchor> ANCHOR_POSITIONS = new HashMap<>();
 
     public ResurrectionEffect() {
         super(MobEffectCategory.BENEFICIAL, 0xffcc66);
     }
 
     public static void registerDeathHandler() {
-        ServerLivingEntityEvents.ALLOW_DEATH.register((entity, _, _) -> {
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, _) -> {
+            ANCHOR_POSITIONS.remove(handler.getPlayer().getUUID());
+            FIRST_APPLICATION.remove(handler.getPlayer().getUUID());
+        });
+
+        ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, _) -> {
             if (!(entity instanceof Player player)) return true;
             if (player.hasEffect(ModEffects.BERSERK)) return true;
             if (!player.hasEffect(ModEffects.RESURRECTION)) return true;
 
-            Vec3 anchor = ANCHOR_POSITIONS.remove(player.getUUID());
+            Anchor anchor = ANCHOR_POSITIONS.remove(player.getUUID());
             ServerLevel world = (ServerLevel) player.level();
+
+            // Sans ancre, impossible de ressusciter dans le vide : le joueur retomberait indéfiniment.
+            if (anchor == null && source.is(net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD))
+                return true;
 
             MobEffectInstance currentEffect = player.getEffect(ModEffects.RESURRECTION);
             if (currentEffect == null) return true;
@@ -61,24 +71,23 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
                         currentAmplifier -1));
 
             if (anchor != null) {
-                PotionsNRituals.LOGGER.info("Scheduling TP to {}, {}, {}", anchor.x, anchor.y, anchor.z);
-
                 MinecraftServer server = world.getServer();
 
                 server.execute(() -> {
-                    if (player instanceof ServerPlayer serverPlayer && !serverPlayer.isDeadOrDying()) {
-                        serverPlayer.teleportTo(world, anchor.x, anchor.y + 1, anchor.z,
+                    ServerLevel targetWorld = server.getLevel(anchor.dimension());
+                    if (targetWorld != null && player instanceof ServerPlayer serverPlayer && !serverPlayer.isDeadOrDying()) {
+                        Vec3 pos = anchor.pos();
+                        serverPlayer.teleportTo(targetWorld, pos.x, pos.y + 1, pos.z,
                                 Set.of(), player.getYRot(), player.getXRot(), false);
 
-                        world.playSound(null, anchor.x, anchor.y, anchor.z,
+                        targetWorld.playSound(null, pos.x, pos.y, pos.z,
                                 SoundEvents.CHORUS_FRUIT_TELEPORT, player.getSoundSource(), 1.0f, 1.0f);
 
-                        world.sendParticles(
+                        targetWorld.sendParticles(
                                 ParticleTypes.PORTAL,
-                                anchor.x, anchor.y + 1, anchor.z,
+                                pos.x, pos.y + 1, pos.z,
                                 60, 1.0, 1.0, 1.0, 0.2
                         );
-                        totemLogic(world, player);
                     }
                 });
             }
@@ -88,16 +97,14 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
 
     @Override
     public void onEffectAdded(@NonNull LivingEntity mob, int amplifier) {
-        first = true;
+        FIRST_APPLICATION.add(mob.getUUID());
         super.onEffectAdded(mob, amplifier);
     }
 
     @Override
     public void onEffectStarted(@NonNull LivingEntity mob, int amplifier) {
-        if (applying || first) {
-            first = false;
+        if (FIRST_APPLICATION.remove(mob.getUUID()) || applying)
             return;
-        }
         if (!(mob instanceof ServerPlayer player)) return;
 
         MobEffectInstance current = player.getEffect(ModEffects.RESURRECTION);
@@ -132,7 +139,7 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
     @Override
     public void useOnBlock(ServerLevel world, Player player, BlockPos block, int duration, int amplifier) {
         player.addEffect(new MobEffectInstance(ModEffects.RESURRECTION, -1, amplifier));
-        ANCHOR_POSITIONS.put(player.getUUID(), Vec3.atCenterOf(block));
+        ANCHOR_POSITIONS.put(player.getUUID(), new Anchor(world.dimension(), Vec3.atCenterOf(block)));
 
         world.playSound(null, block, SoundEvents.TRIDENT_RETURN,
                 SoundSource.PLAYERS, 1.0f, 1.2f);

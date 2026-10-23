@@ -200,6 +200,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("splash.potionsnrituals.magic", "Alchemy is power!!!");
         t.add("splash.potionsnrituals.thanks", "Thank you for supporting me LivelyBadGood");
         t.add("message.potions-n-rituals.alchemical_bag.forbidden", "The laws of alchemy forbid opening a pocket dimension within another...");
+        t.add("message.potions-n-rituals.alchemical_bag.no_bag", "You must carry this room's bag to leave it.");
 
         // Tooltips
         t.add("tooltip.potions-n-rituals.talisman_charge_line", "Gather %s Souls");
@@ -218,7 +219,9 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         // screen
         t.add("screen.potions-n-rituals.command_write.title", "Engrave a Command");
         t.add("screen.potions-n-rituals.command_write.placeholder", "Command");
-        t.add("screen.potions-n-rituals.command_write.lack_of_xp", "You lack xp level");
+        t.add("screen.potions-n-rituals.command_write.lack_of_xp", "Not enough XP levels");
+        t.add("screen.potions-n-rituals.command_write.invalid", "Invalid command");
+        t.add("screen.potions-n-rituals.command_write.cost", "COST");
         t.add("screen.potions-n-rituals.command_write.execute", "Pay the Price");
     }
 

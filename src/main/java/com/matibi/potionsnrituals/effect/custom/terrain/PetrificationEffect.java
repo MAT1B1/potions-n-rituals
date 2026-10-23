@@ -83,6 +83,10 @@ public class PetrificationEffect extends MobEffect implements TerrainEffect {
 
     @Override
     public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
-        return world.getBlockState(block).is(Blocks.BEDROCK);
+        var state = world.getBlockState(block);
+        // Jamais sur l'incassable ni sur un bloc à contenu (coffre, spawner...) : son contenu serait détruit.
+        return state.is(Blocks.BEDROCK)
+                || state.getDestroySpeed(world, block) < 0.0F
+                || world.getBlockEntity(block) != null;
     }
 }

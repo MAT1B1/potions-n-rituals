@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class XpLifeMixin {
     @Inject(method = "hurtServer", at = @At("TAIL"), cancellable = true)
     private void pnr$xpAsLife(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
-        if (damage <= 0.0F) return;
+        if (damage <= 0.0F || !cir.getReturnValue()) return;
 
         Player player = (Player) (Object) this;
         MobEffectInstance effect = player.getEffect(ModEffects.XP_LIFE);

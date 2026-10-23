@@ -17,6 +17,7 @@ public abstract class FurnaceLeaveBucketMixin {
     private static void pnr$leaveBucket(NonNullList<ItemStack> items, ItemStack inputItemStack,
                                         ItemStack result, CallbackInfo ci) {
         if (result.is(ModItems.SALT))
-            items.set(0, new ItemStack(Items.BUCKET));
+            if (items.get(0).isEmpty())
+                items.set(0, new ItemStack(Items.BUCKET));
     }
 }

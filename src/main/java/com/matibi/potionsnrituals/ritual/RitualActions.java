@@ -46,11 +46,15 @@ public class RitualActions {
         register("random_effect", (level, entity, _, _) -> {
             Player player = level.getNearestPlayer(entity, 10.0);
             if (player != null) {
-                var allEffects = BuiltInRegistries.MOB_EFFECT.stream().toList();
-                MobEffect chosenHolder = allEffects
+                // Holders du registre (pas Holder.direct, non sérialisable) ; les effets mortels du mod sont exclus du tirage.
+                var allEffects = BuiltInRegistries.MOB_EFFECT.listElements()
+                        .filter(h -> !h.equals(ModEffects.DEATH) && !h.equals(ModEffects.ZOMBIE_CONTAGION)
+                                && !h.equals(ModEffects.UNSTABLE))
+                        .toList();
+                Holder<MobEffect> chosenHolder = allEffects
                         .get(level.getRandom().nextInt(allEffects.size()));
-                int duration = chosenHolder.isInstantaneous() ? ModConfig.get().dur_instant : ModConfig.get().dur_short;
-                player.addEffect(new MobEffectInstance(Holder.direct(chosenHolder), duration, 0));
+                int duration = chosenHolder.value().isInstantaneous() ? ModConfig.get().dur_instant : ModConfig.get().dur_short;
+                player.addEffect(new MobEffectInstance(chosenHolder, duration, 0));
                 level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.5f, 1.0f);
             }
         });

@@ -47,6 +47,7 @@ public class CaptureSphereEntity extends ThrowableItemProjectile {
         if (this.level() instanceof ServerLevel serverLevel) {
             Entity hit = result.getEntity();
             if (hit == this.getOwner()) return;
+            if (hit instanceof net.minecraft.world.entity.projectile.Projectile) return;
 
             CapturedMob captured = getCapturedMob();
 
@@ -82,9 +83,22 @@ public class CaptureSphereEntity extends ThrowableItemProjectile {
     }
 
     private void captureMob(@NonNull ServerLevel level, @NonNull Entity target) {
-        if (!(target instanceof LivingEntity)) return;
+        EntityType<?> type = target.getType();
+        boolean capturable = target instanceof LivingEntity
+                && !(target instanceof net.minecraft.world.entity.player.Player)
+                && type.canSummon()
+                && type != net.minecraft.world.entity.EntityTypes.ENDER_DRAGON
+                && type != net.minecraft.world.entity.EntityTypes.WITHER
+                && type != net.minecraft.world.entity.EntityTypes.WARDEN
+                && type != net.minecraft.world.entity.EntityTypes.ELDER_GUARDIAN;
 
-        Identifier typeId = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
+        if (!capturable) {
+            // La sphère n'est pas perdue quand la cible est invalide.
+            spawnAtLocation(level, new ItemStack(ModItems.CAPTURE_SPHERE), 0.5f);
+            return;
+        }
+
+        Identifier typeId = BuiltInRegistries.ENTITY_TYPE.getKey(type);
 
         target.discard();
 

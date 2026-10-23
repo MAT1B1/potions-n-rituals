@@ -44,6 +44,8 @@ public class PotionsNRituals implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LOGGER.info("Hello Fabric world!");
+		// La config doit être chargée avant tout enregistrement qui lit ses valeurs (potions, items).
+		ModConfig.register();
 		ModNetworking.register();
 		ModPotions.register();
 		ModEffects.register();
@@ -52,7 +54,6 @@ public class PotionsNRituals implements ModInitializer {
 		ModRecipeSerializer.register();
 		ModItemGroups.register();
 		ModDataComponents.register();
-		ModConfig.register();
 		ModBlocks.register();
 		ModBlockEntities.register();
 		ModEntities.register();
@@ -78,6 +79,7 @@ public class PotionsNRituals implements ModInitializer {
 		});
 
 		TalismanItem.registerEvents();
+		com.matibi.potionsnrituals.item.custom.talisman.DecoyItem.registerEvents();
 		LockItem.blockChest();
 		ResurrectionEffect.registerDeathHandler();
 		BerserkEffect.registerDeathHandler();

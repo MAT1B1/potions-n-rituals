@@ -34,11 +34,10 @@ public class AftermathEffect extends MobEffect {
     @Override
     public void onEffectRemoved(@NonNull MobEffectInstance effectInstance, @NonNull LivingEntity entity) {
         super.onEffectRemoved(effectInstance, entity);
-        ServerLevel world = Objects.requireNonNull(entity.level().getServer())
-                .getLevel(ServerLevel.OVERWORLD);
+        if (!(entity.level() instanceof ServerLevel world) || !entity.isAlive()) return;
         float half = entity.getMaxHealth() * ModConfig.get().health_required_after_aftermath;
 
-        if (world != null && entity.getHealth() <= half)
+        if (entity.getHealth() <= half)
             entity.hurtServer(world, world.damageSources().magic(), Float.MAX_VALUE);
     }
 }

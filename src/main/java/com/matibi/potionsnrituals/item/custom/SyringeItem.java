@@ -39,11 +39,14 @@ public class SyringeItem extends Item {
         if (contents == null) return InteractionResult.FAIL;
 
         player.hurtServer(sw, sw.damageSources().mobAttack(player), ModConfig.get().syringe_damage);
-        stack.hurtAndBreak(ModConfig.get().syringe_durability_loss, player, EquipmentSlot.MAINHAND);
+        stack.hurtAndBreak(ModConfig.get().syringe_durability_loss, player,
+                hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 
         if (contents.hasEffects()) {
             contents.getAllEffects().forEach(instance -> {
                 MobEffectInstance existing = player.getEffect(instance.getEffect());
+                // Un effet infini déjà actif ne doit pas être écrasé par une durée finie.
+                if (existing != null && existing.getDuration() < 0) return;
                 int dur = existing == null ? 0 : existing.getDuration();
                 player.addEffect(new MobEffectInstance(
                         instance.getEffect(),
@@ -58,7 +61,7 @@ public class SyringeItem extends Item {
         } else if (!player.getActiveEffects().isEmpty()) {
             fillSyringe(stack, player);
         } else {
-            player.getInventory().add(new ItemStack(ModItems.BLOOD_BAG));
+            giveBloodBag(player);
         }
 
         return InteractionResult.SUCCESS;
@@ -77,8 +80,14 @@ public class SyringeItem extends Item {
         } else if (!target.getActiveEffects().isEmpty())
             fillSyringe(stack, target);
         else if (attacker instanceof Player player)
-            player.getInventory().add(new ItemStack(ModItems.BLOOD_BAG));
+            giveBloodBag(player);
 
+    }
+
+    private static void giveBloodBag(Player player) {
+        ItemStack bag = new ItemStack(ModItems.BLOOD_BAG);
+        if (!player.getInventory().add(bag))
+            player.drop(bag, false);
     }
 
     private void resetSyringe(ItemStack stack) {
@@ -90,6 +99,8 @@ public class SyringeItem extends Item {
 
         new ArrayList<>(entity.getActiveEffects()).forEach(instance -> {
             int oldDur = instance.getDuration();
+            // Les effets infinis ne sont pas extractibles : on les laisse en place plutôt que de les détruire.
+            if (oldDur < 0) return;
             int transfer = Math.min(oldDur, ModConfig.get().syringe_max_transfer_duration_ticks);
             int remaining = Math.max(0, oldDur - transfer);
 

@@ -41,8 +41,15 @@ public class GauntletLoadRecipe extends CustomRecipe {
             if (stack.getItem() instanceof GauntletItem) {
                 gauntletCount++;
                 gauntlet = stack;
-            } else if (stack.is(ModItems.ALCHEMICAL_STONE))
-                stoneCount++;
+            } else if (stack.is(ModItems.ALCHEMICAL_STONE)) {
+                PotionContents stoneContents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+                int stoneEffects = 0;
+                for (MobEffectInstance ignored : stoneContents.getAllEffects())
+                    stoneEffects++;
+                // Une pierre vide ne sert à rien : on refuse la recette plutôt que de la gaspiller.
+                if (stoneEffects == 0) return false;
+                stoneCount += stoneEffects;
+            }
             else
                 return false;
         }

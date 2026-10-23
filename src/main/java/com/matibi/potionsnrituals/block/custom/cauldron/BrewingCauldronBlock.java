@@ -131,10 +131,11 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
             List<MobEffectInstance> combined = CombinationUtils.combineEffect(allEffects);
             int newLevel = be.getLiquidLevel() + 1;
 
-            PotionContents newContents = combined.size() > 1 ||
-                    combined.getFirst().getEffect() == ModEffects.UNSTABLE ?
-                    new PotionContents(Optional.empty(), Optional.empty(), combined, Optional.of("mixed")) :
-                    itemContents;
+            // Une potion seule garde son identité ; dès qu'il y a un mélange on conserve la meilleure version de chaque effet.
+            PotionContents newContents = be.isEmpty() && combined.size() == 1
+                    && combined.getFirst().getEffect() != ModEffects.UNSTABLE ?
+                    itemContents :
+                    new PotionContents(Optional.empty(), Optional.empty(), combined, Optional.of("mixed"));
 
             level.setBlock(pos, state.setValue(LEVEL, newLevel), 3);
 
@@ -251,8 +252,10 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
 
             int newLevel = be.getLiquidLevel() - 1;
 
+            // Un niveau de chaudron charge au plus 8 pierres (comme la recette de craft).
+            int charged = Math.min(stack.getCount(), 8);
             ItemStack stoneStack = AlchemicalStone.getItemStack(Holder.direct(matchingStone));
-            stoneStack.setCount(stack.getCount());
+            stoneStack.setCount(charged);
 
             if (newLevel == 0)
                 level.setBlock(pos, Blocks.CAULDRON.defaultBlockState(), 3);
@@ -265,7 +268,10 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
 
             level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
 
-            player.setItemInHand(hand, stoneStack);
+            if (!player.isCreative())
+                stack.shrink(charged);
+            if (!player.getInventory().add(stoneStack))
+                player.drop(stoneStack, false);
         }
 
         return InteractionResult.SUCCESS;

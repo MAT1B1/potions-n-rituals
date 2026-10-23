@@ -9,6 +9,7 @@ import com.matibi.potionsnrituals.item.custom.talisman.GauntletItem;
 import com.matibi.potionsnrituals.util.AttributeUtils;
 import com.matibi.potionsnrituals.util.CommandPricing;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,6 +29,10 @@ public final class ModNetworking {
         PayloadTypeRegistry.clientboundPlay().register(OreSensePayload.TYPE, OreSensePayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(CooldownSyncPayload.TYPE, CooldownSyncPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(UpdateBookmarksPayload.TYPE, UpdateBookmarksPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(CommandPricePayload.TYPE, CommandPricePayload.CODEC);
+
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, _) ->
+                sender.sendPacket(new CommandPricePayload(Math.max(0, ModConfig.get().xp_command_price))));
 
         ServerPlayNetworking.registerGlobalReceiver(UpdateBookmarksPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
@@ -52,33 +57,41 @@ public final class ModNetworking {
         ServerPlayNetworking.registerGlobalReceiver(ExecuteCommandPayload.TYPE, (payload, context) ->
                 context.server().execute(() -> {
             var player = context.player();
-            var elevatedSource = player.createCommandSourceStack().withPermission(PermissionSet.ALL_PERMISSIONS);
 
-            String baseCommand = payload.command().split(" ")[0];
-            float cost = CommandPricing.cost(player,  baseCommand, payload.command());
+            ItemStack quillStack = player.getMainHandItem().is(ModItems.PHOENIX_QUILL)
+                    ? player.getMainHandItem()
+                    : player.getOffhandItem().is(ModItems.PHOENIX_QUILL) ? player.getOffhandItem() : ItemStack.EMPTY;
+            if (quillStack.isEmpty()) return;
+
+            String command = CommandPricing.normalize(payload.command());
+            if (command.isEmpty()) return;
+
+            var elevatedSource = player.createCommandSourceStack().withPermission(PermissionSet.ALL_PERMISSIONS);
+            var parsed = context.server().getCommands().getDispatcher().parse(command, elevatedSource);
+            if (parsed.getReader().canRead() || parsed.getContext().getNodes().isEmpty()) {
+                player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.invalid"));
+                return;
+            }
+
+            float cost = CommandPricing.cost(player, command);
+            int xpPrice = Math.max(0, ModConfig.get().xp_command_price);
 
             if (cost > 0) {
-                if (player.experienceLevel < ModConfig.get().xp_command_price) {
+                if (player.experienceLevel < xpPrice) {
                     player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.lack_of_xp"));
                     return;
                 }
-                player.setExperienceLevels(player.experienceLevel - ModConfig.get().xp_command_price);
+                player.setExperienceLevels(player.experienceLevel - xpPrice);
             }
 
-            ItemStack mainHandStack = player.getMainHandItem();
-            ItemStack offHandStack = player.getOffhandItem();
+            quillStack.shrink(1);
 
-            if (mainHandStack.is(ModItems.PHOENIX_QUILL))
-                mainHandStack.shrink(1);
-            else if (offHandStack.is(ModItems.PHOENIX_QUILL))
-                offHandStack.shrink(1);
+            context.server().getCommands().performPrefixedCommand(elevatedSource, command);
 
             if (cost >= player.getMaxHealth())
                 player.hurtServer(player.level(), player.level().damageSources().magic(), Float.MAX_VALUE);
-            else {
-                context.server().getCommands().performPrefixedCommand(elevatedSource, payload.command());
+            else
                 AttributeUtils.changeHealthBy(player, -cost);
-            }
         }));
     }
 }

@@ -20,7 +20,8 @@ public class TestCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("pnr-test")
-                .requires(CommandSourceStack::isPlayer)
+                .requires(source -> source.isPlayer()
+                        && source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("run")
                         .executes(TestCommand::runAllTests))
                 .then(Commands.literal("list")

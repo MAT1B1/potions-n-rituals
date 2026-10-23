@@ -1,6 +1,7 @@
 package com.matibi.potionsnrituals.screen;
 
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.network.CommandPricePayload;
 import com.matibi.potionsnrituals.network.ExecuteCommandPayload;
 import com.matibi.potionsnrituals.util.CommandPricing;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -63,12 +64,11 @@ public class CommandWriteScreen extends Screen {
     private void updateCost(String fullCommand) {
         if (Minecraft.getInstance().player == null) return;
 
-        String cleanCommand = fullCommand.startsWith("/") ? fullCommand.substring(1) : fullCommand;
-        String base = cleanCommand.split(" ")[0].toLowerCase();
+        String cleanCommand = CommandPricing.normalize(fullCommand);
 
         this.currentCost = 0.0F;
-        if (!base.isEmpty())
-            this.currentCost = CommandPricing.cost(Minecraft.getInstance().player, base, cleanCommand);
+        if (!cleanCommand.isEmpty())
+            this.currentCost = CommandPricing.cost(Minecraft.getInstance().player, cleanCommand);
     }
 
     private void executeCommand() {
@@ -91,7 +91,7 @@ public class CommandWriteScreen extends Screen {
         int centerY = this.height / 2;
 
         if (this.currentCost > 0) {
-            Component costTitle = Component.literal("COST").withStyle(ChatFormatting.GOLD);
+            Component costTitle = Component.translatable("screen.potions-n-rituals.command_write.cost").withStyle(ChatFormatting.GOLD);
             int costTitleWidth = this.font.width(costTitle);
             graphics.text(this.font, costTitle, centerX - (costTitleWidth / 2), centerY - 10, 0xFFAA00FF, true);
 
@@ -112,7 +112,8 @@ public class CommandWriteScreen extends Screen {
                 graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HALF_HEART_TEXTURE, startX + (fullHearts * 9), heartsY, 9, 9);
             }
 
-            String xpText = ModConfig.get().xp_command_price + " x ";
+            int xpPrice = CommandPricePayload.clientPrice >= 0 ? CommandPricePayload.clientPrice : ModConfig.get().xp_command_price;
+            String xpText = xpPrice + " x ";
             int xpTextWidth = this.font.width(xpText);
             int xpY = centerY + 14;
             int totalWidth = xpTextWidth + 16;

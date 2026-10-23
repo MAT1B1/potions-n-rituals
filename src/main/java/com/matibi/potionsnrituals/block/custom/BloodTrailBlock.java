@@ -52,6 +52,9 @@ public class BloodTrailBlock extends Block {
 
     @Override
     protected @NonNull BlockState updateShape(@NonNull BlockState state, @NonNull LevelReader level, @NonNull ScheduledTickAccess ticks, @NonNull BlockPos pos, @NonNull Direction directionToNeighbour, @NonNull BlockPos neighbourPos, @NonNull BlockState neighbourState, @NonNull RandomSource random) {
+        if (directionToNeighbour == Direction.DOWN && !canSurvive(state, level, pos))
+            return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+
         if (directionToNeighbour.getAxis().isHorizontal()) {
             return state.setValue(
                     getPropertyForDirection(directionToNeighbour),
@@ -59,6 +62,12 @@ public class BloodTrailBlock extends Block {
             );
         }
         return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos below = pos.below();
+        return level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
     }
 
     private boolean connectsTo(BlockState state) {

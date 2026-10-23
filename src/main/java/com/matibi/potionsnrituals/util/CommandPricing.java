@@ -66,8 +66,21 @@ public class CommandPricing {
             Map.entry("seed", 0.0F)
     );
 
-    public static float cost(Player player, String base, String command) {
-        float multiplier = getCommandMultiplier(base, command);
+    public static String normalize(String command) {
+        String clean = command.trim();
+        while (clean.startsWith("/"))
+            clean = clean.substring(1).trim();
+        return clean.replaceAll("\\s+", " ");
+    }
+
+    private static String baseOf(String command) {
+        String base = command.split(" ")[0];
+        return base.startsWith("minecraft:") ? base.substring("minecraft:".length()) : base;
+    }
+
+    public static float cost(Player player, String command) {
+        String clean = normalize(command);
+        float multiplier = getCommandMultiplier(baseOf(clean), clean);
         return player.getMaxHealth() * multiplier;
     }
 
@@ -75,12 +88,15 @@ public class CommandPricing {
         if (fullCommand.toLowerCase().contains("command_block"))
             return 1.0F;
 
-        if (base.equals("execute")) {
+        if (base.equals("function") || base.equals("schedule"))
+            return 1.0F;
+
+        if (base.equals("execute") || base.equals("return")) {
             int runIndex = fullCommand.indexOf(" run ");
             if (runIndex != -1) {
                 String subCommand = fullCommand.substring(runIndex + 5).trim();
                 if (!subCommand.isEmpty()) {
-                    String subBase = subCommand.split(" ")[0];
+                    String subBase = baseOf(subCommand);
                     float calculatedCost = getCommandMultiplier(subBase, subCommand) + 0.1F;
                     return Math.min(1.0F, calculatedCost);
                 }

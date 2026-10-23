@@ -36,7 +36,8 @@ public class AlchemicalStoneRecipe extends CustomRecipe {
                     if (j == 1 && i == 1) {
                         if (!stack.is(Items.POTION)) return false;
                         PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
-                        if (contents != null) {
+                        if (contents == null || !contents.hasEffects()) return false;
+                        {
                             if (contents.potion().isPresent()
                                     && ModConfig.get().isPotionBlacklisted(contents.potion().get())) return false;
                             if (contents.customEffects().stream()

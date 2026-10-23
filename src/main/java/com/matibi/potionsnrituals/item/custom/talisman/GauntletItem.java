@@ -59,8 +59,11 @@ public class GauntletItem extends Item {
         MobEffectInstance activeEffect = effectList.get(activeIndex);
 
         if (activeEffect.getEffect().value() instanceof TerrainEffect terrainEffect) {
-            if (terrainEffect.isBlockNonApplicable(serverLevel, pos) && player != null) {
-                player.sendOverlayMessage(Component.translatable("item.potions-n-rituals.alchemical_stone.block_not_good"));
+            if (player != null && (!serverLevel.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), stack)))
+                return InteractionResult.FAIL;
+            if (terrainEffect.isBlockNonApplicable(serverLevel, pos)) {
+                if (player != null)
+                    player.sendOverlayMessage(Component.translatable("item.potions-n-rituals.alchemical_stone.block_not_good"));
                 return InteractionResult.FAIL;
             } else
                 terrainEffect.useOnBlock(serverLevel, player, pos, activeEffect.getDuration(), activeEffect.getAmplifier());

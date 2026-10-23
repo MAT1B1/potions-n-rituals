@@ -13,9 +13,11 @@ public class ModAttachments {
             Codec.INT
     );
 
-    public static final AttachmentType<Boolean> NETHER_SEALED = AttachmentRegistry.createDefaulted(
+    public static final AttachmentType<Boolean> NETHER_SEALED = AttachmentRegistry.create(
             ModUtils.id("nether_sealed"),
-            () -> true
+            builder -> builder
+                    .initializer(() -> true)
+                    .persistent(Codec.BOOL)
     );
 
     public static void register() {

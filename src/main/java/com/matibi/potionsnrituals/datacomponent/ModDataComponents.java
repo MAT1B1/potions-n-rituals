@@ -34,6 +34,7 @@ public final class ModDataComponents {
 
     public static final DataComponentType<Integer> BAG_ID = register("bag_id",
             builder -> builder
+                    .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.INT));
 
     public static final DataComponentType<ReturnLocation> RETURN_LOCATION = register("return_location",

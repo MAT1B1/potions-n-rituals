@@ -31,6 +31,13 @@ public class RitualTriggerManager {
         if (level.isClientSide()) return;
 
         checkRitualMatch(level, pos, catalyst).ifPresent(match -> {
+            boolean alreadyRunning = !level.getEntitiesOfClass(
+                    RitualControllerEntity.class,
+                    new net.minecraft.world.phys.AABB(match.center()).inflate(16.0),
+                    c -> c.getCenterPos() != null && c.getCenterPos().distManhattan(match.center()) <= 8
+            ).isEmpty();
+            if (alreadyRunning) return;
+
             RitualControllerEntity controller = new RitualControllerEntity(ModEntities.RITUAL_CONTROLLER, level);
             controller.setPos(match.center().getX() + 0.5, match.center().getY() + 0.5, match.center().getZ() + 0.5);
             controller.startRitual(match.id(), 200, match.center());

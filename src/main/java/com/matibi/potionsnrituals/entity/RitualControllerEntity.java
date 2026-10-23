@@ -80,7 +80,11 @@ public class RitualControllerEntity extends Entity {
                     this.getX() + xOffset, this.getY() + 0.5, this.getZ() + zOffset,
                     2, 0.0, 0.5, 0.0, 0.1);
 
-            Ritual ritual = RitualManager.getAllRituals().get(this.recipeId);
+            Ritual ritual = this.recipeId == null ? null : RitualManager.getAllRituals().get(this.recipeId);
+            if (ritual == null || this.centerPos == null) {
+                this.discard();
+                return;
+            }
             ritual.during().ifPresent(actionStr -> {
                 RitualActions.RitualAction action = RitualActions.get(ModUtils.id(actionStr));
                 if (action != null)
@@ -96,6 +100,10 @@ public class RitualControllerEntity extends Entity {
             this.finishRitual();
     }
 
+    public BlockPos getCenterPos() {
+        return this.centerPos;
+    }
+
     @Override
     public boolean hurtServer(@NonNull ServerLevel level, @NonNull DamageSource source, float damage) {
         return false;
@@ -105,7 +113,12 @@ public class RitualControllerEntity extends Entity {
         if (this.level() instanceof ServerLevel serverLevel && this.recipeId != null) {
             Ritual ritual = RitualManager.getAllRituals().get(this.recipeId);
 
-            if (ritual != null && RitualTriggerManager.isStillValid(this.level(), this.centerPos, ritual)) {
+            if (ritual == null || this.centerPos == null) {
+                this.discard();
+                return;
+            }
+
+            if (RitualTriggerManager.isStillValid(this.level(), this.centerPos, ritual)) {
                 consumeIngredients(serverLevel, ritual);
 
                 var result = ritual.result();

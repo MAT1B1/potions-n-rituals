@@ -45,6 +45,7 @@ public class AcidEffect extends MobEffect implements TerrainEffect {
                     float hardness = world.getBlockState(target).getDestroySpeed(world, target);
                     if (!world.getBlockState(target).isAir()
                             && hardness >= 0.0F
+                            && world.getBlockEntity(target) == null
                             && (hardness < 50.0f || amplifier > 0)) {
                         world.destroyBlock(target, false);
                         spawnAcidParticles(world, target, amplifier);

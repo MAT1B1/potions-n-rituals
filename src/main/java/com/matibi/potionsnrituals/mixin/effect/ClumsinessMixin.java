@@ -5,7 +5,6 @@ import com.matibi.potionsnrituals.effect.ModEffects;
 import net.minecraft.network.protocol.game.ServerboundSwingPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
-import net.minecraft.world.InteractionHand;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -24,7 +23,7 @@ public class ClumsinessMixin {
         if (!player.hasEffect(ModEffects.CLUMSINESS)) return;
 
         if (player.getRandom().nextInt(100) < ModConfig.get().drop_percentage) {
-            player.drop(player.getItemInHand(InteractionHand.MAIN_HAND), true);
+            player.drop(false);
         }
     }
 }

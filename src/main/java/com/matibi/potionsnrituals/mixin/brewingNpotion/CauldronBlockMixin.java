@@ -28,6 +28,7 @@ public class CauldronBlockMixin {
 
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
     private void onUsePotionOnVanillaCauldron(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
+        if (!state.is(net.minecraft.world.level.block.Blocks.CAULDRON)) return;
         if (itemStack.is(Items.POTION) || itemStack.is(Items.SPLASH_POTION) || itemStack.is(Items.LINGERING_POTION) || itemStack.is(com.matibi.potionsnrituals.item.ModItems.ALCHEMICAL_STONE)) {
             PotionContents itemContents = itemStack.get(DataComponents.POTION_CONTENTS);
 

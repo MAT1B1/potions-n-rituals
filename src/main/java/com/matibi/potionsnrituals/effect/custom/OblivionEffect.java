@@ -7,6 +7,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -44,8 +45,9 @@ public class OblivionEffect extends MobEffect {
 
         for (int i = 0; i < count; i++) {
             int slot = random.nextInt(inventory.getContainerSize());
-            if (!inventory.getItem(slot).isEmpty())
-                player.drop(inventory.getItem(slot), true);
+            ItemStack removed = inventory.removeItemNoUpdate(slot);
+            if (!removed.isEmpty())
+                player.drop(removed, true);
         }
     }
 }

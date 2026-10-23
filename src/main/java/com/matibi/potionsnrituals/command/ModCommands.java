@@ -25,7 +25,8 @@ public class ModCommands {
 
     private static void registerSpiritCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("spirit")
-                .requires(CommandSourceStack::isPlayer)
+                .requires(source -> source.isPlayer()
+                        && source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .executes(ModCommands::executeSpiritTeleport));
     }
 
@@ -48,7 +49,7 @@ public class ModCommands {
             player.teleportTo(
                     targetLevel,
                     player.getX(),
-                    player.getY(),
+                    com.matibi.potionsnrituals.util.ModUtils.safeY(targetLevel, player.getX(), player.getY(), player.getZ()),
                     player.getZ(),
                     java.util.Set.of(),
                     player.getYRot(),

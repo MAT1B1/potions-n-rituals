@@ -30,7 +30,7 @@ public class ModBlocks {
                 new BloodTrailBlock(properties.strength(0.0F).noOcclusion())),
 
             PEDESTAL = reg("pedestal",
-                properties -> new PedestalBlock(properties.strength(3.0F).noOcclusion()
+                properties -> new PedestalBlock(properties.strength(3.0F).noOcclusion().randomTicks()
                     .lightLevel(state -> state.getValue(PedestalBlock.LIT) ? 12 : 0))),
 
             BREWING_CAULDRON = regBlockOnly("brewing_cauldron",

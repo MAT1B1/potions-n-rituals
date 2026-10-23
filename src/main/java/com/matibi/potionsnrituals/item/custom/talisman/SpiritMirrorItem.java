@@ -46,7 +46,7 @@ public class SpiritMirrorItem extends Item {
                     serverPlayer.teleportTo(
                             targetLevel,
                             serverPlayer.getX(),
-                            serverPlayer.getY(),
+                            com.matibi.potionsnrituals.util.ModUtils.safeY(targetLevel, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ()),
                             serverPlayer.getZ(),
                             Set.of(),
                             serverPlayer.getYRot(),

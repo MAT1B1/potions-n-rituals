@@ -28,6 +28,7 @@ public class ZombieContagionEffect extends MobEffect {
         if (entity.level().isClientSide()) return;
         if (!(entity instanceof ServerPlayer player)) return;
         if (!player.isAlive()) return;
+        if (effectInstance.getDuration() > 0) return;
         if (player.hasEffect(ModEffects.ZOMBIE_CONTAGION)) return;
 
         ServerLevel world = player.level();
@@ -39,6 +40,8 @@ public class ZombieContagionEffect extends MobEffect {
             ItemStack playerItem = player.getItemBySlot(slot).copy();
             if (!playerItem.isEmpty()) {
                 zombie.setItemSlot(slot, playerItem);
+                zombie.setDropChance(slot, 1.0F);
+                player.setItemSlot(slot, ItemStack.EMPTY);
             }
         }
 

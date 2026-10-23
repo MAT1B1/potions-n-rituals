@@ -80,6 +80,11 @@ public class LightningAttractor {
     }
 
     public static void register() {
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, _) -> {
+            CHARGING_PLAYERS.remove(handler.getPlayer().getUUID());
+            TARGET_THRESHOLDS.remove(handler.getPlayer().getUUID());
+        });
+
         ServerTickEvents.END_SERVER_TICK.register(server ->
                 server.getPlayerList().getPlayers().forEach(LightningAttractor::checkPlayerArmor));
     }

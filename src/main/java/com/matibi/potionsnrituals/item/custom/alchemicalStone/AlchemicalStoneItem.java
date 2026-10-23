@@ -42,17 +42,27 @@ public class AlchemicalStoneItem extends PotionItem {
         PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
         if (contents == null || !contents.hasEffects()) return InteractionResult.FAIL;
 
+        if (player != null && (!serverLevel.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), stack)))
+            return InteractionResult.FAIL;
+
+        boolean applied = false;
         for (MobEffectInstance effect : contents.getAllEffects()) {
             if (effect.getEffect().value() instanceof TerrainEffect terrainEffect) {
-                if (terrainEffect.isBlockNonApplicable(serverLevel, pos) && player != null)
-                    player.sendOverlayMessage(
-                            Component.translatable("item.potions-n-rituals.alchemical_stone.block_not_good"));
-                else
+                if (terrainEffect.isBlockNonApplicable(serverLevel, pos)) {
+                    if (player != null)
+                        player.sendOverlayMessage(
+                                Component.translatable("item.potions-n-rituals.alchemical_stone.block_not_good"));
+                } else {
                     terrainEffect.useOnBlock(serverLevel, player, pos, effect.getDuration(), effect.getAmplifier());
+                    applied = true;
+                }
             }
         }
+        if (!applied)
+            return InteractionResult.FAIL;
 
-        stack.shrink(1);
+        if (player == null || !player.isCreative())
+            stack.shrink(1);
         return InteractionResult.SUCCESS;
     }
 }

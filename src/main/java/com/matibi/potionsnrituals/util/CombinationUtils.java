@@ -36,11 +36,13 @@ public class CombinationUtils {
         List<MobEffectInstance> cleaned = new ArrayList<>(unique.values());
 
         cleaned.forEach(e -> {
-            if (e.getEffect().value().isBeneficial()) countBenef.incrementAndGet();
-            else countHarm.incrementAndGet();
+            var category = e.getEffect().value().getCategory();
+            if (category == net.minecraft.world.effect.MobEffectCategory.BENEFICIAL) countBenef.incrementAndGet();
+            else if (category == net.minecraft.world.effect.MobEffectCategory.HARMFUL) countHarm.incrementAndGet();
+            // Les effets neutres ne déséquilibrent pas le mélange.
         });
 
-        return ((countBenef.get() + countHarm.get() <= 2) ||
+        return ((cleaned.size() <= 2) ||
                 (countBenef.get() <= countHarm.get() + ModConfig.get().max_diff && countHarm.get() <= countBenef.get() + ModConfig.get().max_diff))
                 ? cleaned
                 : List.of(new MobEffectInstance(ModEffects.UNSTABLE, 1));

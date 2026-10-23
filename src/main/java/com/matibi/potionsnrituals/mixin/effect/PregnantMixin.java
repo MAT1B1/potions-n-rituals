@@ -24,7 +24,8 @@ public class PregnantMixin implements IPregnantPlayer {
     @Override
     public Optional<EntityType<?>> pnr$getPregnancyMob() {
         if (pnr$mobTypeRegistryName == null) return Optional.empty();
-        return BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.tryParse(pnr$mobTypeRegistryName));
+        Identifier parsed = Identifier.tryParse(pnr$mobTypeRegistryName);
+        return parsed == null ? Optional.empty() : BuiltInRegistries.ENTITY_TYPE.getOptional(parsed);
     }
 
     @Override

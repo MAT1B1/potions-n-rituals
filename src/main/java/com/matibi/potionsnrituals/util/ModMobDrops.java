@@ -67,6 +67,10 @@ public class ModMobDrops {
     }
 
     private static void executeTieredBuild(LootTable.Builder tableBuilder, Item item, float initialChance, float decreasePerDrop, float minChanceCap, int maxCount) {
+        if (decreasePerDrop <= 0.0F) {
+            executeSingleDropBuild(tableBuilder, item, initialChance, maxCount);
+            return;
+        }
         float currentChance = initialChance;
         while (currentChance >= minChanceCap) {
             int count = (currentChance == minChanceCap || currentChance - decreasePerDrop < minChanceCap) ? maxCount : 1;

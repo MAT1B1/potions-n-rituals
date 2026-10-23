@@ -26,7 +26,7 @@ public class OreSenseEffect extends MobEffect {
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-        return duration % ModConfig.get().ore_scan_interval == 0;
+        return duration % Math.max(1, ModConfig.get().ore_scan_interval) == 0;
     }
 
     @Override
@@ -35,8 +35,9 @@ public class OreSenseEffect extends MobEffect {
 
         int range = ModConfig.get().ore_scan_range + amplifier * ModConfig.get().ore_scan_range_per_level;
 
-        ScanResult inView  = scanForOres(world, player, range, true);
-        ScanResult offView = scanForOres(world, player, range, false);
+        ScanResult[] scan = scanForOres(world, player, range);
+        ScanResult inView  = scan[0];
+        ScanResult offView = scan[1];
         float angle = computeAngle(player, offView.closestPos());
 
         ServerPlayNetworking.send(player, new OreSensePayload(
@@ -47,44 +48,51 @@ public class OreSenseEffect extends MobEffect {
     }
 
     /**
-     * @param inCone true  → ore dans le cône de regard (dot > 0.3)
-     *               false → ore hors du cône
+     * Une seule passe sur le cube : [0] = meilleur minerai dans le cône de regard (dot > 0.3), [1] = hors du cône.
+     * Les blocs hors des chunks chargés sont ignorés pour ne jamais forcer leur chargement.
      */
-    private static ScanResult scanForOres(ServerLevel world, ServerPlayer player, int range, boolean inCone) {
+    private static ScanResult[] scanForOres(ServerLevel world, ServerPlayer player, int range) {
         Vec3 eyePos  = player.getEyePosition();
         Vec3 lookVec = player.getLookAngle();
         BlockPos playerPos = player.blockPosition();
 
-        double closestDistSq = Double.MAX_VALUE;
-        int closestColor = ModConfig.get().ore_color;
-        BlockPos closestPos = null;
+        double[] closestDistSq = {Double.MAX_VALUE, Double.MAX_VALUE};
+        int[] closestColor = {ModConfig.get().ore_color, ModConfig.get().ore_color};
+        BlockPos[] closestPos = {null, null};
 
         for (BlockPos pos : BlockPos.betweenClosed(
                 playerPos.offset(-range, -range, -range),
                 playerPos.offset(range, range, range)
         )) {
+            if (!world.hasChunkAt(pos)) continue;
+
             BlockState state = world.getBlockState(pos);
             int color = getOreColor(state);
             if (color == -1) continue;
 
-            Vec3 toBlock = Vec3.atCenterOf(pos).subtract(eyePos).normalize();
-            boolean isInCone = toBlock.dot(lookVec) > 0.3;
-            if (isInCone != inCone) continue;
+            Vec3 center = Vec3.atCenterOf(pos);
+            int index = center.subtract(eyePos).normalize().dot(lookVec) > 0.3 ? 0 : 1;
 
-            double distSq = eyePos.distanceToSqr(Vec3.atCenterOf(pos));
-            if (distSq < closestDistSq) {
-                closestDistSq = distSq;
-                closestColor  = color;
-                closestPos    = pos.immutable();
+            double distSq = eyePos.distanceToSqr(center);
+            if (distSq < closestDistSq[index]) {
+                closestDistSq[index] = distSq;
+                closestColor[index]  = color;
+                closestPos[index]    = pos.immutable();
             }
         }
 
-        if (closestPos == null)
-            return new ScanResult(0.0f, ModConfig.get().ore_color, null);
-
-        double dist = Math.sqrt(closestDistSq);
-        float intensity = (float) Math.clamp(1.0 - (dist - 1.0) / (range - 1.0), 0.0, 1.0);
-        return new ScanResult(intensity, closestColor, closestPos);
+        ScanResult[] results = new ScanResult[2];
+        for (int i = 0; i < 2; i++) {
+            if (closestPos[i] == null) {
+                results[i] = new ScanResult(0.0f, ModConfig.get().ore_color, null);
+                continue;
+            }
+            double dist = Math.sqrt(closestDistSq[i]);
+            float intensity = range <= 1 ? 1.0f
+                    : (float) Math.clamp(1.0 - (dist - 1.0) / (range - 1.0), 0.0, 1.0);
+            results[i] = new ScanResult(intensity, closestColor[i], closestPos[i]);
+        }
+        return results;
     }
 
     private static float computeAngle(ServerPlayer player, BlockPos pos) {

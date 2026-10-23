@@ -22,9 +22,12 @@ public class ActiveEffectHandler {
                     Identifier effectId = payload.effectType();
                     MobEffect effect = BuiltInRegistries.MOB_EFFECT.getValue(effectId);
                     if (!(effect instanceof ActiveEffect active)) return;
+                    var holder = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect);
+                    var instance = player.getEffect(holder);
+                    if (instance == null) return;
                     if (isOnCooldown(player, effectId)) return;
 
-                    int amplifier = payload.amplifier();
+                    int amplifier = Math.max(0, instance.getAmplifier());
                     int[] cooldowns = active.getCooldowns(amplifier);
                     int cooldownTicks = cooldowns[Math.min(amplifier, cooldowns.length - 1)];
 

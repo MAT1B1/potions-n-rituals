@@ -7,7 +7,6 @@
     "OxydationMixin",
     "ItemPostHitMixin",
     "PortalShapeMixin",
-    "SlotEffectMixin",
     "brewingNpotion.BrewingStandAccessor",
     "brewingNpotion.BrewingStandBlockEntityMixin",
     "brewingNpotion.CauldronBlockMixin",
@@ -40,6 +39,7 @@
   ],
   "client": [
     "InvisibilityRingMixin",
+    "SlotEffectMixin",
     "PotionModelMixin",
     "effect.BrainwashingMixin",
     "effect.XpLife.GuiMixin"

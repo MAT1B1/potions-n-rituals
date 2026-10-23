@@ -56,7 +56,7 @@ public abstract class LockMixin implements ILockable {
 
     @Inject(method = "getUpdatePacket", at = @At("RETURN"), cancellable = true)
     protected void pnr$sendPadlockPacket(CallbackInfoReturnable<Packet<ClientGamePacketListener>> cir) {
-        if (cir.getReturnValue() == null)
+        if (cir.getReturnValue() == null && this.pnr$padlockId != null)
             cir.setReturnValue(ClientboundBlockEntityDataPacket.create((BlockEntity)(Object)this));
     }
 }

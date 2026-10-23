@@ -31,7 +31,7 @@ public class ResonanceEffect extends MobEffect {
         int maxRadius = ModConfig.get().resonance_radius + amplifier * ModConfig.get().resonance_radius_per_level;
 
         Collection<MobEffectInstance> effects = entity.getActiveEffects().stream()
-                .filter(e -> !e.getEffect().equals(ModEffects.RESONANCE))
+                .filter(e -> !e.getEffect().equals(ModEffects.RESONANCE) && e.getDuration() > 0)
                 .toList();
 
         OptionalInt rgb = PotionContents.getColorOptional(effects);
@@ -42,7 +42,7 @@ public class ResonanceEffect extends MobEffect {
         spawnOrbitRing(world, entity, amplifier, maxRadius, baseColor);
 
         MobEffectInstance self = entity.getEffect(ModEffects.RESONANCE);
-        if (self != null && self.getDuration() % 40 == 0 && !effects.isEmpty()) {
+        if (self != null && entity.tickCount % 40 == 0 && !effects.isEmpty()) {
             List<LivingEntity> nearby = world.getEntitiesOfClass(
                     LivingEntity.class,
                     entity.getBoundingBox().inflate(maxRadius),
@@ -71,7 +71,7 @@ public class ResonanceEffect extends MobEffect {
         double r = 0.5 + eased * (maxRadius - 0.5);
 
         double y = entity.getY() + entity.getBbHeight() * 0.55;
-        double step = (Math.PI * 2.0) / ModConfig.get().pulse_period;
+        double step = (Math.PI * 2.0) / Math.max(1, ModConfig.get().pulse_points);
 
         var pulse = new DustColorTransitionOptions(centerColor, edgeColor, ModConfig.get().scale_pulse);
         for (int i = 0; i < ModConfig.get().pulse_points; i++) {

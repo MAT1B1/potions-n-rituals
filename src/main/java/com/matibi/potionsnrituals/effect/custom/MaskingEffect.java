@@ -51,7 +51,7 @@ public class MaskingEffect extends MobEffect {
                 ))
                 .toList();
 
-        effects.forEach(e -> mob.removeEffect(e.getEffect()));
+        // Pas de removeEffect : cela déclencherait onEffectRemoved (grossesse, berserk...). addEffect fusionne et met à jour la visibilité.
         effects.forEach(mob::addEffect);
     }
 }

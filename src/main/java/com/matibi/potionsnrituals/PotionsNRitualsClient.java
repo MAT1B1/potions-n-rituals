@@ -9,7 +9,10 @@ import com.matibi.potionsnrituals.keybind.KeyInputHandler;
 import com.matibi.potionsnrituals.renderer.CooldownOverlayRenderer;
 import com.matibi.potionsnrituals.renderer.OreSenseOverlayRenderer;
 import com.matibi.potionsnrituals.util.ModItemTintSources;
+import com.matibi.potionsnrituals.network.CommandPricePayload;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
@@ -18,6 +21,9 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 public class PotionsNRitualsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		ClientPlayNetworking.registerGlobalReceiver(CommandPricePayload.TYPE, (payload, _) ->
+				CommandPricePayload.clientPrice = payload.price());
+		ClientPlayConnectionEvents.DISCONNECT.register((_, _) -> CommandPricePayload.clientPrice = -1);
 		OreSenseOverlayRenderer.register();
 		CooldownOverlayRenderer.register();
 		KeyInputHandler.register();

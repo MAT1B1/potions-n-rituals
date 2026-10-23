@@ -26,9 +26,13 @@ public class BagExitBlock extends Block {
     protected @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hitResult) {
         if (!level.isClientSide()) {
             ServerLevel serverLevel = (ServerLevel) level;
-            ItemStack bag = findBag(player);
+            // La pièce du sac N commence en x = N * 1000 (voir AlchemicalBagItem).
+            int roomBagId = Math.round(pos.getX() / 1000.0F);
+            ItemStack bag = findBag(player, roomBagId);
 
-            if (!bag.isEmpty()) {
+            if (bag.isEmpty())
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.potions-n-rituals.alchemical_bag.no_bag"));
+            else {
                 ReturnLocation returnLoc = bag.get(ModDataComponents.RETURN_LOCATION);
 
                 if (returnLoc != null) {
@@ -51,10 +55,13 @@ public class BagExitBlock extends Block {
         return InteractionResult.CONSUME;
     }
 
-    private ItemStack findBag(Player player) {
+    private ItemStack findBag(Player player, int roomBagId) {
         for (ItemStack item : player.getInventory()) {
-            if (item.getItem() instanceof AlchemicalBagItem)
-                return item;
+            if (item.getItem() instanceof AlchemicalBagItem) {
+                Integer id = item.get(ModDataComponents.BAG_ID);
+                if (id != null && id == roomBagId)
+                    return item;
+            }
         }
         return ItemStack.EMPTY;
     }

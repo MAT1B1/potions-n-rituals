@@ -136,7 +136,6 @@ public class PedestalBlock extends Block implements EntityBlock {
 
     @Override
     protected void tick(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, @NonNull RandomSource random) {
-        if (level.getGameTime() % 20L != 0L) return;
         if (level.isDarkOutside()) RitualTriggerManager.tryTriggerRitual(level, pos, Ritual.Catalysts.MOONLIGHT);
         super.tick(state, level, pos, random);
     }

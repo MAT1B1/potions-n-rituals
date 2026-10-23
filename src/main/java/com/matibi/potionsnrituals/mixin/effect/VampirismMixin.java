@@ -24,6 +24,9 @@ public class VampirismMixin {
         if (effect == null) return;
 
         float healPercent = ModConfig.get().vampirism_heal + effect.getAmplifier() * ModConfig.get().vampirism_heal_per_level;
-        attacker.heal(damage * healPercent);
+        LivingEntity target = (LivingEntity) (Object) this;
+        if (attacker == target) return;
+        // On soigne selon les dégâts plausibles, jamais plus que la vie max de la cible.
+        attacker.heal(Math.min(damage, target.getMaxHealth()) * healPercent);
     }
 }

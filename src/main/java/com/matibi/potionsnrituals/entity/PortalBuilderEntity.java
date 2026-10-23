@@ -86,14 +86,21 @@ public class PortalBuilderEntity extends Entity {
         }
     }
 
+    /** Ne remplace jamais un bloc à contenu (coffre...) ni un bloc incassable. */
+    private static void placeObsidian(ServerLevel level, BlockPos pos) {
+        var state = level.getBlockState(pos);
+        if (level.getBlockEntity(pos) != null || state.getDestroySpeed(level, pos) < 0.0F) return;
+        level.setBlockAndUpdate(pos, Blocks.OBSIDIAN.defaultBlockState());
+    }
+
     private void placePair(ServerLevel level, BlockPos center, int dx1, int dy1, int dx2, int dy2) {
         boolean isX = (this.portalAxis == Direction.Axis.X);
 
         BlockPos pos1 = center.offset(isX ? dx1 : 0, dy1, isX ? 0 : dx1);
         BlockPos pos2 = center.offset(isX ? dx2 : 0, dy2, isX ? 0 : dx2);
 
-        level.setBlockAndUpdate(pos1, Blocks.OBSIDIAN.defaultBlockState());
-        level.setBlockAndUpdate(pos2, Blocks.OBSIDIAN.defaultBlockState());
+        placeObsidian(level, pos1);
+        placeObsidian(level, pos2);
 
         level.playSound(null, pos1, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.0f, 0.8f);
 
@@ -104,7 +111,8 @@ public class PortalBuilderEntity extends Entity {
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         this.ageInTicks = input.getIntOr("AgeInTicks", 0);
-        this.portalAxis = Direction.Axis.valueOf(input.getStringOr("PortalAxis", Direction.Axis.X.name()));
+        String axisName = input.getStringOr("PortalAxis", Direction.Axis.X.name());
+        this.portalAxis = axisName.equals(Direction.Axis.Z.name()) ? Direction.Axis.Z : Direction.Axis.X;
     }
 
     @Override

@@ -16,6 +16,9 @@ public abstract class EntityMixin {
     @Shadow
     public boolean noPhysics;
 
+    @org.spongepowered.asm.mixin.Unique
+    private boolean pnr$ghostApplied = false;
+
     /**
      * Chaque tick, active/désactive noPhysics selon l'effet GhostWalk.
      * noPhysics = true → l'entité ignore toutes les collisions avec les blocs.
@@ -29,10 +32,14 @@ public abstract class EntityMixin {
                 return;
 
             boolean hasGhostWalk = living.hasEffect(ModEffects.GHOST_WALK);
-            if (hasGhostWalk && !noPhysics)
+            if (hasGhostWalk && !noPhysics) {
                 noPhysics = true;
-            else if (!hasGhostWalk && noPhysics)
+                pnr$ghostApplied = true;
+            } else if (!hasGhostWalk && pnr$ghostApplied) {
+                // On ne restaure que ce que cet effet a activé (Vex, Ender Dragon... gèrent leur propre noPhysics).
                 noPhysics = false;
+                pnr$ghostApplied = false;
+            }
         }
     }
 }

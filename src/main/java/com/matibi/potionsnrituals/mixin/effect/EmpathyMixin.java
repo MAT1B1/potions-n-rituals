@@ -24,6 +24,7 @@ public class EmpathyMixin {
         if (effect == null) return;
 
         float dmgPercent = ModConfig.get().empathy_dmg + effect.getAmplifier() * ModConfig.get().empathy_dmg_per_level;
+        if (attacker == (LivingEntity) (Object) this) return;
         attacker.hurtServer(level, level.damageSources().magic(), damage * dmgPercent);
     }
 }

@@ -29,7 +29,7 @@ public class InvisibilityRingItem extends Item {
 
             if (inMainHand || inOffHand) {
                 player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 2, 0, true, false, true));
-                itemStack.hurtAndBreak(1, player, player.getEquipmentSlotForItem(itemStack));
+                itemStack.hurtAndBreak(1, player, inMainHand ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
             }
         }
 

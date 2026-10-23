@@ -197,6 +197,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("splash.potionsnrituals.magic", "L'Alchimie c'est le pouvoir !!!");
         t.add("splash.potionsnrituals.thanks", "Merci de me supporter LivelyBadGood");
         t.add("message.potions-n-rituals.alchemical_bag.forbidden", "Les lois de l'alchimie interdisent d'ouvrir une dimension de poche à l'intérieur d'une autre...");
+        t.add("message.potions-n-rituals.alchemical_bag.no_bag", "Vous devez porter le sac de cette pièce pour en sortir.");
 
         // tooltip
         t.add("tooltip.potions-n-rituals.talisman_charge_line", "Capture %s Âmes");
@@ -215,7 +216,9 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         // screen
         t.add("screen.potions-n-rituals.command_write.title", "Graver une commande");
         t.add("screen.potions-n-rituals.command_write.placeholder", "Commande");
-        t.add("screen.potions-n-rituals.command_write.lack_of_xp", "Vous manquez de niveau d'xp");
+        t.add("screen.potions-n-rituals.command_write.lack_of_xp", "Niveaux d'XP insuffisants");
+        t.add("screen.potions-n-rituals.command_write.invalid", "Commande invalide");
+        t.add("screen.potions-n-rituals.command_write.cost", "COÛT");
         t.add("screen.potions-n-rituals.command_write.execute", "Payer le Prix");
     }
 

@@ -84,6 +84,6 @@ public class DeathEffect extends MobEffect {
     }
 
     private static boolean isUndead(LivingEntity e) {
-        return e.tags().toList().contains(EntityTypeTags.UNDEAD);
+        return e.is(EntityTypeTags.UNDEAD);
     }
 }

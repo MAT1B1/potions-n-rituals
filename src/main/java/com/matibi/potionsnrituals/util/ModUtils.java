@@ -34,6 +34,17 @@ public class ModUtils {
         return DefaultCustomIngredients.components(basePotion, componentsToMatch);
     }
 
+    /** Renvoie un Y d'arrivée sûr : la position demandée si elle est libre et posée sur du solide, sinon la surface. */
+    public static double safeY(ServerLevel level, double x, double y, double z) {
+        net.minecraft.world.phys.AABB body = new net.minecraft.world.phys.AABB(x - 0.3, y, z - 0.3, x + 0.3, y + 1.8, z + 0.3);
+        net.minecraft.world.phys.AABB below = new net.minecraft.world.phys.AABB(x - 0.3, y - 0.5, z - 0.3, x + 0.3, y, z + 0.3);
+        if (level.noCollision(body) && !level.noCollision(below))
+            return y;
+        int surface = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Mth.floor(x), Mth.floor(z));
+        return Math.max(surface, level.getMinY() + 1);
+    }
+
     // From minecraft code
     public static boolean randomTeleport(ServerLevel level, LivingEntity target, double diameter, int maxAttempt) {
         boolean teleported = false;

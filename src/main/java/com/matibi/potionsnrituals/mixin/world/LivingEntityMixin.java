@@ -22,7 +22,10 @@ public abstract class LivingEntityMixin {
         if (!((Entity) (Object)this instanceof LivingEntity entity)) return;
         Level level = entity.level();
 
-        if (!level.isClientSide() && this.isInWater() && level.dimension() == ModDimensions.SPIRIT_DIMENSION)
-            entity.addEffect(new MobEffectInstance(MobEffects.WITHER, 40, 1, true, true));
+        if (!level.isClientSide() && this.isInWater() && level.dimension() == ModDimensions.SPIRIT_DIMENSION) {
+            var current = entity.getEffect(MobEffects.WITHER);
+            if (current == null || current.getDuration() < 20)
+                entity.addEffect(new MobEffectInstance(MobEffects.WITHER, 40, 1, true, true));
+        }
     }
 }

@@ -31,7 +31,10 @@ public class LockItem extends Item {
         BlockEntity be = level.getBlockEntity(pos);
         Player player = context.getPlayer();
 
-        if (be != null && player != null) {
+        if (be instanceof net.minecraft.world.Container && player != null) {
+            if (!((ILockable) be).isUnlocked())
+                return InteractionResult.FAIL;
+
 
             if (!level.isClientSide()) {
                 UUID lockId = UUID.randomUUID();

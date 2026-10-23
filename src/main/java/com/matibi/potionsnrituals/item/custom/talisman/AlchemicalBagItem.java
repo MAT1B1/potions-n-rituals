@@ -82,6 +82,11 @@ public class AlchemicalBagItem extends Item {
         return InteractionResult.PASS;
     }
 
+    /** Les pièces sont espacées de 1000 blocs : on borne les dimensions pour qu'elles ne se chevauchent jamais. */
+    private static int pocket(int size) {
+        return Math.clamp(size, 1, 100);
+    }
+
     private void generateRoom(final ServerLevel level, final BlockPos startPos) {
         if (!level.getBlockState(startPos).isAir())
             return;
@@ -90,14 +95,14 @@ public class AlchemicalBagItem extends Item {
         BlockState returnBlock = ModBlocks.BAG_EXIT.defaultBlockState();
         BlockState air = Blocks.AIR.defaultBlockState();
 
-        for (int x = 0; x < 2 + ModConfig.get().pocket_dimension_width; x++) {
-            for (int y = 0; y < 2 + ModConfig.get().pocket_dimension_height; y++) {
-                for (int z = 0; z < 2 + ModConfig.get().pocket_dimension_length; z++) {
+        for (int x = 0; x < 2 + pocket(ModConfig.get().pocket_dimension_width); x++) {
+            for (int y = 0; y < 2 + pocket(ModConfig.get().pocket_dimension_height); y++) {
+                for (int z = 0; z < 2 + pocket(ModConfig.get().pocket_dimension_length); z++) {
                     BlockPos currentPos = startPos.offset(x, y, z);
 
-                    if (x == 0 || x == ModConfig.get().pocket_dimension_width + 1
-                            || y == 0 || y == ModConfig.get().pocket_dimension_height + 1
-                            || z == 0 || z == ModConfig.get().pocket_dimension_length + 1)
+                    if (x == 0 || x == pocket(ModConfig.get().pocket_dimension_width) + 1
+                            || y == 0 || y == pocket(ModConfig.get().pocket_dimension_height) + 1
+                            || z == 0 || z == pocket(ModConfig.get().pocket_dimension_length) + 1)
                         level.setBlockAndUpdate(currentPos, wallBlock);
                     else
                         level.setBlockAndUpdate(currentPos, air);
@@ -105,9 +110,9 @@ public class AlchemicalBagItem extends Item {
             }
         }
         level.setBlockAndUpdate(startPos.offset(
-                ModConfig.get().pocket_dimension_width / 2 + 1,
-                ModConfig.get().pocket_dimension_height + 1,
-                ModConfig.get().pocket_dimension_length / 2 + 1), returnBlock);
+                pocket(ModConfig.get().pocket_dimension_width) / 2 + 1,
+                pocket(ModConfig.get().pocket_dimension_height) + 1,
+                pocket(ModConfig.get().pocket_dimension_length) / 2 + 1), returnBlock);
     }
 
     @Override

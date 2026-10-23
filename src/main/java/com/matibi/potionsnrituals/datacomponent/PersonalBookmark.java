@@ -28,7 +28,7 @@ public record PersonalBookmark(int pageIndex, int color) {
         if (bookmarks.size() > MAX_BOOKMARKS) return false;
         java.util.Set<Integer> seenColors = new java.util.HashSet<>();
         for (PersonalBookmark bm : bookmarks) {
-            if (bm.pageIndex() < 0) return false;
+            if (bm.pageIndex() < 0 || bm.pageIndex() > 10_000) return false;
             if (!isAllowedColor(bm.color())) return false;
             if (!seenColors.add(bm.color())) return false;
         }

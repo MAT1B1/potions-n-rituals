@@ -43,5 +43,20 @@ public class GhostWalkEffect extends MobEffect {
         // MixinEntity relit l'effet à chaque tick, rien à faire ici
         // La gravité et les collisions reprennent automatiquement
         entity.removeEffect(MobEffects.DARKNESS);
+
+        // Évite de retrouver ses collisions au milieu de la roche : on remonte jusqu'au premier espace libre.
+        if (entity.isAlive() && entity.level() instanceof net.minecraft.server.level.ServerLevel level
+                && !level.noCollision(entity, entity.getBoundingBox())) {
+            for (int dy = 1; dy <= 128; dy++) {
+                if (level.noCollision(entity, entity.getBoundingBox().move(0, dy, 0))) {
+                    if (entity instanceof net.minecraft.server.level.ServerPlayer player)
+                        player.teleportTo(level, player.getX(), player.getY() + dy, player.getZ(), java.util.Set.of(),
+                                player.getYRot(), player.getXRot(), false);
+                    else
+                        entity.absSnapTo(entity.getX(), entity.getY() + dy, entity.getZ(), entity.getYRot(), entity.getXRot());
+                    break;
+                }
+            }
+        }
     }
 }
