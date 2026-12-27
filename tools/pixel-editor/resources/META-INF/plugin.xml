@@ -1,0 +1,12 @@
+<idea-plugin>
+  <id>com.matibi.pixeleditor</id>
+  <name>Pixel Editor</name>
+  <version>1.2.0</version>
+  <vendor>matibi</vendor>
+  <description><![CDATA[Dessine les petites textures PNG (jusqu'à 256 pixels de large) directement dans un onglet « Pixels ».]]></description>
+  <idea-version since-build="262"/>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <fileEditorProvider implementation="pixeleditor.PixelEditorProvider"/>
+  </extensions>
+</idea-plugin>
