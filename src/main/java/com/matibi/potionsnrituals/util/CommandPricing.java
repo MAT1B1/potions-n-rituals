@@ -1,7 +1,13 @@
 package com.matibi.potionsnrituals.util;
 
+import java.util.Collection;
 import java.util.Map;
+import com.mojang.brigadier.ParseResults;
+import com.mojang.brigadier.context.CommandContextBuilder;
+import com.mojang.brigadier.tree.CommandNode;
+import com.mojang.brigadier.tree.RootCommandNode;
 import net.minecraft.world.entity.player.Player;
+import org.jspecify.annotations.Nullable;
 
 public class CommandPricing {
 
@@ -76,6 +82,24 @@ public class CommandPricing {
     private static String baseOf(String command) {
         String base = command.split(" ")[0];
         return base.startsWith("minecraft:") ? base.substring("minecraft:".length()) : base;
+    }
+
+    /**
+     * Vrai si la commande, ou celle qu'elle lance ({@code /execute ... run}, {@code /return run}), est interdite à la Plume.
+     * On lit l'arbre analysé par Brigadier plutôt que le texte, qu'un sélecteur bien choisi pourrait tromper.
+     */
+    public static boolean isForbidden(ParseResults<?> parsed, Collection<String> forbidden) {
+        for (CommandContextBuilder<?> context = parsed.getContext(); context != null; context = context.getChild()) {
+            if (!(context.getRootNode() instanceof RootCommandNode<?>) || context.getNodes().isEmpty()) continue;
+
+            CommandNode<?> command = context.getNodes().getFirst().getNode();
+            if (matches(command, forbidden) || matches(command.getRedirect(), forbidden)) return true;
+        }
+        return false;
+    }
+
+    private static boolean matches(@Nullable CommandNode<?> node, Collection<String> forbidden) {
+        return node != null && forbidden.stream().anyMatch(name -> normalize(name).equalsIgnoreCase(node.getName()));
     }
 
     public static float cost(Player player, String command) {

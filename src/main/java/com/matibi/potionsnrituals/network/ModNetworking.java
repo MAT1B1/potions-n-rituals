@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.network;
 
+import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.datacomponent.PersonalBookmark;
@@ -76,6 +77,11 @@ public final class ModNetworking {
                 return;
             }
 
+            if (CommandPricing.isForbidden(parsed, ModConfig.get().quill_forbidden_commands)) {
+                player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.forbidden"));
+                return;
+            }
+
             float cost = CommandPricing.cost(player, command);
             int xpPrice = Math.max(0, ModConfig.get().xp_command_price);
 
@@ -90,6 +96,7 @@ public final class ModNetworking {
             quillStack.shrink(1);
 
             context.server().getCommands().performPrefixedCommand(elevatedSource, command);
+            AgingManager.addAge(player, ModConfig.get().aging_quill_penalty);
 
             if (cost >= player.getMaxHealth())
                 player.hurtServer(player.level(), player.level().damageSources().magic(), Float.MAX_VALUE);

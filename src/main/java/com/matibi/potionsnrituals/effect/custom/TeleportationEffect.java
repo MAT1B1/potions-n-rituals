@@ -1,6 +1,5 @@
 package com.matibi.potionsnrituals.effect.custom;
 
-import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.server.MinecraftServer;
@@ -59,9 +58,6 @@ public class TeleportationEffect extends MobEffect {
             }
         }
 
-        if (ModUtils.randomTeleport(world, target, 8.0 + world.getRandom().nextDouble() * 8.0, ModConfig.get().tp_max_try))
-            PotionsNRituals.LOGGER.info("Teleporting {}", target.getDisplayName().getString());
-        else
-            PotionsNRituals.LOGGER.warn("{} did not teleport", target.getDisplayName().getString());
+        ModUtils.randomTeleport(world, target, 8.0 + world.getRandom().nextDouble() * 8.0, ModConfig.get().tp_max_try);
     }
 }

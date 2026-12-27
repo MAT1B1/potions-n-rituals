@@ -15,6 +15,7 @@ public class ModConfigLanguageHelper {
         t.add("group.potions-n-rituals.lingering_potion_cooldown", "Cooldown des potions persistantes");
         t.add("group.potions-n-rituals.splash_potion_cooldown", "Cooldown des potions jetables");
         t.add("group.potions-n-rituals.brewing_stand_alternative_fuel", "Carburant alternatif d'alambic");
+        t.add("group.potions-n-rituals.quill_forbidden_commands", "Plume de Phénix : commandes interdites");
         t.add("group.potions-n-rituals.potion_stacks", "Piles de potions");
         t.add("group.potions-n-rituals.potion_duration", "Durée des potions");
         t.add("group.potions-n-rituals.imbued_effect_hit", "Nombre de coups imprégnés");
@@ -26,6 +27,9 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.misc.pocket_dimension_width", "Largeur de la dimension de poche");
         t.add("option.potions-n-rituals.misc.pocket_dimension_length", "Longueur de la dimension de poche");
         t.add("option.potions-n-rituals.misc.pocket_dimension_height", "Hauteur de la dimension de poche");
+        t.add("option.potions-n-rituals.misc.xp_command_price", "Prix en niveaux de la Plume de Phénix");
+        t.add("option.potions-n-rituals.misc.gauntlet_cooldown", "Cooldown du Gantelet (ticks)");
+        t.add("option.potions-n-rituals.misc.gauntlet_durability", "Durabilité du Gantelet (redémarrage requis)");
         t.add("option.potions-n-rituals.misc.lightning_attractor_min_threshold", "Seuil min d'attraction de foudre (ticks)");
         t.add("option.potions-n-rituals.misc.lightning_attractor_max_threshold", "Seuil max d'attraction de foudre (ticks)");
 
@@ -144,7 +148,8 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.unstable.explosion_chance", "Chance d'explosion");
         t.add("option.potions-n-rituals.unstable.explosion_chance_per_level", "Chance d'explosion par niveau");
 
-        t.add("option.potions-n-rituals.reactivation.duration", "Durée de réactivation");
+        t.add("option.potions-n-rituals.reactivation.duration", "Multiplicateur de durée");
+        t.add("option.potions-n-rituals.reactivation.duration_per_level", "Multiplicateur ajouté par niveau");
         t.add("option.potions-n-rituals.infinity.max_health_lost", "Vie max perdue par effet");
 
         t.add("option.potions-n-rituals.pregnancy.duration", "Durée de grossesse (ticks)");
@@ -200,6 +205,7 @@ public class ModConfigLanguageHelper {
         t.add("group.potions-n-rituals.lingering_potion_cooldown", "Lingering Potion Cooldown");
         t.add("group.potions-n-rituals.splash_potion_cooldown", "Splash Potion Cooldown");
         t.add("group.potions-n-rituals.brewing_stand_alternative_fuel", "Brewing Stand Alternative Fuel");
+        t.add("group.potions-n-rituals.quill_forbidden_commands", "Phoenix Quill: forbidden commands");
         t.add("group.potions-n-rituals.potion_stacks", "Potion Stacks");
         t.add("group.potions-n-rituals.potion_duration", "Potion duration");
         t.add("group.potions-n-rituals.imbued_effect_hit", "Imbued Effect Hit");
@@ -211,6 +217,9 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.misc.pocket_dimension_width", "Pocket Dimension Width");
         t.add("option.potions-n-rituals.misc.pocket_dimension_length", "Pocket Dimension Length");
         t.add("option.potions-n-rituals.misc.pocket_dimension_height", "Pocket Dimension Height");
+        t.add("option.potions-n-rituals.misc.xp_command_price", "Phoenix Quill Price (levels)");
+        t.add("option.potions-n-rituals.misc.gauntlet_cooldown", "Gauntlet Cooldown (ticks)");
+        t.add("option.potions-n-rituals.misc.gauntlet_durability", "Gauntlet Durability (restart required)");
         t.add("option.potions-n-rituals.misc.lightning_attractor_min_threshold", "Min Lightning Attractor Threshold (ticks)");
         t.add("option.potions-n-rituals.misc.lightning_attractor_max_threshold", "Max Lightning Attractor Threshold (ticks)");
 
@@ -329,7 +338,8 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.unstable.explosion_chance", "Explosion Chance");
         t.add("option.potions-n-rituals.unstable.explosion_chance_per_level", "Explosion Chance Per Level");
 
-        t.add("option.potions-n-rituals.reactivation.duration", "Duration");
+        t.add("option.potions-n-rituals.reactivation.duration", "Duration Multiplier");
+        t.add("option.potions-n-rituals.reactivation.duration_per_level", "Multiplier Added Per Level");
         t.add("option.potions-n-rituals.infinity.max_health_lost", "Max Health Lost Per Effect");
 
         t.add("option.potions-n-rituals.pregnancy.duration", "Duration (ticks)");

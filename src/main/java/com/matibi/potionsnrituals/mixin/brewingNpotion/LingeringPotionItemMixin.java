@@ -16,15 +16,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LingeringPotionItem.class)
 public abstract class LingeringPotionItemMixin {
 
-    @Inject(method = "use", at = @At("TAIL"))
+    @Inject(method = "use", at = @At("HEAD"))
     private void applyCooldownOnUse(Level level, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        if (cir.getReturnValue().consumesAction()) {
-            int time = ModConfig.get().lingering_potion_cooldown;
-            if (player.hasEffect(ModEffects.LONG_COOLDOWN)) time = ModConfig.get().lingering_potion_long_cooldown;
-            if (player.hasEffect(ModEffects.SHORT_COOLDOWN)) time = ModConfig.get().lingering_potion_short_cooldown;
-            ItemStack stack = player.getItemInHand(hand);
-            player.getCooldowns().addCooldown(stack, time);
-        }
+        // Avant le lancer : la dernière potion de la pile est encore dans la main.
+        int time = ModConfig.get().lingering_potion_cooldown;
+        if (player.hasEffect(ModEffects.LONG_COOLDOWN)) time = ModConfig.get().lingering_potion_long_cooldown;
+        if (player.hasEffect(ModEffects.SHORT_COOLDOWN)) time = ModConfig.get().lingering_potion_short_cooldown;
+        ItemStack stack = player.getItemInHand(hand);
+        player.getCooldowns().addCooldown(stack, time);
     }
 }
 

@@ -3,7 +3,7 @@ package com.matibi.potionsnrituals.item.custom.talisman;
 import net.minecraft.util.Prediction;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.item.ModItems;
-import com.matibi.potionsnrituals.util.ILockable;
+import com.matibi.potionsnrituals.util.LockUtils;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -33,15 +33,13 @@ public class LockItem extends Item {
         Player player = context.getPlayer();
 
         if (be instanceof net.minecraft.world.Container && player != null) {
-            if (!((ILockable) be).isUnlocked())
+            if (LockUtils.isLocked(level, pos))
                 return InteractionResult.FAIL;
-
 
             if (!level.isClientSide()) {
                 UUID lockId = UUID.randomUUID();
 
-                ((ILockable) be).potions_n_rituals$setPadlockId(lockId);
-                level.sendBlockUpdated(pos, level.getBlockState(pos), level.getBlockState(pos), 3);
+                LockUtils.lock(level, pos, lockId);
                 ItemStack keyStack = new ItemStack(ModItems.KEY);
                 keyStack.set(ModDataComponents.LOCK_ID, lockId);
 
@@ -59,28 +57,25 @@ public class LockItem extends Item {
 
     public static void blockChest() {
         UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
-            BlockEntity be = level.getBlockEntity(hitResult.getBlockPos());
-            ILockable lockable = (ILockable) be;
-            if (lockable == null || lockable.isUnlocked() || level.isClientSide()) return InteractionResult.PASS;
+            if (level.isClientSide()) return InteractionResult.PASS;
+            BlockPos pos = hitResult.getBlockPos();
+            UUID padlock = LockUtils.getPadlock(level, pos);
+            if (padlock == null) return InteractionResult.PASS;
 
             ItemStack itemInHand = player.getItemInHand(hand);
             if (itemInHand.is(ModItems.KEY)) {
                 UUID keyId = itemInHand.get(ModDataComponents.LOCK_ID);
 
-                if (keyId != null && keyId.equals(lockable.potions_n_rituals$getPadlockId())) {
-                    if (!level.isClientSide()) {
-                        lockable.potions_n_rituals$setPadlockId(null);
-                        level.destroyBlockProgress(player.getId(), hitResult.getBlockPos(), -1);
-                        level.sendBlockUpdated(hitResult.getBlockPos(), level.getBlockState(hitResult.getBlockPos()), level.getBlockState(hitResult.getBlockPos()), 3);
-                        itemInHand.shrink(1);
-                        player.addItem(new ItemStack(ModItems.LOCK));
-                        player.sendOverlayMessage(Component.translatable("message.potions-n-rituals.unlocked"));
-                    }
+                if (padlock.equals(keyId)) {
+                    LockUtils.unlock(level, pos, padlock);
+                    level.destroyBlockProgress(player.getId(), pos, -1);
+                    itemInHand.shrink(1);
+                    player.addItem(new ItemStack(ModItems.LOCK));
+                    player.sendOverlayMessage(Component.translatable("message.potions-n-rituals.unlocked"));
                     return InteractionResult.SUCCESS;
                 }
             }
-            if (!level.isClientSide())
-                player.sendOverlayMessage(Component.translatable("message.potions-n-rituals.locked"));
+            player.sendOverlayMessage(Component.translatable("message.potions-n-rituals.locked"));
             return InteractionResult.FAIL;
         });
     }

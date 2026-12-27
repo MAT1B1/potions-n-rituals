@@ -2,7 +2,9 @@ package com.matibi.potionsnrituals.horcrux;
 
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.datacomponent.CapturedMob;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
+import com.matibi.potionsnrituals.entity.CaptureSphereEntity;
 import com.matibi.potionsnrituals.horcrux.HorcruxRegistry.Entry;
 import com.matibi.potionsnrituals.horcrux.HorcruxRegistry.Kind;
 import com.matibi.potionsnrituals.util.TickManager;
@@ -156,7 +158,7 @@ public final class HorcruxManager {
                     save(registry.without(entry.id()));
                     mob.kill((ServerLevel) mob.level());
                 } else {
-                    // Mob hors des chunks chargés : il sera tué à son prochain chargement.
+                    // Mob hors des chunks chargés ou enfermé dans une sphère : il sera tué à son retour.
                     save(registry.with(entry.asSacrificed()));
                 }
             }
@@ -195,14 +197,25 @@ public final class HorcruxManager {
     }
 
     private static void onEntityUnload(Entity entity) {
-        if (!(entity instanceof ItemEntity item)) return;
-        UUID id = item.getItem().get(ModDataComponents.HORCRUX_ID);
-        if (id == null) return;
+        Entity.RemovalReason reason = entity.getRemovalReason();
+        if (reason == null || !reason.shouldDestroy()) return;
 
-        Entity.RemovalReason reason = item.getRemovalReason();
-        // Un objet ramassé ou fusionné est vidé avant d'être retiré ; un objet brûlé, explosé ou tombé dans le vide ne l'est pas.
-        if (reason != null && reason.shouldDestroy() && !item.getItem().isEmpty())
-            onItemDestroyed(id);
+        if (entity instanceof ItemEntity item) {
+            // Un objet ramassé ou fusionné est vidé avant d'être retiré ; un objet brûlé, explosé ou tombé dans le vide ne l'est pas.
+            if (item.getItem().isEmpty()) return;
+            UUID id = item.getItem().get(ModDataComponents.HORCRUX_ID);
+            if (id != null)
+                onItemDestroyed(id);
+            onCapturedMobLost(item.getItem().get(ModDataComponents.CAPTURED_MOB));
+        } else if (entity instanceof CaptureSphereEntity sphere) {
+            onCapturedMobLost(sphere.getCapturedMob());
+        }
+    }
+
+    /** Une sphère pleine a disparu : le mob enfermé est perdu avec elle. */
+    private static void onCapturedMobLost(@Nullable CapturedMob captured) {
+        if (captured != null)
+            captured.mobId().ifPresent(HorcruxManager::onItemDestroyed);
     }
 
     private static void destroyed(Entry entry) {
@@ -262,6 +275,10 @@ public final class HorcruxManager {
 
     private static void onEntityLoad(Entity entity, ServerLevel level) {
         if (entity instanceof ItemEntity item) {
+            CapturedMob captured = item.getItem().get(ModDataComponents.CAPTURED_MOB);
+            if (captured != null && captured.mobId().flatMap(registry()::find).isPresent())
+                item.setUnlimitedLifetime();
+
             UUID id = item.getItem().get(ModDataComponents.HORCRUX_ID);
             if (id == null) return;
 

@@ -25,6 +25,7 @@ public class ReactivationEffect extends MobEffect {
 
     @Override
     public void applyInstantaneousEffect(@NonNull ServerLevel level, @Nullable Entity source, @Nullable Entity owner, LivingEntity mob, int amplification, double scale) {
+        int multiplier = ModConfig.get().reactivation_duration + amplification * ModConfig.get().reactivation_duration_per_level;
         Collection<MobEffectInstance> snapshot = java.util.List.copyOf(mob.getActiveEffects());
         for (MobEffectInstance instance : snapshot) {
             if (instance.getEffect().value() == this || instance.getEffect().equals(ModEffects.RESURRECTION))
@@ -35,7 +36,7 @@ public class ReactivationEffect extends MobEffect {
 
             mob.addEffect(new MobEffectInstance(
                     instance.getEffect(),
-                    instance.getDuration() * ModConfig.get().reactivation_duration,
+                    (int) Math.min(Integer.MAX_VALUE, (long) instance.getDuration() * multiplier),
                     instance.getAmplifier(),
                     instance.isAmbient(),
                     instance.isVisible(),

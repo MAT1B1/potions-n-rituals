@@ -64,6 +64,6 @@ public class CooldownOverlayRenderer {
         String timeText = String.format("%.1fs", remainingSeconds);
         int textX = centerX + barWidth / 2 + 3;
         int textY = barY - 1;
-        graphics.text(mc.font, timeText, textX, textY, 0xFFFFFF);
+        graphics.text(mc.font, timeText, textX, textY, 0xFFFFFFFF);
     }
 }

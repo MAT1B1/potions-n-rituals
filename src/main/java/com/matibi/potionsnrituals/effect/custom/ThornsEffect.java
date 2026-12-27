@@ -10,7 +10,7 @@ import org.jspecify.annotations.NonNull;
 
 public class ThornsEffect extends MobEffect {
     public ThornsEffect() {
-        super(MobEffectCategory.HARMFUL, 0x55FF55);
+        super(MobEffectCategory.BENEFICIAL, 0x55FF55);
     }
 
     @Override

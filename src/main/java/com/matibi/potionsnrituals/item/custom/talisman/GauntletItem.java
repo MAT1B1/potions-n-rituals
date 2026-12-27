@@ -1,13 +1,16 @@
 package com.matibi.potionsnrituals.item.custom.talisman;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +28,7 @@ public class GauntletItem extends Item {
     public static final int MAX_STONES = 5;
 
     public GauntletItem(Properties properties) {
-        super(properties.stacksTo(1).rarity(Rarity.RARE));
+        super(properties.durability(Math.max(1, ModConfig.get().gauntlet_durability)).rarity(Rarity.RARE));
     }
 
     @Override
@@ -65,8 +68,14 @@ public class GauntletItem extends Item {
                 if (player != null)
                     player.sendOverlayMessage(Component.translatable("item.potions-n-rituals.alchemical_stone.block_not_good"));
                 return InteractionResult.FAIL;
-            } else
-                terrainEffect.useOnBlock(serverLevel, player, pos, activeEffect.getDuration(), activeEffect.getAmplifier());
+            }
+
+            terrainEffect.useOnBlock(serverLevel, player, pos, activeEffect.getDuration(), activeEffect.getAmplifier());
+            // Le gantelet ne consomme pas ses pierres : le cooldown et l'usure limitent les transformations.
+            if (player != null && !player.isCreative()) {
+                player.getCooldowns().addCooldown(stack, ModConfig.get().gauntlet_cooldown);
+                stack.hurtAndBreak(1, player, context.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+            }
         }
 
         return InteractionResult.SUCCESS;

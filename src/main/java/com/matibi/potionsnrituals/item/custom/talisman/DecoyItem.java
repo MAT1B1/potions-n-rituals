@@ -103,7 +103,6 @@ public class DecoyItem extends Item {
             mannequin.yBodyRot = yaw;
 
             mannequin.setComponent(DataComponents.PROFILE, player.getProfile());
-            level.addFreshEntity(mannequin);
             mannequin.addTag(DECOY_TAG);
             mannequin.addTag(OWNER_TAG_PREFIX + player.getUUID());
             level.addFreshEntity(mannequin);

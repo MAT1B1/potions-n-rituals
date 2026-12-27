@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -98,6 +99,7 @@ public class SyringeItem extends Item {
 
     private void resetSyringe(ItemStack stack) {
         stack.set(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+        stack.remove(DataComponents.CUSTOM_NAME);
     }
 
     private void fillSyringe(ItemStack stack, LivingEntity entity) {
@@ -132,10 +134,10 @@ public class SyringeItem extends Item {
                 new PotionContents(Optional.empty(), Optional.empty(), effects, Optional.empty()));
 
         if (!effects.isEmpty()) {
-            String key = "item.potions-n-rituals.syringe." +
-                    effects.getFirst().getEffect().value().getDescriptionId();
+            MobEffect effect = effects.getFirst().getEffect().value();
+            String key = "item.potions-n-rituals.syringe." + effect.getDescriptionId();
             stack.set(DataComponents.CUSTOM_NAME,
-                    Component.translatable(key).withStyle(s -> s.withItalic(false)));
+                    Component.translatable(key, effect.getDisplayName()).withStyle(s -> s.withItalic(false)));
         }
     }
 }

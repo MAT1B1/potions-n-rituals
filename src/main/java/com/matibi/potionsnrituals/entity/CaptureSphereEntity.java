@@ -7,20 +7,28 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Leashable;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
+import java.util.UUID;
 
 public class CaptureSphereEntity extends ThrowableItemProjectile {
 
@@ -78,7 +86,7 @@ public class CaptureSphereEntity extends ThrowableItemProjectile {
         this.discard();
     }
 
-    private CapturedMob getCapturedMob() {
+    public CapturedMob getCapturedMob() {
         return this.getItem().getOrDefault(ModDataComponents.CAPTURED_MOB, CapturedMob.EMPTY);
     }
 
@@ -100,10 +108,18 @@ public class CaptureSphereEntity extends ThrowableItemProjectile {
 
         Identifier typeId = BuiltInRegistries.ENTITY_TYPE.getKey(type);
 
+        // Passagers, monture et laisse restent dans le monde : seul le mob entre dans la sphère.
+        target.ejectPassengers();
+        target.stopRiding();
+        if (target instanceof Leashable leashable && leashable.isLeashed())
+            leashable.dropLeash();
+
+        TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
+        target.saveWithoutId(output);
         target.discard();
 
         ItemStack newStack = new ItemStack(ModItems.CAPTURE_SPHERE);
-        newStack.set(ModDataComponents.CAPTURED_MOB, new CapturedMob(Optional.of(typeId)));
+        newStack.set(ModDataComponents.CAPTURED_MOB, new CapturedMob(Optional.of(typeId), Optional.of(CustomData.of(output.buildResult()))));
         spawnAtLocation(level, newStack, 0.5f);
     }
 
@@ -115,12 +131,27 @@ public class CaptureSphereEntity extends ThrowableItemProjectile {
         if (typeId == null) return;
 
         BuiltInRegistries.ENTITY_TYPE.get(typeId).ifPresent(holder -> {
-            EntityType<?> type = holder.value();
-            Entity entity = type.create(level, EntitySpawnReason.SPAWNER);
-            if (entity != null) {
-                entity.setPos(pos.x, pos.y, pos.z);
+            Entity entity = createCaptured(level, holder.value(), captured);
+            if (entity == null) return;
+
+            entity.setPos(pos.x, pos.y, pos.z);
+            entity.setDeltaMovement(Vec3.ZERO);
+            entity.resetFallDistance();
+            if (!level.addFreshEntity(entity)) {
+                // Sphère dupliquée (créatif) : le mob d'origine existe déjà, celui-ci devient une copie distincte.
+                entity.setUUID(UUID.randomUUID());
                 level.addFreshEntity(entity);
             }
+            // La sphère est vide : sa disparition ne doit pas passer pour la perte du mob (voir HorcruxManager).
+            this.setItem(new ItemStack(ModItems.CAPTURE_SPHERE));
         });
+    }
+
+    private static @Nullable Entity createCaptured(ServerLevel level, EntityType<?> type, CapturedMob captured) {
+        if (captured.data().isEmpty())
+            return type.create(level, EntitySpawnReason.SPAWNER);
+
+        ValueInput input = TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), captured.data().get().copyTag());
+        return EntityType.create(type, input, level, EntitySpawnReason.LOAD).orElse(null);
     }
 }

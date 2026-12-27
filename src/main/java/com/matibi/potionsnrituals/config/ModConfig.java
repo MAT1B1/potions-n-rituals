@@ -12,10 +12,19 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.alchemy.Potion;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
 public class ModConfig {
+
+    /** Commandes d'administration que la Plume de Phénix refuse d'écrire, même derrière {@code /execute ... run}. */
+    public static final List<String> DEFAULT_QUILL_FORBIDDEN_COMMANDS = List.of(
+            "op", "deop", "ban", "ban-ip", "banlist", "pardon", "pardon-ip", "kick", "whitelist",
+            "stop", "reload", "datapack", "save-all", "save-off", "save-on", "publish", "transfer",
+            "debug", "jfr", "perf"
+    );
+    // Doit rester avant HANDLER : YACL crée une instance dès son initialisation.
 
     public static final ConfigClassHandler<ModConfig> HANDLER = ConfigClassHandler.createBuilder(ModConfig.class)
             .id(ModUtils.id("config"))
@@ -88,6 +97,9 @@ public class ModConfig {
     @SerialEntry public int pocket_dimension_length = 3;
     @SerialEntry public int pocket_dimension_height = 3;
     @SerialEntry public int xp_command_price = 50;
+    @SerialEntry public int gauntlet_cooldown = 5 * 20;
+    @SerialEntry public int gauntlet_durability = 64;
+    @SerialEntry public List<String> quill_forbidden_commands = new ArrayList<>(DEFAULT_QUILL_FORBIDDEN_COMMANDS);
 
     // ── Lightning Attractor ─────────────────────────────────────────────────────────────
     @SerialEntry public int lightning_attractor_min_threshold = 20 * 3;
@@ -245,6 +257,7 @@ public class ModConfig {
 
     // ── Reactivation ──────────────────────────────────────────────────────────
     @SerialEntry public int reactivation_duration = 2;
+    @SerialEntry public int reactivation_duration_per_level = 1;
 
     // ── Infinity ──────────────────────────────────────────────────────────────
     @SerialEntry public double max_health_lost_per_effect = 4.0D;

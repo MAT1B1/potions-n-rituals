@@ -373,6 +373,7 @@ public class ModBookLanguageHelper {
 
         // --- AJOUTS ALBEDO (AlbedoBookItem) ---
         t.add("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.path", "Chemin vers le Citrinitas");
+        t.add("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.rituals", "Rituel");
         t.add("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.talisman", "Talisman");
         t.add("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.artifacts", "Les Artefacts");
 

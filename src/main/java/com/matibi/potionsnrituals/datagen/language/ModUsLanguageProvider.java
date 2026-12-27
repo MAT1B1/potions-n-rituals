@@ -78,7 +78,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         register("berserk", "Berserk");
         register("ghost_walk", "Ghost Walk");
         register("dwarf", "Dwarfism");
-        register("photosynthesis", "Photosynthesis");
+        registerWithAlchemicalStone("photosynthesis", "Photosynthesis");
         register("pregnant", "Pregnant");
         register("oblivion", "Oblivion");
         register("adhesion", "Adhesion");
@@ -104,6 +104,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
 
         registerVanillaReverse("unstable", "Unstable");
         t.add("effect.potions-n-rituals." + "unstable", "Unstable");
+        addItem("syringe.effect.potions-n-rituals.unstable", "Unstable Syringe");
 
         registerWithAlchemicalStone("giant", "Giant");
         registerWithAlchemicalStone("resurrection", "Resurrection");
@@ -145,6 +146,8 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         addItem("spirit_mirror", "Spirit Mirror");
         addItem("decoy", "Decoy");
         addItem("gauntlet", "Gauntlet of the Absolute");
+        addItem("alchemical_gauntlet.empty", "The gauntlet holds no alchemical stone");
+        t.add("message.potions-n-rituals.gauntlet.effect_changed", "Active effect: %s");
         addItem("invisibility_ring", "Invisibility Ring");
         addItem("invisibility_cloak", "Invisibility Cloak");
         addItem("phoenix_quill", "Phoenix Quill");
@@ -168,7 +171,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
             Identifier id = BuiltInRegistries.MOB_EFFECT.getKey(entry.getValue());
             if (id == null || !id.getNamespace().equals("minecraft")) return;
             String key = "item.potions-n-rituals.syringe." + entry.getValue().getDescriptionId();
-            t.add(key, "Syringe of " + entry.getValue().getDescriptionId());
+            t.add(key, "Syringe of %s");
         });
     }
 
@@ -255,6 +258,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("screen.potions-n-rituals.command_write.placeholder", "Command");
         t.add("screen.potions-n-rituals.command_write.lack_of_xp", "Not enough XP levels");
         t.add("screen.potions-n-rituals.command_write.invalid", "Invalid command");
+        t.add("screen.potions-n-rituals.command_write.forbidden", "The Quill refuses to write this command");
         t.add("screen.potions-n-rituals.command_write.cost", "COST");
         t.add("screen.potions-n-rituals.command_write.execute", "Pay the Price");
     }
@@ -277,7 +281,6 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("item.minecraft.splash_potion.effect." + id, name + " Splash Potion");
         t.add("item.minecraft.lingering_potion.effect." + id, name + " Lingering Potion");
         t.add("item.minecraft.tipped_arrow.effect." + id, name + " Arrow");
-        addItem("syringe.effect." + id, name + " Syringe");
     }
 
     private void register(String id, String name) {

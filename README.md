@@ -3,7 +3,7 @@
 ![Séparateur Principal](asset/potionsNrituals.png)
 
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Minecraft](https://img.shields.io/badge/minecraft-26.3-blue)
+![Minecraft](https://img.shields.io/badge/minecraft-26.4.1-blue)
 ![Fabric](https://img.shields.io/badge/mod%20loader-fabric-dbd0b4)
 
 A Fabric mod that **enhance alchemy** in Minecraft.
@@ -92,7 +92,6 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 | Haste                | Awkward                   | Claw                   | Long, Strong |
 | Mining Fatigue       | Haste                     | Fermented Spider Eye   | Long, Strong |
 | Cold                 | Awkward                   | Snowball               | Long         |
-| Freezing             | Cold                      | Snowball               | Long         |
 | Adhesion             | Awkward                   | Resin Clump            | Long         |
 | Teleportation        | Awkward                   | Ender Pearl            | Strong       |
 | Thorns               | Awkward                   | Cactus                 | Long, Strong |
@@ -398,7 +397,7 @@ Your character ages, and age catches up with everyone... almost.
 * **Craft**: Iron Ingot + Philosopher's Stone = Alchemical Nail.
 * **Binding**: right-click a **mob** with the nail; for an **item** or a **block**, combine it with the nail in a crafting table (a block becomes a Horcrux once placed).
 * **Protection**: if you die, you keep your Ageless status but a Horcrux is sacrificed (the mob dies, the item vanishes, the placed block shatters).
-* **Backlash**: if a Horcrux is destroyed first (mob killed, item burned/broken, placed block mined/exploded/moved), the link snaps and you take huge damage from afar.
+* **Backlash**: if a Horcrux is destroyed first (mob killed, item burned, broken or used up in a craft, capture sphere holding the mob lost, placed block mined/exploded/moved), the link snaps and you take huge damage from afar.
 
 Operators can inspect and change ages with `/aging get|set|add|stage|ageless`.
 
@@ -412,13 +411,13 @@ Operators can inspect and change ages with `/aging get|set|add|stage|ageless`.
 | Portal Seal Breaker      | Break the nether portal seal and builds a Nether portal                                                                |
 | Spirit Mirror            | Teleports to the Spirit Dimension, use it again there to come back to the Overworld (6 uses)                           |
 | Decoy                    | Distracts hostile mobs                                                                                                 |
-| Gauntlet of the Absolute | Stores up to 5 alchemical stone effects; cycle & apply on terrain                                                      |
+| Gauntlet of the Absolute | Stores up to 5 alchemical stone effects; cycle & apply on terrain (64 uses, 5 s cooldown, both configurable) |
 | Invisibility Ring        | Grants invisibility while held                                                                                         |
 | Invisibility Cloak       | Wearable chestplate granting invisibility +2 armor                                                                     |
-| Phoenix Quill            | Write and execute any command at the cost of your health and xp. The price depends on the command (`/op`, `/gamemode` cost the most, `/give`, `/tp` about half, `/effect` less, chat commands are free) and is shown while writing (still pretty op if you know what you are doing) |
-| Lock                     | Locks any chest or container (people might still steal your stuff as the container just gets 10 times harder to break) |
+| Phoenix Quill            | Write and execute any command at the cost of your health and xp. The price depends on the command (`/gamemode`, `/kill` cost the most, `/give`, `/tp` about half, `/effect` less, chat commands are free) and is shown while writing (still pretty op if you know what you are doing). Server administration commands (`/op`, `/ban`, `/stop`, `/datapack`...) are refused; the list is in the config |
+| Lock                     | Locks any chest or container, double chests included, against players, hoppers and copper golems (people might still steal your stuff as the container just gets 10 times harder to break) |
 | Key                      | Not craftable: you get it when placing a Lock. Unlocks the matching container (consumed on use)                        |
-| Capture Sphere           | Thrown projectile that captures mobs inside or releases them                                                           |
+| Capture Sphere           | Thrown projectile that captures mobs inside or releases them, with their name, owner, inventory and trades |
 
 </div>
 
@@ -452,7 +451,7 @@ Operators can inspect and change ages with `/aging get|set|add|stage|ageless`.
 
 </div>
 
-**Potions & Rituals** is built for **Minecraft 26.3** with **Fabric**. It requires [Fabric API](https://modrinth.com/mod/fabric-api).
+**Potions & Rituals** is built for **Minecraft 26.4.1** with **Fabric**. It requires [Fabric API](https://modrinth.com/mod/fabric-api).
 
 You are free to add Potions & Rituals to any modpack, and to use any of the mod idea for your own mod.
 

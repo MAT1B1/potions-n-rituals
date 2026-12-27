@@ -34,6 +34,8 @@
     "lock.LockMiningMixin",
     "LightningRodMixin",
     "lock.LockMixin",
+    "lock.LockHopperMixin",
+    "lock.LockGolemMixin",
     "world.LivingEntityMixin",
     "ZombieVillagerAccessor",
     "ParseBoxResultAccessor",
@@ -41,6 +43,8 @@
     "aging.ConsumableMixin",
     "aging.HorcruxBreakMixin",
     "aging.HorcruxCraftMixin",
+    "aging.HorcruxFurnaceMixin",
+    "aging.HorcruxCrafterMixin",
     "aging.HorcruxPlaceMixin",
     "aging.SpiritAgeMixin"
   ],

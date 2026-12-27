@@ -79,7 +79,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         register("berserk", "Berserk");
         register("ghost_walk", "Marche spectrale");
         register("dwarf", "Nanisme");
-        register("photosynthesis", "Photosynthèse");
+        registerWithAlchemicalStone("photosynthesis", "Photosynthèse");
         register("pregnant", "Enceinte");
         register("oblivion", "Oubli", "d'Oubli");
         register("adhesion", "Adhésion", "d'Adhésion");
@@ -143,6 +143,8 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         addItem("spirit_mirror", "Miroir spirituel");
         addItem("decoy", "Leurre");
         addItem("gauntlet", "Gantelet de l'Absolu");
+        addItem("alchemical_gauntlet.empty", "Le gantelet ne contient aucune pierre alchimique");
+        t.add("message.potions-n-rituals.gauntlet.effect_changed", "Effet actif : %s");
         addItem("invisibility_ring", "Bague d'Invisibilité");
         addItem("invisibility_cloak", "Cape d'Invisibilité");
         addItem("phoenix_quill", "Plumes de Phoenix");
@@ -166,7 +168,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
             Identifier id = BuiltInRegistries.MOB_EFFECT.getKey(entry.getValue());
             if (id == null || !id.getNamespace().equals("minecraft")) return;
             String key = "item.potions-n-rituals.syringe." + entry.getValue().getDescriptionId();
-            t.add(key, "Seringue de " + entry.getValue().getDescriptionId());
+            t.add(key, "Seringue de %s");
         });
     }
 
@@ -176,6 +178,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
 
     private void generateBlocks() {
         t.add("block.potions-n-rituals.pedestal", "Piédestal");
+        t.add("block.potions-n-rituals.brewing_cauldron", "Chaudron alchimique");
     }
 
     private void generateAdvancements() {
@@ -252,6 +255,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("screen.potions-n-rituals.command_write.placeholder", "Commande");
         t.add("screen.potions-n-rituals.command_write.lack_of_xp", "Niveaux d'XP insuffisants");
         t.add("screen.potions-n-rituals.command_write.invalid", "Commande invalide");
+        t.add("screen.potions-n-rituals.command_write.forbidden", "La Plume refuse d'écrire cette commande");
         t.add("screen.potions-n-rituals.command_write.cost", "COÛT");
         t.add("screen.potions-n-rituals.command_write.execute", "Payer le Prix");
     }

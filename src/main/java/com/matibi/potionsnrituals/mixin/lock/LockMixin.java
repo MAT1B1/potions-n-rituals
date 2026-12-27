@@ -23,6 +23,9 @@ import java.util.UUID;
 public abstract class LockMixin implements ILockable {
     @Unique
     private UUID pnr$padlockId = null;
+    /** Vrai dès que le cadenas a changé : le retrait doit être envoyé au client, pas seulement la pose. */
+    @Unique
+    private boolean pnr$padlockChanged = false;
 
     @Override
     public UUID potions_n_rituals$getPadlockId() {
@@ -32,6 +35,7 @@ public abstract class LockMixin implements ILockable {
     @Override
     public void potions_n_rituals$setPadlockId(UUID id) {
         this.pnr$padlockId = id;
+        this.pnr$padlockChanged = true;
         ((BlockEntity)(Object)this).setChanged();
     }
 
@@ -56,7 +60,7 @@ public abstract class LockMixin implements ILockable {
 
     @Inject(method = "getUpdatePacket", at = @At("RETURN"), cancellable = true)
     protected void pnr$sendPadlockPacket(CallbackInfoReturnable<Packet<ClientGamePacketListener>> cir) {
-        if (cir.getReturnValue() == null && this.pnr$padlockId != null)
+        if (cir.getReturnValue() == null && (this.pnr$padlockId != null || this.pnr$padlockChanged))
             cir.setReturnValue(ClientboundBlockEntityDataPacket.create((BlockEntity)(Object)this));
     }
 }

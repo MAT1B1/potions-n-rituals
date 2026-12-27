@@ -8,10 +8,11 @@
 		"Matibi"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/MAT1B1/potions-n-rituals",
+		"sources": "https://github.com/MAT1B1/potions-n-rituals",
+		"issues": "https://github.com/MAT1B1/potions-n-rituals/issues"
 	},
-	"license": "MIT-License",
+	"license": "MIT",
 	"icon": "assets/potions-n-rituals/icon.png",
 	"environment": "*",
 	"entrypoints": {

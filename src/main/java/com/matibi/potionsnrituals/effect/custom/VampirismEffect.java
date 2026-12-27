@@ -22,7 +22,8 @@ public class VampirismEffect extends MobEffect {
 
     @Override
     public boolean applyEffectTick(@NonNull ServerLevel serverLevel, @NonNull LivingEntity mob, int amplification) {
-        if (serverLevel.isRaining() || serverLevel.isDarkOutside()) return super.applyEffectTick(serverLevel, mob, amplification);
+        // isBrightOutside est faux dans les dimensions sans cycle jour-nuit (End, Nether) : pas de soleil, pas de brûlure.
+        if (serverLevel.isRaining() || !serverLevel.isBrightOutside()) return super.applyEffectTick(serverLevel, mob, amplification);
         ItemStack helmet = mob.getItemBySlot(EquipmentSlot.HEAD);
         if (!helmet.isEmpty()) return super.applyEffectTick(serverLevel, mob, amplification);
 
