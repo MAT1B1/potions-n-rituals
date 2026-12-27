@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "ActiveEffectMixin",
+    "GauntletRepairMixin",
     "OxydationMixin",
     "ItemPostHitMixin",
     "PortalShapeMixin",

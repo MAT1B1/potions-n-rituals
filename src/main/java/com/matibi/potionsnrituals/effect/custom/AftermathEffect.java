@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -38,6 +39,6 @@ public class AftermathEffect extends MobEffect {
         float half = entity.getMaxHealth() * ModConfig.get().health_required_after_aftermath;
 
         if (entity.getHealth() <= half)
-            entity.hurtServer(world, world.damageSources().magic(), Float.MAX_VALUE);
+            ModUtils.kill(world, entity, world.damageSources().magic());
     }
 }

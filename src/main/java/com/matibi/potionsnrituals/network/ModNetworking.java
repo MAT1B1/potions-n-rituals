@@ -10,6 +10,7 @@ import com.matibi.potionsnrituals.item.custom.talisman.GauntletItem;
 import com.matibi.potionsnrituals.mixin.ParseBoxResultAccessor;
 import com.matibi.potionsnrituals.util.AttributeUtils;
 import com.matibi.potionsnrituals.util.CommandPricing;
+import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -99,7 +100,7 @@ public final class ModNetworking {
             AgingManager.addAge(player, ModConfig.get().aging_quill_penalty);
 
             if (cost >= player.getMaxHealth())
-                player.hurtServer(player.level(), player.level().damageSources().magic(), Float.MAX_VALUE);
+                ModUtils.kill(player.level(), player, player.level().damageSources().magic());
             else
                 AttributeUtils.changeHealthBy(player, -cost);
         }));

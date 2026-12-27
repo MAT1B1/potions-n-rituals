@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.item.Items;
@@ -33,6 +34,14 @@ public class ModUtils {
                 .build();
         Ingredient basePotion = Ingredient.of(Items.POTION);
         return DefaultCustomIngredients.components(basePotion, componentsToMatch);
+    }
+
+    /**
+     * Tue la cible sans abîmer son équipement, quelles que soient sa protection et sa Résistance.
+     * Totem, Résurrection et Berserk peuvent encore la sauver, sauf si {@code source} les ignore déjà (/kill, vide).
+     */
+    public static void kill(ServerLevel level, LivingEntity target, DamageSource source) {
+        target.hurtServer(level, new FatalDamageSource(source), Float.MAX_VALUE);
     }
 
     /** Renvoie un Y d'arrivée sûr : la position demandée si elle est libre et posée sur du solide, sinon la surface. */

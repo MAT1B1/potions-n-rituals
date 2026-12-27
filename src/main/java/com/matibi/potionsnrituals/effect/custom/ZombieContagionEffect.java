@@ -1,7 +1,9 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import com.matibi.potionsnrituals.util.ModUtils;
 import com.matibi.potionsnrituals.util.TickManager;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,6 +20,9 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.ItemStack;
 
 import org.jspecify.annotations.NonNull;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 public class ZombieContagionEffect extends MobEffect {
     public ZombieContagionEffect() {
@@ -36,19 +41,30 @@ public class ZombieContagionEffect extends MobEffect {
         if (!player.isAlive() || player.hasEffect(ModEffects.ZOMBIE_CONTAGION)) return;
 
         ServerLevel world = player.level();
+        if (player.getAbilities().invulnerable || player.isInvulnerableTo(world, world.damageSources().magic())) return;
 
         Zombie zombie = EntityTypes.ZOMBIE.create(world, EntitySpawnReason.EVENT);
         if (zombie == null) return;
 
+        // L'équipement est retiré avant la mort, sinon il tomberait au sol. Un Totem reste en main pour pouvoir servir.
+        Map<EquipmentSlot, ItemStack> equipment = new EnumMap<>(EquipmentSlot.class);
         for (EquipmentSlot slot : EquipmentSlot.values()) {
-            ItemStack playerItem = player.getItemBySlot(slot).copy();
-            if (!playerItem.isEmpty()) {
-                zombie.setItemSlot(slot, playerItem);
-                zombie.setDropChance(slot, 1.0F);
-                player.setItemSlot(slot, ItemStack.EMPTY);
-            }
+            ItemStack stack = player.getItemBySlot(slot);
+            if (stack.isEmpty() || stack.has(DataComponents.DEATH_PROTECTION)) continue;
+            equipment.put(slot, stack);
+            player.setItemSlot(slot, ItemStack.EMPTY);
         }
 
+        ModUtils.kill(world, player, world.damageSources().magic());
+        if (player.isAlive()) {
+            equipment.forEach(player::setItemSlot);
+            return;
+        }
+
+        equipment.forEach((slot, stack) -> {
+            zombie.setItemSlot(slot, stack);
+            zombie.setDropChance(slot, 1.0F);
+        });
         zombie.setPersistenceRequired();
         zombie.absSnapTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
         world.addFreshEntity(zombie);
@@ -60,7 +76,5 @@ public class ZombieContagionEffect extends MobEffect {
         world.playSound(null, player.blockPosition(),
                 SoundEvents.ZOMBIE_AMBIENT,
                 SoundSource.HOSTILE, 1.0f, 1.0f);
-
-        player.hurtServer(world, world.damageSources().magic(), Float.MAX_VALUE);
     }
 }

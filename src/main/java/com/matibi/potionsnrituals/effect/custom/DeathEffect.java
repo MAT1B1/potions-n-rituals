@@ -1,6 +1,7 @@
 package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.effect.MobEffect;
@@ -70,9 +71,9 @@ public class DeathEffect extends MobEffect {
 
     private static void killTarget(ServerLevel world, @Nullable Entity attacker, LivingEntity target) {
         if (attacker instanceof LivingEntity livingAttacker)
-            target.hurtServer(world, world.damageSources().mobAttack(livingAttacker), Float.MAX_VALUE);
+            ModUtils.kill(world, target, world.damageSources().mobAttack(livingAttacker));
         else
-            target.hurtServer(world, world.damageSources().magic(), Float.MAX_VALUE);
+            ModUtils.kill(world, target, world.damageSources().magic());
     }
 
     private static boolean isBoss(LivingEntity e) {
