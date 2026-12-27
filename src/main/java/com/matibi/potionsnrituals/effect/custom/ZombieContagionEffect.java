@@ -28,10 +28,7 @@ public class ZombieContagionEffect extends MobEffect {
     public void onEffectRemoved(@NonNull MobEffectInstance effectInstance, LivingEntity entity) {
         if (entity.level().isClientSide()) return;
         if (!(entity instanceof ServerPlayer player)) return;
-        // Seule une contagion arrivée à son terme transforme : ni le lait (durée restante), ni une durée infinie (-1).
         if (effectInstance.getDuration() != 0) return;
-
-        // Fabric prévient avant le retrait de l'effet : on agit une fois qu'il est vraiment parti.
         TickManager.runLater(1, _ -> turn(player));
     }
 
