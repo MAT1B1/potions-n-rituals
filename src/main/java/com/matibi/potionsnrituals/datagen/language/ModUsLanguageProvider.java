@@ -251,6 +251,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.mix.refused", "These essences refuse to mix.");
         t.add("message.potions-n-rituals.aging.overdose", "Too many potions... your body pays the price and ages.");
         t.add("message.potions-n-rituals.aging.old_age_death", "%s died of old age");
+        t.add("message.potions-n-rituals.aging.rebirth", "%s was reborn from their ashes");
         t.add("message.potions-n-rituals.aging.ageless_kept", "A Horcrux was sacrificed in your place. You remain ageless.");
         t.add("message.potions-n-rituals.aging.ageless_lost", "The power of the Philosopher's Stone fades. You start aging again.");
         t.add("message.potions-n-rituals.philosophers_stone.consumed", "Time no longer has any hold over you.");

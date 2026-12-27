@@ -9,23 +9,34 @@ import com.matibi.potionsnrituals.util.ModUtils;
 import com.matibi.potionsnrituals.world.data.ModAttachments;
 import com.matibi.potionsnrituals.world.dimension.ModDimensions;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.DeathProtection;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -43,6 +54,7 @@ import java.util.UUID;
 public final class AgingManager {
 
     private static final Identifier HEALTH_MODIFIER = ModUtils.id("aging_health");
+    private static final Identifier LAST_RESORT = ModUtils.id("last_resort");
 
     /** Le vieillissement est évalué une fois par seconde (20 ticks). */
     private static final int STEP = 20;
@@ -209,6 +221,9 @@ public final class AgingManager {
             DYING_OF_OLD_AGE.remove(id);
         });
 
+        // Après les autres protections (Résurrection, Berserk) : un Horcruxe ne doit pas être gaspillé si elles suffisent.
+        ServerLivingEntityEvents.ALLOW_DEATH.addPhaseOrdering(Event.DEFAULT_PHASE, LAST_RESORT);
+        ServerLivingEntityEvents.ALLOW_DEATH.register(LAST_RESORT, AgingManager::allowDeath);
         ServerLivingEntityEvents.AFTER_DEATH.register(AgingManager::onDeath);
     }
 
@@ -315,7 +330,9 @@ public final class AgingManager {
 
     // ── Mort ──────────────────────────────────────────────────────────────────────────────
 
-    private static void dieOfOldAge(ServerPlayer player) {
+    public static void dieOfOldAge(ServerPlayer player) {
+        if (rebirth(player)) return;
+
         UUID id = player.getUUID();
         DYING_OF_OLD_AGE.add(id);
         try {
@@ -324,6 +341,52 @@ public final class AgingManager {
         } finally {
             DYING_OF_OLD_AGE.remove(id);
         }
+    }
+
+    /**
+     * Un Totem en main change la mort de vieillesse en renaissance : le joueur redevient jeune et laisse ses cendres sans mourir.
+     * Le jeu ne s'en charge pas lui-même, car la vieillesse tue comme /kill, que les Totems ignorent.
+     */
+    private static boolean rebirth(ServerPlayer player) {
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack held = player.getItemInHand(hand);
+            DeathProtection protection = held.get(DataComponents.DEATH_PROTECTION);
+            if (protection == null) continue;
+
+            ItemStack totem = held.copy();
+            held.shrink(1);
+            player.awardStat(Stats.ITEM_USED.get(totem.getItem()));
+            CriteriaTriggers.USED_TOTEM.trigger(player, totem);
+
+            set(player, AgingData.DEFAULT);
+            player.setHealth(1.0F);
+            protection.applyEffects(totem, player);
+            player.level().broadcastEntityEvent(player, EntityEvent.PROTECTED_FROM_DEATH);
+            leaveAshes(player, "message.potions-n-rituals.aging.rebirth");
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Un Horcruxe agit comme un Totem bien plus faible : le joueur garde ses effets, n'en reçoit aucun
+     * et reste à un demi-cœur. Il ne sert que si rien d'autre ne sauve le joueur.
+     */
+    private static boolean allowDeath(LivingEntity entity, DamageSource source, float damage) {
+        if (!(entity instanceof ServerPlayer player)) return true;
+        if (!ModConfig.get().aging_enabled || !isAgeless(player)) return true;
+        // Comme un Totem, il ne peut rien contre /kill et le vide : onDeath sauve alors seulement le statut.
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
+        for (InteractionHand hand : InteractionHand.values())
+            if (player.getItemInHand(hand).has(DataComponents.DEATH_PROTECTION)) return true;
+        if (!HorcruxManager.sacrificeFor(player)) return true;
+
+        player.setHealth(1.0F);
+        ServerLevel level = player.level();
+        level.sendParticles(ParticleTypes.SOUL, player.getX(), player.getY() + 1.0, player.getZ(), 30, 0.4, 0.5, 0.4, 0.05);
+        level.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.6F, 0.5F);
+        player.sendSystemMessage(Component.translatable("message.potions-n-rituals.aging.ageless_kept"));
+        return false;
     }
 
     private static void onDeath(LivingEntity entity, DamageSource source) {
@@ -338,7 +401,7 @@ public final class AgingManager {
         AgingData data = get(player);
         if (data.ageless()) {
             if (HorcruxManager.isBacklashing(player.getUUID())) return;
-            // Le statut ne survit à une mort que si un Horcruxe l'absorbe.
+            // Mort par /kill ou par le vide : un Horcruxe ne sauve plus que le statut.
             if (HorcruxManager.sacrificeFor(player)) {
                 player.sendSystemMessage(Component.translatable("message.potions-n-rituals.aging.ageless_kept"));
             } else {
@@ -358,10 +421,13 @@ public final class AgingManager {
         set(player, AgingData.DEFAULT);
         player.setRespawnPosition(null, false);
 
-        ServerLevel level = player.level();
-        player.spawnAtLocation(level, new ItemStack(ModItems.ALCHEMIST_ASHES));
+        leaveAshes(player, "message.potions-n-rituals.aging.old_age_death");
+    }
 
+    /** Dépose les Cendres d'Alchimiste aux pieds du joueur et l'annonce à tous. */
+    private static void leaveAshes(ServerPlayer player, String message) {
+        player.spawnAtLocation(player.level(), new ItemStack(ModItems.ALCHEMIST_ASHES));
         player.level().getServer().getPlayerList().broadcastSystemMessage(
-                Component.translatable("message.potions-n-rituals.aging.old_age_death", player.getDisplayName()), false);
+                Component.translatable(message, player.getDisplayName()), false);
     }
 }

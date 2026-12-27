@@ -13,8 +13,12 @@ import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.recipe.HorcruxBindRecipe;
 import com.matibi.potionsnrituals.world.data.ModAttachments;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -32,6 +36,8 @@ public final class AgingTests {
         TestRegistry.register("aging_xp_multiplier", AgingTests::testXpMultiplier);
         TestRegistry.register("horcrux_bind_recipe", AgingTests::testBindRecipe);
         TestRegistry.register("horcrux_bind_and_sacrifice_mob", AgingTests::testMobHorcrux);
+        TestRegistry.register("aging_totem_rebirth", AgingTests::testTotemRebirth);
+        TestRegistry.register("horcrux_saves_life", AgingTests::testHorcruxSavesLife);
     }
 
     /** Exécute {@code body} puis remet l'état de vieillissement du joueur comme avant le test. */
@@ -153,5 +159,82 @@ public final class AgingTests {
         h.assertTrue(pig.isDeadOrDying() || pig.isRemoved(), "the sacrificed pig dies");
         h.assertFalse(HorcruxManager.sacrificeFor(ctx.player()), "no horcrux left to sacrifice");
         return TestResult.pass();
+    }
+
+    /** Le joueur des tests est en créatif : on le rend vulnérable le temps d'un coup mortel. */
+    private static void lethalHit(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        boolean invulnerable = player.getAbilities().invulnerable;
+        try {
+            player.getAbilities().invulnerable = false;
+            player.damageCooldownTime = 0;
+            player.hurtServer(ctx.level(), ctx.level().damageSources().magic(), 1000.0F);
+        } finally {
+            player.getAbilities().invulnerable = invulnerable;
+        }
+    }
+
+    private static TestResult testTotemRebirth(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        var h = ctx.helper();
+        ItemStack offhand = player.getOffhandItem();
+        return withRestoredAging(player, () -> {
+            try {
+                AgingManager.breakAgeless(player);
+                AgingManager.setAge(player, AgingManager.lifespan());
+                player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+                AgingManager.dieOfOldAge(player);
+
+                h.assertTrue(player.isAlive(), "a totem saves from old age");
+                h.assertEquals(0L, AgingManager.get(player).age(), "the player is young again");
+                h.assertTrue(player.getOffhandItem().isEmpty(), "the totem is used up");
+                h.assertTrue(player.hasEffect(MobEffects.REGENERATION), "the totem gives its usual effects");
+                var ashes = ctx.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(3.0D),
+                        item -> item.getItem().is(ModItems.ALCHEMIST_ASHES));
+                ashes.forEach(ItemEntity::discard);
+                h.assertEquals(1, ashes.size(), "ashes are left behind");
+                return TestResult.pass();
+            } finally {
+                player.setItemInHand(InteractionHand.OFF_HAND, offhand);
+                h.clearEffects();
+                player.setHealth(player.getMaxHealth());
+            }
+        });
+    }
+
+    private static TestResult testHorcruxSavesLife(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        var h = ctx.helper();
+        ItemStack offhand = player.getOffhandItem();
+        Pig pig = h.spawnLiving(EntityTypes.PIG, new Vec3(2, 0, 0));
+        return withRestoredAging(player, () -> {
+            try {
+                h.clearEffects();
+                AgingManager.makeAgeless(player);
+                h.assertTrue(HorcruxManager.bindMob(player, pig), "pig can be bound");
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 2000, 0));
+
+                player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+                lethalHit(ctx);
+                h.assertTrue(player.getOffhandItem().isEmpty() && pig.isAlive(), "the totem goes first");
+
+                player.removeAllEffects();
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 2000, 0));
+                lethalHit(ctx);
+                h.assertTrue(player.isAlive(), "the horcrux saves the player");
+                h.assertFalse(pig.isAlive(), "the horcrux is sacrificed");
+                h.assertEquals(1.0F, player.getHealth(), "left at half a heart");
+                h.assertTrue(player.hasEffect(MobEffects.SPEED), "effects are kept");
+                h.assertFalse(player.hasEffect(MobEffects.REGENERATION) || player.hasEffect(MobEffects.ABSORPTION), "no bonus effect");
+                h.assertTrue(AgingManager.isAgeless(player), "still ageless");
+                return TestResult.pass();
+            } finally {
+                pig.discard();
+                AgingManager.breakAgeless(player);
+                player.setItemInHand(InteractionHand.OFF_HAND, offhand);
+                h.clearEffects();
+                player.setHealth(player.getMaxHealth());
+            }
+        });
     }
 }

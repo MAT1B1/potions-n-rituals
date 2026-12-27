@@ -399,7 +399,7 @@ Your character ages, and age catches up with everyone... almost.
 
 </div>
 
-* **Death of old age**: once Senescence is over, there is a daily chance to die of old age. It resets your spawn point, sends you back to Youth and leaves **Alchemist's Ashes** on your body.
+* **Death of old age**: once Senescence is over, there is a daily chance to die of old age. It resets your spawn point, sends you back to Youth and leaves **Alchemist's Ashes** on your body. Holding a **Totem of Undying** turns it into a **rebirth**: the totem is used up, you go back to Youth and drop the ashes without dying (also in Hardcore).
 * **Accelerators**: taking too many potions in a row (drunk, thrown on yourself, in imbued food or by syringe), dying in combat, using the Phoenix Quill and performing great rituals make you age.
 * **Slowing time**:
   * **Transfusion**: use a Syringe on a baby mob to get a **Young Blood Bag**, then right-click it (with a Syringe in your inventory) to rejuvenate slightly, with side effects like Paranoia.
@@ -410,13 +410,13 @@ Your character ages, and age catches up with everyone... almost.
 
 * **Obtain**: a great Rubedo ritual combining the 3 Principles (Sulfur, Mercury, Salt), Materia Prima and Alchemist's Ashes.
 * **Effect** (consumable): brings you back to Adulthood immediately and freezes aging (**Ageless** status).
-* **Limit**: it is not invincibility. If you die even once (not counting Resurrection or a Totem), the effect breaks and you start aging again.
+* **Limit**: it is not invincibility. If you die even once (not counting Resurrection, a Totem or a Horcrux), the effect breaks and you start aging again.
 
 ### Horcruxes
 
 * **Craft**: Iron Ingot + Philosopher's Stone = Alchemical Nail.
 * **Binding**: right-click a **mob** with the nail; for an **item** or a **block**, combine it with the nail in a crafting table (a block becomes a Horcrux once placed).
-* **Protection**: if you die, you keep your Ageless status but a Horcrux is sacrificed (the mob dies, the item vanishes, the placed block shatters).
+* **Protection**: when you should die, a Horcrux is sacrificed instead (the mob dies, the item vanishes, the placed block shatters). It works like a much weaker Totem: you keep your effects and your Ageless status, but you are left at half a heart with no bonus. A Totem in hand is used first. Against `/kill` and the void, a Horcrux only saves the Ageless status.
 * **Backlash**: if a Horcrux is destroyed first (mob killed, item burned, broken or used up in a craft, capture sphere holding the mob lost, placed block mined/exploded/moved), the link snaps and you take huge damage from afar.
 
 Operators can inspect and change ages with `/aging get|set|add|stage|ageless`.

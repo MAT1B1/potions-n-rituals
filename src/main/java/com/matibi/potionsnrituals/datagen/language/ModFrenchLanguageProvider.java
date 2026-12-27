@@ -248,6 +248,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.mix.refused", "Ces essences refusent de se mélanger.");
         t.add("message.potions-n-rituals.aging.overdose", "Trop de potions... votre corps en paie le prix et vieillit.");
         t.add("message.potions-n-rituals.aging.old_age_death", "%s est mort de vieillesse");
+        t.add("message.potions-n-rituals.aging.rebirth", "%s renaît de ses cendres");
         t.add("message.potions-n-rituals.aging.ageless_kept", "Un Horcruxe a été sacrifié à votre place. Vous restez éternel.");
         t.add("message.potions-n-rituals.aging.ageless_lost", "Le pouvoir de la Pierre Philosophale s'éteint. Vous recommencez à vieillir.");
         t.add("message.potions-n-rituals.philosophers_stone.consumed", "Le temps n'a plus aucune emprise sur vous.");

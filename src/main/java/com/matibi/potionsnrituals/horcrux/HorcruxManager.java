@@ -46,7 +46,7 @@ import java.util.UUID;
  * Horcruxes (Clous d'Âme) : un mob, un objet ou un bloc lié à un joueur.
  *
  * <ul>
- *   <li>À la mort du propriétaire (Ageless), un Horcruxe est sacrifié : le statut est conservé.</li>
+ *   <li>Quand le propriétaire (Ageless) devrait mourir, un Horcruxe est sacrifié : il survit à un demi-cœur et garde son statut.</li>
  *   <li>Si un Horcruxe est détruit avant d'être sacrifié, le propriétaire subit un contrecoup.</li>
  * </ul>
  */
@@ -141,7 +141,7 @@ public final class HorcruxManager {
 
     // ── Sacrifice ─────────────────────────────────────────────────────────────────────────
 
-    /** Sacrifie un Horcruxe du joueur mort. Renvoie {@code false} s'il n'en a aucun. */
+    /** Sacrifie un Horcruxe à la place du joueur. Renvoie {@code false} s'il n'en a aucun. */
     public static boolean sacrificeFor(ServerPlayer player) {
         HorcruxRegistry registry = registry();
         Optional<Entry> pick = registry.entries().stream()

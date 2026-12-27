@@ -454,7 +454,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.rubedo.aging.accelerators.title", "Ce qui Précipite le Temps");
         t.add("book.potions-n-rituals.rubedo.aging.accelerators.body", "Boire trop de potions d'affilée, mourir au combat, graver une commande avec une Plume de Phénix ou accomplir un grand rituel vous vieillit d'un coup.");
         t.add("book.potions-n-rituals.rubedo.aging.death.title", "La Mort de Vieillesse");
-        t.add("book.potions-n-rituals.rubedo.aging.death.body", "Une fois la Sénescence achevée, la mort peut venir chaque jour. Vous renaîtrez au spawn du monde, au stade de la Jeunesse, et votre corps laissera des §7Cendres d'Alchimiste§r.");
+        t.add("book.potions-n-rituals.rubedo.aging.death.body", "Une fois la Sénescence achevée, la mort peut venir chaque jour. Vous renaîtrez au spawn du monde, au stade de la Jeunesse, et votre corps laissera des §7Cendres d'Alchimiste§r.\n\nUn §7Totem d'Éternité§r en main change cette mort en renaissance : vous rajeunissez sur place et laissez vos cendres sans mourir.");
         t.add("book.potions-n-rituals.rubedo.aging.slow.title", "Ralentir le Temps");
         t.add("book.potions-n-rituals.rubedo.aging.slow.body", "Une transfusion de §4sang jeune§r, prélevé avec une Seringue sur un bébé mob, vous rajeunit légèrement, au prix de la Paranoïa.\n\nDans la Dimension Spirituelle, le temps est figé.\n\nLes potions de Rajeunissement et de Sénescence jouent aussi avec le temps.");
         t.add("book.potions-n-rituals.rubedo.chapter.stone", "La Pierre Philosophale");
@@ -463,14 +463,14 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.rubedo.stone.effect", "Son Pouvoir");
         t.add("book.potions-n-rituals.rubedo.stone.effect.body", "Consommée, elle ramène immédiatement à l'Âge Adulte et fige le vieillissement : vous devenez §6Éternel§r.");
         t.add("book.potions-n-rituals.rubedo.stone.limit", "Sa Limite");
-        t.add("book.potions-n-rituals.rubedo.stone.limit.body", "Ce n'est pas une invincibilité. Si vous mourez une seule fois (hors Résurrection ou Totem), le charme se brise et vous recommencez à vieillir.");
+        t.add("book.potions-n-rituals.rubedo.stone.limit.body", "Ce n'est pas une invincibilité. Si vous mourez une seule fois (hors Résurrection, Totem ou Horcruxe), le charme se brise et vous recommencez à vieillir.");
         t.add("book.potions-n-rituals.rubedo.chapter.horcrux", "Les Horcruxes");
         t.add("book.potions-n-rituals.rubedo.horcrux.nail", "Le Clou Alchimique");
         t.add("book.potions-n-rituals.rubedo.horcrux.nail.desc", "Du fer, et une Pierre Philosophale sacrifiée.");
         t.add("book.potions-n-rituals.rubedo.horcrux.bind", "La Liaison");
         t.add("book.potions-n-rituals.rubedo.horcrux.bind.body", "Clic droit avec le clou sur un §2mob§r. Pour un §2objet§r ou un §2bloc§r, combinez-les avec le clou dans une table de craft ; le bloc devient un Horcruxe une fois posé.");
         t.add("book.potions-n-rituals.rubedo.horcrux.protection", "La Protection");
-        t.add("book.potions-n-rituals.rubedo.horcrux.protection.body", "Si vous mourez, vous gardez votre statut d'Éternel, mais un Horcruxe est sacrifié : le mob meurt, l'objet disparaît, le bloc se brise.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.protection.body", "Au moment de mourir, un Horcruxe est sacrifié à votre place : le mob meurt, l'objet disparaît, le bloc se brise.\n\nVous restez Éternel et gardez vos effets, mais à un demi-cœur, sans aucune aide. Un §7Totem§r en main passe en premier.");
         t.add("book.potions-n-rituals.rubedo.horcrux.backlash", "Le Contrecoup");
         t.add("book.potions-n-rituals.rubedo.horcrux.backlash.body", "Si un Horcruxe est détruit avant d'avoir été sacrifié (mob tué, objet brûlé ou cassé, bloc miné ou explosé), le lien se rompt et vous subissez d'énormes dégâts, où que vous soyez.");
     }
@@ -926,7 +926,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.rubedo.aging.accelerators.title", "What Hastens Time");
         t.add("book.potions-n-rituals.rubedo.aging.accelerators.body", "Drinking too many potions in a row, dying in combat, engraving a command with a Phoenix Quill or performing a great ritual ages you at once.");
         t.add("book.potions-n-rituals.rubedo.aging.death.title", "Death of Old Age");
-        t.add("book.potions-n-rituals.rubedo.aging.death.body", "Once Senescence is over, death may come any day. You will be reborn at the world spawn, back in Youth, and your body will leave §7Alchemist's Ashes§r behind.");
+        t.add("book.potions-n-rituals.rubedo.aging.death.body", "Once Senescence is over, death may come any day. You will be reborn at the world spawn, back in Youth, and your body will leave §7Alchemist's Ashes§r behind.\n\nA §7Totem of Undying§r in hand turns this death into a rebirth: you grow young again on the spot and leave your ashes without dying.");
         t.add("book.potions-n-rituals.rubedo.aging.slow.title", "Slowing Time");
         t.add("book.potions-n-rituals.rubedo.aging.slow.body", "A transfusion of §4young blood§r, drawn with a Syringe from a baby mob, makes you slightly younger, at the cost of Paranoia.\n\nIn the Spirit Dimension, time stands still.\n\nPotions of Rejuvenation and Senescence also toy with time.");
         t.add("book.potions-n-rituals.rubedo.chapter.stone", "The Philosopher's Stone");
@@ -935,14 +935,14 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.rubedo.stone.effect", "Its Power");
         t.add("book.potions-n-rituals.rubedo.stone.effect.body", "Consumed, it instantly brings you back to Adulthood and freezes aging: you become §6Ageless§r.");
         t.add("book.potions-n-rituals.rubedo.stone.limit", "Its Limit");
-        t.add("book.potions-n-rituals.rubedo.stone.limit.body", "It is not invincibility. If you die even once (not counting Resurrection or a Totem), the charm breaks and you start aging again.");
+        t.add("book.potions-n-rituals.rubedo.stone.limit.body", "It is not invincibility. If you die even once (not counting Resurrection, a Totem or a Horcrux), the charm breaks and you start aging again.");
         t.add("book.potions-n-rituals.rubedo.chapter.horcrux", "Horcruxes");
         t.add("book.potions-n-rituals.rubedo.horcrux.nail", "The Alchemical Nail");
         t.add("book.potions-n-rituals.rubedo.horcrux.nail.desc", "Iron, and a sacrificed Philosopher's Stone.");
         t.add("book.potions-n-rituals.rubedo.horcrux.bind", "Binding");
         t.add("book.potions-n-rituals.rubedo.horcrux.bind.body", "Right-click a §2mob§r with the nail. For an §2item§r or a §2block§r, combine it with the nail in a crafting table; a block becomes a Horcrux once placed.");
         t.add("book.potions-n-rituals.rubedo.horcrux.protection", "Protection");
-        t.add("book.potions-n-rituals.rubedo.horcrux.protection.body", "If you die, you keep your Ageless status, but a Horcrux is sacrificed: the mob dies, the item vanishes, the block shatters.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.protection.body", "When you should die, a Horcrux is sacrificed in your place: the mob dies, the item vanishes, the block shatters.\n\nYou stay Ageless and keep your effects, but at half a heart and with no help. A §7Totem§r in hand goes first.");
         t.add("book.potions-n-rituals.rubedo.horcrux.backlash", "Backlash");
         t.add("book.potions-n-rituals.rubedo.horcrux.backlash.body", "If a Horcrux is destroyed before being sacrificed (mob killed, item burned or broken, block mined or blown up), the bond snaps and you take enormous damage, wherever you are.");
 

@@ -47,7 +47,7 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
             if (!(entity instanceof Player player)) return true;
             if (player.hasEffect(ModEffects.BERSERK)) return true;
             if (!player.hasEffect(ModEffects.RESURRECTION)) return true;
-            // /kill et la mort de vieillesse passent à travers la Résurrection, comme à travers un Totem.
+            // /kill et la mort de vieillesse passent à travers la Résurrection ; seul un vrai Totem répond à la vieillesse (AgingManager).
             if (source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)) return true;
 
             Anchor anchor = ANCHOR_POSITIONS.remove(player.getUUID());
