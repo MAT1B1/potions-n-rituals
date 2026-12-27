@@ -19,7 +19,11 @@ public abstract class PlayerIgnitionMixin {
     @Unique
     private int ignitionFireballCooldown = 0;
 
-    @Inject(method = "handlePunch", at = @At("HEAD"))
+    // HEAD s'exécute d'abord sur le thread réseau : on attend le passage au thread serveur.
+    @Inject(method = "handlePunch", at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/server/level/ServerLevel;)V",
+            shift = At.Shift.AFTER))
     private void ignition_onSwing(
             ServerboundPunchPacket packet,
             CallbackInfo ci

@@ -1,0 +1,30 @@
+{
+  "type": "potions-n-rituals:ritual",
+  "ages": true,
+  "catalyst": "ignite",
+  "conditions": [
+    {
+      "type": "height",
+      "params": {
+        "max": 321,
+        "min": 120
+      }
+    }
+  ],
+  "key": {
+    "S": [
+      "minecraft:iron_block"
+    ],
+    "W": [
+      "minecraft:water_bucket"
+    ]
+  },
+  "pattern": [
+    " W ",
+    "WSW",
+    " W "
+  ],
+  "result": {
+    "custom": "summon_thunderstorm"
+  }
+}

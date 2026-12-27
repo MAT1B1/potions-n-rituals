@@ -12,7 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ServerGamePacketListenerImpl.class)
 public class ClumsinessMixin {
-    @Inject(method = "handlePunch", at = @At("HEAD"))
+    // HEAD s'exécute d'abord sur le thread réseau : on attend le passage au thread serveur.
+    @Inject(method = "handlePunch", at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/server/level/ServerLevel;)V",
+            shift = At.Shift.AFTER))
     private void clumsiness_swing(
             ServerboundPunchPacket packet,
             CallbackInfo ci

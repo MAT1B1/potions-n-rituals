@@ -1,0 +1,20 @@
+{
+  "type": "potions-n-rituals:ritual",
+  "catalyst": "ignite",
+  "key": {
+    "G": [
+      "minecraft:glowstone_dust"
+    ],
+    "S": [
+      "minecraft:sunflower"
+    ]
+  },
+  "pattern": [
+    " G ",
+    "GSG",
+    " G "
+  ],
+  "result": {
+    "custom": "summon_dawn"
+  }
+}

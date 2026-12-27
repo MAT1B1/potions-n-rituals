@@ -1,6 +1,8 @@
 package com.matibi.potionsnrituals.item.custom.talisman;
 
 import com.matibi.potionsnrituals.screen.CommandWriteScreen;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -28,6 +30,7 @@ public class PhoenixQuillItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
+    @Environment(EnvType.CLIENT)
     private void openCommandScreen() {
         Minecraft.getInstance().setScreenAndShow(new CommandWriteScreen());
     }

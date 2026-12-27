@@ -1,0 +1,24 @@
+{
+  "type": "potions-n-rituals:ritual",
+  "catalyst": "ignite",
+  "duration": 6000,
+  "key": {
+    "D": [
+      "minecraft:diamond_block"
+    ],
+    "S": [
+      "potions-n-rituals:blood_bag"
+    ]
+  },
+  "pattern": [
+    "D   D",
+    " SSS ",
+    " S S ",
+    " SSS ",
+    "D   D"
+  ],
+  "result": {
+    "block": "minecraft:ancient_debris",
+    "count": 1
+  }
+}

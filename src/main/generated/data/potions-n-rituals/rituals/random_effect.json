@@ -1,0 +1,15 @@
+{
+  "type": "potions-n-rituals:ritual",
+  "catalyst": "ignite",
+  "key": {
+    "P": [
+      "minecraft:potion"
+    ]
+  },
+  "pattern": [
+    "P"
+  ],
+  "result": {
+    "custom": "random_effect"
+  }
+}

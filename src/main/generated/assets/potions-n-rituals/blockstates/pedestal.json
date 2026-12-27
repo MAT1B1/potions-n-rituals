@@ -1,0 +1,17 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "potions-n-rituals:block/pedestal"
+      }
+    },
+    {
+      "apply": {
+        "model": "potions-n-rituals:block/pedestal_fire"
+      },
+      "when": {
+        "lit": "true"
+      }
+    }
+  ]
+}

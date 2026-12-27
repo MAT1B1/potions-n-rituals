@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "potions-n-rituals:block/bag_exit"
+  }
+}

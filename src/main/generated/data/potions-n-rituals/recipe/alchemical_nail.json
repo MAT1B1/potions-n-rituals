@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "potions-n-rituals:philosophers_stone",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "potions-n-rituals:alchemical_nail"
+  }
+}

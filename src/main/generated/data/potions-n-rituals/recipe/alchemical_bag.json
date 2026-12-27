@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "minecraft:leather",
+    "S": "minecraft:string",
+    "T": "potions-n-rituals:talisman_charged"
+  },
+  "pattern": [
+    " S ",
+    " T ",
+    " L "
+  ],
+  "result": {
+    "id": "potions-n-rituals:alchemical_bag"
+  }
+}

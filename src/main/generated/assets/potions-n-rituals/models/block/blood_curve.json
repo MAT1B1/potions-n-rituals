@@ -1,0 +1,7 @@
+{
+  "parent": "potions-n-rituals:block/blood_base",
+  "textures": {
+    "particle": "potions-n-rituals:block/blood_curve",
+    "texture": "potions-n-rituals:block/blood_curve"
+  }
+}

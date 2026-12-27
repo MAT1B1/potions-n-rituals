@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:leather",
+    "G": "minecraft:gold_ingot",
+    "T": "potions-n-rituals:talisman_charged"
+  },
+  "pattern": [
+    "GGG",
+    "GTG",
+    "CCC"
+  ],
+  "result": {
+    "id": "potions-n-rituals:gauntlet"
+  }
+}

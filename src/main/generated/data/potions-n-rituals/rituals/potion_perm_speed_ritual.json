@@ -1,0 +1,66 @@
+{
+  "type": "potions-n-rituals:ritual",
+  "ages": true,
+  "catalyst": "thunder_strike",
+  "conditions": [
+    {
+      "type": "xp",
+      "params": {
+        "max": 3.4028235E38,
+        "min": 50
+      }
+    },
+    {
+      "type": "time",
+      "params": {
+        "max": 12000,
+        "min": 0
+      }
+    },
+    {
+      "type": "weather",
+      "params": {
+        "type": "thunder"
+      }
+    }
+  ],
+  "key": {
+    "B": [
+      "potions-n-rituals:blood_bag"
+    ],
+    "F": [
+      "potions-n-rituals:witch_finger"
+    ],
+    "N": [
+      "minecraft:nether_star"
+    ],
+    "R": {
+      "fabric:type": "fabric:components",
+      "base": [
+        "minecraft:potion"
+      ],
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:strong_swiftness"
+        }
+      }
+    }
+  },
+  "pattern": [
+    "F R F",
+    " BBB ",
+    "RBNBR",
+    " BBB ",
+    "F R F"
+  ],
+  "result": {
+    "item_stack": {
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "potions-n-rituals:perm_speed"
+        }
+      },
+      "id": "minecraft:potion"
+    }
+  }
+}

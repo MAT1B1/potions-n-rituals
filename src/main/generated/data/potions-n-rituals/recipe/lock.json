@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "I": "minecraft:iron_ingot",
+    "T": "potions-n-rituals:talisman_charged"
+  },
+  "pattern": [
+    "III",
+    "GTG",
+    "GGG"
+  ],
+  "result": {
+    "id": "potions-n-rituals:lock"
+  }
+}
