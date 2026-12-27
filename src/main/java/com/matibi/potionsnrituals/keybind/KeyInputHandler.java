@@ -71,7 +71,11 @@ public class KeyInputHandler {
     }
 
     public static boolean isHeld() {
-        if (SHOW_EFFECT_ICONS == null) return false;
-        return SHOW_EFFECT_ICONS.isDown();
+        if (SHOW_EFFECT_ICONS == null || SHOW_EFFECT_ICONS.isUnbound()) return false;
+        InputConstants.Key key = KeyMappingHelper.getBoundKeyOf(SHOW_EFFECT_ICONS);
+        // isDown() reste faux tant qu'un écran est ouvert : dans l'inventaire, il faut lire le clavier directement.
+        return key.getType() == InputConstants.Type.KEYBOARD
+                ? InputConstants.isKeyDown(key.getValue())
+                : SHOW_EFFECT_ICONS.isDown();
     }
 }

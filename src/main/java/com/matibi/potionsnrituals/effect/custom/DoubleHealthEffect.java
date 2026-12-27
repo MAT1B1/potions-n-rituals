@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -30,7 +31,7 @@ public class DoubleHealthEffect extends MobEffect {
                                         @Nullable Entity attacker, @NonNull LivingEntity target,
                                         int amplifier, double proximity) {
         applyDoubleHealth(target, amplifier);
-        super.applyInstantaneousEffect(level, effectEntity, attacker, target, amplifier, proximity);
+        // Pas d'appel à super : il rejouerait applyEffectTick, donc l'effet une seconde fois.
     }
 
     @Override
@@ -40,6 +41,11 @@ public class DoubleHealthEffect extends MobEffect {
     }
 
     private static void applyDoubleHealth(LivingEntity target, int amplifier) {
-        target.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, -1, 5 * (amplifier + 1), false, false, false));
+        // Autant d'absorption que de vie max actuelle (deux fois plus au niveau II).
+        float bonus = Math.max(target.getAbsorptionAmount(), target.getMaxHealth() * (amplifier + 1));
+        // L'Absorption vanilla plafonne à 4 points par niveau : on prend le niveau qui suffit, puis on règle au point près.
+        int level = Math.clamp(Mth.ceil(bonus / 4.0F) - 1, 0, MobEffectInstance.MAX_AMPLIFIER);
+        target.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, -1, level, false, false, false));
+        target.setAbsorptionAmount(bonus);
     }
 }

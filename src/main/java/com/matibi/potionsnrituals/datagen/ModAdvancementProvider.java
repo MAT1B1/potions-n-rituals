@@ -13,10 +13,16 @@ import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.world.item.ItemStackTemplate;
 import java.util.Optional;
+import net.minecraft.advancements.predicates.DataComponentMatchers;
+import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.advancements.triggers.PlayerTrigger;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.component.predicates.DataComponentPredicates;
+import net.minecraft.core.component.predicates.PotionsPredicate;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -25,8 +31,11 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.Potions;
 import org.jspecify.annotations.NonNull;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
@@ -81,8 +90,8 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                         true,
                         false
                 )
-                // Se déclenche quand le joueur a brassé ou obtenu une fiole d'eau distillée / potion étrange
-                .addCriterion("has_potion", InventoryChangeTrigger.TriggerInstance.hasItems(Items.POTION))
+                // N'importe quelle potion (étrange comprise), sauf la simple fiole d'eau
+                .addCriterion("has_potion", InventoryChangeTrigger.TriggerInstance.hasItems(anyPotionButWater(registries)))
                 .rewards(getReward(ModItems.ALBEDO_GUIDE))
                 .save(writer, ModUtils.id("albedo"));
 
@@ -122,6 +131,17 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
     @Override
     public @NonNull String getName() {
         return PotionsNRituals.MOD_ID + " advancement";
+    }
+
+    private static ItemPredicate.Builder anyPotionButWater(HolderLookup.Provider registries) {
+        List<Holder.Reference<Potion>> potions = registries.lookupOrThrow(Registries.POTION).listElements()
+                .filter(potion -> !potion.is(Potions.WATER))
+                .toList();
+        return ItemPredicate.Builder.item()
+                .of(registries.lookupOrThrow(Registries.ITEM), Items.POTION)
+                .withComponents(DataComponentMatchers.Builder.components()
+                        .partial(DataComponentPredicates.POTIONS, PotionsPredicate.ofPotions(HolderSet.direct(potions)))
+                        .build());
     }
 
     /** Table de butin en ligne : en 26.3 une table générée dans le même passage n'est pas résolvable par clé. */

@@ -33,7 +33,7 @@ public class MaskingEffect extends MobEffect {
 
     @Override
     public void applyInstantaneousEffect(@NonNull ServerLevel level, @Nullable Entity source, @Nullable Entity owner, @NonNull LivingEntity mob, int amplification, double scale) {
-        super.applyInstantaneousEffect(level, source, owner, mob, amplification, scale);
+        // Pas d'appel à super : il rejouerait applyEffectTick, donc l'effet une seconde fois.
         applyMasking(mob);
     }
 

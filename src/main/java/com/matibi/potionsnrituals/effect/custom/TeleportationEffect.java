@@ -37,7 +37,7 @@ public class TeleportationEffect extends MobEffect {
     @Override
     public void applyInstantaneousEffect(@NonNull ServerLevel world, @Nullable Entity effectEntity, @Nullable Entity attacker, @NonNull LivingEntity target, int amplifier, double proximity) {
         applyEffect(world, target, amplifier);
-        super.applyInstantaneousEffect(world, effectEntity, attacker, target, amplifier, proximity);
+        // Pas d'appel à super : il rejouerait applyEffectTick, donc l'effet une seconde fois.
     }
 
     private static void applyEffect(ServerLevel world, LivingEntity target, int amplifier) {

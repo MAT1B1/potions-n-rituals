@@ -39,7 +39,7 @@ public class InfinityEffect extends MobEffect {
     @Override
     public void applyInstantaneousEffect(@NonNull ServerLevel world, @Nullable Entity effectEntity, @Nullable Entity attacker, @NonNull LivingEntity target, int amplifier, double proximity) {
         applyEffect(target);
-        super.applyInstantaneousEffect(world, effectEntity, attacker, target, amplifier, proximity);
+        // Pas d'appel à super : il rejouerait applyEffectTick, donc l'effet une seconde fois.
     }
 
     private static void applyEffect(LivingEntity target) {

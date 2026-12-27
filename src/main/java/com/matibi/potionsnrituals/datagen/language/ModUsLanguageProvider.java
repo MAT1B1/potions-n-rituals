@@ -228,7 +228,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.nether_seal.broken", "§4§lThe seal of the fire dimension has been broken...");
 
         // aging
-        t.add("gui.potions-n-rituals.aging", "Age: %s (%s days)");
+        t.add("gui.potions-n-rituals.aging", "Age: %s");
         t.add("gui.potions-n-rituals.aging.ageless", "Age: %s (ageless)");
         t.add("message.potions-n-rituals.aging.stage.youth", "Youth");
         t.add("message.potions-n-rituals.aging.stage.adult", "Adulthood");

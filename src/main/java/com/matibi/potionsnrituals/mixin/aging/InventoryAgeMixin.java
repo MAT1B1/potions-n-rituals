@@ -32,7 +32,7 @@ public abstract class InventoryAgeMixin {
 
         Component text = data.ageless()
                 ? Component.translatable("gui.potions-n-rituals.aging.ageless", stageName)
-                : Component.translatable("gui.potions-n-rituals.aging", stageName, days);
+                : Component.translatable("gui.potions-n-rituals.aging", stageName);
 
         var font = Minecraft.getInstance().font;
         var accessor = (ContainerScreenAccessor) this;

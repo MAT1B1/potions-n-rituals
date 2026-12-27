@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.util;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients;
 import net.minecraft.core.Holder;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -36,6 +37,11 @@ public class ModUtils {
 
     /** Renvoie un Y d'arrivée sûr : la position demandée si elle est libre et posée sur du solide, sinon la surface. */
     public static double safeY(ServerLevel level, double x, double y, double z) {
+        // Un chunk absent n'a ni collision ni surface : sans ce chargement, on arrivait au fond du monde.
+        for (int cx = SectionPos.blockToSectionCoord(x - 0.3); cx <= SectionPos.blockToSectionCoord(x + 0.3); cx++)
+            for (int cz = SectionPos.blockToSectionCoord(z - 0.3); cz <= SectionPos.blockToSectionCoord(z + 0.3); cz++)
+                level.getChunk(cx, cz);
+
         net.minecraft.world.phys.AABB body = new net.minecraft.world.phys.AABB(x - 0.3, y, z - 0.3, x + 0.3, y + 1.8, z + 0.3);
         net.minecraft.world.phys.AABB below = new net.minecraft.world.phys.AABB(x - 0.3, y - 0.5, z - 0.3, x + 0.3, y, z + 0.3);
         if (level.noCollision(body) && !level.noCollision(below))

@@ -142,7 +142,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .save(output);
 
                 shaped(RecipeCategory.TOOLS, ModItems.NETHER_SEAL_BREAKER)
-                        .pattern("OPO").pattern("RTB").pattern("OSO")
+                        .pattern("OPO")
+                        .pattern("RTB")
+                        .pattern("OSO")
                         .define('O', Items.OBSIDIAN)
                         .define('P', Items.BASALT)
                         .define('S', Items.SOUL_SAND)

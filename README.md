@@ -466,16 +466,13 @@ You are free to add Potions & Rituals to any modpack, and to use any of the mod 
 
 </div>
 
-> this section is here to explain how I used AI for this mod.
-> I know some of you don't like AI at all, but it is pretty useful to make things
-> faster and consistent. If the mod is not up to date, it will not be because 
-> of AI, I might be focused on my CS degree, or not interested in my 
-> minecraft mod anymore.
-
-I used AI for:
-* Some translation
-* Debugging
-* Repetitive tasks
+> I know some of you don't like AI at all, but yes I used AI to do 
+> some of the work (translation, debugging, testing), however I did 
+> not used it for textures and I checked the code myself. I did this 
+> mod because I thought it might be fun to play, I will update it when 
+> someone ask me or when I start my 2 weeks minecraft period. If the mod 
+> is not up to date, it will not be because of AI, I might be focused 
+> on my CS degree, or not interested in this minecraft mod anymore.
 
 <div align="center">
 

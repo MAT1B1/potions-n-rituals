@@ -61,18 +61,29 @@ public class RitualTriggerManager {
 
     public record RitualType(Identifier id, Ritual ritual, BlockPos center) {}
 
+    /** Plusieurs rituels peuvent correspondre au même piédestal (une potion seule suffit à « random_effect ») : le plus grand l'emporte. */
     public static Optional<RitualType> checkRitualMatch(Level level, BlockPos clickedPos, Ritual.Catalysts catalyst) {
+        RitualType best = null;
+        long bestSize = 0;
+
         for (Map.Entry<Identifier, Ritual> entry : RitualManager.getAllRituals().entrySet()) {
             Ritual ritual = entry.getValue();
+            long size = pedestalCount(ritual);
 
-            if (ritual.catalyst().isPresent()
+            if (size > bestSize && ritual.catalyst().isPresent()
                     && ritual.catalyst().get() ==  catalyst) {
                 Optional<BlockPos> validCenter = findValidCenter(level, clickedPos, ritual);
-                if (validCenter.isPresent() && checkConditions(level, validCenter.get(), ritual))
-                    return Optional.of(new RitualType(entry.getKey(), ritual, validCenter.get()));
+                if (validCenter.isPresent() && checkConditions(level, validCenter.get(), ritual)) {
+                    best = new RitualType(entry.getKey(), ritual, validCenter.get());
+                    bestSize = size;
+                }
             }
         }
-        return Optional.empty();
+        return Optional.ofNullable(best);
+    }
+
+    private static long pedestalCount(Ritual ritual) {
+        return ritual.pattern().stream().flatMapToInt(String::chars).filter(c -> c != ' ').count();
     }
 
     public static boolean isStillValid(Level level, BlockPos centerPos, Ritual ritual) {

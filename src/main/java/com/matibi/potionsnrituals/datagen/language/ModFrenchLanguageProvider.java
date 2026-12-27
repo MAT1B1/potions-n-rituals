@@ -225,7 +225,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.nether_seal.broken", "§4§lLe sceau de la dimension de feu a été brisé...");
 
         // vieillissement
-        t.add("gui.potions-n-rituals.aging", "Âge : %s (%s jours)");
+        t.add("gui.potions-n-rituals.aging", "Âge : %s");
         t.add("gui.potions-n-rituals.aging.ageless", "Âge : %s (éternel)");
         t.add("message.potions-n-rituals.aging.stage.youth", "Jeunesse");
         t.add("message.potions-n-rituals.aging.stage.adult", "Âge adulte");

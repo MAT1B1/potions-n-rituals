@@ -222,6 +222,7 @@ public class ModModelProvider extends FabricModelProvider {
                 ModItems.CAPTURE_SPHERE,
                 ModItems.ALCHEMICAL_NAIL,
                 ModItems.ALCHEMIST_ASHES,
+                ModItems.PHILOSOPHERS_STONE,
                 ModItems.YOUNG_BLOOD_BAG
         );
 

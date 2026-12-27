@@ -169,7 +169,7 @@ public class ModBookLanguageHelper {
                 "Réduisez un §7éclat d'écho§r en poudre dans une §7potion étrange§r pour réveiller cette capacité.");
         registerPotionLines(t, "infinity",
                 "\nLa matière se renouvelle d'elle-même.\n\n§5La source sans limites.§r",
-                "Vos effets actifs prennent une durée infini, mais vous perdez 2 coeurs par effets",
+                "Vos effets actifs prennent une durée infinie, mais vous perdez 2 cœurs par effet.\n\nÀ la mort, votre nouveau corps retrouve ses cœurs, §cmais perd ces effets§r.",
                 "Ce pouvoir divin ne s'obtient que par le biais de l'§5alchimie avancée§r.");
         registerPotionLines(t, "rust",
                 "\nL'acier se §6détériore§r, le fer se §6brise§r.",
@@ -329,16 +329,16 @@ public class ModBookLanguageHelper {
 
         // Élixirs Permanents
         registerPotionLines(t, "perm_health",
-                "\nVotre corps change, pour toujours.",
-                "Augmente définitivement votre nombre de cœurs maximum.",
+                "\nVotre corps change, jusqu'à son dernier souffle.",
+                "Augmente votre nombre de cœurs maximum.\n\nCe don est lié à votre enveloppe corporelle : §cla mort l'efface§r.",
                 "Ce puissant élixir ne peut être §cobtenu que via des rituels alchimiques§r longs, obscurs et coûteux.");
         registerPotionLines(t, "perm_speed",
                 "\nRapide, à chaque instant de votre vie.",
-                "Augmente définitivement votre vitesse de déplacement de base.\n\nVos jambes ne se fatigueront plus jamais.",
+                "Augmente votre vitesse de déplacement de base.\n\nVos jambes ne se fatigueront plus, tant que vous garderez §cce corps§r.",
                 "La maîtrise absolue du mouvement est une magie §3obtenue uniquement via des rituels alchimiques§r complexes.");
         registerPotionLines(t, "perm_strength",
                 "\nLes dieux vous ont béni.",
-                "Augmente de façon permanente la puissance de tous vos coups au corps-à-corps.\n\nRien ne pourra plus vous résister.",
+                "Augmente la puissance de tous vos coups au corps-à-corps.\n\nRien ne pourra vous résister, §csauf la mort§r : un nouveau corps repart de zéro.",
                 "Une telle puissance brute doit être §cobtenue via des rituels alchimiques§r d'une précision et d'une dangerosité absolues.");
 
         // --- AJOUTS CITRINITAS (CitrinitasBookItem) ---
@@ -363,11 +363,11 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill", "Plume de Phénix");
         t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill.desc", "Invoque une plume enflammée capable d'exécuter des commandes au prix d'un terrible coût.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_health", "Élixir de Vie Permanent");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_health.desc", "Un rituel qui confère une augmentation permanente des cœurs maximaux.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_health.desc", "Un rituel qui augmente vos cœurs maximaux, jusqu'à votre mort.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_strength", "Élixir de Force Permanent");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_strength.desc", "Un rituel qui augmente de façon permanente la puissance de vos coups.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_strength.desc", "Un rituel qui augmente la puissance de vos coups, jusqu'à votre mort.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_speed", "Élixir de Vitesse Permanent");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_speed.desc", "Un rituel qui accroît définitivement votre vitesse de déplacement.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_speed.desc", "Un rituel qui accroît votre vitesse de déplacement, jusqu'à votre mort.");
         t.add("book.potions-n-rituals.page.citrinitas.infinity", "Infini");
         t.add("book.potions-n-rituals.page.citrinitas.infinity.desc", "Un rituel qui confère une potion avec l'effet Infinity.");
 
@@ -379,6 +379,10 @@ public class ModBookLanguageHelper {
 
         // Textes des pages
         t.add("book.potions-n-rituals.page.nether_gate.text", "Vous aurez besoin de partir en enfer avec un rituel. Pour l'activer, il faut sacrifier une entité à l'intérieur du rituel.");
+        t.add("book.potions-n-rituals.page.nether_gate.warning.title", "Le retour");
+        t.add("book.potions-n-rituals.page.nether_gate.warning", "Ce rituel est un aller simple : le Nether est scellé, et aucun portail ne s'y allumera. Sans talisman, il vous sera difficile de rentrer.");
+        t.add("book.potions-n-rituals.page.how_to_obtain", "Comment l'obtenir");
+        t.add("book.potions-n-rituals.page.how_it_works", "Comment ça marche");
         t.add("book.potions-n-rituals.page.ritual_pattern", "Structure du Rituel");
         t.add("book.potions-n-rituals.page.talisman_recipe", "Recette du Talisman");
         t.add("book.potions-n-rituals.page.talisman.desc", "Fabriquer un Talisman pour être capable d'avoir des artefacts puissants.");
@@ -606,7 +610,7 @@ public class ModBookLanguageHelper {
                 "Grind an §7echo shard§r into powder in an §7awkward potion§r to awaken this ability.");
         registerPotionLines(t, "infinity",
                 "\nMatter renews itself.\n\n§5The boundless source.§r",
-                "Your active effects take on an infinite duration, but you lose 2 hearts per effect.",
+                "Your active effects take on an infinite duration, but you lose 2 hearts per effect.\n\nUpon death, your new body regains its hearts, §cbut loses these effects§r.",
                 "This divine power can only be obtained through §5advanced alchemy§r.");
         registerPotionLines(t, "rust",
                 "\nSteel §6deteriorates§r, iron §6breaks§r.",
@@ -766,16 +770,16 @@ public class ModBookLanguageHelper {
 
         // Elixirs
         registerPotionLines(t, "perm_health",
-                "\nYour body changes, forever.",
-                "Permanently increases your maximum number of hearts.",
+                "\nYour body changes, until its last breath.",
+                "Increases your maximum number of hearts.\n\nThis gift is bound to your bodily shell: §cdeath erases it§r.",
                 "This powerful elixir can only be §cobtained through alchemical rituals§r that are long, obscure, and costly.");
         registerPotionLines(t, "perm_speed",
                 "\nFast, in every moment of your life.",
-                "Permanently increases your base movement speed.\n\nYour legs will never get tired again.",
+                "Increases your base movement speed.\n\nYour legs will never tire, as long as you keep §cthis body§r.",
                 "The absolute mastery of movement is a magic §3obtained only through complex alchemical rituals§r.");
         registerPotionLines(t, "perm_strength",
                 "\nThe gods have blessed you.",
-                "Permanently increases the power of all your melee strikes.\n\nNothing will be able to resist you anymore.",
+                "Increases the power of all your melee strikes.\n\nNothing will resist you, §cexcept death§r: a new body starts from scratch.",
                 "Such raw power must be §cobtained through alchemical rituals§r of absolute precision and danger.");
 
         // --- AJOUTS CITRINITAS (CitrinitasBookItem) ---
@@ -800,11 +804,11 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill", "Phoenix Quill");
         t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill.desc", "Conjures a flaming quill that can execute commands at a terrible cost.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_health", "Permanent Health Elixir");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_health.desc", "A ritual that grants a permanent increase to your maximum hearts.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_health.desc", "A ritual that increases your maximum hearts, until you die.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_strength", "Permanent Strength Elixir");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_strength.desc", "A ritual that permanently increases the power of your melee strikes.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_strength.desc", "A ritual that increases the power of your melee strikes, until you die.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_speed", "Permanent Speed Elixir");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_speed.desc", "A ritual that permanently increases your movement speed.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_speed.desc", "A ritual that increases your movement speed, until you die.");
         t.add("book.potions-n-rituals.page.citrinitas.infinity", "Infinity");
         t.add("book.potions-n-rituals.page.citrinitas.infinity.desc", "A ritual that grants a potion with the effect Infinity.");
 
@@ -816,6 +820,10 @@ public class ModBookLanguageHelper {
 
         // Textes des pages
         t.add("book.potions-n-rituals.page.nether_gate.text", "You will need to go to the Nether with a ritual. To activate it, you must sacrifice an entity inside the ritual.");
+        t.add("book.potions-n-rituals.page.nether_gate.warning.title", "The Way Back");
+        t.add("book.potions-n-rituals.page.nether_gate.warning", "This ritual is a one-way trip: the Nether is sealed, and no portal will light there. Without a talisman, it will be hard to get back.");
+        t.add("book.potions-n-rituals.page.how_to_obtain", "How to obtain");
+        t.add("book.potions-n-rituals.page.how_it_works", "How it works");
         t.add("book.potions-n-rituals.page.ritual_pattern", "Ritual Pattern");
         t.add("book.potions-n-rituals.page.talisman_recipe", "Talisman Recipe");
         t.add("book.potions-n-rituals.page.talisman.desc", "Craft a Talisman to be able to get powerfull artefact.");

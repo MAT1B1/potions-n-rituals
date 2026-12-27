@@ -40,7 +40,7 @@ public class AlchemistEffect extends MobEffect implements TerrainEffect {
     @Override
     public void applyInstantaneousEffect(@NonNull ServerLevel world, @Nullable Entity effectEntity, @Nullable Entity attacker, @NonNull LivingEntity target, int amplifier, double proximity) {
         applyEffect(world, effectEntity, attacker, target, amplifier, proximity);
-        super.applyInstantaneousEffect(world, effectEntity, attacker, target, amplifier, proximity);
+        // Pas d'appel à super : il rejouerait applyEffectTick, donc l'effet une seconde fois.
     }
 
     private static void applyEffect(ServerLevel world, @Nullable Entity effectEntity, @Nullable Entity attacker, LivingEntity target, int amplifier, double proximity) {

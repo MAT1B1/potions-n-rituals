@@ -189,10 +189,10 @@ public class BookUtils {
                                            String resume, String explanation, String brew) {
         String id = getIdString(potion);
         sub .page(createPotionPage(potion, resume))
-            .page(createStandardPage(id + "_explanation", "How it works", explanation))
+            .page(createStandardPage(id + "_explanation", "book.potions-n-rituals.page.how_it_works", explanation))
             .page(createBrewingPage(
                     id + "_brewing",
-                    "How to obtain",
+                    "book.potions-n-rituals.page.how_to_obtain",
                     potion,
                     brew))
             .page(new BookPage.EmptyPage());
@@ -210,7 +210,7 @@ public class BookUtils {
         sub .page(new BookPage.ImagePage(id, Component.literal("§l" + getName(item)),
                         List.of(BookPage.Image.fromItem(new ItemStack(item))),
                         Component.translatable(explanation)))
-                .page(createCraftingPage(id + "_craft", "How to obtain", item, recipe));
+                .page(createCraftingPage(id + "_craft", "book.potions-n-rituals.page.how_to_obtain", item, recipe));
     }
 
     @Environment(EnvType.CLIENT)
@@ -220,7 +220,7 @@ public class BookUtils {
         sub .page(new BookPage.ImagePage(id, Component.literal("§l" + getName(item)),
                         List.of(BookPage.Image.fromItem(new ItemStack(item))),
                         Component.translatable(explanation)))
-                .page(createRitualPage("How to obtain", idRitual, ""));
+                .page(createRitualPage("book.potions-n-rituals.page.how_to_obtain", idRitual, ""));
     }
 
     @Environment(EnvType.CLIENT)
@@ -264,10 +264,15 @@ public class BookUtils {
         ItemStack output = display.result().resolveForFirstStack(contextMap);
 
         List<ItemStack> inputs = new ArrayList<>();
-        if (display instanceof ShapedCraftingRecipeDisplay shaped)
-            for (SlotDisplay slot : shaped.ingredients())
-                inputs.add(slot.resolveForFirstStack(contextMap));
-        else if (display instanceof ShapelessCraftingRecipeDisplay shapeless)
+        if (display instanceof ShapedCraftingRecipeDisplay shaped) {
+            // Les ingrédients se suivent selon la largeur de la recette, pas celle de la grille 3x3.
+            for (int i = 0; i < 9; i++) {
+                int row = i / 3, column = i % 3;
+                inputs.add(row < shaped.height() && column < shaped.width()
+                        ? shaped.ingredients().get(row * shaped.width() + column).resolveForFirstStack(contextMap)
+                        : ItemStack.EMPTY);
+            }
+        } else if (display instanceof ShapelessCraftingRecipeDisplay shapeless)
             for (SlotDisplay slot : shapeless.ingredients())
                 inputs.add(slot.resolveForFirstStack(contextMap));
         else

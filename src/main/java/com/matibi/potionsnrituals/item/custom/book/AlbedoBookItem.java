@@ -27,8 +27,10 @@ public class AlbedoBookItem extends CustomBookItem {
                                 .page(new BookPage.TextPage("nether_gate",
                                         Component.translatable("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.rituals"),
                                         Component.translatable("book.potions-n-rituals.page.nether_gate.text")))
-                                .page(BookUtils.createRitualPage("Ritual Pattern", "nether_gate_final", ""))
-                                .page(new BookPage.EmptyPage())
+                                .page(BookUtils.createRitualPage("book.potions-n-rituals.page.ritual_pattern", "nether_gate_final", ""))
+                                .page(new BookPage.TextPage(null,
+                                        Component.translatable("book.potions-n-rituals.page.nether_gate.warning.title"),
+                                        Component.translatable("book.potions-n-rituals.page.nether_gate.warning")))
                         )
                         // ── Chapitre : Les artefacts ────────────────────────────────────
                         .chapter("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.artifacts", c -> c

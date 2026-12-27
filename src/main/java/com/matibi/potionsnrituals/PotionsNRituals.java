@@ -90,6 +90,7 @@ public class PotionsNRituals implements ModInitializer {
 		DisorientMobHandler.register();
 		DisorientVillagerHandler.register();
 
+		com.matibi.potionsnrituals.effect.GhostWalkItemBlocker.register();
 		ActiveEffectHandler.register();
 		ModMobDrops.register();
 	}

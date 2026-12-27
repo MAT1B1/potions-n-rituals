@@ -1,5 +1,7 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.util.TickManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -42,7 +44,11 @@ public class GhostWalkEffect extends MobEffect {
     public void onEffectRemoved(@NonNull MobEffectInstance effectInstance, @NonNull LivingEntity entity) {
         // MixinEntity relit l'effet à chaque tick, rien à faire ici
         // La gravité et les collisions reprennent automatiquement
-        entity.removeEffect(MobEffects.DARKNESS);
+        // Retrait différé : retirer un effet pendant que le jeu parcourt la liste (lait, totem) la fait planter.
+        if (!entity.level().isClientSide())
+            TickManager.runLater(1, _ -> {
+                if (!entity.hasEffect(ModEffects.GHOST_WALK)) entity.removeEffect(MobEffects.DARKNESS);
+            });
 
         // Évite de retrouver ses collisions au milieu de la roche : on remonte jusqu'au premier espace libre.
         if (entity.isAlive() && entity.level() instanceof net.minecraft.server.level.ServerLevel level

@@ -17,6 +17,9 @@ public abstract class PlayerGhostWalkMixin {
         Player self = (Player)(Object)this;
         if (!self.hasEffect(ModEffects.GHOST_WALK)) return;
 
+        // Un objet déjà en cours d'usage (lait, nourriture, arc) quand l'effet commence est interrompu.
+        if (self.isUsingItem()) self.stopUsingItem();
+
         Vec3 mov = self.getDeltaMovement();
         double vy;
 

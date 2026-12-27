@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import com.matibi.potionsnrituals.util.TickManager;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -27,9 +28,15 @@ public class ZombieContagionEffect extends MobEffect {
     public void onEffectRemoved(@NonNull MobEffectInstance effectInstance, LivingEntity entity) {
         if (entity.level().isClientSide()) return;
         if (!(entity instanceof ServerPlayer player)) return;
-        if (!player.isAlive()) return;
-        if (effectInstance.getDuration() > 0) return;
-        if (player.hasEffect(ModEffects.ZOMBIE_CONTAGION)) return;
+        // Seule une contagion arrivée à son terme transforme : ni le lait (durée restante), ni une durée infinie (-1).
+        if (effectInstance.getDuration() != 0) return;
+
+        // Fabric prévient avant le retrait de l'effet : on agit une fois qu'il est vraiment parti.
+        TickManager.runLater(1, _ -> turn(player));
+    }
+
+    private static void turn(ServerPlayer player) {
+        if (!player.isAlive() || player.hasEffect(ModEffects.ZOMBIE_CONTAGION)) return;
 
         ServerLevel world = player.level();
 
