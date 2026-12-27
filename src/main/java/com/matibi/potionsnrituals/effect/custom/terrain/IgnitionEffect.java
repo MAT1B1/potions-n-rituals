@@ -1,6 +1,5 @@
 package com.matibi.potionsnrituals.effect.custom.terrain;
 
-import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,10 +39,11 @@ public class IgnitionEffect extends MobEffect implements TerrainEffect {
 
     @Override
     public boolean applyEffectTick(@NonNull ServerLevel world, LivingEntity entity, int amplifier) {
-        if (!entity.isOnFire() && !entity.isInLiquid() && !entity.hasEffect(ModEffects.FROST))
+        // Ignition protège du gel (voir FreezeProtectionMixin) et les deux effets se neutralisent.
+        if (entity.getTicksFrozen() > 0)
+            entity.setTicksFrozen(0);
+        if (!entity.isOnFire() && !entity.isInLiquid() && !entity.hasEffect(MobEffects.FREEZING))
             entity.setRemainingFireTicks(4 * 20);
-        if (entity.hasEffect(ModEffects.FROST) && entity.hasEffect(MobEffects.SLOWNESS))
-            entity.removeEffect(MobEffects.SLOWNESS);
         return super.applyEffectTick(world, entity, amplifier);
     }
 

@@ -2,7 +2,7 @@ package com.matibi.potionsnrituals.mixin.effect;
 
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ServerGamePacketListenerImpl.class)
 public class ClumsinessMixin {
-    @Inject(method = "handleAnimate", at = @At("HEAD"))
+    @Inject(method = "handlePunch", at = @At("HEAD"))
     private void clumsiness_swing(
-            ServerboundSwingPacket packet,
+            ServerboundPunchPacket packet,
             CallbackInfo ci
     ) {
         ServerGamePacketListenerImpl self = (ServerGamePacketListenerImpl)(Object)this;

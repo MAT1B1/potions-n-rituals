@@ -21,7 +21,8 @@ public record Ritual(
         Optional<Catalysts> catalyst,
         List<Conditions> conditions,
         Optional<String> during,
-        Result result
+        Result result,
+        boolean ages
 ) {
     public static final Codec<Ritual> CODEC = RecordCodecBuilder.create(inst -> inst.group(
             Codec.INT.optionalFieldOf("duration", 200).forGetter(Ritual::duration),
@@ -30,7 +31,9 @@ public record Ritual(
             Catalysts.CODEC.optionalFieldOf("catalyst").forGetter(Ritual::catalyst),
             Conditions.CODEC.listOf().optionalFieldOf("conditions", List.of()).forGetter(Ritual::conditions),
             Codec.STRING.optionalFieldOf("during").forGetter(Ritual::during),
-            Result.CODEC.fieldOf("result").forGetter(Ritual::result)
+            Result.CODEC.fieldOf("result").forGetter(Ritual::result),
+            // Un grand rituel vieillit celui qui l'accomplit (voir ModConfig#aging_ritual_penalty).
+            Codec.BOOL.optionalFieldOf("ages", false).forGetter(Ritual::ages)
     ).apply(inst, Ritual::new));
 
     public record Result(

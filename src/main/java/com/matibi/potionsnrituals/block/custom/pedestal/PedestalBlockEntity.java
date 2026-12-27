@@ -2,7 +2,7 @@ package com.matibi.potionsnrituals.block.custom.pedestal;
 
 import com.matibi.potionsnrituals.block.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -61,7 +61,7 @@ public class PedestalBlockEntity extends BlockEntity {
     }
 
     @Override
-    public @NonNull CompoundTag getUpdateTag(HolderLookup.@NonNull Provider registries) {
+    public @NonNull CompoundTag getUpdateTag(HolderGetter.@NonNull Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 }

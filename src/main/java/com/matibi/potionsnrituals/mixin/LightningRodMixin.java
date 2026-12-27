@@ -35,9 +35,9 @@ public abstract class LightningRodMixin {
                         pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
                         new ItemStack(ModItems.CHARGED_COPPER)
                 );
-                itemEntity.setInvulnerable(true);
+                itemEntity.setPermanentlyInvulnerable(true);
                 level.addFreshEntity(itemEntity);
-                TickManager.runLater(20, _ -> itemEntity.setInvulnerable(false));
+                TickManager.runLater(20, _ -> itemEntity.setPermanentlyInvulnerable(false));
             }
         }
     }

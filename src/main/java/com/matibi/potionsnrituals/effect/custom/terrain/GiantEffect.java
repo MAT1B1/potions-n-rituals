@@ -9,6 +9,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
@@ -101,9 +102,9 @@ public class GiantEffect extends MobEffect implements TerrainEffect {
             int tries = 0;
             while (tries < maxTries) {
                 state = world.getBlockState(pos);
-                if (!fertilizable.isValidBonemealTarget(world, pos, state)) break;
-                if (!fertilizable.isBonemealSuccess(world, rand, pos, state)) break;
-                fertilizable.performBonemeal(world, rand, pos, state);
+                if (!fertilizable.isValidBonemealTarget(world, pos, state, BonemealSource.INTERACTION)) break;
+                if (!fertilizable.isBonemealSuccess(world, rand, pos, state, BonemealSource.INTERACTION)) break;
+                fertilizable.performBonemeal(world, rand, pos, state, BonemealSource.INTERACTION);
                 tries++;
             }
             if (tries > 0)

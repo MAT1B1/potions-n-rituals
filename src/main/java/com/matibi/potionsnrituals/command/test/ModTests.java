@@ -1,6 +1,7 @@
 package com.matibi.potionsnrituals.command.test;
 
 import com.matibi.potionsnrituals.PotionsNRituals;
+import com.matibi.potionsnrituals.command.test.tests.AgingTests;
 import com.matibi.potionsnrituals.command.test.tests.CoreTests;
 import com.matibi.potionsnrituals.command.test.tests.EffectTests;
 import com.matibi.potionsnrituals.command.test.tests.ItemTests;
@@ -14,6 +15,7 @@ public final class ModTests {
         PotionsNRituals.LOGGER.info("Registering tests...");
 
         Class<?>[] testClasses = {
+            AgingTests.class,
             CoreTests.class,
             EffectTests.class,
             ItemTests.class,

@@ -1,5 +1,7 @@
 package com.matibi.potionsnrituals.world.biome;
 
+import net.minecraft.util.valueproviders.UniformInt;
+import org.joml.Vector3f;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -34,30 +36,18 @@ public class ModBiomes {
 
         BiomeGenerationSettings.Builder biomeBuilder =
                 new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE),
-                        context.lookup(Registries.CONFIGURED_CARVER));
+                        context.lookup(Registries.CARVER));
 
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_TALL_GRASS_2);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_GRASS_PLAIN);
 
         MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
 
-        spawnBuilder.addSpawn(
-                MobCategory.CREATURE,
-                50,
-                new MobSpawnSettings.SpawnerData(EntityTypes.ALLAY, 1, 3)
-        );
+        spawnBuilder.addSpawn(EntityTypes.ALLAY, MobCategory.CREATURE, 50, UniformInt.of(1, 3));
 
-        spawnBuilder.addSpawn(
-                MobCategory.CREATURE,
-                25,
-                new MobSpawnSettings.SpawnerData(EntityTypes.VEX, 1, 3)
-        );
+        spawnBuilder.addSpawn(EntityTypes.VEX, MobCategory.CREATURE, 25, UniformInt.of(1, 3));
 
-        spawnBuilder.addSpawn(
-                MobCategory.CREATURE,
-                10,
-                new MobSpawnSettings.SpawnerData(EntityTypes.PHANTOM, 1, 3)
-        );
+        spawnBuilder.addSpawn(EntityTypes.PHANTOM, MobCategory.CREATURE, 10, UniformInt.of(1, 3));
 
         context.register(SPIRIT_BIOME, new Biome.BiomeBuilder()
                 .hasPrecipitation(false)
@@ -72,7 +62,7 @@ public class ModBiomes {
                 .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 0.0F)
                 .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 160.0F)
                 .setAttribute(EnvironmentAttributes.SUN_ANGLE, 180.0F)
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, 0x2A2A72)
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, new Vector3f(0x2A / 255.0F, 0x2A / 255.0F, 0x72 / 255.0F))
 
                 .build());
     }

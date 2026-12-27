@@ -133,6 +133,7 @@ public abstract class RitualRecipeProvider implements DataProvider {
         private final List<Ritual.Conditions> conditions = new ArrayList<>();
         private Ritual.Catalysts catalyst = null;
         private String duringAction = null;
+        private boolean ages = false;
 
         private String resultItem = null;
         private String resultBlock = null;
@@ -189,6 +190,8 @@ public abstract class RitualRecipeProvider implements DataProvider {
         public RitualBuilder define(char symbol, HolderSet<Item> tag) { return this.define(symbol, Ingredient.of(tag)); }
         public RitualBuilder catalyst(Ritual.Catalysts catalyst) { this.catalyst = catalyst; return this; }
         public RitualBuilder during(String action) { this.duringAction = action; return this; }
+        /** Le rituel vieillit celui qui l'accomplit. */
+        public RitualBuilder ages() { this.ages = true; return this; }
 
 
         public enum WEATHER { RAIN, THUNDER, CLEAR }
@@ -325,7 +328,7 @@ public abstract class RitualRecipeProvider implements DataProvider {
                     Optional.ofNullable(this.resultCount)
             );
 
-            return new Ritual(this.duration, this.keys, this.pattern, Optional.ofNullable(this.catalyst), this.conditions, Optional.ofNullable(this.duringAction), ritualResult);
+            return new Ritual(this.duration, this.keys, this.pattern, Optional.ofNullable(this.catalyst), this.conditions, Optional.ofNullable(this.duringAction), ritualResult, this.ages);
         }
 
         private JsonElement fixIngredientFormat(JsonElement element) {

@@ -11,7 +11,10 @@ import net.minecraft.advancements.predicates.FluidPredicate;
 import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.advancements.triggers.PlayerTrigger;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.*;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.CookingBookCategory;
@@ -28,10 +31,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
-    protected @NonNull RecipeProvider createRecipeProvider(HolderLookup.@NonNull Provider registries, @NonNull RecipeOutput output) {
-        return new RecipeProvider(registries, output) {
+    protected @NonNull RecipeProvider createRecipeProvider(HolderLookup.@NonNull Provider registries,
+                                                        @NonNull BootstrapContext<Recipe<?>> recipes,
+                                                        @NonNull BootstrapContext<Advancement> advancements) {
+        return new RecipeProvider(recipes, advancements) {
             @Override
             public void buildRecipes() {
+                new ModBrewingProvider(output).buildRecipes();
+
                 SimpleCookingRecipeBuilder.smelting(
                         Ingredient.of(Items.CINNABAR),
                         RecipeCategory.MISC,
@@ -102,6 +109,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .requires(Items.GLASS_BOTTLE)
                         .requires(Items.IRON_NUGGET)
                         .unlockedBy(getHasName(Items.GLASS_BOTTLE), has(Items.GLASS_BOTTLE))
+                        .save(output);
+
+                shapeless(RecipeCategory.MISC, ModItems.ALCHEMICAL_NAIL)
+                        .requires(ModItems.PHILOSOPHERS_STONE)
+                        .requires(Items.IRON_INGOT)
+                        .unlockedBy(getHasName(ModItems.PHILOSOPHERS_STONE), has(ModItems.PHILOSOPHERS_STONE))
                         .save(output);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.PEDESTAL.asItem())
@@ -226,6 +239,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .save(output, "potions-n-rituals:imbued_effect_recipe");
                 SpecialRecipeBuilder.special(GauntletLoadRecipe::new)
                         .save(output, "potions-n-rituals:gauntlet_load_recipe");
+                SpecialRecipeBuilder.special(HorcruxBindRecipe::new)
+                        .save(output, "potions-n-rituals:horcrux_bind_recipe");
             }
         };
     }

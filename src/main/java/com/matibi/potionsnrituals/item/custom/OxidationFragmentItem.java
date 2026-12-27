@@ -36,7 +36,8 @@ public class OxidationFragmentItem extends Item {
 
         if (!level.isClientSide()) {
             level.setBlock(pos, nextState.get(), 11);
-            level.playSound(null, pos, SoundEvents.COPPER_STEP, SoundSource.BLOCKS, 1.0f, 1.0f);
+            SoundEvents.COPPER.stepSound().ifPresent(sound ->
+                    level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0f, 1.0f));
             if (player == null || !player.isCreative())
                 stack.shrink(1);
         }

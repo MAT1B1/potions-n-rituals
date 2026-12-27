@@ -137,11 +137,11 @@ public class NigredoBookItem extends CustomBookItem {
                                                 "book.potions-n-rituals.page.empathy.explanation",
                                                 "book.potions-n-rituals.page.empathy.brew")
                                 )
-                                .subChapter(BookUtils.getEffectName(ModPotions.FROST), sub ->
-                                        BookUtils.createPotionChapter(sub, ModPotions.FROST,
-                                                "book.potions-n-rituals.page.frost.resume",
-                                                "book.potions-n-rituals.page.frost.explanation",
-                                                "book.potions-n-rituals.page.frost.brew")
+                                .subChapter(BookUtils.getEffectName(Potions.FREEZING), sub ->
+                                        BookUtils.createPotionChapter(sub, Potions.FREEZING,
+                                                "book.potions-n-rituals.page.freezing.resume",
+                                                "book.potions-n-rituals.page.freezing.explanation",
+                                                "book.potions-n-rituals.page.freezing.brew")
                                 )
                                 .subChapter(BookUtils.getEffectName(ModPotions.GHOST_WALK), sub ->
                                         BookUtils.createPotionChapter(sub, ModPotions.GHOST_WALK,
@@ -472,6 +472,18 @@ public class NigredoBookItem extends CustomBookItem {
                                                 "book.potions-n-rituals.page.perm_strength.resume",
                                                 "book.potions-n-rituals.page.perm_strength.explanation",
                                                 "book.potions-n-rituals.page.perm_strength.brew")
+                                )
+                                .subChapter(BookUtils.getEffectName(ModPotions.REJUVENATION), sub ->
+                                        BookUtils.createPotionChapter(sub, ModPotions.REJUVENATION,
+                                                "book.potions-n-rituals.page.rejuvenation.resume",
+                                                "book.potions-n-rituals.page.rejuvenation.explanation",
+                                                "book.potions-n-rituals.page.rejuvenation.brew")
+                                )
+                                .subChapter(BookUtils.getEffectName(ModPotions.SENESCENCE), sub ->
+                                        BookUtils.createPotionChapter(sub, ModPotions.SENESCENCE,
+                                                "book.potions-n-rituals.page.senescence.resume",
+                                                "book.potions-n-rituals.page.senescence.explanation",
+                                                "book.potions-n-rituals.page.senescence.brew")
                                 )
                         )
         );

@@ -52,6 +52,12 @@ public final class ModDataComponents {
                     .persistent(UUIDUtil.CODEC)
                     .networkSynchronized(UUIDUtil.STREAM_CODEC));
 
+    /** Identifiant d'un Horcruxe objet / bloc (voir {@code HorcruxManager}). */
+    public static final DataComponentType<UUID> HORCRUX_ID = register("horcrux_id",
+            builder -> builder
+                    .persistent(UUIDUtil.CODEC)
+                    .networkSynchronized(UUIDUtil.STREAM_CODEC));
+
     public static final DataComponentType<CapturedMob> CAPTURED_MOB = register("captured_mob",
             builder -> builder
                     .persistent(CapturedMob.CODEC)

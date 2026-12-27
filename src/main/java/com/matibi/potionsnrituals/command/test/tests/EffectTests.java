@@ -58,7 +58,7 @@ public final class EffectTests {
         TestRegistry.register("brainwashing_controls_mob", EffectTests::testBrainwashingControl);
         TestRegistry.register("death_instant_kill", EffectTests::testDeathInstant);
         TestRegistry.register("dwarf_shrinks_player", EffectTests::testDwarfShrink);
-        TestRegistry.register("frost_freezes_water", EffectTests::testFrostFreeze);
+        TestRegistry.register("freezing_blocked_by_ignition", EffectTests::testFreezingIgnition);
         TestRegistry.register("liquid_walker_walks_liquid", EffectTests::testLiquidWalker);
         TestRegistry.register("long_cooldown_increases_cd", EffectTests::testLongCooldown);
         TestRegistry.register("long_leg_increases_reach", EffectTests::testLongLegReach);
@@ -338,10 +338,12 @@ public final class EffectTests {
         return TestResult.pass();
     }
 
-    private static TestResult testFrostFreeze(TestContext ctx) {
+    private static TestResult testFreezingIgnition(TestContext ctx) {
         TestHelper helper = ctx.helper();
-        helper.giveEffect(ModEffects.FROST, 200, 0);
-        helper.assertTrue(helper.hasEffect(helper.player(), ModEffects.FROST, 200), "Should have FROST effect");
+        helper.giveEffect(MobEffects.FREEZING, 200, 0);
+        helper.assertTrue(helper.hasEffect(helper.player(), MobEffects.FREEZING, 200), "Should have FREEZING effect");
+        helper.giveEffect(ModEffects.IGNITION, 200, 0);
+        helper.assertFalse(helper.player().canFreeze(), "IGNITION should prevent freezing");
         helper.clearEffects();
         return TestResult.pass();
     }

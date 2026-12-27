@@ -1,0 +1,34 @@
+package com.matibi.potionsnrituals.mixin.aging;
+
+import com.matibi.potionsnrituals.aging.AgingManager;
+import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
+import com.matibi.potionsnrituals.horcrux.HorcruxManager;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.UUID;
+
+@Mixin(Consumable.class)
+public abstract class ConsumableMixin {
+
+    /** Boire une potion use le corps ; consommer un objet lié à un Horcruxe le détruit. */
+    @Inject(method = "onConsume", at = @At("HEAD"))
+    private void pnr$onConsume(Level level, LivingEntity entity, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
+        if (level.isClientSide()) return;
+
+        if (entity instanceof ServerPlayer player && stack.is(Items.POTION))
+            AgingManager.onPotionDrunk(player);
+
+        UUID horcrux = stack.get(ModDataComponents.HORCRUX_ID);
+        if (horcrux != null)
+            HorcruxManager.onItemDestroyed(horcrux);
+    }
+}

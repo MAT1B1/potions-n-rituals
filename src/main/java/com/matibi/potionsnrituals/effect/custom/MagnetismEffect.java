@@ -41,7 +41,7 @@ public class MagnetismEffect extends MobEffect {
             Vec3 dir = playerPos.subtract(item.position()).normalize();
 
             item.addDeltaMovement(dir.scale(ModConfig.get().magnetism_pull_strength));
-            item.hurtMarked = true;
+            item.needsSync = true;
         }
 
         return true;

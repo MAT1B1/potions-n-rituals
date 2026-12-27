@@ -1,12 +1,12 @@
 package com.matibi.potionsnrituals.block.custom.cauldron;
 
+import net.minecraft.util.Prediction;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
 import com.matibi.potionsnrituals.util.CombinationUtils;
-import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
@@ -51,7 +51,6 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
 
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 3);
     public static final int MAX_LEVEL = 3;
-    public static final MapCodec<BrewingCauldronBlock> CODEC = Block.simpleCodec(BrewingCauldronBlock::new);
 
     private static final VoxelShape SHAPE_INSIDE = Block.column(12.0F, 4.0F, 16.0F);
     protected static final VoxelShape SHAPE = Util.make(() -> Shapes.join(Shapes.block(),
@@ -62,11 +61,6 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
     public BrewingCauldronBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(LEVEL, 0));
-    }
-
-    @Override
-    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -184,7 +178,7 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
                 stack.shrink(1);
 
             if (!player.getInventory().add(potionStack))
-                player.drop(potionStack, false);
+                player.drop(potionStack, false, Prediction.SERVER_ONLY);
         }
 
         return InteractionResult.SUCCESS;
@@ -222,7 +216,7 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
                 stack.shrink(stack.count());
 
             if (!player.getInventory().add(tippedStack))
-                player.drop(tippedStack, false);
+                player.drop(tippedStack, false, Prediction.SERVER_ONLY);
         }
 
         return InteractionResult.SUCCESS;
@@ -271,7 +265,7 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
             if (!player.isCreative())
                 stack.shrink(charged);
             if (!player.getInventory().add(stoneStack))
-                player.drop(stoneStack, false);
+                player.drop(stoneStack, false, Prediction.SERVER_ONLY);
         }
 
         return InteractionResult.SUCCESS;

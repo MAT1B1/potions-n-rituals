@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import net.minecraft.util.Prediction;
 import com.matibi.potionsnrituals.config.ModConfig;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
@@ -47,7 +48,7 @@ public class OblivionEffect extends MobEffect {
             int slot = random.nextInt(inventory.getContainerSize());
             ItemStack removed = inventory.removeItemNoUpdate(slot);
             if (!removed.isEmpty())
-                player.drop(removed, true);
+                player.drop(removed, true, Prediction.SERVER_ONLY);
         }
     }
 }

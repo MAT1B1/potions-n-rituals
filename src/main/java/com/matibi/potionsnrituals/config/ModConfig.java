@@ -93,6 +93,49 @@ public class ModConfig {
     @SerialEntry public int lightning_attractor_min_threshold = 20 * 3;
     @SerialEntry public int lightning_attractor_max_threshold = 20 * 20;
 
+    // ── Aging ───────────────────────────────────────────────────────────────────────────
+    // Durées exprimées en « ticks d'âge » : 1 tick réel = `vitesse` ticks d'âge selon la tranche.
+    @SerialEntry public boolean aging_enabled = true;
+    @SerialEntry public int aging_youth_duration = 24000 * 3;
+    @SerialEntry public int aging_adult_duration = 24000 * 20;
+    @SerialEntry public int aging_mature_duration = 24000 * 10;
+    @SerialEntry public int aging_senescence_duration = 24000 * 5;
+    @SerialEntry public double aging_youth_speed = 2.0D;
+    @SerialEntry public double aging_adult_speed = 1.0D;
+    @SerialEntry public double aging_mature_speed = 0.5D;
+    @SerialEntry public double aging_senescence_speed = 0.5D;
+    @SerialEntry public float aging_youth_xp_multiplier = 0.5f;
+    @SerialEntry public float aging_mature_xp_multiplier = 1.5f;
+    @SerialEntry public float aging_senescence_xp_multiplier = 2.0f;
+    @SerialEntry public float aging_mature_potion_multiplier = 1.25f;
+    @SerialEntry public float aging_senescence_potion_multiplier = 1.5f;
+    @SerialEntry public double aging_mature_health_penalty = 2.0D;
+    @SerialEntry public double aging_senescence_health_penalty = 6.0D;
+    @SerialEntry public float aging_old_age_death_chance = 0.25f;
+    @SerialEntry public int aging_old_age_check_interval = 24000;
+    @SerialEntry public float aging_potion_dose_threshold = 3.0f;
+    @SerialEntry public int aging_potion_dose_decay_ticks = 20 * 60 * 2;
+    @SerialEntry public int aging_potion_overdose_penalty = 6000;
+    @SerialEntry public int aging_combat_death_penalty = 24000;
+    @SerialEntry public int aging_quill_penalty = 12000;
+    @SerialEntry public int aging_ritual_penalty = 12000;
+
+    // ── Transfusion ───────────────────────────────────────────────────────────
+    @SerialEntry public int transfusion_rejuvenation = 24000;
+    @SerialEntry public int transfusion_paranoia_duration = 20 * 60;
+    @SerialEntry public float transfusion_nausea_chance = 0.5f;
+
+    // ── Senescence / Rejuvenation ─────────────────────────────────────────────
+    @SerialEntry public int senescence_age_per_second = 200;
+    @SerialEntry public int senescence_age_per_level = 200;
+    @SerialEntry public int rejuvenation_age_per_second = 200;
+    @SerialEntry public int rejuvenation_age_per_level = 200;
+    @SerialEntry public int senescence_radius = 2;
+    @SerialEntry public int senescence_radius_per_level = 1;
+
+    // ── Horcrux ───────────────────────────────────────────────────────────────
+    @SerialEntry public float horcrux_backlash_damage = 30.0f;
+
     // ── Mob Effect ──────────────────────────────────────────────────────────────────────
 
     // ── Ghost Walk ────────────────────────────────────────────────────────────
@@ -117,7 +160,7 @@ public class ModConfig {
     @SerialEntry public int acid_radius_per_level = 1;
     @SerialEntry public int acid_depth_per_level = 1;
 
-    // ── Frost ─────────────────────────────────────────────────────────────────
+    // ── Freezing (pierre alchimique) : noms « frost » gardés pour ne pas perdre les réglages déjà enregistrés ──
     @SerialEntry public int frost_radius = 1;
     @SerialEntry public int frost_radius_per_level = 1;
 

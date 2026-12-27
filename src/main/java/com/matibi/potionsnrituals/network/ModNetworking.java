@@ -6,11 +6,13 @@ import com.matibi.potionsnrituals.datacomponent.PersonalBookmark;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.book.CustomBookItem;
 import com.matibi.potionsnrituals.item.custom.talisman.GauntletItem;
+import com.matibi.potionsnrituals.mixin.ParseBoxResultAccessor;
 import com.matibi.potionsnrituals.util.AttributeUtils;
 import com.matibi.potionsnrituals.util.CommandPricing;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.commands.ParseContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionSet;
@@ -67,7 +69,8 @@ public final class ModNetworking {
             if (command.isEmpty()) return;
 
             var elevatedSource = player.createCommandSourceStack().withPermission(PermissionSet.ALL_PERMISSIONS);
-            var parsed = context.server().getCommands().getDispatcher().parse(command, elevatedSource);
+            var result = context.server().getCommands().parseBox().parse(command, ParseContext.of(elevatedSource));
+            var parsed = ((ParseBoxResultAccessor) result).pnr$getParseResults();
             if (parsed.getReader().canRead() || parsed.getContext().getNodes().isEmpty()) {
                 player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.invalid"));
                 return;

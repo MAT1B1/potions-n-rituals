@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.util;
 import com.matibi.potionsnrituals.item.ModItems;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableSource;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -10,13 +11,19 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.UniformGenerator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,6 +49,24 @@ public class ModMobDrops {
 
         // Écouteur d'événements de Fabric
         LootTableEvents.MODIFY.register(ModMobDrops::handleLootTable);
+
+        // Comme la patate empoisonnée : 2 % de chance sur une culture mature
+        LootTableEvents.MODIFY.register((key, tableBuilder, _, _) -> {
+            Identifier path = key.identifier();
+            if (path.equals(Identifier.withDefaultNamespace("blocks/carrots")))
+                addPoisonousCropDrop(tableBuilder, ModItems.POISONOUS_CARROT, Blocks.CARROTS, BlockStateProperties.AGE_7, 7);
+            else if (path.equals(Identifier.withDefaultNamespace("blocks/beetroots")))
+                addPoisonousCropDrop(tableBuilder, ModItems.POISONOUS_BEETROOT, Blocks.BEETROOTS, BlockStateProperties.AGE_3, 3);
+        });
+    }
+
+    private static void addPoisonousCropDrop(LootTable.Builder tableBuilder, Item item, Block crop, IntegerProperty ageProperty, int matureAge) {
+        tableBuilder.pool(LootPool.lootPool()
+                .setRolls(Holder.direct(new ConstantValue(1)))
+                .add(LootItem.lootTableItem(item))
+                .when(MatchBlock.blockMatches(BuiltInRegistries.BLOCK, crop, StatePropertiesPredicate.Builder.properties().hasProperty(ageProperty, matureAge)))
+                .when(LootItemRandomChanceCondition.randomChance(0.02f))
+                .build());
     }
 
     private static void handleLootTable(ResourceKey<LootTable> key, LootTable.Builder tableBuilder,
@@ -91,9 +116,9 @@ public class ModMobDrops {
 
     private static void executeSingleDropBuild(LootTable.Builder tableBuilder, Item item, float chance, int maxCount) {
         LootPool pool = LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0f))
+                .setRolls(Holder.direct(new ConstantValue(1)))
                 .add(LootItem.lootTableItem(item)
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, maxCount)))
+                        .apply(SetItemCountFunction.setCount(Holder.direct(new UniformGenerator(Holder.direct(new ConstantValue(1)), Holder.direct(new ConstantValue(maxCount))))))
                 )
                 .when(LootItemRandomChanceCondition.randomChance(chance))
                 .build();

@@ -99,7 +99,7 @@ public class FoodWithEffectRecipe extends CustomRecipe {
             TooltipDisplay tdc = result.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
             var hidden = new ReferenceLinkedOpenHashSet<>(tdc.hiddenComponents());
             hidden.add(DataComponents.POTION_CONTENTS);
-            result.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, hidden));
+            result.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(tdc.splitLines(), false, hidden));
         }
 
         FoodProperties baseFood = food.get(DataComponents.FOOD);

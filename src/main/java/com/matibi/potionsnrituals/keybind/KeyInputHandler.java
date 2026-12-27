@@ -8,13 +8,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 
 import static com.matibi.potionsnrituals.PotionsNRituals.MOD_ID;
@@ -28,15 +26,15 @@ public class KeyInputHandler {
 
         SHOW_EFFECT_ICONS = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.potions-n-rituals.show_effect_icons",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_M,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_M,
                 CATEGORY
         ));
 
         EFFECT_BUTTON = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.potions-n-rituals.effect_button",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_LEFT_ALT,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_LALT,
                 CATEGORY
         ));
 
@@ -74,8 +72,6 @@ public class KeyInputHandler {
 
     public static boolean isHeld() {
         if (SHOW_EFFECT_ICONS == null) return false;
-        long window = Minecraft.getInstance().getWindow().handle();
-        InputConstants.Key key = InputConstants.getKey(SHOW_EFFECT_ICONS.saveString());
-        return GLFW.glfwGetKey(window, key.getValue()) == GLFW.GLFW_PRESS;
+        return SHOW_EFFECT_ICONS.isDown();
     }
 }

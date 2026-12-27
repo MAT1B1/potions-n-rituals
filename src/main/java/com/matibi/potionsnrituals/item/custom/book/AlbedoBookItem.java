@@ -95,8 +95,10 @@ public class AlbedoBookItem extends CustomBookItem {
                                         s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.GIANT, "")))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.RESURRECTION)),
                                         s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.RESURRECTION, "")))
-                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.FROST)),
-                                        s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.FROST, "")))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.FREEZING)),
+                                        s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.FREEZING, "")))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.SENESCENCE)),
+                                        s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.SENESCENCE, "")))
                         )
         );
     }

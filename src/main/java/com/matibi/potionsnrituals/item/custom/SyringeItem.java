@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.item.custom;
 
+import net.minecraft.util.Prediction;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.item.ModItems;
 import net.minecraft.core.component.DataComponents;
@@ -80,14 +81,19 @@ public class SyringeItem extends Item {
         } else if (!target.getActiveEffects().isEmpty())
             fillSyringe(stack, target);
         else if (attacker instanceof Player player)
-            giveBloodBag(player);
+            giveBloodBag(player, target.isBaby());
 
     }
 
     private static void giveBloodBag(Player player) {
-        ItemStack bag = new ItemStack(ModItems.BLOOD_BAG);
+        giveBloodBag(player, false);
+    }
+
+    /** Le sang d'un bébé mob est du « sang jeune », utilisable pour une transfusion. */
+    private static void giveBloodBag(Player player, boolean young) {
+        ItemStack bag = new ItemStack(young ? ModItems.YOUNG_BLOOD_BAG : ModItems.BLOOD_BAG);
         if (!player.getInventory().add(bag))
-            player.drop(bag, false);
+            player.drop(bag, false, Prediction.SERVER_ONLY);
     }
 
     private void resetSyringe(ItemStack stack) {

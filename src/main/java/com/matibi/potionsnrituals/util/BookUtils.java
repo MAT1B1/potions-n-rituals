@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.util;
 
+import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.book.BookPage;
 import com.matibi.potionsnrituals.book.BookStructure;
@@ -25,7 +26,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.*;
@@ -33,12 +33,8 @@ import net.minecraft.world.item.crafting.display.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import java.util.stream.Stream;
 
 public class BookUtils {
     public static String getIdString(Holder<?> holder) {
@@ -311,46 +307,13 @@ public class BookUtils {
         ItemStack outputPotion = new ItemStack(Items.POTION);
         outputPotion.set(DataComponents.POTION_CONTENTS, new PotionContents(potion));
 
-        PotionBrewing brewingRegistry = level.potionBrewing();
+        for (ModPotions.Mix mix : ModPotions.bookMixes()) {
+            if (!mix.to().equals(potion)) continue;
 
-        try {
-            Field field = PotionBrewing.class.getDeclaredField("potionMixes");
-            field.setAccessible(true);
-            List<?> mixes = (List<?>) field.get(brewingRegistry);
-
-            for (Object mixObj : mixes) {
-                Method toMethod = mixObj.getClass().getDeclaredMethod("to");
-                toMethod.setAccessible(true);
-                Holder<?> toHolder = (Holder<?>) toMethod.invoke(mixObj);
-
-                if (toHolder.equals(potion)) {
-                    Method fromMethod = mixObj.getClass().getDeclaredMethod("from");
-                    fromMethod.setAccessible(true);
-
-                    @SuppressWarnings("unchecked")
-                    Holder<Potion> fromHolder = (Holder<Potion>) fromMethod.invoke(mixObj);
-
-                    inputPotion = new ItemStack(Items.POTION);
-                    inputPotion.set(DataComponents.POTION_CONTENTS, new PotionContents(fromHolder));
-
-                    Method ingredientMethod = mixObj.getClass().getDeclaredMethod("ingredient");
-                    ingredientMethod.setAccessible(true);
-                    Ingredient ing = (Ingredient) ingredientMethod.invoke(mixObj);
-
-                    Method itemsMethod = Ingredient.class.getDeclaredMethod("items");
-                    itemsMethod.setAccessible(true);
-
-                    @SuppressWarnings("unchecked")
-                    Stream<Holder<Item>> itemStream = (Stream<Holder<Item>>) itemsMethod.invoke(ing);
-
-                    Optional<Holder<Item>> firstItem = itemStream.findFirst();
-                    if (firstItem.isPresent())
-                        ingredient = new ItemStack(firstItem.get().value());
-                    break;
-                }
-            }
-        } catch (Exception e) {
-            PotionsNRituals.LOGGER.error("[POTIONS] Impossible d'accéder aux recettes d'alambic via Reflection", e);
+            inputPotion = new ItemStack(Items.POTION);
+            inputPotion.set(DataComponents.POTION_CONTENTS, new PotionContents(mix.from()));
+            ingredient = new ItemStack(mix.ingredient());
+            break;
         }
 
         return new BookPage.RecipePage(pageId, Component.translatable(title), BookPage.Recipe.brewing(ingredient, inputPotion, outputPotion), Component.translatable(description));

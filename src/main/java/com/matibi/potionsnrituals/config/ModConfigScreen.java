@@ -8,6 +8,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 import java.awt.Color;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public class ModConfigScreen implements ModMenuApi {
 
@@ -335,17 +337,17 @@ public class ModConfigScreen implements ModMenuApi {
                                         .build())
                                 .build())
 
-                        // ─── Frost ────────────────────────────────────────────────────────
+                        // ─── Freezing ────────────────────────────────────────────────────────
                         .group(OptionGroup.createBuilder()
-                                .name(Component.translatable("effect.potions-n-rituals.frost"))
+                                .name(Component.translatable("effect.minecraft.freezing"))
                                 .collapsed(true)
                                 .option(Option.<Integer>createBuilder()
-                                        .name(Component.translatable("option.potions-n-rituals.frost.radius"))
+                                        .name(Component.translatable("option.potions-n-rituals.freezing.radius"))
                                         .binding(1, () -> ModConfig.get().frost_radius, v -> ModConfig.get().frost_radius = v)
                                         .controller(IntegerFieldControllerBuilder::create)
                                         .build())
                                 .option(Option.<Integer>createBuilder()
-                                        .name(Component.translatable("option.potions-n-rituals.frost.radius_per_level"))
+                                        .name(Component.translatable("option.potions-n-rituals.freezing.radius_per_level"))
                                         .binding(1, () -> ModConfig.get().frost_radius_per_level, v -> ModConfig.get().frost_radius_per_level = v)
                                         .controller(IntegerFieldControllerBuilder::create)
                                         .build())
@@ -931,8 +933,123 @@ public class ModConfigScreen implements ModMenuApi {
 
                         .build())
 
+                // ═══════════════════════════════════════════════════════════
+                // TAB 4 — Aging
+                // ═══════════════════════════════════════════════════════════
+                .category(ConfigCategory.createBuilder()
+                        .name(Component.translatable("category.potions-n-rituals.aging"))
+
+                        .group(OptionGroup.createBuilder()
+                                .name(Component.translatable("group.potions-n-rituals.aging.general"))
+                                .collapsed(true)
+                                .option(boolOption("enabled", true, () -> ModConfig.get().aging_enabled, v -> ModConfig.get().aging_enabled = v))
+                                .option(intOption("youth_duration", 24000 * 3, () -> ModConfig.get().aging_youth_duration, v -> ModConfig.get().aging_youth_duration = v))
+                                .option(intOption("adult_duration", 24000 * 20, () -> ModConfig.get().aging_adult_duration, v -> ModConfig.get().aging_adult_duration = v))
+                                .option(intOption("mature_duration", 24000 * 10, () -> ModConfig.get().aging_mature_duration, v -> ModConfig.get().aging_mature_duration = v))
+                                .option(intOption("senescence_duration", 24000 * 5, () -> ModConfig.get().aging_senescence_duration, v -> ModConfig.get().aging_senescence_duration = v))
+                                .option(doubleOption("youth_speed", 2.0D, () -> ModConfig.get().aging_youth_speed, v -> ModConfig.get().aging_youth_speed = v))
+                                .option(doubleOption("adult_speed", 1.0D, () -> ModConfig.get().aging_adult_speed, v -> ModConfig.get().aging_adult_speed = v))
+                                .option(doubleOption("mature_speed", 0.5D, () -> ModConfig.get().aging_mature_speed, v -> ModConfig.get().aging_mature_speed = v))
+                                .option(doubleOption("senescence_speed", 0.5D, () -> ModConfig.get().aging_senescence_speed, v -> ModConfig.get().aging_senescence_speed = v))
+                                .build())
+
+                        .group(OptionGroup.createBuilder()
+                                .name(Component.translatable("group.potions-n-rituals.aging.stages"))
+                                .collapsed(true)
+                                .option(floatOption("youth_xp_multiplier", 0.5f, () -> ModConfig.get().aging_youth_xp_multiplier, v -> ModConfig.get().aging_youth_xp_multiplier = v))
+                                .option(floatOption("mature_xp_multiplier", 1.5f, () -> ModConfig.get().aging_mature_xp_multiplier, v -> ModConfig.get().aging_mature_xp_multiplier = v))
+                                .option(floatOption("senescence_xp_multiplier", 2.0f, () -> ModConfig.get().aging_senescence_xp_multiplier, v -> ModConfig.get().aging_senescence_xp_multiplier = v))
+                                .option(floatOption("mature_potion_multiplier", 1.25f, () -> ModConfig.get().aging_mature_potion_multiplier, v -> ModConfig.get().aging_mature_potion_multiplier = v))
+                                .option(floatOption("senescence_potion_multiplier", 1.5f, () -> ModConfig.get().aging_senescence_potion_multiplier, v -> ModConfig.get().aging_senescence_potion_multiplier = v))
+                                .option(doubleOption("mature_health_penalty", 2.0D, () -> ModConfig.get().aging_mature_health_penalty, v -> ModConfig.get().aging_mature_health_penalty = v))
+                                .option(doubleOption("senescence_health_penalty", 6.0D, () -> ModConfig.get().aging_senescence_health_penalty, v -> ModConfig.get().aging_senescence_health_penalty = v))
+                                .build())
+
+                        .group(OptionGroup.createBuilder()
+                                .name(Component.translatable("group.potions-n-rituals.aging.death"))
+                                .collapsed(true)
+                                .option(floatOption("old_age_death_chance", 0.25f, () -> ModConfig.get().aging_old_age_death_chance, v -> ModConfig.get().aging_old_age_death_chance = v))
+                                .option(intOption("old_age_check_interval", 24000, () -> ModConfig.get().aging_old_age_check_interval, v -> ModConfig.get().aging_old_age_check_interval = v))
+                                .build())
+
+                        .group(OptionGroup.createBuilder()
+                                .name(Component.translatable("group.potions-n-rituals.aging.accelerators"))
+                                .collapsed(true)
+                                .option(floatOption("potion_dose_threshold", 3.0f, () -> ModConfig.get().aging_potion_dose_threshold, v -> ModConfig.get().aging_potion_dose_threshold = v))
+                                .option(intOption("potion_dose_decay_ticks", 20 * 60 * 2, () -> ModConfig.get().aging_potion_dose_decay_ticks, v -> ModConfig.get().aging_potion_dose_decay_ticks = v))
+                                .option(intOption("potion_overdose_penalty", 6000, () -> ModConfig.get().aging_potion_overdose_penalty, v -> ModConfig.get().aging_potion_overdose_penalty = v))
+                                .option(intOption("combat_death_penalty", 24000, () -> ModConfig.get().aging_combat_death_penalty, v -> ModConfig.get().aging_combat_death_penalty = v))
+                                .option(intOption("quill_penalty", 12000, () -> ModConfig.get().aging_quill_penalty, v -> ModConfig.get().aging_quill_penalty = v))
+                                .option(intOption("ritual_penalty", 12000, () -> ModConfig.get().aging_ritual_penalty, v -> ModConfig.get().aging_ritual_penalty = v))
+                                .build())
+
+                        .group(OptionGroup.createBuilder()
+                                .name(Component.translatable("group.potions-n-rituals.aging.transfusion"))
+                                .collapsed(true)
+                                .option(intOption("transfusion_rejuvenation", 24000, () -> ModConfig.get().transfusion_rejuvenation, v -> ModConfig.get().transfusion_rejuvenation = v))
+                                .option(intOption("transfusion_paranoia_duration", 20 * 60, () -> ModConfig.get().transfusion_paranoia_duration, v -> ModConfig.get().transfusion_paranoia_duration = v))
+                                .option(floatOption("transfusion_nausea_chance", 0.5f, () -> ModConfig.get().transfusion_nausea_chance, v -> ModConfig.get().transfusion_nausea_chance = v))
+                                .build())
+
+                        .group(OptionGroup.createBuilder()
+                                .name(Component.translatable("group.potions-n-rituals.aging.potions"))
+                                .collapsed(true)
+                                .option(intOption("senescence_age_per_second", 200, () -> ModConfig.get().senescence_age_per_second, v -> ModConfig.get().senescence_age_per_second = v))
+                                .option(intOption("senescence_age_per_level", 200, () -> ModConfig.get().senescence_age_per_level, v -> ModConfig.get().senescence_age_per_level = v))
+                                .option(intOption("rejuvenation_age_per_second", 200, () -> ModConfig.get().rejuvenation_age_per_second, v -> ModConfig.get().rejuvenation_age_per_second = v))
+                                .option(intOption("rejuvenation_age_per_level", 200, () -> ModConfig.get().rejuvenation_age_per_level, v -> ModConfig.get().rejuvenation_age_per_level = v))
+                                .option(intOption("senescence_radius", 2, () -> ModConfig.get().senescence_radius, v -> ModConfig.get().senescence_radius = v))
+                                .option(intOption("senescence_radius_per_level", 1, () -> ModConfig.get().senescence_radius_per_level, v -> ModConfig.get().senescence_radius_per_level = v))
+                                .build())
+
+                        .group(OptionGroup.createBuilder()
+                                .name(Component.translatable("group.potions-n-rituals.aging.horcrux"))
+                                .collapsed(true)
+                                .option(floatOption("horcrux_backlash_damage", 30.0f, () -> ModConfig.get().horcrux_backlash_damage, v -> ModConfig.get().horcrux_backlash_damage = v))
+                                .build())
+
+                        .build())
+
                 .save(ModConfig.HANDLER::save)
                 .build()
                 .generateScreen(parent);
+    }
+
+    // ── Helpers de l'onglet Vieillissement ─────────────────────────────────────────────────
+
+    private static Component agingName(String key) {
+        return Component.translatable("option.potions-n-rituals.aging." + key);
+    }
+
+    private static Option<Boolean> boolOption(String key, boolean def, Supplier<Boolean> getter, Consumer<Boolean> setter) {
+        return Option.<Boolean>createBuilder()
+                .name(agingName(key))
+                .binding(def, getter, setter)
+                .controller(TickBoxControllerBuilder::create)
+                .build();
+    }
+
+    private static Option<Integer> intOption(String key, int def, Supplier<Integer> getter, Consumer<Integer> setter) {
+        return Option.<Integer>createBuilder()
+                .name(agingName(key))
+                .binding(def, getter, setter)
+                .controller(IntegerFieldControllerBuilder::create)
+                .build();
+    }
+
+    private static Option<Float> floatOption(String key, float def, Supplier<Float> getter, Consumer<Float> setter) {
+        return Option.<Float>createBuilder()
+                .name(agingName(key))
+                .binding(def, getter, setter)
+                .controller(FloatFieldControllerBuilder::create)
+                .build();
+    }
+
+    private static Option<Double> doubleOption(String key, double def, Supplier<Double> getter, Consumer<Double> setter) {
+        return Option.<Double>createBuilder()
+                .name(agingName(key))
+                .binding(def, getter, setter)
+                .controller(DoubleFieldControllerBuilder::create)
+                .build();
     }
 }

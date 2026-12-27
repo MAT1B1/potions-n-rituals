@@ -99,6 +99,8 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         register("magnetism", "Magnetism");
         register("reality_check", "Reality Check");
         register("active_tp", "Active Teleportation");
+        register("rejuvenation", "Rejuvenation");
+        t.add("effect.potions-n-rituals.ageless", "Ageless");
 
         registerVanillaReverse("unstable", "Unstable");
         t.add("effect.potions-n-rituals." + "unstable", "Unstable");
@@ -109,7 +111,8 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         registerWithAlchemicalStone("acid", "Acidity");
         registerWithAlchemicalStone("ignition", "Ignition");
         registerWithAlchemicalStone("alchemist", "Alchemist");
-        registerWithAlchemicalStone("frost", "Frost");
+        addItem("alchemical_stone.effect.freezing", "Freezing Stone");
+        registerWithAlchemicalStone("senescence", "Senescence");
 
         registerElixir("perm_health", "Health");
         registerElixir("perm_speed", "Speed");
@@ -126,6 +129,10 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         addItem("zombie_lung", "Zombie Lung");
         addItem("witch_finger", "Witch's Finger");
         addItem("blood_bag", "Blood Bag");
+        addItem("young_blood_bag", "Young Blood Bag");
+        addItem("alchemist_ashes", "Alchemist's Ashes");
+        addItem("philosophers_stone", "Philosopher's Stone");
+        addItem("alchemical_nail", "Alchemical Nail");
         addItem("oxydation", "Oxidation Fragment");
         addItem("charged_copper", "Charged Copper");
         addItem("sulfur_ball", "Sulfur Ball");
@@ -208,6 +215,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("tooltip.potions-n-rituals.bookmarks_count_line", "%s Bookmarks");
         t.add("tooltip.potions-n-rituals.imbued_line", "%s (%s hits remaining)");
         t.add("tooltip.potions-n-rituals.capture_sphere.contains", "Contains: %s");
+        t.add("tooltip.potions-n-rituals.horcrux", "A fragment of a soul is bound to this");
 
         // message
         t.add("message.potions-n-rituals.locked", "Locked");
@@ -215,6 +223,32 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.spirit.return", "Return to the material world...");
         t.add("message.potions-n-rituals.spirit.enter", "Entering the spirit world...");
         t.add("message.potions-n-rituals.nether_seal.broken", "§4§lThe seal of the fire dimension has been broken...");
+
+        // aging
+        t.add("gui.potions-n-rituals.aging", "Age: %s (%s days)");
+        t.add("gui.potions-n-rituals.aging.ageless", "Age: %s (ageless)");
+        t.add("message.potions-n-rituals.aging.stage.youth", "Youth");
+        t.add("message.potions-n-rituals.aging.stage.adult", "Adulthood");
+        t.add("message.potions-n-rituals.aging.stage.mature", "Maturity");
+        t.add("message.potions-n-rituals.aging.stage.senescence", "Senescence");
+        t.add("message.potions-n-rituals.aging.older", "You feel older... (%s)");
+        t.add("message.potions-n-rituals.aging.younger", "You feel younger... (%s)");
+        t.add("message.potions-n-rituals.aging.beyond", "You have outlived your time. Death may come for you any day now...");
+        t.add("message.potions-n-rituals.aging.overdose", "Too many potions... your body pays the price and ages.");
+        t.add("message.potions-n-rituals.aging.old_age_death", "%s died of old age");
+        t.add("message.potions-n-rituals.aging.ageless_kept", "A Horcrux was sacrificed in your place. You remain ageless.");
+        t.add("message.potions-n-rituals.aging.ageless_lost", "The power of the Philosopher's Stone fades. You start aging again.");
+        t.add("message.potions-n-rituals.philosophers_stone.consumed", "Time no longer has any hold over you.");
+        t.add("message.potions-n-rituals.philosophers_stone.already", "You are already ageless.");
+        t.add("message.potions-n-rituals.horcrux.bound", "%s is now bound to your soul.");
+        t.add("message.potions-n-rituals.horcrux.already_bound", "This creature is already a Horcrux.");
+        t.add("message.potions-n-rituals.horcrux.backlash", "A fragment of your soul has been destroyed!");
+        t.add("message.potions-n-rituals.transfusion.done", "Young blood courses through your veins...");
+        t.add("message.potions-n-rituals.transfusion.need_syringe", "You need a Syringe to perform a transfusion.");
+        t.add("message.potions-n-rituals.transfusion.ageless", "You no longer age, the blood is wasted on you.");
+        t.add("commands.potions-n-rituals.aging.info", "%1$s: age %2$s/%5$s (%3$s, %4$s)");
+        t.add("commands.potions-n-rituals.aging.ageless", "ageless");
+        t.add("commands.potions-n-rituals.aging.mortal", "mortal");
 
         // screen
         t.add("screen.potions-n-rituals.command_write.title", "Engrave a Command");

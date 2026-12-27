@@ -11,6 +11,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
 
 public class ModAlchemicalStone {
 
@@ -31,8 +32,9 @@ public class ModAlchemicalStone {
             IGNITION = register("ignition", ModEffects.IGNITION, 0),
             GIANT = register("giant", ModEffects.GIANT, 0),
             RESURRECTION = register("resurrection", ModEffects.RESURRECTION, 0),
-            FROST = register("frost", ModEffects.FROST, 0),
-            STRONG_FROST = register("strong_frost", ModEffects.FROST, 1);
+            FREEZING = register("freezing", MobEffects.FREEZING, 0),
+            STRONG_FREEZING = register("strong_freezing", MobEffects.FREEZING, 1),
+            SENESCENCE = register("senescence", ModEffects.SENESCENCE, 0);
 
     public static Holder<AlchemicalStone> register(String name, Holder<MobEffect> effect, int amplifier) {
         Identifier id = ModUtils.id(name + "_alchemical_stone");

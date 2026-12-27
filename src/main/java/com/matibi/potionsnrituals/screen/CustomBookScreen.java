@@ -12,7 +12,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -207,7 +207,7 @@ public class CustomBookScreen extends Screen {
         this.currentLeft = paginatedPages.get(spreadIndex);
         this.currentRight = (spreadIndex + 1 < paginatedPages.size()) ? paginatedPages.get(spreadIndex + 1) : null;
 
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
 
         this.leftBodyLines = wrapBody(currentLeft);
         this.rightBodyLines = wrapBody(currentRight);
@@ -250,8 +250,12 @@ public class CustomBookScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float a = graphics.partialTicks();
 
         int x = (this.width - BG_WIDTH) / 2;
         int y = (this.height - BG_HEIGHT) / 2;
@@ -281,7 +285,7 @@ public class CustomBookScreen extends Screen {
         graphics.pose().translate(BM_TEX_BORDER_1 / 2f, BM_TEX_BORDER_2 / 2f);
         graphics.pose().rotate((float) Math.toRadians(-90));
         graphics.pose().translate(-BM_TEX_BORDER_1 / 2f, -BM_TEX_BORDER_2 / 2f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BOOKMARK_TEXTURE, 0, 0, 0, 0, BM_TEX_BORDER_1, BM_TEX_BORDER_2, BM_TEX_BORDER_1, BM_TEX_BORDER_2, 0xFFFF5555);
+        graphics.blit(GuiPipeline.TEXTURED, BOOKMARK_TEXTURE, 0, 0, 0, 0, BM_TEX_BORDER_1, BM_TEX_BORDER_2, BM_TEX_BORDER_1, BM_TEX_BORDER_2, 0xFFFF5555);
         graphics.pose().popMatrix();
 
 
@@ -306,7 +310,7 @@ public class CustomBookScreen extends Screen {
         graphics.pose().translate(BM_TEX_BORDER_1 / 2f, BM_TEX_BORDER_2 / 2f);
         graphics.pose().rotate((float) Math.toRadians(-90));
         graphics.pose().translate(-BM_TEX_BORDER_1 / 2f, -BM_TEX_BORDER_2 / 2f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BOOKMARK_TEXTURE, 0, 0, 0, 0, BM_TEX_BORDER_1, BM_TEX_BORDER_2, BM_TEX_BORDER_1, BM_TEX_BORDER_2, 0xFF55FF55);
+        graphics.blit(GuiPipeline.TEXTURED, BOOKMARK_TEXTURE, 0, 0, 0, 0, BM_TEX_BORDER_1, BM_TEX_BORDER_2, BM_TEX_BORDER_1, BM_TEX_BORDER_2, 0xFF55FF55);
         graphics.pose().popMatrix();
 
 
@@ -331,7 +335,7 @@ public class CustomBookScreen extends Screen {
             int finalPersoY = bmRestY - (int)bookmarkAnimations[2 + i];
 
             int bmColor = showDelete ? 0xFFDD3333 : bookmark.color();
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BOOKMARK_TEXTURE, bmX, finalPersoY, 0, 0, BM_TEX_BORDER_1, BM_TEX_BORDER_2, BM_TEX_BORDER_1, BM_TEX_BORDER_2, bmColor);
+            graphics.blit(GuiPipeline.TEXTURED, BOOKMARK_TEXTURE, bmX, finalPersoY, 0, 0, BM_TEX_BORDER_1, BM_TEX_BORDER_2, BM_TEX_BORDER_1, BM_TEX_BORDER_2, bmColor);
 
             if (showDelete) {
                 int visibleHeight = topVisibleRest + (int) bookmarkAnimations[2 + i];
@@ -342,7 +346,7 @@ public class CustomBookScreen extends Screen {
         }
 
         // --- 3. DESSIN DE LA TEXTURE DU LIVRE PRINCIPAL (Par-dessus) ---
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK_TEXTURE, x, y, 0, 0, TEXTURE_WIDTH, TEXTURE_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT);
+        graphics.blit(GuiPipeline.TEXTURED, BOOK_TEXTURE, x, y, 0, 0, TEXTURE_WIDTH, TEXTURE_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT);
 
         // --- 4. TEXTE DU BOUTON "+" ---
         int plusX = finalAddX - 10;
@@ -368,7 +372,7 @@ public class CustomBookScreen extends Screen {
             List<ClientTooltipComponent> tooltipLines = List.of(
                     ClientTooltipComponent.create(hoveredRecipeItem.getHoverName().getVisualOrderText())
             );
-            graphics.tooltip(this.font, tooltipLines, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+            graphics.tooltip(this.font, tooltipLines, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
         }
     }
 
@@ -550,12 +554,12 @@ public class CustomBookScreen extends Screen {
         if (hasPrevSpread()) {
             boolean hover = isInside(mouseX, mouseY, leftArrowX, arrowY, ARROW_TEX_WIDTH, ARROW_TEX_HEIGHT);
             Identifier tex = hover ? ARROW_BACK_HIGHLIGHTED : ARROW_BACK_TEXTURE;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, tex, leftArrowX, arrowY, 0, 0, ARROW_TEX_WIDTH, ARROW_TEX_HEIGHT, ARROW_TEX_WIDTH, ARROW_TEX_HEIGHT);
+            graphics.blit(GuiPipeline.TEXTURED, tex, leftArrowX, arrowY, 0, 0, ARROW_TEX_WIDTH, ARROW_TEX_HEIGHT, ARROW_TEX_WIDTH, ARROW_TEX_HEIGHT);
         }
         if (hasNextSpread()) {
             boolean hover = isInside(mouseX, mouseY, rightArrowX, arrowY, ARROW_TEX_WIDTH, ARROW_TEX_HEIGHT);
             Identifier tex = hover ? ARROW_FORWARD_HIGHLIGHTED : ARROW_FORWARD_TEXTURE;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, tex, rightArrowX, arrowY, 0, 0, ARROW_TEX_WIDTH, ARROW_TEX_HEIGHT, ARROW_TEX_WIDTH, ARROW_TEX_HEIGHT);
+            graphics.blit(GuiPipeline.TEXTURED, tex, rightArrowX, arrowY, 0, 0, ARROW_TEX_WIDTH, ARROW_TEX_HEIGHT, ARROW_TEX_WIDTH, ARROW_TEX_HEIGHT);
         }
     }
 
@@ -630,7 +634,7 @@ public class CustomBookScreen extends Screen {
                         graphics.pose().pushMatrix();
                         graphics.pose().translate(slotX, slotY);
                         graphics.pose().scale(scale, scale);
-                        graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
+                        graphics.blit(GuiPipeline.TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
                         graphics.pose().popMatrix();
 
                         if (index < recipe.inputs().size()) {
@@ -661,7 +665,7 @@ public class CustomBookScreen extends Screen {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(outputX, outputY);
                 graphics.pose().scale(scale * bigScale, scale * bigScale);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
+                graphics.blit(GuiPipeline.TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
                 graphics.pose().popMatrix();
 
                 graphics.pose().pushMatrix();
@@ -683,7 +687,7 @@ public class CustomBookScreen extends Screen {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(startX, slotY);
                 graphics.pose().scale(scale * bigScale, scale * bigScale);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
+                graphics.blit(GuiPipeline.TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
                 graphics.pose().popMatrix();
 
                 if (!recipe.inputs().isEmpty() && !recipe.inputs().getFirst().isEmpty()) {
@@ -720,7 +724,7 @@ public class CustomBookScreen extends Screen {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(outputX, outputY);
                 graphics.pose().scale(scale * bigScale, scale * bigScale);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
+                graphics.blit(GuiPipeline.TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
                 graphics.pose().popMatrix();
 
                 graphics.pose().pushMatrix();
@@ -746,7 +750,7 @@ public class CustomBookScreen extends Screen {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(startX, input1Y);
                 graphics.pose().scale(scale * bigScale, scale * bigScale);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
+                graphics.blit(GuiPipeline.TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
                 graphics.pose().popMatrix();
 
                 if (!recipe.inputs().isEmpty() && !recipe.inputs().getFirst().isEmpty()) {
@@ -764,7 +768,7 @@ public class CustomBookScreen extends Screen {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(startX, input2Y);
                 graphics.pose().scale(scale * bigScale, scale * bigScale);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
+                graphics.blit(GuiPipeline.TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
                 graphics.pose().popMatrix();
 
                 if (recipe.inputs().size() > 1 && !recipe.inputs().get(1).isEmpty()) {
@@ -800,7 +804,7 @@ public class CustomBookScreen extends Screen {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(outputX, outputY);
                 graphics.pose().scale(scale * bigScale, scale * bigScale);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
+                graphics.blit(GuiPipeline.TEXTURED, SLOT_TEXTURE, 0, 0, 0, 0, 18, 18, 18, 18);
                 graphics.pose().popMatrix();
 
                 graphics.pose().pushMatrix();
@@ -905,7 +909,7 @@ public class CustomBookScreen extends Screen {
                     graphics.pose().pushMatrix();
                     graphics.pose().translate(imgX, imgY);
                     graphics.pose().scale(scaleX, scaleY);
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, img.texture(), 0, 0, 0, 0, img.width(), img.height(), img.width(), img.height());
+                    graphics.blit(GuiPipeline.TEXTURED, img.texture(), 0, 0, 0, 0, img.width(), img.height(), img.width(), img.height());
                     graphics.pose().popMatrix();
                 }
                 float scaleX = w / 16f;
@@ -924,7 +928,7 @@ public class CustomBookScreen extends Screen {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(imgX, imgY);
                 graphics.pose().scale(scaleX, scaleY);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, img.texture(), 0, 0, 0, 0, img.width(), img.height(), img.width(), img.height());
+                graphics.blit(GuiPipeline.TEXTURED, img.texture(), 0, 0, 0, 0, img.width(), img.height(), img.width(), img.height());
                 graphics.pose().popMatrix();
             }
 

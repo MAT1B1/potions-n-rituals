@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
@@ -60,8 +61,8 @@ public class PhotosynthesisEffect extends MobEffect implements TerrainEffect {
 
         BlockState state = world.getBlockState(block);
         if (state.getBlock() instanceof BonemealableBlock growable) {
-            if (growable.isValidBonemealTarget(world, block, state)) {
-                growable.performBonemeal(world, world.getRandom(), block, state);
+            if (growable.isValidBonemealTarget(world, block, state, BonemealSource.MOB)) {
+                growable.performBonemeal(world, world.getRandom(), block, state, BonemealSource.MOB);
             }
         }
     }
@@ -73,6 +74,6 @@ public class PhotosynthesisEffect extends MobEffect implements TerrainEffect {
         BlockState state = world.getBlockState(block);
         if (!(state.getBlock() instanceof BonemealableBlock growable)) return true;
 
-        return !growable.isValidBonemealTarget(world, block, state);
+        return !growable.isValidBonemealTarget(world, block, state, BonemealSource.MOB);
     }
 }

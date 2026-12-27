@@ -63,6 +63,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .define('S', Blocks.IRON_BLOCK)
                 .catalyst(Ritual.Catalysts.IGNITE)
                 .height(120, 321)
+                .ages()
                 .save();
 
         addRitual(Items.ECHO_SHARD, 1)
@@ -95,6 +96,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .define('S', ModBlocks.BLOOD_TRAIL)
                 .catalyst(Ritual.Catalysts.KILL)
                 .dimension(RitualBuilder.DIMENSION.OVERWORLD)
+                .ages()
                 .save();
 
         addRitual("seal_nether")
@@ -128,6 +130,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .time(18000, 20000)
                 .weather(RitualBuilder.WEATHER.THUNDER)
                 .catalyst(Ritual.Catalysts.IGNITE)
+                .ages()
                 .save();
 
         addRitual(Items.POTION, 1, "perm_health")
@@ -146,6 +149,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .time(0, 12000)
                 .weather(RitualBuilder.WEATHER.CLEAR)
                 .catalyst(Ritual.Catalysts.KILL)
+                .ages()
                 .save();
 
         addRitual(Items.POTION, 1, "perm_strength")
@@ -163,6 +167,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .time(0, 12000)
                 .weather(RitualBuilder.WEATHER.THUNDER)
                 .catalyst(Ritual.Catalysts.IGNITE)
+                .ages()
                 .save();
 
         addRitual(Items.POTION, 1, "perm_speed")
@@ -180,6 +185,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .time(0, 12000)
                 .weather(RitualBuilder.WEATHER.THUNDER)
                 .catalyst(Ritual.Catalysts.THUNDER_STRIKE)
+                .ages()
                 .save();
 
         addRitual(Items.POTION, 1, "infinity")
@@ -191,6 +197,29 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .define('R', ModUtils.potionIngredient((Potions.STRONG_SWIFTNESS)))
                 .define('B', ModBlocks.BLOOD_TRAIL)
                 .xp(30, Float.MAX_VALUE)
+                .catalyst(Ritual.Catalysts.IGNITE)
+                .ages()
+                .save();
+
+        // Rubedo : la Pierre Philosophale. Les trois Principes aux points cardinaux (le Sel à l'est),
+        // la Materia Prima au centre et les Cendres d'Alchimiste au sud.
+        addRitual(ModItems.PHILOSOPHERS_STONE, 1)
+                .duration(20 * 60 * 3)
+                .pattern("  BSB  ")
+                .pattern(" B   B ")
+                .pattern("B     B")
+                .pattern("HB M BL")
+                .pattern("B     B")
+                .pattern(" B   B ")
+                .pattern("  BAB  ")
+                .define('B', ModBlocks.BLOOD_TRAIL)
+                .define('S', ModItems.SULFUR_BALL)
+                .define('H', ModItems.MERCURY_BALL)
+                .define('L', ModItems.SALT)
+                .define('M', ModItems.MATERIA_PRIMA)
+                .define('A', ModItems.ALCHEMIST_ASHES)
+                .xp(30, Float.MAX_VALUE)
+                .time(13000, 23000)
                 .catalyst(Ritual.Catalysts.IGNITE)
                 .save();
     }

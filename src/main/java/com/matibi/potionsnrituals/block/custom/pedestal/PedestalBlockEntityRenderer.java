@@ -62,7 +62,7 @@ public class PedestalBlockEntityRenderer implements BlockEntityRenderer<Pedestal
             poseStack.translate(0.5F, 1.0F + bob, 0.5F);
 
             float angle = state.ageInTicks * 3.0F;
-            poseStack.mulPose(Axis.YP.rotationDegrees(angle));
+            poseStack.rotateDegrees(Axis.YP, angle);
 
             poseStack.scale(0.9F, 0.9F, 0.9F);
 

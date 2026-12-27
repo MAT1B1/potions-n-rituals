@@ -2,10 +2,11 @@ package com.matibi.potionsnrituals.command.test;
 
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,15 +21,14 @@ public class TestCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("pnr-test")
-                .requires(source -> source.isPlayer()
-                        && source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("run")
                         .executes(TestCommand::runAllTests))
                 .then(Commands.literal("list")
                         .executes(TestCommand::listTests))
                 .then(Commands.literal("reload")
                         .executes(TestCommand::reloadTests))
-                .then(Commands.argument("name", StringArgumentType.string())
+                .then(Commands.argument("name", StringArgument.string())
                         .executes(TestCommand::runSingleTest))
         );
     }
@@ -106,7 +106,7 @@ public class TestCommand {
             return 0;
         }
 
-        String name = StringArgumentType.getString(context, "name");
+        String name = StringArgument.getString(context, "name");
         TestRegistry.get(name).ifPresentOrElse(
                 test -> runTest(player, test, result -> {
                     String msg = result.passed()

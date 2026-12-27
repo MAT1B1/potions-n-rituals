@@ -219,7 +219,10 @@ public class ModModelProvider extends FabricModelProvider {
                 ModItems.PHOENIX_QUILL,
                 ModItems.LOCK,
                 ModItems.KEY,
-                ModItems.CAPTURE_SPHERE
+                ModItems.CAPTURE_SPHERE,
+                ModItems.ALCHEMICAL_NAIL,
+                ModItems.ALCHEMIST_ASHES,
+                ModItems.YOUNG_BLOOD_BAG
         );
 
         items.forEach(item -> gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM));

@@ -100,6 +100,8 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         register("magnetism", "Magnétisme");
         register("reality_check", "Retour à la Réalité");
         register("active_tp", "Téléportation Active");
+        register("rejuvenation", "Rajeunissement");
+        t.add("effect.potions-n-rituals.ageless", "Éternel");
 
         registerWithAlchemicalStone("resurrection", "Résurrection");
         registerWithAlchemicalStone("giant", "Géant");
@@ -107,7 +109,8 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         registerWithAlchemicalStone("acid", "Acidité", "d'Acidité");
         registerWithAlchemicalStone("ignition", "Ignition", "d'Ignition");
         registerWithAlchemicalStone("alchemist", "Alchimiste", "de l'Alchimiste");
-        registerWithAlchemicalStone("frost", "Givre");
+        addItem("alchemical_stone.effect.freezing", "Pierre de Gel");
+        registerWithAlchemicalStone("senescence", "Sénescence", "de Sénescence");
 
         registerElixir("perm_health", "Vie");
         registerElixir("perm_speed", "Vitesse");
@@ -124,6 +127,10 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         addItem("zombie_lung", "Poumons de Zombie");
         addItem("witch_finger", "Doigt de Sorcière");
         addItem("blood_bag", "Poche de Sang");
+        addItem("young_blood_bag", "Poche de Sang Jeune");
+        addItem("alchemist_ashes", "Cendres d'Alchimiste");
+        addItem("philosophers_stone", "Pierre Philosophale");
+        addItem("alchemical_nail", "Clou Alchimique");
         addItem("oxydation", "Fragment d'Oxydation");
         addItem("charged_copper", "Cuivre Chargé");
         addItem("sulfur_ball", "Boule de Sulfure");
@@ -205,6 +212,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("tooltip.potions-n-rituals.bookmarks_count_line", "%s Marque-pages");
         t.add("tooltip.potions-n-rituals.imbued_line", "%s (%s coups restants)");
         t.add("tooltip.potions-n-rituals.capture_sphere.contains", "Contient: %s");
+        t.add("tooltip.potions-n-rituals.horcrux", "Un fragment d'âme est lié à cet objet");
 
         // message
         t.add("message.potions-n-rituals.locked", "Fermé");
@@ -212,6 +220,32 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.spirit.return", "Retour dans le monde matériel...");
         t.add("message.potions-n-rituals.spirit.enter", "Entrée dans le monde des esprits...");
         t.add("message.potions-n-rituals.nether_seal.broken", "§4§lLe sceau de la dimension de feu a été brisé...");
+
+        // vieillissement
+        t.add("gui.potions-n-rituals.aging", "Âge : %s (%s jours)");
+        t.add("gui.potions-n-rituals.aging.ageless", "Âge : %s (éternel)");
+        t.add("message.potions-n-rituals.aging.stage.youth", "Jeunesse");
+        t.add("message.potions-n-rituals.aging.stage.adult", "Âge adulte");
+        t.add("message.potions-n-rituals.aging.stage.mature", "Âge mûr");
+        t.add("message.potions-n-rituals.aging.stage.senescence", "Sénescence");
+        t.add("message.potions-n-rituals.aging.older", "Vous vous sentez plus vieux... (%s)");
+        t.add("message.potions-n-rituals.aging.younger", "Vous vous sentez plus jeune... (%s)");
+        t.add("message.potions-n-rituals.aging.beyond", "Vous avez dépassé votre temps. La mort peut venir vous chercher n'importe quel jour...");
+        t.add("message.potions-n-rituals.aging.overdose", "Trop de potions... votre corps en paie le prix et vieillit.");
+        t.add("message.potions-n-rituals.aging.old_age_death", "%s est mort de vieillesse");
+        t.add("message.potions-n-rituals.aging.ageless_kept", "Un Horcruxe a été sacrifié à votre place. Vous restez éternel.");
+        t.add("message.potions-n-rituals.aging.ageless_lost", "Le pouvoir de la Pierre Philosophale s'éteint. Vous recommencez à vieillir.");
+        t.add("message.potions-n-rituals.philosophers_stone.consumed", "Le temps n'a plus aucune emprise sur vous.");
+        t.add("message.potions-n-rituals.philosophers_stone.already", "Vous êtes déjà éternel.");
+        t.add("message.potions-n-rituals.horcrux.bound", "%s est désormais lié à votre âme.");
+        t.add("message.potions-n-rituals.horcrux.already_bound", "Cette créature est déjà un Horcruxe.");
+        t.add("message.potions-n-rituals.horcrux.backlash", "Un fragment de votre âme vient d'être détruit !");
+        t.add("message.potions-n-rituals.transfusion.done", "Du sang jeune circule dans vos veines...");
+        t.add("message.potions-n-rituals.transfusion.need_syringe", "Il vous faut une Seringue pour effectuer une transfusion.");
+        t.add("message.potions-n-rituals.transfusion.ageless", "Vous ne vieillissez plus, ce sang serait gaspillé.");
+        t.add("commands.potions-n-rituals.aging.info", "%1$s : âge %2$s/%5$s (%3$s, %4$s)");
+        t.add("commands.potions-n-rituals.aging.ageless", "éternel");
+        t.add("commands.potions-n-rituals.aging.mortal", "mortel");
 
         // screen
         t.add("screen.potions-n-rituals.command_write.title", "Graver une commande");

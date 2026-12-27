@@ -1,6 +1,8 @@
 package com.matibi.potionsnrituals.entity;
 
+import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.block.custom.BloodTrailBlock;
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlockEntity;
 import com.matibi.potionsnrituals.ritual.RitualTriggerManager;
@@ -17,6 +19,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
@@ -120,6 +123,9 @@ public class RitualControllerEntity extends Entity {
 
             if (RitualTriggerManager.isStillValid(this.level(), this.centerPos, ritual)) {
                 consumeIngredients(serverLevel, ritual);
+
+                if (ritual.ages() && serverLevel.getNearestPlayer(this, 10.0) instanceof ServerPlayer performer)
+                    AgingManager.addAge(performer, ModConfig.get().aging_ritual_penalty);
 
                 var result = ritual.result();
                 int count = result.count().orElse(1);

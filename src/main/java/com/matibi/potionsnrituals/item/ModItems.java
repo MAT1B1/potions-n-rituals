@@ -2,15 +2,16 @@ package com.matibi.potionsnrituals.item;
 
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.block.ModBlocks;
-import com.matibi.potionsnrituals.book.BookStructure;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStoneItem;
 import com.matibi.potionsnrituals.item.custom.book.*;
+import com.matibi.potionsnrituals.item.custom.AlchemicalNailItem;
 import com.matibi.potionsnrituals.item.custom.OxidationFragmentItem;
+import com.matibi.potionsnrituals.item.custom.PhilosophersStoneItem;
+import com.matibi.potionsnrituals.item.custom.YoungBloodBagItem;
 import com.matibi.potionsnrituals.item.custom.talisman.CaptureSphereItem;
 import com.matibi.potionsnrituals.item.custom.SyringeItem;
 import com.matibi.potionsnrituals.item.custom.talisman.*;
-import com.matibi.potionsnrituals.util.BookUtils;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -60,6 +61,12 @@ public class ModItems {
                     new MobEffectInstance(MobEffects.POISON, 120, 1), 0.6f
             ),
             SYRINGE = register("syringe", new SyringeItem(props("syringe"))),
+            YOUNG_BLOOD_BAG = register("young_blood_bag", new YoungBloodBagItem(props("young_blood_bag"))),
+
+            // Vieillissement
+            ALCHEMIST_ASHES = registerSimple("alchemist_ashes"),
+            PHILOSOPHERS_STONE = register("philosophers_stone", new PhilosophersStoneItem(props("philosophers_stone"))),
+            ALCHEMICAL_NAIL = register("alchemical_nail", new AlchemicalNailItem(props("alchemical_nail"))),
 
             // Artefacts
             TALISMAN = register("talisman",
@@ -94,10 +101,7 @@ public class ModItems {
             NIGREDO_GUIDE = register("alchemy_guide_nigredo", new NigredoBookItem()),
             ALBEDO_GUIDE = register("alchemy_guide_albedo", new AlbedoBookItem()),
             CITRINITAS_GUIDE = register("alchemy_guide_citrinitas", new CitrinitasBookItem()),
-            RUBEDO_GUIDE = register("alchemy_guide_rubedo",
-                    new CustomBookItem(props("alchemy_guide_rubedo").stacksTo(1), () ->
-                            new BookStructure("item.potions-n-rituals.alchemy_guide_rubedo")
-                                    .page(BookUtils.createRitualPage("Ok", "summon_thunderstorm", ""))));
+            RUBEDO_GUIDE = register("alchemy_guide_rubedo", new RubedoBookItem());
 
     private static Item registerSimple(String id) {
         return register(id, new Item(props(id)));

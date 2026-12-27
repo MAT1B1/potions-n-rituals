@@ -6,7 +6,11 @@ import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
-import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
+import net.minecraft.world.item.component.BrewingFuel;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -19,12 +23,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.Potions;
 
 import com.matibi.potionsnrituals.config.ModConfig;
 
 public class ModPotions {
+
+    /** Une recette d'alambic : potion de départ + ingrédient = potion obtenue (pour les trois contenants). */
+    public record Mix(Holder<Potion> from, Item ingredient, Holder<Potion> to) {}
+
+    private static final List<Mix> MIXES = new ArrayList<>();
+    private static final List<Mix> VANILLA_BOOK_MIXES = new ArrayList<>();
+
     public static final Holder<Potion>
             // ── Vanilla extended ─────────────────────────────────────────────────────
             LEVITATION = reg(MobEffects.LEVITATION, ModConfig.get().dur_very_short, 0, "levitation", "levitation"),
@@ -92,9 +102,6 @@ public class ModPotions {
             DWARF = reg(ModEffects.DWARF, ModConfig.get().dur_basic, 0, "dwarf", "dwarf"),
             LONG_DWARF = reg(ModEffects.DWARF, ModConfig.get().dur_long, 0, "dwarf", "long_dwarf"),
             STRONG_DWARF = reg(ModEffects.DWARF, ModConfig.get().dur_basic, 1, "dwarf", "strong_dwarf"),
-
-            FROST = reg(ModEffects.FROST, ModConfig.get().dur_short, 0, "frost", "frost"),
-            LONG_FROST = reg(ModEffects.FROST, ModConfig.get().dur_basic, 0, "frost", "long_frost"),
 
             GHOST_WALK = reg(ModEffects.GHOST_WALK, ModConfig.get().dur_very_short, 0, "ghost_walk", "ghost_walk"),
             LONG_GHOST_WALK = reg(ModEffects.GHOST_WALK, ModConfig.get().dur_short, 0, "ghost_walk", "long_ghost_walk"),
@@ -214,9 +221,32 @@ public class ModPotions {
             REALITY_CHECK = reg(ModEffects.REALITY_CHECK, ModConfig.get().dur_basic, 0, "reality_check", "reality_check"),
             LONG_REALITY_CHECK = reg(ModEffects.REALITY_CHECK, ModConfig.get().dur_long, 0, "reality_check", "long_reality_check"),
 
+            REJUVENATION = reg(ModEffects.REJUVENATION, ModConfig.get().dur_basic, 0, "rejuvenation", "rejuvenation"),
+            LONG_REJUVENATION = reg(ModEffects.REJUVENATION, ModConfig.get().dur_long, 0, "rejuvenation", "long_rejuvenation"),
+
+            SENESCENCE = reg(ModEffects.SENESCENCE, ModConfig.get().dur_short, 0, "senescence", "senescence"),
+            LONG_SENESCENCE = reg(ModEffects.SENESCENCE, ModConfig.get().dur_basic, 0, "senescence", "long_senescence"),
+
             EMPATHY = reg(ModEffects.EMPATHY, ModConfig.get().dur_short, 0, "empathy", "empathy"),
             LONG_EMPATHY = reg(ModEffects.EMPATHY, ModConfig.get().dur_long, 0, "empathy", "long_empathy"),
             STRONG_EMPATHY = reg(ModEffects.EMPATHY, ModConfig.get().dur_short, 1, "empathy", "strong_empathy");
+
+    static {
+        defineMixes();
+        defineVanillaBookMixes();
+    }
+
+    /** Recettes ajoutées par le mod, générées en données (voir ModBrewingProvider). */
+    public static List<Mix> mixes() {
+        return List.copyOf(MIXES);
+    }
+
+    /** Recettes vanilla affichées dans le grimoire (non générées : elles existent déjà dans le jeu). */
+    public static List<Mix> bookMixes() {
+        List<Mix> all = new ArrayList<>(MIXES);
+        all.addAll(VANILLA_BOOK_MIXES);
+        return all;
+    }
 
     public static void register() {
         PotionsNRituals.LOGGER.info("Registering potions for " + PotionsNRituals.MOD_ID);
@@ -231,176 +261,193 @@ public class ModPotions {
                 stack.getItem() instanceof PotionItem
         ));
 
-        FabricPotionBrewingBuilder.BUILD.register(builder -> {
+        DefaultItemComponentEvents.MODIFY.register(context -> context.modify(
+                item -> item == Items.LAVA_BUCKET,
+                (builder, _) -> builder.set(DataComponents.BREWING_FUEL, new BrewingFuel(
+                        new ResolvableInt.Constant(ModConfig.get().blaze_replacer_fuel),
+                        new ResolvableFloat.Constant(1.0F)))
+        ));
+    }
+
+    private static void defineVanillaBookMixes() {
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.BLAZE_POWDER, Potions.STRENGTH));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.SUGAR, Potions.SWIFTNESS));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.SPIDER_EYE, Potions.POISON));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.GLISTERING_MELON_SLICE, Potions.HEALING));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.GOLDEN_CARROT, Potions.NIGHT_VISION));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.NIGHT_VISION, Items.FERMENTED_SPIDER_EYE, Potions.INVISIBILITY));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.PUFFERFISH, Potions.WATER_BREATHING));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.RABBIT_FOOT, Potions.LEAPING));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.TURTLE_HELMET, Potions.TURTLE_MASTER));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.PHANTOM_MEMBRANE, Potions.SLOW_FALLING));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.WATER, Items.FERMENTED_SPIDER_EYE, Potions.WEAKNESS));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.SWIFTNESS, Items.FERMENTED_SPIDER_EYE, Potions.SLOWNESS));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.HEALING, Items.FERMENTED_SPIDER_EYE, Potions.HARMING));
+    }
+
+    private static void defineMixes() {
             // changement de base, mais moins efficace que de farmer des nether wart
-            addMix(builder, Potions.WATER, ModItems.MATERIA_PRIMA, Potions.AWKWARD);
+            addMix(Potions.WATER, ModItems.MATERIA_PRIMA, Potions.AWKWARD);
 
             // potions accessible early
-            addMix(builder, Potions.AWKWARD, Items.MAGMA_BLOCK, Potions.FIRE_RESISTANCE);
-            addMix(builder, Potions.AWKWARD, Items.GOLDEN_APPLE, Potions.REGENERATION);
-            addMix(builder, Potions.AWKWARD, Items.FIREWORK_STAR, Potions.STRENGTH);
-            addMix(builder, Potions.AWKWARD, ModItems.POISONOUS_CARROT, Potions.POISON);
-            addMix(builder, Potions.AWKWARD, ModItems.POISONOUS_BEETROOT, Potions.POISON);
-            addMix(builder, Potions.AWKWARD, Items.POISONOUS_POTATO, Potions.POISON);
+            addMix(Potions.AWKWARD, Items.MAGMA_BLOCK, Potions.FIRE_RESISTANCE);
+            addMix(Potions.AWKWARD, Items.GOLDEN_APPLE, Potions.REGENERATION);
+            addMix(Potions.AWKWARD, Items.FIREWORK_STAR, Potions.STRENGTH);
+            addMix(Potions.AWKWARD, ModItems.POISONOUS_CARROT, Potions.POISON);
+            addMix(Potions.AWKWARD, ModItems.POISONOUS_BEETROOT, Potions.POISON);
+            addMix(Potions.AWKWARD, Items.POISONOUS_POTATO, Potions.POISON);
 
             // potion custom
-            addMix(builder, Potions.SLOW_FALLING, Items.FEATHER, ModPotions.LEVITATION);
-            addMix(builder, Potions.NIGHT_VISION, Items.GLOW_BERRIES, ModPotions.GLOWING);
-            addMix(builder, Potions.AWKWARD, Items.SWEET_BERRIES, ModPotions.ALCOHOL);
-            addMix(builder, Potions.AWKWARD, Items.INK_SAC, ModPotions.DARKNESS);
-            addMix(builder, Potions.AWKWARD, Items.BAMBOO, ModPotions.LONG_LEG);
-            addMix(builder, Potions.AWKWARD, Items.POPPY, ModPotions.LOVE);
-            addMix(builder, Potions.AWKWARD, Items.LILY_PAD, ModPotions.LIQUID_WALKER);
-            addMix(builder, Potions.NIGHT_VISION, Items.IRON_ORE, ModPotions.ORE_SENSE);
-            addMix(builder, Potions.AWKWARD, Items.ECHO_SHARD, ModPotions.RESONANCE);
-            addMix(builder, ModPotions.SHORT_COOLDOWN, Items.SUNFLOWER, ModPotions.REACTIVATION);
-            addMix(builder, Potions.AWKWARD, Items.MILK_BUCKET, ModPotions.PURIFICATION);
-            addMix(builder, Potions.TURTLE_MASTER, Items.OBSIDIAN, ModPotions.PETRIFICATION);
-            addMix(builder, Potions.POISON, Items.ROTTEN_FLESH, ModPotions.ACID);
-            addMix(builder, Potions.FIRE_RESISTANCE, Items.FERMENTED_SPIDER_EYE, ModPotions.IGNITION);
-            addMix(builder, Potions.AWKWARD, Items.ENDER_PEARL, ModPotions.TELEPORTATION);
-            addMix(builder, Potions.AWKWARD, Items.CACTUS, ModPotions.THORNS);
-            addMix(builder, Potions.AWKWARD, ModItems.ZOMBIE_BRAIN, ModPotions.BRAINWASHING);
-            addMix(builder, Potions.AWKWARD, Items.SNOWBALL, ModPotions.COLD);
-            addMix(builder, ModPotions.COLD, Items.SNOWBALL, ModPotions.FROST);
-            addMix(builder, Potions.AWKWARD, ModItems.MERCURY_BALL, ModPotions.ALCHEMIST);
-            addMix(builder, ModPotions.RESURRECTION, Items.WITHER_ROSE, ModPotions.DEATH);
-            addMix(builder, Potions.AWKWARD, Items.BEETROOT, ModPotions.SATURATION);
-            addMix(builder, Potions.STRONG_HEALING, Items.GOLDEN_APPLE, ModPotions.DOUBLE_HEALTH);
-            addMix(builder, Potions.AWKWARD, Items.TOTEM_OF_UNDYING, ModPotions.RESURRECTION);
-            addMix(builder, Potions.AWKWARD, ModItems.CLAW, ModPotions.HASTE);
-            addMix(builder, ModPotions.HASTE, Items.FERMENTED_SPIDER_EYE, ModPotions.MINING_FATIGUE);
-            addMix(builder, Potions.AWKWARD, Items.SUNFLOWER, ModPotions.SHORT_COOLDOWN);
-            addMix(builder, ModPotions.SHORT_COOLDOWN, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_COOLDOWN);
-            addMix(builder, Potions.INVISIBILITY, Items.FERMENTED_SPIDER_EYE, ModPotions.MASKING);
-            addMix(builder, Potions.AWKWARD, ModItems.BLOOD_BAG, ModPotions.VAMPIRISM);
-            addMix(builder, Potions.AWKWARD, Items.TORCHFLOWER, ModPotions.BERSERK);
-            addMix(builder, Potions.AWKWARD, Items.BONE_MEAL, ModPotions.GIANT);
-            addMix(builder, ModPotions.GIANT, Items.FERMENTED_SPIDER_EYE, ModPotions.DWARF);
-            addMix(builder, Potions.AWKWARD, Items.LEAF_LITTER, ModPotions.PHOTOSYNTHESIS);
-            addMix(builder, Potions.AWKWARD, Items.PITCHER_PLANT, ModPotions.OBLIVION);
-            addMix(builder, Potions.AWKWARD, Items.GHAST_TEAR, ModPotions.GHOST_WALK);
-            addMix(builder, Potions.AWKWARD, ModItems.CHARGED_COPPER, ModPotions.STUN);
-            addMix(builder, Potions.AWKWARD, ModItems.OXYDATION, ModPotions.RUST);
-            addMix(builder, Potions.AWKWARD, Items.RESIN_CLUMP, ModPotions.ADHESION);
-            addMix(builder, ModPotions.BRAINWASHING, Items.RABBIT_FOOT, ModPotions.NO_INTERACTION);
-            addMix(builder, Potions.AWKWARD, Items.LAPIS_LAZULI, ModPotions.XP_BOOST);
-            addMix(builder, ModPotions.XP_BOOST, Items.FERMENTED_SPIDER_EYE, ModPotions.XP_REDUCTION);
-            addMix(builder, ModPotions.XP_BOOST, Items.GLISTERING_MELON_SLICE, ModPotions.XP_LIFE);
-            addMix(builder, ModPotions.TELEPORTATION, ModItems.SULFUR_BALL, ModPotions.ACTIVE_TELEPORT);
-            addMix(builder, Potions.WATER_BREATHING, Items.FERMENTED_SPIDER_EYE, ModPotions.HYDROPHOBIA);
-            addMix(builder, Potions.AWKWARD, Items.ROTTEN_FLESH, ModPotions.ZOMBIE_CONTAGION);
-            addMix(builder, Potions.AWKWARD, Items.IRON_INGOT, ModPotions.MAGNETISM);
-            addMix(builder, ModPotions.STRONG_PETRIFICATION, ModItems.MATERIA_PRIMA, ModPotions.MEDUSA);
-            addMix(builder, ModPotions.ALCHEMIST, ModItems.MATERIA_PRIMA, ModPotions.MIDAS);
-            addMix(builder, ModPotions.STUN, ModItems.MATERIA_PRIMA, ModPotions.ZEUS);
-            addMix(builder, Potions.AWKWARD, Items.CREEPER_HEAD, ModPotions.PARANOIA);
-            addMix(builder, Potions.AWKWARD, Items.ANVIL, ModPotions.REALITY_CHECK);
-            addMix(builder, ModPotions.ALCOHOL, Items.FERMENTED_SPIDER_EYE, ModPotions.CLUMSINESS);
-            addMix(builder, Potions.AWKWARD, ModItems.ZOMBIE_LUNG, ModPotions.ASTHMA);
-            addMix(builder, ModPotions.THORNS, Items.FERMENTED_SPIDER_EYE, ModPotions.EMPATHY);
+            addMix(Potions.SLOW_FALLING, Items.FEATHER, ModPotions.LEVITATION);
+            addMix(Potions.NIGHT_VISION, Items.GLOW_BERRIES, ModPotions.GLOWING);
+            addMix(Potions.AWKWARD, Items.SWEET_BERRIES, ModPotions.ALCOHOL);
+            addMix(Potions.AWKWARD, Items.INK_SAC, ModPotions.DARKNESS);
+            addMix(Potions.AWKWARD, Items.BAMBOO, ModPotions.LONG_LEG);
+            addMix(Potions.AWKWARD, Items.POPPY, ModPotions.LOVE);
+            addMix(Potions.AWKWARD, Items.LILY_PAD, ModPotions.LIQUID_WALKER);
+            addMix(Potions.NIGHT_VISION, Items.IRON_ORE, ModPotions.ORE_SENSE);
+            addMix(Potions.AWKWARD, Items.ECHO_SHARD, ModPotions.RESONANCE);
+            addMix(ModPotions.SHORT_COOLDOWN, Items.SUNFLOWER, ModPotions.REACTIVATION);
+            addMix(Potions.AWKWARD, Items.MILK_BUCKET, ModPotions.PURIFICATION);
+            addMix(Potions.TURTLE_MASTER, Items.OBSIDIAN, ModPotions.PETRIFICATION);
+            addMix(Potions.POISON, Items.ROTTEN_FLESH, ModPotions.ACID);
+            addMix(Potions.FIRE_RESISTANCE, Items.FERMENTED_SPIDER_EYE, ModPotions.IGNITION);
+            addMix(Potions.AWKWARD, Items.ENDER_PEARL, ModPotions.TELEPORTATION);
+            addMix(Potions.AWKWARD, Items.CACTUS, ModPotions.THORNS);
+            addMix(Potions.AWKWARD, ModItems.ZOMBIE_BRAIN, ModPotions.BRAINWASHING);
+            addMix(Potions.AWKWARD, Items.SNOWBALL, ModPotions.COLD);
+            addMix(Potions.AWKWARD, ModItems.MERCURY_BALL, ModPotions.ALCHEMIST);
+            addMix(ModPotions.RESURRECTION, Items.WITHER_ROSE, ModPotions.DEATH);
+            addMix(Potions.AWKWARD, Items.BEETROOT, ModPotions.SATURATION);
+            addMix(Potions.STRONG_HEALING, Items.GOLDEN_APPLE, ModPotions.DOUBLE_HEALTH);
+            addMix(Potions.AWKWARD, Items.TOTEM_OF_UNDYING, ModPotions.RESURRECTION);
+            addMix(Potions.AWKWARD, ModItems.CLAW, ModPotions.HASTE);
+            addMix(ModPotions.HASTE, Items.FERMENTED_SPIDER_EYE, ModPotions.MINING_FATIGUE);
+            addMix(Potions.AWKWARD, Items.SUNFLOWER, ModPotions.SHORT_COOLDOWN);
+            addMix(ModPotions.SHORT_COOLDOWN, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_COOLDOWN);
+            addMix(Potions.INVISIBILITY, Items.FERMENTED_SPIDER_EYE, ModPotions.MASKING);
+            addMix(Potions.AWKWARD, ModItems.BLOOD_BAG, ModPotions.VAMPIRISM);
+            addMix(Potions.AWKWARD, Items.TORCHFLOWER, ModPotions.BERSERK);
+            addMix(Potions.AWKWARD, Items.BONE_MEAL, ModPotions.GIANT);
+            addMix(ModPotions.GIANT, Items.FERMENTED_SPIDER_EYE, ModPotions.DWARF);
+            addMix(Potions.AWKWARD, Items.LEAF_LITTER, ModPotions.PHOTOSYNTHESIS);
+            addMix(Potions.AWKWARD, Items.PITCHER_PLANT, ModPotions.OBLIVION);
+            addMix(Potions.AWKWARD, Items.GHAST_TEAR, ModPotions.GHOST_WALK);
+            addMix(Potions.AWKWARD, ModItems.CHARGED_COPPER, ModPotions.STUN);
+            addMix(Potions.AWKWARD, ModItems.OXYDATION, ModPotions.RUST);
+            addMix(Potions.AWKWARD, Items.RESIN_CLUMP, ModPotions.ADHESION);
+            addMix(ModPotions.BRAINWASHING, Items.RABBIT_FOOT, ModPotions.NO_INTERACTION);
+            addMix(Potions.AWKWARD, Items.LAPIS_LAZULI, ModPotions.XP_BOOST);
+            addMix(ModPotions.XP_BOOST, Items.FERMENTED_SPIDER_EYE, ModPotions.XP_REDUCTION);
+            addMix(ModPotions.XP_BOOST, Items.GLISTERING_MELON_SLICE, ModPotions.XP_LIFE);
+            addMix(ModPotions.TELEPORTATION, ModItems.SULFUR_BALL, ModPotions.ACTIVE_TELEPORT);
+            addMix(Potions.WATER_BREATHING, Items.FERMENTED_SPIDER_EYE, ModPotions.HYDROPHOBIA);
+            addMix(Potions.AWKWARD, Items.ROTTEN_FLESH, ModPotions.ZOMBIE_CONTAGION);
+            addMix(Potions.AWKWARD, Items.IRON_INGOT, ModPotions.MAGNETISM);
+            addMix(ModPotions.STRONG_PETRIFICATION, ModItems.MATERIA_PRIMA, ModPotions.MEDUSA);
+            addMix(ModPotions.ALCHEMIST, ModItems.MATERIA_PRIMA, ModPotions.MIDAS);
+            addMix(ModPotions.STUN, ModItems.MATERIA_PRIMA, ModPotions.ZEUS);
+            addMix(Potions.AWKWARD, Items.CREEPER_HEAD, ModPotions.PARANOIA);
+            addMix(Potions.AWKWARD, Items.ANVIL, ModPotions.REALITY_CHECK);
+            addMix(ModPotions.ALCOHOL, Items.FERMENTED_SPIDER_EYE, ModPotions.CLUMSINESS);
+            addMix(Potions.AWKWARD, ModItems.ZOMBIE_LUNG, ModPotions.ASTHMA);
+            addMix(ModPotions.THORNS, Items.FERMENTED_SPIDER_EYE, ModPotions.EMPATHY);
+            addMix(Potions.AWKWARD, Items.GOLDEN_DANDELION, ModPotions.REJUVENATION);
+            addMix(ModPotions.REJUVENATION, Items.FERMENTED_SPIDER_EYE, ModPotions.SENESCENCE);
 
             // version longue
-            addLong(builder, ModPotions.LEVITATION, ModPotions.LONG_LEVITATION);
-            addLong(builder, ModPotions.GLOWING, ModPotions.LONG_GLOWING);
-            addLong(builder, ModPotions.ALCOHOL, ModPotions.LONG_ALCOHOL);
-            addLong(builder, ModPotions.DARKNESS, ModPotions.LONG_DARKNESS);
-            addLong(builder, ModPotions.LONG_LEG, ModPotions.LONG_LONG_LEG);
-            addLong(builder, ModPotions.LOVE, ModPotions.LONG_LOVE);
-            addLong(builder, ModPotions.LIQUID_WALKER, ModPotions.LONG_LIQUID_WALKER);
-            addLong(builder, ModPotions.ORE_SENSE, ModPotions.LONG_ORE_SENSE);
-            addLong(builder, ModPotions.RESONANCE, ModPotions.LONG_RESONANCE);
-            addLong(builder, ModPotions.PURIFICATION, ModPotions.LONG_PURIFICATION);
-            addLong(builder, ModPotions.PETRIFICATION, ModPotions.LONG_PETRIFICATION);
-            addLong(builder, ModPotions.ACID, ModPotions.LONG_ACID);
-            addLong(builder, ModPotions.IGNITION, ModPotions.LONG_IGNITION);
-            addLong(builder, ModPotions.THORNS, ModPotions.LONG_THORNS);
-            addLong(builder, ModPotions.BRAINWASHING, ModPotions.LONG_BRAINWASHING);
-            addLong(builder, ModPotions.FROST, ModPotions.LONG_FROST);
-            addLong(builder, ModPotions.COLD, ModPotions.LONG_COLD);
-            addMix(builder, ModPotions.LONG_COLD, Items.SNOWBALL, ModPotions.LONG_FROST);
-            addLong(builder, ModPotions.SATURATION, ModPotions.LONG_SATURATION);
-            addLong(builder, ModPotions.HASTE, ModPotions.LONG_HASTE);
-            addLong(builder, ModPotions.MINING_FATIGUE, ModPotions.LONG_MINING_FATIGUE);
-            addMix(builder, ModPotions.LONG_HASTE, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_MINING_FATIGUE);
-            addLong(builder, ModPotions.SHORT_COOLDOWN, ModPotions.LONG_SHORT_COOLDOWN);
-            addLong(builder, ModPotions.LONG_COOLDOWN, ModPotions.LONG_LONG_COOLDOWN);
-            addMix(builder, ModPotions.LONG_SHORT_COOLDOWN, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_LONG_COOLDOWN);
-            addLong(builder, ModPotions.VAMPIRISM, ModPotions.LONG_VAMPIRISM);
-            addLong(builder, ModPotions.STUN, ModPotions.LONG_STUN);
-            addLong(builder, ModPotions.NO_INTERACTION, ModPotions.LONG_NO_INTERACTION);
-            addLong(builder, ModPotions.BERSERK, ModPotions.LONG_BERSERK);
-            addLong(builder, ModPotions.GHOST_WALK, ModPotions.LONG_GHOST_WALK);
-            addLong(builder, ModPotions.GIANT, ModPotions.LONG_GIANT);
-            addLong(builder, ModPotions.DWARF, ModPotions.LONG_DWARF);
-            addLong(builder, ModPotions.PHOTOSYNTHESIS, ModPotions.LONG_PHOTOSYNTHESIS);
-            addLong(builder, ModPotions.ADHESION, ModPotions.LONG_ADHESION);
-            addLong(builder, ModPotions.RUST, ModPotions.LONG_RUST);
-            addLong(builder, ModPotions.XP_BOOST, ModPotions.LONG_XP_BOOST);
-            addLong(builder, ModPotions.XP_REDUCTION, ModPotions.LONG_XP_REDUCTION);
-            addMix(builder, ModPotions.LONG_XP_BOOST, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_XP_REDUCTION);
-            addLong(builder, ModPotions.XP_LIFE, ModPotions.LONG_XP_LIFE);
-            addLong(builder, ModPotions.ZEUS, ModPotions.LONG_ZEUS);
-            addLong(builder, ModPotions.ASTHMA, ModPotions.LONG_ASTHMA);
-            addLong(builder, ModPotions.PARANOIA, ModPotions.LONG_PARANOIA);
-            addLong(builder, ModPotions.CLUMSINESS, ModPotions.LONG_CLUMSINESS);
-            addLong(builder, ModPotions.MEDUSA, ModPotions.LONG_MEDUSA);
-            addLong(builder, ModPotions.ACTIVE_TELEPORT, ModPotions.LONG_ACTIVE_TELEPORT);
-            addLong(builder, ModPotions.HYDROPHOBIA, ModPotions.LONG_HYDROPHOBIA);
-            addLong(builder, ModPotions.MAGNETISM, ModPotions.LONG_MAGNETISM);
-            addLong(builder, ModPotions.MIDAS, ModPotions.LONG_MIDAS);
-            addLong(builder, ModPotions.REALITY_CHECK, ModPotions.LONG_REALITY_CHECK);
-            addLong(builder, ModPotions.EMPATHY, ModPotions.LONG_EMPATHY);
-            addMix(builder, ModPotions.LONG_THORNS, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_EMPATHY);
+            addLong(ModPotions.REJUVENATION, ModPotions.LONG_REJUVENATION);
+            addLong(ModPotions.SENESCENCE, ModPotions.LONG_SENESCENCE);
+            addMix(ModPotions.LONG_REJUVENATION, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_SENESCENCE);
+            addLong(ModPotions.LEVITATION, ModPotions.LONG_LEVITATION);
+            addLong(ModPotions.GLOWING, ModPotions.LONG_GLOWING);
+            addLong(ModPotions.ALCOHOL, ModPotions.LONG_ALCOHOL);
+            addLong(ModPotions.DARKNESS, ModPotions.LONG_DARKNESS);
+            addLong(ModPotions.LONG_LEG, ModPotions.LONG_LONG_LEG);
+            addLong(ModPotions.LOVE, ModPotions.LONG_LOVE);
+            addLong(ModPotions.LIQUID_WALKER, ModPotions.LONG_LIQUID_WALKER);
+            addLong(ModPotions.ORE_SENSE, ModPotions.LONG_ORE_SENSE);
+            addLong(ModPotions.RESONANCE, ModPotions.LONG_RESONANCE);
+            addLong(ModPotions.PURIFICATION, ModPotions.LONG_PURIFICATION);
+            addLong(ModPotions.PETRIFICATION, ModPotions.LONG_PETRIFICATION);
+            addLong(ModPotions.ACID, ModPotions.LONG_ACID);
+            addLong(ModPotions.IGNITION, ModPotions.LONG_IGNITION);
+            addLong(ModPotions.THORNS, ModPotions.LONG_THORNS);
+            addLong(ModPotions.BRAINWASHING, ModPotions.LONG_BRAINWASHING);
+            addLong(ModPotions.COLD, ModPotions.LONG_COLD);
+            addLong(ModPotions.SATURATION, ModPotions.LONG_SATURATION);
+            addLong(ModPotions.HASTE, ModPotions.LONG_HASTE);
+            addLong(ModPotions.MINING_FATIGUE, ModPotions.LONG_MINING_FATIGUE);
+            addMix(ModPotions.LONG_HASTE, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_MINING_FATIGUE);
+            addLong(ModPotions.SHORT_COOLDOWN, ModPotions.LONG_SHORT_COOLDOWN);
+            addLong(ModPotions.LONG_COOLDOWN, ModPotions.LONG_LONG_COOLDOWN);
+            addMix(ModPotions.LONG_SHORT_COOLDOWN, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_LONG_COOLDOWN);
+            addLong(ModPotions.VAMPIRISM, ModPotions.LONG_VAMPIRISM);
+            addLong(ModPotions.STUN, ModPotions.LONG_STUN);
+            addLong(ModPotions.NO_INTERACTION, ModPotions.LONG_NO_INTERACTION);
+            addLong(ModPotions.BERSERK, ModPotions.LONG_BERSERK);
+            addLong(ModPotions.GHOST_WALK, ModPotions.LONG_GHOST_WALK);
+            addLong(ModPotions.GIANT, ModPotions.LONG_GIANT);
+            addLong(ModPotions.DWARF, ModPotions.LONG_DWARF);
+            addLong(ModPotions.PHOTOSYNTHESIS, ModPotions.LONG_PHOTOSYNTHESIS);
+            addLong(ModPotions.ADHESION, ModPotions.LONG_ADHESION);
+            addLong(ModPotions.RUST, ModPotions.LONG_RUST);
+            addLong(ModPotions.XP_BOOST, ModPotions.LONG_XP_BOOST);
+            addLong(ModPotions.XP_REDUCTION, ModPotions.LONG_XP_REDUCTION);
+            addMix(ModPotions.LONG_XP_BOOST, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_XP_REDUCTION);
+            addLong(ModPotions.XP_LIFE, ModPotions.LONG_XP_LIFE);
+            addLong(ModPotions.ZEUS, ModPotions.LONG_ZEUS);
+            addLong(ModPotions.ASTHMA, ModPotions.LONG_ASTHMA);
+            addLong(ModPotions.PARANOIA, ModPotions.LONG_PARANOIA);
+            addLong(ModPotions.CLUMSINESS, ModPotions.LONG_CLUMSINESS);
+            addLong(ModPotions.MEDUSA, ModPotions.LONG_MEDUSA);
+            addLong(ModPotions.ACTIVE_TELEPORT, ModPotions.LONG_ACTIVE_TELEPORT);
+            addLong(ModPotions.HYDROPHOBIA, ModPotions.LONG_HYDROPHOBIA);
+            addLong(ModPotions.MAGNETISM, ModPotions.LONG_MAGNETISM);
+            addLong(ModPotions.MIDAS, ModPotions.LONG_MIDAS);
+            addLong(ModPotions.REALITY_CHECK, ModPotions.LONG_REALITY_CHECK);
+            addLong(ModPotions.EMPATHY, ModPotions.LONG_EMPATHY);
+            addMix(ModPotions.LONG_THORNS, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_EMPATHY);
 
             // version strong
-            addStrong(builder, ModPotions.ALCOHOL, ModPotions.STRONG_ALCOHOL);
-            addStrong(builder, ModPotions.ORE_SENSE, ModPotions.STRONG_ORE_SENSE);
-            addStrong(builder, ModPotions.RESONANCE, ModPotions.STRONG_RESONANCE);
-            addStrong(builder, ModPotions.REACTIVATION, ModPotions.STRONG_REACTIVATION);
-            addStrong(builder, ModPotions.ACID, ModPotions.STRONG_ACID);
-            addStrong(builder, ModPotions.THORNS, ModPotions.STRONG_THORNS);
-            addStrong(builder, ModPotions.SATURATION, ModPotions.STRONG_SATURATION);
-            addStrong(builder, ModPotions.DOUBLE_HEALTH, ModPotions.STRONG_DOUBLE_HEALTH);
-            addStrong(builder, ModPotions.MINING_FATIGUE, ModPotions.STRONG_MINING_FATIGUE);
-            addStrong(builder, ModPotions.UNSTABLE, ModPotions.STRONG_UNSTABLE);
-            addStrong(builder, ModPotions.VAMPIRISM, ModPotions.STRONG_VAMPIRISM);
-            addStrong(builder, ModPotions.BERSERK, ModPotions.STRONG_BERSERK);
-            addStrong(builder, ModPotions.TELEPORTATION, ModPotions.STRONG_TELEPORTATION);
-            addStrong(builder, ModPotions.GIANT, ModPotions.STRONG_GIANT);
-            addStrong(builder, ModPotions.DWARF, ModPotions.STRONG_DWARF);
-            addStrong(builder, ModPotions.PHOTOSYNTHESIS, ModPotions.STRONG_PHOTOSYNTHESIS);
-            addStrong(builder, ModPotions.LIQUID_WALKER, ModPotions.STRONG_LIQUID_WALKER);
-            addStrong(builder, ModPotions.PETRIFICATION, ModPotions.STRONG_PETRIFICATION);
-            addStrong(builder, ModPotions.HASTE, ModPotions.STRONG_HASTE);
-            addStrong(builder, ModPotions.XP_BOOST, ModPotions.STRONG_XP_BOOST);
-            addStrong(builder, ModPotions.XP_REDUCTION, ModPotions.STRONG_XP_REDUCTION);
-            addStrong(builder, ModPotions.HYDROPHOBIA, ModPotions.STRONG_HYDROPHOBIA);
-            addStrong(builder, ModPotions.MAGNETISM, ModPotions.STRONG_MAGNETISM);
-            addStrong(builder, ModPotions.EMPATHY, ModPotions.STRONG_EMPATHY);
-            addMix(builder, ModPotions.STRONG_THORNS, Items.FERMENTED_SPIDER_EYE, ModPotions.STRONG_EMPATHY);
+            addStrong(ModPotions.ALCOHOL, ModPotions.STRONG_ALCOHOL);
+            addStrong(ModPotions.ORE_SENSE, ModPotions.STRONG_ORE_SENSE);
+            addStrong(ModPotions.RESONANCE, ModPotions.STRONG_RESONANCE);
+            addStrong(ModPotions.REACTIVATION, ModPotions.STRONG_REACTIVATION);
+            addStrong(ModPotions.ACID, ModPotions.STRONG_ACID);
+            addStrong(ModPotions.THORNS, ModPotions.STRONG_THORNS);
+            addStrong(ModPotions.SATURATION, ModPotions.STRONG_SATURATION);
+            addStrong(ModPotions.DOUBLE_HEALTH, ModPotions.STRONG_DOUBLE_HEALTH);
+            addStrong(ModPotions.MINING_FATIGUE, ModPotions.STRONG_MINING_FATIGUE);
+            addStrong(ModPotions.UNSTABLE, ModPotions.STRONG_UNSTABLE);
+            addStrong(ModPotions.VAMPIRISM, ModPotions.STRONG_VAMPIRISM);
+            addStrong(ModPotions.BERSERK, ModPotions.STRONG_BERSERK);
+            addStrong(ModPotions.TELEPORTATION, ModPotions.STRONG_TELEPORTATION);
+            addStrong(ModPotions.GIANT, ModPotions.STRONG_GIANT);
+            addStrong(ModPotions.DWARF, ModPotions.STRONG_DWARF);
+            addStrong(ModPotions.PHOTOSYNTHESIS, ModPotions.STRONG_PHOTOSYNTHESIS);
+            addStrong(ModPotions.LIQUID_WALKER, ModPotions.STRONG_LIQUID_WALKER);
+            addStrong(ModPotions.PETRIFICATION, ModPotions.STRONG_PETRIFICATION);
+            addStrong(ModPotions.HASTE, ModPotions.STRONG_HASTE);
+            addStrong(ModPotions.XP_BOOST, ModPotions.STRONG_XP_BOOST);
+            addStrong(ModPotions.XP_REDUCTION, ModPotions.STRONG_XP_REDUCTION);
+            addStrong(ModPotions.HYDROPHOBIA, ModPotions.STRONG_HYDROPHOBIA);
+            addStrong(ModPotions.MAGNETISM, ModPotions.STRONG_MAGNETISM);
+            addStrong(ModPotions.EMPATHY, ModPotions.STRONG_EMPATHY);
+            addMix(ModPotions.STRONG_THORNS, Items.FERMENTED_SPIDER_EYE, ModPotions.STRONG_EMPATHY);
 
-        });
     }
 
-    private static void addMix(PotionBrewing.Builder builder,
-                               Holder<Potion> input,
-                               Item ingredient,
-                               Holder<Potion> output) {
-        if (ModConfig.get().isPotionBlacklisted(input) || ModConfig.get().isPotionBlacklisted(output)) return;
-        builder.addMix(input, ingredient, output);
+    private static void addMix(Holder<Potion> input, Item ingredient, Holder<Potion> output) {
+        MIXES.add(new Mix(input, ingredient, output));
     }
 
-    private static void addLong(PotionBrewing.Builder builder,
-                                  Holder<Potion> input,
-                                  Holder<Potion> output) {
-        addMix(builder, input, Items.REDSTONE, output);
+    private static void addLong(Holder<Potion> input, Holder<Potion> output) {
+        addMix(input, Items.REDSTONE, output);
     }
 
-    private static void addStrong(PotionBrewing.Builder builder,
-              Holder<Potion> input,
-              Holder<Potion> output) {
-        addMix(builder, input, Items.GLOWSTONE_DUST, output);
+    private static void addStrong(Holder<Potion> input, Holder<Potion> output) {
+        addMix(input, Items.GLOWSTONE_DUST, output);
     }
 
     private static Holder<Potion> reg(Holder<MobEffect> effect,

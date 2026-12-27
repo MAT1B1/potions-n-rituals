@@ -2,8 +2,9 @@ package com.matibi.potionsnrituals.util;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.color.item.ItemTintSource;
-import net.minecraft.client.color.item.ItemTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -16,7 +17,8 @@ public class ModItemTintSources {
     public static final MapCodec<TintItemColor> TINT_POTION_CODEC = MapCodec.unit(new TintItemColor(0xFFFFFFFF));
 
     public static void register() {
-        ItemTintSources.ID_MAPPER.put(
+        Registry.register(
+                BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE,
                 ModUtils.id("tint_potion"),
                 TINT_POTION_CODEC
         );

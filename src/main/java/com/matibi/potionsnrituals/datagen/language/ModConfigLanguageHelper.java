@@ -76,8 +76,8 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.acid.radius_per_level", "Rayon par niveau");
         t.add("option.potions-n-rituals.acid.depth_per_level", "Profondeur par niveau");
 
-        t.add("option.potions-n-rituals.frost.radius", "Rayon");
-        t.add("option.potions-n-rituals.frost.radius_per_level", "Rayon par niveau");
+        t.add("option.potions-n-rituals.freezing.radius", "Rayon");
+        t.add("option.potions-n-rituals.freezing.radius_per_level", "Rayon par niveau");
 
         t.add("option.potions-n-rituals.giant.max_tries", "Essais max");
         t.add("option.potions-n-rituals.giant.max_tries_per_level", "Essais max par niveau");
@@ -186,6 +186,7 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.active_effect.zeus_short_cooldown", "Cooldown court de Zeus (ticks)");
         t.add("option.potions-n-rituals.active_effect.zeus_cooldown", "Cooldown de Zeus (ticks)");
         t.add("option.potions-n-rituals.active_effect.zeus_long_cooldown", "Cooldown long de Zeus (ticks)");
+        generateAgingConfig(t, true);
     }
 
     public static void generateConfigEnUsTranslations(TranslationBuilder t) {
@@ -260,8 +261,8 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.acid.radius_per_level", "Radius Per Level");
         t.add("option.potions-n-rituals.acid.depth_per_level", "Depth Per Level");
 
-        t.add("option.potions-n-rituals.frost.radius", "Radius");
-        t.add("option.potions-n-rituals.frost.radius_per_level", "Radius Per Level");
+        t.add("option.potions-n-rituals.freezing.radius", "Radius");
+        t.add("option.potions-n-rituals.freezing.radius_per_level", "Radius Per Level");
 
         t.add("option.potions-n-rituals.giant.max_tries", "Max Tries");
         t.add("option.potions-n-rituals.giant.max_tries_per_level", "Max Tries Per Level");
@@ -370,5 +371,64 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.active_effect.zeus_short_cooldown", "Zeus Short Cooldown (ticks)");
         t.add("option.potions-n-rituals.active_effect.zeus_cooldown", "Zeus Cooldown (ticks)");
         t.add("option.potions-n-rituals.active_effect.zeus_long_cooldown", "Zeus Long Cooldown (ticks)");
+        generateAgingConfig(t, false);
+    }
+
+    /** Textes de l'onglet « Vieillissement » : {français, anglais} pour chaque clé. */
+    private static void generateAgingConfig(TranslationBuilder t, boolean french) {
+        String[][] entries = {
+                {"category.potions-n-rituals.aging", "Vieillissement", "Aging"},
+
+                {"group.potions-n-rituals.aging.general", "Général", "General"},
+                {"group.potions-n-rituals.aging.stages", "Effets des tranches d'âge", "Stage effects"},
+                {"group.potions-n-rituals.aging.death", "Mort de vieillesse", "Death of old age"},
+                {"group.potions-n-rituals.aging.accelerators", "Accélérateurs", "Accelerators"},
+                {"group.potions-n-rituals.aging.transfusion", "Transfusion", "Transfusion"},
+                {"group.potions-n-rituals.aging.potions", "Sénescence & Rajeunissement", "Senescence & Rejuvenation"},
+                {"group.potions-n-rituals.aging.horcrux", "Horcruxes", "Horcruxes"},
+
+                {"option.potions-n-rituals.aging.enabled", "Vieillissement activé", "Aging enabled"},
+                {"option.potions-n-rituals.aging.youth_duration", "Durée de la Jeunesse (ticks d'âge)", "Youth duration (age ticks)"},
+                {"option.potions-n-rituals.aging.adult_duration", "Durée de l'Âge adulte (ticks d'âge)", "Adulthood duration (age ticks)"},
+                {"option.potions-n-rituals.aging.mature_duration", "Durée de l'Âge mûr (ticks d'âge)", "Maturity duration (age ticks)"},
+                {"option.potions-n-rituals.aging.senescence_duration", "Durée de la Sénescence (ticks d'âge)", "Senescence duration (age ticks)"},
+                {"option.potions-n-rituals.aging.youth_speed", "Vitesse vieillissement : Jeunesse", "Aging speed: Youth"},
+                {"option.potions-n-rituals.aging.adult_speed", "Vitesse vieillissement : Âge adulte", "Aging speed: Adulthood"},
+                {"option.potions-n-rituals.aging.mature_speed", "Vitesse vieillissement : Âge mûr", "Aging speed: Maturity"},
+                {"option.potions-n-rituals.aging.senescence_speed", "Vitesse vieillissement : Sénescence", "Aging speed: Senescence"},
+
+                {"option.potions-n-rituals.aging.youth_xp_multiplier", "Multiplicateur d'XP : Jeunesse", "XP multiplier: Youth"},
+                {"option.potions-n-rituals.aging.mature_xp_multiplier", "Multiplicateur d'XP : Âge mûr", "XP multiplier: Maturity"},
+                {"option.potions-n-rituals.aging.senescence_xp_multiplier", "Multiplicateur d'XP : Sénescence", "XP multiplier: Senescence"},
+                {"option.potions-n-rituals.aging.mature_potion_multiplier", "Durée des effets bénéfiques : Âge mûr", "Beneficial effect duration: Maturity"},
+                {"option.potions-n-rituals.aging.senescence_potion_multiplier", "Durée des effets bénéfiques : Sénescence", "Beneficial effect duration: Senescence"},
+                {"option.potions-n-rituals.aging.mature_health_penalty", "Vie perdue : Âge mûr (points)", "Health lost: Maturity (points)"},
+                {"option.potions-n-rituals.aging.senescence_health_penalty", "Vie perdue : Sénescence (points)", "Health lost: Senescence (points)"},
+
+                {"option.potions-n-rituals.aging.old_age_death_chance", "Chance de mourir de vieillesse", "Chance of dying of old age"},
+                {"option.potions-n-rituals.aging.old_age_check_interval", "Intervalle entre deux jets (ticks)", "Interval between rolls (ticks)"},
+
+                {"option.potions-n-rituals.aging.potion_dose_threshold", "Potions tolérées avant vieillissement", "Potions tolerated before aging"},
+                {"option.potions-n-rituals.aging.potion_dose_decay_ticks", "Temps pour éliminer une potion (ticks)", "Time to clear one potion (ticks)"},
+                {"option.potions-n-rituals.aging.potion_overdose_penalty", "Vieillissement par potion en trop (ticks d'âge)", "Aging per extra potion (age ticks)"},
+                {"option.potions-n-rituals.aging.combat_death_penalty", "Vieillissement par mort au combat (ticks d'âge)", "Aging per combat death (age ticks)"},
+                {"option.potions-n-rituals.aging.quill_penalty", "Vieillissement par usage de la Plume (ticks d'âge)", "Aging per Quill use (age ticks)"},
+                {"option.potions-n-rituals.aging.ritual_penalty", "Vieillissement par grand rituel (ticks d'âge)", "Aging per great ritual (age ticks)"},
+
+                {"option.potions-n-rituals.aging.transfusion_rejuvenation", "Rajeunissement par transfusion (ticks d'âge)", "Rejuvenation per transfusion (age ticks)"},
+                {"option.potions-n-rituals.aging.transfusion_paranoia_duration", "Durée de la Paranoïa (ticks)", "Paranoia duration (ticks)"},
+                {"option.potions-n-rituals.aging.transfusion_nausea_chance", "Chance de Nausée", "Nausea chance"},
+
+                {"option.potions-n-rituals.aging.senescence_age_per_second", "Sénescence : vieillissement par seconde", "Senescence: aging per second"},
+                {"option.potions-n-rituals.aging.senescence_age_per_level", "Sénescence : vieillissement par niveau", "Senescence: aging per level"},
+                {"option.potions-n-rituals.aging.rejuvenation_age_per_second", "Rajeunissement : rajeunissement par seconde", "Rejuvenation: rejuvenation per second"},
+                {"option.potions-n-rituals.aging.rejuvenation_age_per_level", "Rajeunissement : rajeunissement par niveau", "Rejuvenation: rejuvenation per level"},
+                {"option.potions-n-rituals.aging.senescence_radius", "Rayon de la pierre de Sénescence", "Senescence stone radius"},
+                {"option.potions-n-rituals.aging.senescence_radius_per_level", "Rayon de la pierre par niveau", "Stone radius per level"},
+
+                {"option.potions-n-rituals.aging.horcrux_backlash_damage", "Dégâts du contrecoup d'un Horcruxe", "Horcrux backlash damage"},
+        };
+        for (String[] entry : entries)
+            t.add(entry[0], french ? entry[1] : entry[2]);
     }
 }

@@ -15,7 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.clock.ClockTimeMarkers;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -98,7 +97,7 @@ public class RitualActions {
                     double currentZ = serverPlayer.getZ();
                     double destX = currentX / 8.0;
                     double destZ = currentZ / 8.0;
-                    double destY = Mth.clamp(currentY, 32.0, 100.0);
+                    double destY = Math.clamp(currentY, 32.0, 100.0);
                     serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.ILLUSIONER_PREPARE_BLINDNESS, SoundSource.PLAYERS, 1.0f, 0.5f);
                     serverPlayer.addEffect(new MobEffectInstance(ModEffects.GHOST_WALK, ModConfig.get().nether_ghost_duration, 0));
                     serverPlayer.teleportTo(
@@ -148,7 +147,7 @@ public class RitualActions {
                             (dz / distance) * pullStrength
                     ));
 
-                    player.hurtMarked = true;
+                    player.needsSync = true;
                 }
 
                 if (ritualTick % 11 == 0) {

@@ -3,7 +3,7 @@
 ![Séparateur Principal](asset/potionsNrituals.png)
 
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Minecraft](https://img.shields.io/badge/minecraft-26.2-blue)
+![Minecraft](https://img.shields.io/badge/minecraft-26.3-blue)
 ![Fabric](https://img.shields.io/badge/mod%20loader-fabric-dbd0b4)
 
 A Fabric mod that **enhance alchemy** in Minecraft.
@@ -36,6 +36,7 @@ This Mod is a rework of **The Alchemist's Touch**
 - **10+ Rituals** (it's data-driven if you want to add some new ones).
 - **10+ Artifacts** that can do all sort of powerful things. Like the **Phoenix Quill** (A pretty op item): write and execute commands at the cost of health and xp 
 (I don't really know how to balance it, but I really like it)
+- **Aging**: your character goes through 4 life stages, and eventually dies of old age... unless you find the **Philosopher's Stone** and bind your soul to **Horcruxes**
 - 5 **In-game Book** to help you progress through the mod
 - **Gameplay changes**:
   - You can't go to the Nether without a Ritual (You can unseal it it-game to get access to nether portal again)
@@ -91,7 +92,7 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 | Haste                | Awkward                   | Claw                   | Long, Strong |
 | Mining Fatigue       | Haste                     | Fermented Spider Eye   | Long, Strong |
 | Cold                 | Awkward                   | Snowball               | Long         |
-| Frost                | Cold                      | Snowball               | Long         |
+| Freezing             | Cold                      | Snowball               | Long         |
 | Adhesion             | Awkward                   | Resin Clump            | Long         |
 | Teleportation        | Awkward                   | Ender Pearl            | Strong       |
 | Thorns               | Awkward                   | Cactus                 | Long, Strong |
@@ -135,6 +136,8 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 | Masking              | Invisibility              | Fermented Spider Eye   | —            |
 | Oblivion             | Awkward                   | Pitcher Plant          | —            |
 | Zombie Contagion     | Awkward                   | Rotten Flesh           | —            |
+| Rejuvenation         | Awkward                   | Golden Dandelion       | Long         |
+| Senescence           | Rejuvenation              | Fermented Spider Eye   | Long         |
 | Unstable             | *(not directly brewable)* | *(ritual / creative)*  | Strong       |
 | Reality Check        | Awkward                   | Anvil                  | Long         |
 | Clumsiness           | Alcohol                   | Fermented Spider Eye   | Long         |
@@ -170,11 +173,11 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 | Purification         | Beneficial | Instantly cleanses all negative effects without removing active bonuses.                                                                                                       |
 | Petrification        | Harmful    | Completely immobilizes the entity but grants extreme damage resistance.                                                                                                        |
 | Acidity              | Harmful    | Deals continuous damage to entities and melts weak blocks in the terrain.                                                                                                      |
-| Ignition             | Harmful    | Sets the entity on fire and allows the player to throw fireballs on command. Smelts blocks when used on terrain.                                                               |
+| Ignition             | Harmful    | Sets the entity on fire and allows the player to throw fireballs on command. Protects from freezing. Smelts blocks when used on terrain.                                       |
 | Teleportation        | Neutral    | Teleports the entity randomly. The Strong version guarantees teleportation to the player's home/spawn point.                                                                   |
 | Thorns               | Beneficial | Same as the enchantement, damage whoever attacked you.                                                                                                                         |
 | Brain Washing        | Harmful    | Rallies undead mobs to attack your enemies, scrambles villager prices, and disorients the player.                                                                              |
-| Frost                | Harmful    | Inflicts continuous cold damage, slows movement drastically, and freezes nearby water sources when used on terrain.                                                            |
+| Freezing             | Harmful    | Vanilla effect: gradually freezes the entity, slowing then damaging it. Ignition protects from it. Freezes nearby water when used on terrain.                                  |
 | Alchemist            | Beneficial | Instantly transmutes coal/charcoal items into their gold variants.                                                                                                             |
 | Death                | Harmful    | Inflicts massive, unavoidable damage that rapidly consumes health until death. Don't work to full efficiency on bosses.                                                        |
 | Saturation           | Beneficial | Progressively restores the hunger and saturation bars over time.                                                                                                               |
@@ -215,6 +218,9 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 | Empathy              | Neutral    | Links the affected entity to its target, therefore, it receives a portion of the damage dealt.                                                                                 |
 | Magnetism            | Neutral    | Attracts and sucks up all dropped items in a wide radius around the player.                                                                                                    |
 | Reality Check        | Harmful    | Applies a movement slowdown based on how full/heavy the player's inventory is.                                                                                                 |
+| Senescence           | Harmful    | Ages players, makes baby mobs grow up instantly, makes adult animals sterile and wears everything else down. Oxidizes copper and crumbles stone when used on terrain.          |
+| Rejuvenation         | Beneficial | Gradually rejuvenates players, turns mobs back into babies and cures zombie villagers.                                                                                         |
+| Ageless              | Beneficial | Aging is frozen. Granted by the Philosopher's Stone (not brewable).                                                                                                            |
 
 ![Séparateur Simple](asset/separate_simple.png)
 
@@ -249,7 +255,8 @@ Items capable of **storing potion essences** and **applying the effect to the te
 | Ignition      | Smelts blocks like a furnace                                                            |
 | Giant         | Grows crops to maturity                                                                 |
 | Resurrection  | Grants Resurrection effect and sets teleport anchor point                               |
-| Frost         | Freezes nearby water sources into ice in a radius. Strong: larger radius                |
+| Freezing      | Freezes nearby water sources into ice in a radius. Strong: larger radius                |
+| Senescence    | Oxidizes copper by one stage and crumbles stone (stone → cobblestone → gravel → sand) in a radius |
 
 ![Séparateur Simple](asset/separate_simple.png)
 
@@ -294,6 +301,9 @@ Each ritual defines:
 | Elixir of Permanent Strength | Ignite         | - XP: ≥50,<br>- Time: day,<br>- Weather: thunder                    | Spawns Elixir of Permanent Strength        |
 | Elixir of Permanent Speed    | Thunder strike | - XP: ≥50,<br>- Time: day,<br>- Weather: thunder                    | Spawns Elixir of Permanent Speed           |
 | Infinity                     | Ignite         | XP: ≥30                                                             | Spawns Potion of Infinity                  |
+| Philosopher's Stone          | Ignite         | - XP: ≥30,<br>- Time: night                                         | Spawns a Philosopher's Stone               |
+
+Great rituals (Thunderstorm, Nether Gate, Phoenix Quill, the permanent elixirs and Infinity) **age** whoever performs them.
 
 
 </div>
@@ -329,29 +339,85 @@ Five in-game books with custom GUI, recipes, lore, and illustrations - no wiki r
 | Bat Wing                | Ingredient                                                                                      | Drop (Bat)                                   |
 | Zombie Brain            | Ingredient + edible (grants Brain Washing)                                                      | Drop (Zombie, Zombie Villager, Husk)         |
 | Zombie Lung             | Ingredient + edible (grants Asthma)                                                             | Drop (Zombie, Zombie Villager, Husk)         |
-| Witch's Finger          | Ingredient                                                                                      | Drop (Witch)                                 |
+| Witch's Finger          | Ingredient used in several rituals                                                              | Drop (Witch)                                 |
+| Poisonous Carrot / Beetroot | Edible (poison) + alternative Poison potion ingredient                                      | Rare drop when harvesting mature carrots / beetroots (2%) |
+| Pedestal                | Block holding the items of a ritual pattern                                                     | Craft (red carpet, stone slab, stone brick wall) |
 | Syringe                 | Extract/inject potion effects from/to entities; if no potions effect is found, give a blood bag | Craft                                        |
 | Blood Bag               | Stores blood, places Blood Trail blocks                                                         | Syringe use                                  |
+| Young Blood Bag         | Blood of a baby mob. Transfused with a Syringe, it rejuvenates slightly (side effects: Paranoia) | Syringe use on a baby mob                    |
+| Alchemist's Ashes       | Ingredient of the Philosopher's Stone ritual                                                    | Left on the body of a player who died of old age |
+| Philosopher's Stone     | Consume it to return to Adulthood and become Ageless                                            | Ritual                                       |
+| Alchemical Nail         | Binds a mob, an item or a block to your soul (Horcrux)                                          | Craft (Philosopher's Stone + Iron Ingot)     |
 | Charged Copper          | Ingredient                                                                                      | Spawn when lightning strikes a lightning rod |
 | Oxidation Fragment      | Ingredient + oxidize copper                                                                     | Using an axe on an oxidized copper block     |
 
+
+## Spirit Dimension
+
+A separate dimension reached with the **Spirit Mirror**. Using the mirror there brings you back to the Overworld. Operators can also use `/spirit`.
+Time stands still there: you don't age and baby mobs don't grow up.
+
+<div align="center">
+
+![Séparateur Simple](asset/separate_simple.png)
+
+## Aging
+
+</div>
+
+Your character ages, and age catches up with everyone... almost.
+
+### The four ages
+
+<div align="center">
+
+| Stage      | Aging speed | XP          | Other                                                                                  |
+|------------|-------------|-------------|----------------------------------------------------------------------------------------|
+| Youth      | Fast        | Reduced     | —                                                                                      |
+| Adulthood  | Normal      | Normal      | —                                                                                      |
+| Maturity   | Slow        | Increased   | Less max health, **Asthma**, longer beneficial effects                                 |
+| Senescence | Slow        | Greatly increased | Even less max health, **Asthma** + **Clumsiness**, even longer beneficial effects |
+
+</div>
+
+* **Death of old age**: once Senescence is over, there is a daily chance to die of old age. It resets your spawn point, sends you back to Youth and leaves **Alchemist's Ashes** on your body.
+* **Accelerators**: drinking too many potions in a row, dying in combat, using the Phoenix Quill and performing great rituals make you age.
+* **Slowing time**:
+  * **Transfusion**: use a Syringe on a baby mob to get a **Young Blood Bag**, then right-click it (with a Syringe in your inventory) to rejuvenate slightly, with side effects like Paranoia.
+  * The **Spirit Dimension** freezes time and aging.
+  * The **Rejuvenation** and **Senescence** potions.
+
+### The Philosopher's Stone
+
+* **Obtain**: a great Rubedo ritual combining the 3 Principles (Sulfur, Mercury, Salt), Materia Prima and Alchemist's Ashes.
+* **Effect** (consumable): brings you back to Adulthood immediately and freezes aging (**Ageless** status).
+* **Limit**: it is not invincibility. If you die even once (not counting Resurrection or a Totem), the effect breaks and you start aging again.
+
+### Horcruxes
+
+* **Craft**: Iron Ingot + Philosopher's Stone = Alchemical Nail.
+* **Binding**: right-click a **mob** with the nail; for an **item** or a **block**, combine it with the nail in a crafting table (a block becomes a Horcrux once placed).
+* **Protection**: if you die, you keep your Ageless status but a Horcrux is sacrificed (the mob dies, the item vanishes, the placed block shatters).
+* **Backlash**: if a Horcrux is destroyed first (mob killed, item burned/broken, placed block mined/exploded/moved), the link snaps and you take huge damage from afar.
+
+Operators can inspect and change ages with `/aging get|set|add|stage|ageless`.
 
 ## Artifacts
 
 | Artifacts                | Description                                                                                                            |
 |--------------------------|------------------------------------------------------------------------------------------------------------------------|
-| Empty Talisman           | Base for charged talisman                                                                                              |
-| Charged Talisman         | Overflowing with soul energy                                                                                           |
+| Empty Talisman           | Hold it in your **offhand** and kill 10 mobs to charge it                                                              |
+| Charged Talisman         | Overflowing with soul energy. Main ingredient of most artifacts (Bag, Spirit Mirror, Seal Breaker, Decoy, Gauntlet...) |
 | Alchemical Bag           | Give you access to a pocket dimension where you can store anything                                                     |
 | Portal Seal Breaker      | Break the nether portal seal and builds a Nether portal                                                                |
-| Spirit Mirror            | Teleports to the Spirit Dimension (6 uses)                                                                             |
+| Spirit Mirror            | Teleports to the Spirit Dimension, use it again there to come back to the Overworld (6 uses)                           |
 | Decoy                    | Distracts hostile mobs                                                                                                 |
 | Gauntlet of the Absolute | Stores up to 5 alchemical stone effects; cycle & apply on terrain                                                      |
 | Invisibility Ring        | Grants invisibility while held                                                                                         |
 | Invisibility Cloak       | Wearable chestplate granting invisibility +2 armor                                                                     |
-| Phoenix Quill            | Write and execute any command at the cost of your health and xp (still pretty op if you know what you are doing)       |
+| Phoenix Quill            | Write and execute any command at the cost of your health and xp. The price depends on the command (`/op`, `/gamemode` cost the most, `/give`, `/tp` about half, `/effect` less, chat commands are free) and is shown while writing (still pretty op if you know what you are doing) |
 | Lock                     | Locks any chest or container (people might still steal your stuff as the container just gets 10 times harder to break) |
-| Key                      | Unlocks a matching locked container (consumed on use)                                                                  |
+| Key                      | Not craftable: you get it when placing a Lock. Unlocks the matching container (consumed on use)                        |
 | Capture Sphere           | Thrown projectile that captures mobs inside or releases them                                                           |
 
 </div>
@@ -376,7 +442,7 @@ Five in-game books with custom GUI, recipes, lore, and illustrations - no wiki r
 </div>
 
 - **[ModMenu](https://modrinth.com/mod/modmenu)** + **[YACL](https://modrinth.com/mod/yacl)** integration
-- 3 tabs: Potions & Items, Mob Effects, Active Effects
+- 4 tabs: Potions & Items, Mob Effects, Active Effects, Aging
 - Tweak every number: durations, cooldowns, strengths, ranges, colors
 - Runtime blacklists for effects, potions, and alchemical stones
 
@@ -386,23 +452,12 @@ Five in-game books with custom GUI, recipes, lore, and illustrations - no wiki r
 
 </div>
 
-**Potions & Rituals** is built for **Minecraft 26.2** with **Fabric**. It requires [Fabric API](https://modrinth.com/mod/fabric-api).
+**Potions & Rituals** is built for **Minecraft 26.3** with **Fabric**. It requires [Fabric API](https://modrinth.com/mod/fabric-api).
 
 You are free to add Potions & Rituals to any modpack, and to use any of the mod idea for your own mod.
 
 *Alchemy isn't just a craft. It's a transformation.*
 
-
-<div align="center">
-
-![Séparateur Principal](asset/separation_bar.png)
-
-## Coming next...
-
-</div>
-
-* Player aging and dying of old age (reset the spawn point)
-* Philosopher's Stone to become 'immortal' (young forever)
 
 <div align="center">
 
@@ -413,19 +468,15 @@ You are free to add Potions & Rituals to any modpack, and to use any of the mod 
 </div>
 
 > this section is here to explain how I used AI for this mod.
-> I know some of you don't like AI at all, but it is pretty useful 
-> when you have a large amount of tiny things to change and it make 
-> things faster. If the mod is not up to date, it will not be because 
-> of AI, but either I'm focused on my CS career either I'm not anymore
-> interesting in making minecraft mods
+> I know some of you don't like AI at all, but it is pretty useful to make things
+> faster and consistent. If the mod is not up to date, it will not be because 
+> of AI, I might be focused on my CS degree, or not interested in my 
+> minecraft mod anymore.
 
-What I used AI for:
-* Place all constant variables in the modmenu screen
-* Translation
-* Part of the code
-
-What I did not used AI for:
-* Textures (I used Pinterest for some ideas, if you find something too close to your artwork dm me)
+I used AI for:
+* Some translation
+* Debugging
+* Repetitive tasks
 
 <div align="center">
 

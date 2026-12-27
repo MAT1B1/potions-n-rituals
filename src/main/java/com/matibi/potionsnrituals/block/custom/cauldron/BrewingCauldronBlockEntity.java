@@ -2,7 +2,7 @@ package com.matibi.potionsnrituals.block.custom.cauldron;
 
 import com.matibi.potionsnrituals.block.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -86,7 +86,7 @@ public class BrewingCauldronBlockEntity extends BlockEntity {
     }
 
     @Override
-    public @NonNull CompoundTag getUpdateTag(final HolderLookup.@NonNull Provider registries) {
+    public @NonNull CompoundTag getUpdateTag(final HolderGetter.@NonNull Provider registries) {
         return this.saveCustomOnly(registries);
     }
 }

@@ -75,6 +75,9 @@ public class ModItemGroups {
                         entries.accept(ModItems.SULFUR_BALL);
                         entries.accept(ModItems.MERCURY_BALL);
                         entries.accept(ModItems.SALT);
+                        entries.accept(ModItems.ALCHEMIST_ASHES);
+                        entries.accept(ModItems.PHILOSOPHERS_STONE);
+                        entries.accept(ModItems.ALCHEMICAL_NAIL);
 
                         entries.accept(ModItems.TALISMAN);
                         entries.accept(ModItems.TALISMAN_CHARGED);
@@ -94,6 +97,7 @@ public class ModItemGroups {
 
                         entries.accept(ModItems.SYRINGE);
                         entries.accept(ModItems.BLOOD_BAG);
+                        entries.accept(ModItems.YOUNG_BLOOD_BAG);
 
                         entries.accept(Items.GLASS_BOTTLE);
                         addPotionType(Items.POTION, entries, all);

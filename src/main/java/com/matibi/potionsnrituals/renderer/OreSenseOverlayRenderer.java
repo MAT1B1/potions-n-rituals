@@ -6,7 +6,6 @@ import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.Mth;
@@ -46,7 +45,7 @@ public class OreSenseOverlayRenderer {
         );
     }
 
-    private static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+    private static void render(GuiGraphicsExtractor graphics) {
         currentInViewIntensity  = Mth.lerp(ModConfig.get().lerp_speed, currentInViewIntensity,  targetInViewIntensity);
         currentOffViewIntensity = Mth.lerp(ModConfig.get().lerp_speed, currentOffViewIntensity, targetOffViewIntensity);
         currentAngle = lerpAngle(currentAngle, targetAngle, 0.1f);
@@ -61,7 +60,7 @@ public class OreSenseOverlayRenderer {
         // ── Haut / Bas : ore dans le champ de vision ──────────────────────
         if (currentInViewIntensity > 0.01f) {
             currentInViewColor = lerpColor(currentInViewColor, targetInViewColor, 0.05f);
-            float alpha = Mth.clamp(currentInViewIntensity * ModConfig.get().alpha_max, 0.0f, ModConfig.get().alpha_max);
+            float alpha = Math.clamp(currentInViewIntensity * ModConfig.get().alpha_max, 0.0f, ModConfig.get().alpha_max);
             int opaque = (currentInViewColor & 0x00FFFFFF) | ((int)(alpha * 255) << 24);
             int transp = currentInViewColor & 0x00FFFFFF;
 
@@ -72,7 +71,7 @@ public class OreSenseOverlayRenderer {
         // ── Gauche / Droite : ore hors du champ de vision ─────────────────
         if (currentOffViewIntensity > 0.01f) {
             currentOffViewColor = lerpColor(currentOffViewColor, targetOffViewColor, 0.05f);
-            float alpha = Mth.clamp(currentOffViewIntensity * ModConfig.get().alpha_max, 0.0f, ModConfig.get().alpha_max);
+            float alpha = Math.clamp(currentOffViewIntensity * ModConfig.get().alpha_max, 0.0f, ModConfig.get().alpha_max);
             int transp = currentOffViewColor & 0x00FFFFFF;
 
             // sin(angle) > 0 → ore à droite, < 0 → ore à gauche

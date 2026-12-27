@@ -7,18 +7,17 @@
     "OxydationMixin",
     "ItemPostHitMixin",
     "PortalShapeMixin",
-    "brewingNpotion.BrewingStandAccessor",
-    "brewingNpotion.BrewingStandBlockEntityMixin",
     "brewingNpotion.CauldronBlockMixin",
     "brewingNpotion.FurnaceLeaveBucketMixin",
     "brewingNpotion.LingeringPotionItemMixin",
-    "brewingNpotion.PotionBrewingBuilderMixin",
     "brewingNpotion.SplashPotionItemMixin",
     "effect.AdhesionMixin",
     "effect.AsthmaMixin",
     "effect.ClumsinessMixin",
     "effect.ColdMixin",
     "effect.EmpathyMixin",
+    "effect.FreezeProtectionMixin",
+    "effect.FreezingEffectMixin",
     "effect.HydrophobiaMixin",
     "effect.LiquidWalkerMixin",
     "effect.PlayerIgnitionMixin",
@@ -35,14 +34,24 @@
     "lock.LockMiningMixin",
     "LightningRodMixin",
     "lock.LockMixin",
-    "world.LivingEntityMixin"
+    "world.LivingEntityMixin",
+    "ZombieVillagerAccessor",
+    "ParseBoxResultAccessor",
+    "aging.AgingDurationMixin",
+    "aging.ConsumableMixin",
+    "aging.HorcruxBreakMixin",
+    "aging.HorcruxCraftMixin",
+    "aging.HorcruxPlaceMixin",
+    "aging.SpiritAgeMixin"
   ],
   "client": [
     "InvisibilityRingMixin",
     "SlotEffectMixin",
     "PotionModelMixin",
     "effect.BrainwashingMixin",
-    "effect.XpLife.GuiMixin"
+    "effect.XpLife.GuiMixin",
+    "aging.InventoryAgeMixin",
+    "aging.ContainerScreenAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

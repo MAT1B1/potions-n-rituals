@@ -10,22 +10,17 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.TradeCost;
 import net.minecraft.world.item.trading.VillagerTrade;
 
-import java.util.List;
-import java.util.Optional;
-
 public class ModVillagerTrades {
 
     public static final ResourceKey<VillagerTrade>
             CLERIC_1_WATER_ALCHEMY_BASIC_GUIDE = createKey("cleric/1/water_alchemy_basic_guide");
 
     public static void bootstrap(BootstrapContext<VillagerTrade> bootstrapContext) {
-        bootstrapContext.register(CLERIC_1_WATER_ALCHEMY_BASIC_GUIDE, new VillagerTrade(
+        bootstrapContext.register(CLERIC_1_WATER_ALCHEMY_BASIC_GUIDE, VillagerTrade.builder(
                 new TradeCost(Items.BONE, 1),
                 new ItemStackTemplate(ModItems.BASIC_GUIDE),
-                2, 5, 0.05f,
-                Optional.empty(),
-                List.of()
-        ));
+                2, 5, 0.05f
+        ).build());
     }
 
     private static ResourceKey<VillagerTrade> createKey(String name) {

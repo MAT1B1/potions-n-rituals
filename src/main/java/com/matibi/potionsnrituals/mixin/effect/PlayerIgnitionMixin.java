@@ -2,7 +2,7 @@ package com.matibi.potionsnrituals.mixin.effect;
 
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
@@ -19,9 +19,9 @@ public abstract class PlayerIgnitionMixin {
     @Unique
     private int ignitionFireballCooldown = 0;
 
-    @Inject(method = "handleAnimate", at = @At("HEAD"))
+    @Inject(method = "handlePunch", at = @At("HEAD"))
     private void ignition_onSwing(
-            ServerboundSwingPacket packet,
+            ServerboundPunchPacket packet,
             CallbackInfo ci
     ) {
         // récupère le player depuis le handler

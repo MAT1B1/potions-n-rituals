@@ -16,6 +16,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
 
 public class ModEffects {
 
@@ -32,17 +33,19 @@ public class ModEffects {
             IGNITION            = reg("ignition",           new IgnitionEffect()),
             PETRIFICATION       = reg("petrification",      new PetrificationEffect()),
             RESURRECTION        = reg("resurrection",       new ResurrectionEffect()),
+            SENESCENCE          = reg("senescence",         new SenescenceEffect()),
 
 
             // ── NORMAL ────────────────────────────────────────────────────────────────
             ADHESION            = reg("adhesion",           new AdhesionEffect()),
             AFTERMATH           = reg("aftermath",          new AftermathEffect()),
+            AGELESS             = reg("ageless",            new AgelessEffect()),
+            REJUVENATION        = reg("rejuvenation",       new RejuvenationEffect()),
             BERSERK             = reg("berserk",            new BerserkEffect()),
             BRAINWASHING        = reg("brainwashing",       new BrainwashingEffect()),
             DEATH               = reg("death",              new DeathEffect()),
             DOUBLE_HEALTH       = reg("double_health",      new DoubleHealthEffect()),
             DWARF               = reg("dwarf",              new DwarfEffect()),
-            FROST               = reg("frost",              new FrostEffect()),
             GHOST_WALK          = reg("ghost_walk",         new GhostWalkEffect()),
             LIQUID_WALKER       = reg("liquid_walker",      new LiquidWalkerEffect()),
             LONG_COOLDOWN       = reg("long_cooldown",      new LongCooldownEffect()),
@@ -93,5 +96,7 @@ public class ModEffects {
 
     public static void register() {
         PotionsNRituals.LOGGER.info("registering mod effects for " + PotionsNRituals.MOD_ID);
+        // Frost a été remplacé par le Freezing vanilla : les objets des anciens mondes sont convertis au chargement.
+        BuiltInRegistries.MOB_EFFECT.addAlias(ModUtils.id("frost"), MobEffects.FREEZING.unwrapKey().orElseThrow().identifier());
     }
 }

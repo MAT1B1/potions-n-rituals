@@ -13,10 +13,13 @@ import com.matibi.potionsnrituals.network.CommandPricePayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.core.WritableRegistry;
 
 public class PotionsNRitualsClient implements ClientModInitializer {
 	@Override
@@ -31,9 +34,11 @@ public class PotionsNRitualsClient implements ClientModInitializer {
 		ModDataComponents.registerTooltips();
 
 		BrewingCauldronBlock.registerTint();
-		EntityRenderers.register(ModEntities.RITUAL_CONTROLLER, NoopRenderer::new);
-		EntityRenderers.register(ModEntities.PORTAL_BUILDER, NoopRenderer::new);
-		EntityRenderers.register(ModEntities.CAPTURE_SPHERE, ThrownItemRenderer::new);
-		BlockEntityRenderers.register(ModBlockEntities.PEDESTAL, PedestalBlockEntityRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.RITUAL_CONTROLLER, NoopRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.PORTAL_BUILDER, NoopRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.CAPTURE_SPHERE, ThrownItemRenderer::new);
+		BlockEntityRenderers.register(
+				(WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+				ModBlockEntities.PEDESTAL, PedestalBlockEntityRenderer::new);
 	}
 }

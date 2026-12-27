@@ -1,16 +1,19 @@
 package com.matibi.potionsnrituals.block.custom.pedestal;
 
+import net.minecraft.util.Prediction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import com.matibi.potionsnrituals.ritual.RitualTriggerManager;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -71,7 +74,7 @@ public class PedestalBlock extends Block implements EntityBlock {
                     stack.shrink(1);
 
                 if (!previousStack.isEmpty())
-                    player.getInventory().placeItemBackInInventory(previousStack);
+                    player.getInventory().placeItemBackInInventory(previousStack, Prediction.SERVER_ONLY);
 
                 return InteractionResult.SUCCESS;
             }
@@ -92,7 +95,7 @@ public class PedestalBlock extends Block implements EntityBlock {
             ItemStack previousStack = blockEntity.getItem().copy();
             if (!previousStack.isEmpty()) {
                 if (!level.isClientSide()) {
-                    player.getInventory().placeItemBackInInventory(previousStack);
+                    player.getInventory().placeItemBackInInventory(previousStack, Prediction.SERVER_ONLY);
                     blockEntity.clearItem();
                 }
                 return InteractionResult.SUCCESS;
@@ -153,13 +156,13 @@ public class PedestalBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected void spawnAfterBreak(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, @NonNull ItemStack tool, boolean dropExperience) {
+    protected void spawnAfterBreak(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, @NonNull ItemStack tool, boolean dropExperience, @Nullable Entity breaker) {
         drop(level, pos, level.getBlockEntity(pos));
-        super.spawnAfterBreak(state, level, pos, tool, dropExperience);
+        super.spawnAfterBreak(state, level, pos, tool, dropExperience, breaker);
     }
 
     @Override
-    public void playerDestroy(@NonNull Level level, @NonNull Player player, @NonNull BlockPos pos, @NonNull BlockState state, @Nullable BlockEntity blockEntity, @NonNull ItemStack tool) {
+    public void playerDestroy(@NonNull ServerLevel level, @NonNull ServerPlayer player, @NonNull BlockPos pos, @NonNull BlockState state, @Nullable BlockEntity blockEntity, @NonNull ItemStack tool) {
         drop(level, pos, blockEntity);
         super.playerDestroy(level, player, pos, state, blockEntity, tool);
     }

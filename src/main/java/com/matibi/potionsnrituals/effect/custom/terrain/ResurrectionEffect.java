@@ -1,6 +1,5 @@
 package com.matibi.potionsnrituals.effect.custom.terrain;
 
-import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
@@ -48,6 +47,8 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
             if (!(entity instanceof Player player)) return true;
             if (player.hasEffect(ModEffects.BERSERK)) return true;
             if (!player.hasEffect(ModEffects.RESURRECTION)) return true;
+            // /kill et la mort de vieillesse passent à travers la Résurrection, comme à travers un Totem.
+            if (source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)) return true;
 
             Anchor anchor = ANCHOR_POSITIONS.remove(player.getUUID());
             ServerLevel world = (ServerLevel) player.level();

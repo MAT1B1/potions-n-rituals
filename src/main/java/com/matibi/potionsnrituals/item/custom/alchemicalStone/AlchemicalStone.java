@@ -1,6 +1,5 @@
 package com.matibi.potionsnrituals.item.custom.alchemicalStone;
 
-import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import com.matibi.potionsnrituals.item.ModItems;
 import net.minecraft.core.component.DataComponents;
@@ -49,9 +48,7 @@ public record AlchemicalStone(Identifier id, Holder<MobEffect> effect, int ampli
     public static ItemStack getItemStack(Holder<MobEffect> effect, int amplifier, int number) {
         Identifier effectId = BuiltInRegistries.MOB_EFFECT.getKey(effect.value());
 
-        if (effect.value() instanceof TerrainEffect &&
-                effectId != null &&
-                effectId.getNamespace().equals(PotionsNRituals.MOD_ID)) {
+        if (effect.value() instanceof TerrainEffect && effectId != null) {
 
             ItemStack stack = new ItemStack(ModItems.ALCHEMICAL_STONE, number);
 
@@ -89,7 +86,7 @@ public record AlchemicalStone(Identifier id, Holder<MobEffect> effect, int ampli
     private static void createTooltip(ItemStack stack, Holder<MobEffect> effect, int amplifier) {
         SequencedSet<DataComponentType<?>> hidden = new LinkedHashSet<>();
         hidden.add(DataComponents.POTION_CONTENTS);
-        stack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, hidden));
+        stack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, false, hidden));
 
         ChatFormatting color = switch (effect.value().getCategory()) {
             case BENEFICIAL, NEUTRAL -> ChatFormatting.BLUE;

@@ -12,7 +12,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -84,8 +84,8 @@ public class CommandWriteScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         int centerX = this.width / 2;
         int centerY = this.height / 2;
@@ -103,13 +103,13 @@ public class CommandWriteScreen extends Screen {
             int heartsY = centerY + 2;
 
             for (int i = 0; i < fullHearts; i++) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, CONTAINER_TEXTURE, startX + (i * 9), heartsY, 9, 9);
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FULL_HEART_TEXTURE, startX + (i * 9), heartsY, 9, 9);
+                graphics.blitSprite(GuiPipeline.TEXTURED, CONTAINER_TEXTURE, startX + (i * 9), heartsY, 9, 9);
+                graphics.blitSprite(GuiPipeline.TEXTURED, FULL_HEART_TEXTURE, startX + (i * 9), heartsY, 9, 9);
             }
 
             if (hasHalfHeart) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, CONTAINER_TEXTURE, startX + (fullHearts * 9), heartsY, 9, 9);
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HALF_HEART_TEXTURE, startX + (fullHearts * 9), heartsY, 9, 9);
+                graphics.blitSprite(GuiPipeline.TEXTURED, CONTAINER_TEXTURE, startX + (fullHearts * 9), heartsY, 9, 9);
+                graphics.blitSprite(GuiPipeline.TEXTURED, HALF_HEART_TEXTURE, startX + (fullHearts * 9), heartsY, 9, 9);
             }
 
             int xpPrice = CommandPricePayload.clientPrice >= 0 ? CommandPricePayload.clientPrice : ModConfig.get().xp_command_price;

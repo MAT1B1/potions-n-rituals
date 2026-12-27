@@ -44,7 +44,7 @@ public class ColdEffect extends MobEffect {
                 0.28,
                 -look.z * 0.45
         ));
-        entity.hurtMarked = true;
+        entity.needsSync = true;
 
         LivingEntity target = ActiveEffectUtils.getLookedAtEntity(entity, 2.5);
         if (target != null)

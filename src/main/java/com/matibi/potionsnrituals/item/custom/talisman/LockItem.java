@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.item.custom.talisman;
 
+import net.minecraft.util.Prediction;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.util.ILockable;
@@ -45,7 +46,7 @@ public class LockItem extends Item {
                 keyStack.set(ModDataComponents.LOCK_ID, lockId);
 
                 if (!player.getInventory().add(keyStack))
-                    player.drop(keyStack, false);
+                    player.drop(keyStack, false, Prediction.SERVER_ONLY);
 
                 context.getItemInHand().shrink(1);
             }

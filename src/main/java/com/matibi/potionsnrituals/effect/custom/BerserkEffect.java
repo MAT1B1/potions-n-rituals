@@ -90,7 +90,7 @@ public class BerserkEffect extends MobEffect {
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, _) -> {
             if (!(entity instanceof Player player)) return true;
             if (!player.hasEffect(ModEffects.BERSERK)) return true;
-            if (damageSource.is(DamageTypes.FELL_OUT_OF_WORLD))
+            if (damageSource.is(DamageTypes.FELL_OUT_OF_WORLD) || damageSource.is(DamageTypes.GENERIC_KILL))
                 return true;
             player.setHealth(1.0F);
             return false;

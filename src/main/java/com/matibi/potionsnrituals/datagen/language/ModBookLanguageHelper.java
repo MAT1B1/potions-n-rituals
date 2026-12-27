@@ -77,7 +77,7 @@ public class ModBookLanguageHelper {
                 "Une simple pincée de §7poudre d'os§r dans une §7potion étrange§r suffit à stimuler une croissance hors norme.");
         registerPotionLines(t, "ignition",
                 "\nIl fait §6chaud§r tout d'un coup, non ?",
-                "Immole instantanément l'entité, la faisant brûler sans aucune source de chaleur externe.\n\nMais permet de lancer des §6boule de feu§r sur commande.",
+                "Immole instantanément l'entité, la faisant brûler sans aucune source de chaleur externe.\n\nMais permet de lancer des §6boule de feu§r sur commande.\n\nProtège aussi du gel.",
                 "Corrompez une potion de §7résistance au feu§r avec un §7œil d'araignée fermenté§r pour obtenir l'effet inverse.");
         registerPotionLines(t, "petrification",
                 "\nImpossible de bouger le petit doigt.\n\nMais elle était si belle...",
@@ -111,9 +111,9 @@ public class ModBookLanguageHelper {
                 "\nVotre douleur est la mienne...",
                 "Vous subissez une partie des dégâts que vous infligez aux autres.\n\n§4L'empathie a un prix.§r",
                 "Corrompez une potion d'§7épines§r avec un §7œil d'araignée fermenté§r pour retourner la souffrance contre son auteur.");
-        registerPotionLines(t, "frost",
+        registerPotionLines(t, "freezing",
                 "\nVos articulations se figent.\n\nIl fait froid, non ?",
-                "Inflige des dégâts de froid continus et ralentit considérablement les mouvements de la cible.",
+                "Gèle peu à peu la cible : elle ralentit, puis subit des dégâts de froid.\n\nLe §7cuir§r et l'§6ignition§r en protègent.",
                 "Plongez une §7boule de neige§r dans une potion de §7rhume§r pour obtenir un froid véritablement mordant.");
         registerPotionLines(t, "ghost_walk",
                 "\nLes murs ne sont plus que des suggestions.",
@@ -400,6 +400,43 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.artifact.lock.desc", "Un verrou magique qui permet de sécuriser vos coffres et contenants.");
         t.add("book.potions-n-rituals.page.artifact.key.desc", "La clé associée à un verrou, seule elle peut déverrouiller ce qui a été scellé.");
         t.add("book.potions-n-rituals.page.artifact.key.craft", "Une fois le cadenas utilisé, vous obtenez la clé correspondante.");
+
+        // --- VIEILLISSEMENT (potions) ---
+        registerPotionLines(t, "rejuvenation",
+                "\nLe temps recule, le temps d'une gorgée.",
+                "Rajeunit celui qui la boit, peu à peu. Elle rajeunit aussi les créatures (même adultes) et guérit les zombies villageois.",
+                "Une §6fleur dorée§r, qui fige la croissance des petits, dans une §6potion étrange§r.");
+        registerPotionLines(t, "senescence",
+                "\nCe qui est neuf finit toujours par s'user.",
+                "Fait vieillir celui qui la boit. Les jeunes créatures grandissent d'un coup, les adultes deviennent stériles, les autres s'épuisent.\n\nUtilisée avec une pierre alchimique, elle §8oxyde le cuivre§r et §8effrite la pierre§r.",
+                "Corrompez une potion de §7Rajeunissement§r avec un §7œil d'araignée fermenté§r.");
+
+        // --- AJOUTS RUBEDO (RubedoBookItem) ---
+        t.add("book.potions-n-rituals.rubedo.chapter.aging", "Le Vieillissement");
+        t.add("book.potions-n-rituals.rubedo.aging.stages.title", "Les Quatre Âges");
+        t.add("book.potions-n-rituals.rubedo.aging.stages.body", "Votre corps traverse quatre âges.\n\n§2Jeunesse§r : vous vieillissez vite et apprenez peu.\n§2Âge adulte§r : le cours normal du temps.\n§2Âge mûr§r : le temps ralentit, mais votre corps s'use. Asthme, moins de vie, plus d'expérience et des potions plus durables.\n§2Sénescence§r : tout cela, en pire.");
+        t.add("book.potions-n-rituals.rubedo.aging.accelerators.title", "Ce qui Précipite le Temps");
+        t.add("book.potions-n-rituals.rubedo.aging.accelerators.body", "Boire trop de potions d'affilée, mourir au combat, graver une commande avec une Plume de Phénix ou accomplir un grand rituel vous vieillit d'un coup.");
+        t.add("book.potions-n-rituals.rubedo.aging.death.title", "La Mort de Vieillesse");
+        t.add("book.potions-n-rituals.rubedo.aging.death.body", "Une fois la Sénescence achevée, la mort peut venir chaque jour. Vous renaîtrez au spawn du monde, au stade de la Jeunesse, et votre corps laissera des §7Cendres d'Alchimiste§r.");
+        t.add("book.potions-n-rituals.rubedo.aging.slow.title", "Ralentir le Temps");
+        t.add("book.potions-n-rituals.rubedo.aging.slow.body", "Une transfusion de §4sang jeune§r, prélevé avec une Seringue sur un bébé mob, vous rajeunit légèrement, au prix de la Paranoïa.\n\nDans la Dimension Spirituelle, le temps est figé.\n\nLes potions de Rajeunissement et de Sénescence jouent aussi avec le temps.");
+        t.add("book.potions-n-rituals.rubedo.chapter.stone", "La Pierre Philosophale");
+        t.add("book.potions-n-rituals.rubedo.stone.ritual", "Le Grand Rituel");
+        t.add("book.potions-n-rituals.rubedo.stone.ritual.desc", "Les trois Principes, la Materia Prima et des Cendres d'Alchimiste, par une nuit noire.");
+        t.add("book.potions-n-rituals.rubedo.stone.effect", "Son Pouvoir");
+        t.add("book.potions-n-rituals.rubedo.stone.effect.body", "Consommée, elle ramène immédiatement à l'Âge Adulte et fige le vieillissement : vous devenez §6Éternel§r.");
+        t.add("book.potions-n-rituals.rubedo.stone.limit", "Sa Limite");
+        t.add("book.potions-n-rituals.rubedo.stone.limit.body", "Ce n'est pas une invincibilité. Si vous mourez une seule fois (hors Résurrection ou Totem), le charme se brise et vous recommencez à vieillir.");
+        t.add("book.potions-n-rituals.rubedo.chapter.horcrux", "Les Horcruxes");
+        t.add("book.potions-n-rituals.rubedo.horcrux.nail", "Le Clou Alchimique");
+        t.add("book.potions-n-rituals.rubedo.horcrux.nail.desc", "Du fer, et une Pierre Philosophale sacrifiée.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.bind", "La Liaison");
+        t.add("book.potions-n-rituals.rubedo.horcrux.bind.body", "Clic droit avec le clou sur un §2mob§r. Pour un §2objet§r ou un §2bloc§r, combinez-les avec le clou dans une table de craft ; le bloc devient un Horcruxe une fois posé.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.protection", "La Protection");
+        t.add("book.potions-n-rituals.rubedo.horcrux.protection.body", "Si vous mourez, vous gardez votre statut d'Éternel, mais un Horcruxe est sacrifié : le mob meurt, l'objet disparaît, le bloc se brise.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.backlash", "Le Contrecoup");
+        t.add("book.potions-n-rituals.rubedo.horcrux.backlash.body", "Si un Horcruxe est détruit avant d'avoir été sacrifié (mob tué, objet brûlé ou cassé, bloc miné ou explosé), le lien se rompt et vous subissez d'énormes dégâts, où que vous soyez.");
     }
 
     public static void generateBookEnUsTranslations(TranslationBuilder t) {
@@ -476,7 +513,7 @@ public class ModBookLanguageHelper {
                 "A simple pinch of §7bone meal§r in an §7awkward potion§r is enough to stimulate unnatural growth.");
         registerPotionLines(t, "ignition",
                 "\nIt's getting §6hot§r all of a sudden, isn't it?",
-                "Instantly immolates the entity, causing it to burn without any external heat source.\n\nBut allows throwing §6fireballs§r on command.",
+                "Instantly immolates the entity, causing it to burn without any external heat source.\n\nBut allows throwing §6fireballs§r on command.\n\nAlso protects from freezing.",
                 "Corrupt a §7fire resistance potion§r with a §7fermented spider eye§r to obtain the opposite effect.");
         registerPotionLines(t, "petrification",
                 "\nImpossible to move a single finger.\n\nBut she was so beautiful...",
@@ -510,9 +547,9 @@ public class ModBookLanguageHelper {
                 "\nYour pain is mine...",
                 "You take a portion of the damage you deal to others.\n\n§4Empathy comes at a cost.§r",
                 "Corrupt a §7thorns potion§r with a §7fermented spider eye§r to turn suffering back on its author.");
-        registerPotionLines(t, "frost",
+        registerPotionLines(t, "freezing",
                 "\nYour joints freeze up.\n\nIt's cold, isn't it?",
-                "Inflicts continuous cold damage and drastically slows the target's movements.",
+                "Gradually freezes the target: it slows down, then takes cold damage.\n\n§7Leather§r and §6ignition§r protect from it.",
                 "Plunge a §7snowball§r into a §7cold potion§r to obtain a truly biting cold.");
         registerPotionLines(t, "ghost_walk",
                 "\nWalls are merely suggestions now.",
@@ -800,6 +837,43 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.artifact.lock.desc", "A magical lock that secures your chests and containers.");
         t.add("book.potions-n-rituals.page.artifact.key.desc", "The key bound to the lock, only it can unlock what has been sealed.");
         t.add("book.potions-n-rituals.page.artifact.key.craft", "Once you use a lock, you obtain the affiliated key.");
+
+        // --- AGING (potions) ---
+        registerPotionLines(t, "rejuvenation",
+                "\nTime runs backwards, for the span of a sip.",
+                "Gradually makes the drinker younger. It also rejuvenates creatures (even adult ones) and cures zombie villagers.",
+                "A §6golden flower§r, which keeps the young from growing up, in an §6awkward potion§r.");
+        registerPotionLines(t, "senescence",
+                "\nWhat is new always ends up worn out.",
+                "Ages the drinker. Young creatures grow up at once, adults become sterile, everything else wastes away.\n\nUsed with an alchemical stone, it §8oxidizes copper§r and §8crumbles stone§r.",
+                "Corrupt a potion of §7Rejuvenation§r with a §7fermented spider eye§r.");
+
+        // --- RUBEDO ADDITIONS (RubedoBookItem) ---
+        t.add("book.potions-n-rituals.rubedo.chapter.aging", "Aging");
+        t.add("book.potions-n-rituals.rubedo.aging.stages.title", "The Four Ages");
+        t.add("book.potions-n-rituals.rubedo.aging.stages.body", "Your body goes through four ages.\n\n§2Youth§r: you age fast and learn little.\n§2Adulthood§r: time flows normally.\n§2Maturity§r: time slows down, but your body wears out. Asthma, less health, more experience and longer-lasting potions.\n§2Senescence§r: all of that, only worse.");
+        t.add("book.potions-n-rituals.rubedo.aging.accelerators.title", "What Hastens Time");
+        t.add("book.potions-n-rituals.rubedo.aging.accelerators.body", "Drinking too many potions in a row, dying in combat, engraving a command with a Phoenix Quill or performing a great ritual ages you at once.");
+        t.add("book.potions-n-rituals.rubedo.aging.death.title", "Death of Old Age");
+        t.add("book.potions-n-rituals.rubedo.aging.death.body", "Once Senescence is over, death may come any day. You will be reborn at the world spawn, back in Youth, and your body will leave §7Alchemist's Ashes§r behind.");
+        t.add("book.potions-n-rituals.rubedo.aging.slow.title", "Slowing Time");
+        t.add("book.potions-n-rituals.rubedo.aging.slow.body", "A transfusion of §4young blood§r, drawn with a Syringe from a baby mob, makes you slightly younger, at the cost of Paranoia.\n\nIn the Spirit Dimension, time stands still.\n\nPotions of Rejuvenation and Senescence also toy with time.");
+        t.add("book.potions-n-rituals.rubedo.chapter.stone", "The Philosopher's Stone");
+        t.add("book.potions-n-rituals.rubedo.stone.ritual", "The Great Ritual");
+        t.add("book.potions-n-rituals.rubedo.stone.ritual.desc", "The three Principles, Materia Prima and Alchemist's Ashes, on a dark night.");
+        t.add("book.potions-n-rituals.rubedo.stone.effect", "Its Power");
+        t.add("book.potions-n-rituals.rubedo.stone.effect.body", "Consumed, it instantly brings you back to Adulthood and freezes aging: you become §6Ageless§r.");
+        t.add("book.potions-n-rituals.rubedo.stone.limit", "Its Limit");
+        t.add("book.potions-n-rituals.rubedo.stone.limit.body", "It is not invincibility. If you die even once (not counting Resurrection or a Totem), the charm breaks and you start aging again.");
+        t.add("book.potions-n-rituals.rubedo.chapter.horcrux", "Horcruxes");
+        t.add("book.potions-n-rituals.rubedo.horcrux.nail", "The Alchemical Nail");
+        t.add("book.potions-n-rituals.rubedo.horcrux.nail.desc", "Iron, and a sacrificed Philosopher's Stone.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.bind", "Binding");
+        t.add("book.potions-n-rituals.rubedo.horcrux.bind.body", "Right-click a §2mob§r with the nail. For an §2item§r or a §2block§r, combine it with the nail in a crafting table; a block becomes a Horcrux once placed.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.protection", "Protection");
+        t.add("book.potions-n-rituals.rubedo.horcrux.protection.body", "If you die, you keep your Ageless status, but a Horcrux is sacrificed: the mob dies, the item vanishes, the block shatters.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.backlash", "Backlash");
+        t.add("book.potions-n-rituals.rubedo.horcrux.backlash.body", "If a Horcrux is destroyed before being sacrificed (mob killed, item burned or broken, block mined or blown up), the bond snaps and you take enormous damage, wherever you are.");
 
     }
 

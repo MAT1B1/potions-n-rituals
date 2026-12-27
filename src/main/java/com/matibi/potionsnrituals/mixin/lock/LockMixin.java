@@ -1,7 +1,7 @@
 package com.matibi.potionsnrituals.mixin.lock;
 
 import com.matibi.potionsnrituals.util.ILockable;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -47,7 +47,7 @@ public abstract class LockMixin implements ILockable {
     }
 
     @Inject(method = "getUpdateTag", at = @At("RETURN"))
-    protected void pnr$syncPadlockTag(HolderLookup.Provider registries, CallbackInfoReturnable<CompoundTag> cir) {
+    protected void pnr$syncPadlockTag(HolderGetter.Provider registries, CallbackInfoReturnable<CompoundTag> cir) {
         if (this.pnr$padlockId != null) {
             CompoundTag tag = cir.getReturnValue();
             tag.store("potions-n-rituals:padlock_id", UUIDUtil.CODEC, this.pnr$padlockId);

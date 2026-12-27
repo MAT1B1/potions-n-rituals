@@ -3,7 +3,7 @@ package com.matibi.potionsnrituals.mixin;
 import com.matibi.potionsnrituals.keybind.KeyInputHandler;
 import com.matibi.potionsnrituals.potion.PotionIconHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -32,6 +32,6 @@ public class SlotEffectMixin {
         ci.cancel();
 
         GuiGraphicsExtractor self = (GuiGraphicsExtractor)(Object)this;
-        self.blitSprite(RenderPipelines.GUI_TEXTURED, spriteId, x, y, 16, 16);
+        self.blitSprite(GuiPipeline.TEXTURED, spriteId, x, y, 16, 16);
     }
 }

@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals;
 
+import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.block.ModBlockEntities;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.command.ModCommands;
@@ -14,6 +15,7 @@ import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientVillagerHa
 import com.matibi.potionsnrituals.effect.custom.terrain.ResurrectionEffect;
 import com.matibi.potionsnrituals.entity.ModEntities;
 import com.matibi.potionsnrituals.group.ModItemGroups;
+import com.matibi.potionsnrituals.horcrux.HorcruxManager;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.talisman.LockItem;
 import com.matibi.potionsnrituals.item.custom.talisman.TalismanItem;
@@ -60,6 +62,8 @@ public class PotionsNRituals implements ModInitializer {
 		RitualTriggerManager.register();
 		ModDimensions.register();
 		ModAttachments.register();
+		AgingManager.register();
+		HorcruxManager.register();
 		ModCommands.register();
 		ModTests.registerAll();
 		TickManager.initialize();
