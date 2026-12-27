@@ -2,7 +2,6 @@
     – saut avec LiquidWalker
 
 ajouter nouveau effet:
-    - vie liée : lie la vie a un item du joueur
-    - time stop : stop le temps (pas sur si realisable)
+    - Bénédiction de Chronos (active): Rappel + Materia Prima: Fige mobs et projectiles autour de vous quelques secondes. long cooldown de base (60sec)
     - metamorphose : transforme le joueur en un autre mob (avec une hotkey)
 

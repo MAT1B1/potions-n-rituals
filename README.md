@@ -44,6 +44,8 @@ This Mod is a rework of **The Alchemist's Touch**
   - When you wear a piece of metal armor during a thunderstorm, you are more likely to be struck by lightning
 - **Fully configurable** via YACL + ModMenu.
 
+**⚠️Not playable in Peaceful ⚠️**
+
 <div align="center">
 
 ![Séparateur Principal](asset/separation_bar.png)
