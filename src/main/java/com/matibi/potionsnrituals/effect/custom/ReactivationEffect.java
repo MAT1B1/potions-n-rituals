@@ -1,7 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.config.ModConfig;
-import com.matibi.potionsnrituals.effect.ModEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -28,15 +27,19 @@ public class ReactivationEffect extends MobEffect {
         int multiplier = ModConfig.get().reactivation_duration + amplification * ModConfig.get().reactivation_duration_per_level;
         Collection<MobEffectInstance> snapshot = java.util.List.copyOf(mob.getActiveEffects());
         for (MobEffectInstance instance : snapshot) {
-            if (instance.getEffect().value() == this || instance.getEffect().equals(ModEffects.RESURRECTION))
+            if (instance.getEffect().value() == this || ModConfig.get().reactivation_blacklist.contains(instance.getEffect()))
                 continue;
             // Une durée infinie (-1) ne se multiplie pas : elle deviendrait négative et expirerait aussitôt.
             if (instance.getDuration() < 0)
                 continue;
 
+            // Sans plafond, chaque prise doublerait la précédente.
+            int duration = (int) Math.min(ModConfig.get().reactivation_max_duration, (long) instance.getDuration() * multiplier);
+            if (duration <= instance.getDuration()) continue;
+
             mob.addEffect(new MobEffectInstance(
                     instance.getEffect(),
-                    (int) Math.min(Integer.MAX_VALUE, (long) instance.getDuration() * multiplier),
+                    duration,
                     instance.getAmplifier(),
                     instance.isAmbient(),
                     instance.isVisible(),

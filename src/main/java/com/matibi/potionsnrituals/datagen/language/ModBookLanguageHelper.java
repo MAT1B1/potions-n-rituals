@@ -69,7 +69,7 @@ public class ModBookLanguageHelper {
                 "Mélangez de la §2viande putréfiée§r et une §2potion de poison§r pour obtenir un mélange hautement toxique.");
         registerPotionLines(t, "alchemist",
                 "\nLe rêve de tout alchimiste,\n\ndu §7charbon§r qui devient de l'§6or§r.",
-                "Transforme les objets en §7Charbon§r en leur variante d'§6Or§r.",
+                "Transforme jusqu'à 8 objets en §7Charbon§r de votre main secondaire en leur variante d'§6Or§r.",
                 "Prenez un objet d'alchimiste comme la §6boule de mercure§r et une §6potion étrange§r pour réaliser ce rêve.");
         registerPotionLines(t, "giant",
                 "\nFaites attention aux plafonds bas...\n\nNe regarder pas le monde de §3haut§r.",
@@ -77,11 +77,11 @@ public class ModBookLanguageHelper {
                 "Une simple pincée de §7poudre d'os§r dans une §7potion étrange§r suffit à stimuler une croissance hors norme.");
         registerPotionLines(t, "ignition",
                 "\nIl fait §6chaud§r tout d'un coup, non ?",
-                "Immole instantanément l'entité, la faisant brûler sans aucune source de chaleur externe.\n\nMais permet de lancer des §6boule de feu§r sur commande.\n\nProtège aussi du gel.",
+                "Immole instantanément l'entité, la faisant brûler sans aucune source de chaleur externe.\n\nEffet actif : lance des §6boules de feu§r sur commande.\n\nProtège aussi du gel.",
                 "Corrompez une potion de §7résistance au feu§r avec un §7œil d'araignée fermenté§r pour obtenir l'effet inverse.");
         registerPotionLines(t, "petrification",
                 "\nImpossible de bouger le petit doigt.\n\nMais elle était si belle...",
-                "Transforme vos membres en pierre. Vous ne pouvez plus bouger, mais votre défense est grandement augmentée, vous ne ressentez plus rien.",
+                "Transforme vos membres en pierre. Vous ne pouvez plus bouger, mais vous ne ressentez plus rien : aucun dégât ne vous atteint.",
                 "Faites fondre de l'§7obsidienne§r dans une potion du §7Maître Tortue§r pour figer définitivement le mouvement.");
         registerPotionLines(t, "resurrection",
                 "\nLa mort n'est qu'un contretemps.\n\nIl s'agit de tromper la §dfaucheuse§r.",
@@ -133,7 +133,7 @@ public class ModBookLanguageHelper {
                 "La flexibilité d'un bout de §7bambou§r dans une §7potion étrange§r allongera votre foulée.");
         registerPotionLines(t, "love",
                 "\nFaites §dl'amour§r, pas la guerre.",
-                "Effet actif qui permet de se §dreproduire§r avec n'importe quelle espèces",
+                "Effet actif qui permet de se §dreproduire§r avec n'importe quelle espèce.\n\nLancée sur un mob hostile, il ne vous attaque plus. Passif ou neutre, il vous suit partout.",
                 "Le parfum délicat d'un §7coquelicot§r infusé dans une §7potion étrange§r adoucit les mœurs.");
         registerPotionLines(t, "masking",
                 "\n§kqssdqds§r §kq§r §kqssdq§r §kqssd§r",
@@ -161,7 +161,7 @@ public class ModBookLanguageHelper {
                 "Un §7seau de lait§r concentré et stabilisé dans une §7potion étrange§r purgera votre organisme.");
         registerPotionLines(t, "reactivation",
                 "\nLe §6temps§r est de votre côté.",
-                "Ajoute du temps supplémentaire à tous les effets actifs.",
+                "Double le temps restant de tous les effets actifs, sans dépasser 16 minutes.",
                 "Le pouvoir solaire d'un §7tournesol§r ajouté à une potion de §7cooldown réduit§r force le destin.");
         registerPotionLines(t, "resonance",
                 "\nVous émettez une certaine onde, les entités l'imitent.",
@@ -263,6 +263,35 @@ public class ModBookLanguageHelper {
                 "\nPourquoi tout est si §5lourd§d ??",
                 "Dissipe instantanément toutes les illusions, votre inventaire est plein, donc vous êtes lourd.",
                 "L'écrasante présence d'une §7enclume§r infusée dans une §7potion étrange§r vous ramène à la réalité.");
+
+        registerPotionLines(t, "bouncing",
+                "\nUn, deux, trois...\n\n§2Boing§r !",
+                "Vous rebondissez sur le sol et les murs, sans dégâts de chute. La version forte rebondit autant qu'un bloc de slime.\n\nS'accroupir annule le rebond... et sa protection.",
+                "Une §7boule de slime§r fondue dans une §7potion étrange§r rend votre corps élastique.");
+        registerPotionLines(t, "recall",
+                "\nTout ceci n'a peut-être jamais eu lieu.",
+                "Quand l'effet se termine, vous revenez à l'endroit où vous l'avez bu, avec votre vie de ce moment-là.\n\n§4Boire du lait ou mourir annule le retour.§r",
+                "Réglez une potion de §7téléportation§r avec une §7horloge§r pour qu'elle vous ramène au bon moment.");
+        registerPotionLines(t, "activation",
+                "\nVous avez un §cbon courant§r.",
+                "Vous alimentez tout ce que vous touchez comme un §cbloc de redstone§r : lampes, portes, pistons, rails...\n\n§4Gardez vos distances avec la TNT.§r",
+                "Dissolvez un §cbloc de redstone§r dans une §7potion étrange§r pour devenir une source d'énergie.");
+        registerPotionLines(t, "echolocation",
+                "\nFermez les yeux.\n\nÉcoutez.",
+                "Vous émettez régulièrement une onde qui dessine le contour des créatures proches, même invisibles ou derrière un mur.\n\nVous seul les voyez.",
+                "Une §7aile de chauve-souris§r macérée dans une §7potion étrange§r vous apprend à voir par le son.");
+        registerPotionLines(t, "warden_echo",
+                "\nLes profondeurs ont trouvé leur §3voix§r.",
+                "Révèle les créatures comme l'écholocalisation.\n\nSur commande, libère l'§3attaque sonique du Warden§r sur la cible que vous regardez : elle traverse les murs et les armures.",
+                "Amplifiez une potion d'§7écholocalisation§r avec de la §7poudre lumineuse§r.");
+        registerPotionLines(t, "weight",
+                "\nCe n'est pas vous qui avez grossi, c'est la §8gravité§r.",
+                "Trop lourd pour sauter ou nager : dans l'eau, vous coulez et marchez au fond.\n\nL'eau vous porte juste assez pour y sauter. Sur terre, il faut §7Saut amélioré§r.\n\n§4Surveillez votre souffle.§r",
+                "Corrompez une potion de §7chute lente§r avec un §7œil d'araignée fermenté§r pour que le sol vous réclame.");
+        registerPotionLines(t, "counter_effect",
+                "\nRien n'entre. Rien ne change.",
+                "Bloque tout nouvel effet, §2bon§r comme §4mauvais§r, sauf s'il est d'un niveau supérieur au sien. La version forte bloque aussi les effets de niveau II.\n\nLes effets déjà présents restent.",
+                "Scellez une potion de §7purification§r avec un §7rayon de miel§r, comme on cire le cuivre.");
 
         // Potions de base Minecraft
         registerPotionLines(t, "fire_resistance",
@@ -397,6 +426,8 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.craft", "Vous devez visiter chaque partie du Nether pour récupérer les blocs nécessaires.");
         t.add("book.potions-n-rituals.page.artifact.decoy.desc", "Crée un Leurre qui distrait les mobs hostiles.");
         t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "La pierre peut stocker des effets de potions pour les appliquer au sol.");
+        t.add("book.potions-n-rituals.page.artifact.breakable_potion.desc", "Fiole fragile à garder sur soi.\n\nSe casse quand un §4coup§r vous blesse.");
+        t.add("book.potions-n-rituals.page.artifact.breakable_potion.more", "Éclat d'améthyste et potion jetable, à l'alambic.\n\nUne seule fiole par coup, puis 30 secondes d'attente.\n\nUn tiers de la durée, et aucun secours contre un coup mortel.");
         t.add("book.potions-n-rituals.page.artifact.gauntlet.desc", "Permet de stocker plusieurs pierre alchimique et de cycler parmis eux.");
         t.add("book.potions-n-rituals.page.artifact.gauntlet.craft", "Ajouter des pierres alchimiques avec le Gant de l'Absolu pour les ajouter.");
         t.add("book.potions-n-rituals.page.artifact.invisibility_ring.desc", "Un anneau qui rend son porteur invisible tant qu'il est équipé.");
@@ -510,7 +541,7 @@ public class ModBookLanguageHelper {
                 "Mix a §2rotten flesh§r and a §2poison potion§r to get a highly toxic mixture.");
         registerPotionLines(t, "alchemist",
                 "\nThe dream of every alchemist,\n\n§7coal§r that become §6gold§r.",
-                "Turn §7Coal§r items into their §6Gold§r variant.",
+                "Turns up to 8 §7Coal§r items in your off hand into their §6Gold§r variant.",
                 "Take an alchemist item like the §6mercury ball§r and an §6awkward potion§r to achieve that dream.");
         registerPotionLines(t, "giant",
                 "\nWatch out for low ceilings...\n\nDo not look down upon the world from §3above§r.",
@@ -518,11 +549,11 @@ public class ModBookLanguageHelper {
                 "A simple pinch of §7bone meal§r in an §7awkward potion§r is enough to stimulate unnatural growth.");
         registerPotionLines(t, "ignition",
                 "\nIt's getting §6hot§r all of a sudden, isn't it?",
-                "Instantly immolates the entity, causing it to burn without any external heat source.\n\nBut allows throwing §6fireballs§r on command.\n\nAlso protects from freezing.",
+                "Instantly immolates the entity, causing it to burn without any external heat source.\n\nActive effect: throws §6fireballs§r on command.\n\nAlso protects from freezing.",
                 "Corrupt a §7fire resistance potion§r with a §7fermented spider eye§r to obtain the opposite effect.");
         registerPotionLines(t, "petrification",
                 "\nImpossible to move a single finger.\n\nBut she was so beautiful...",
-                "Turns your limbs into stone. You can no longer move, but your defense is greatly increased, you feel nothing anymore.",
+                "Turns your limbs into stone. You can no longer move, but you feel nothing anymore: no damage can reach you.",
                 "Melt some §7obsidian§r in a §7Turtle Master potion§r to permanently freeze movement.");
         registerPotionLines(t, "resurrection",
                 "\nDeath is but a setback.\n\nIt is all about tricking the §dreaper§r.",
@@ -574,7 +605,7 @@ public class ModBookLanguageHelper {
                 "The flexibility of a piece of §7bamboo§r in an §7awkward potion§r will lengthen your stride.");
         registerPotionLines(t, "love",
                 "\nMake §dlove§r, not war.",
-                "Active effect that allows you to §dbreed§r with any species.",
+                "Active effect that allows you to §dbreed§r with any species.\n\nThrown at a hostile mob, it stops attacking you. Passive or neutral, it follows you around.",
                 "The delicate scent of a §7poppy§r infused in an §7awkward potion§r softens tempers.");
         registerPotionLines(t, "masking",
                 "\n§kqssdqds§r §kq§r §kqssdq§r §kqssd§r",
@@ -602,7 +633,7 @@ public class ModBookLanguageHelper {
                 "A §7milk bucket§r concentrated and stabilized in an §7awkward potion§r will purge your organism.");
         registerPotionLines(t, "reactivation",
                 "\n§6Time§r is on your side.",
-                "Adds extra time to all active effects.",
+                "Doubles the time left on all active effects, up to 16 minutes.",
                 "The solar power of a §7sunflower§r added to a §7short cooldown potion§r forces destiny.");
         registerPotionLines(t, "resonance",
                 "\nYou emit a certain wave; entities imitate it.",
@@ -704,6 +735,35 @@ public class ModBookLanguageHelper {
                 "\nWhy is everything so §5heavy§d??",
                 "Instantly dispels all illusions. Your inventory is full, so you are heavy.",
                 "The crushing presence of an §7anvil§r infused in an §7awkward potion§r brings you back to reality.");
+
+        registerPotionLines(t, "bouncing",
+                "\nOne, two, three...\n\n§2Boing§r!",
+                "You bounce off floors and walls without taking fall damage. The strong version bounces as much as a slime block.\n\nSneaking cancels the bounce... and its protection.",
+                "A §7slimeball§r melted into an §7awkward potion§r makes your body elastic.");
+        registerPotionLines(t, "recall",
+                "\nMaybe none of this ever happened.",
+                "When the effect ends, you return to where you drank it, with the health you had back then.\n\n§4Drinking milk or dying cancels the return.§r",
+                "Set a §7teleportation potion§r with a §7clock§r so that it brings you back at the right time.");
+        registerPotionLines(t, "activation",
+                "\nYou are quite the §clive wire§r.",
+                "You power everything you touch like a §cblock of redstone§r: lamps, doors, pistons, rails...\n\n§4Keep your distance from TNT.§r",
+                "Dissolve a §cblock of redstone§r in an §7awkward potion§r to become a power source.");
+        registerPotionLines(t, "echolocation",
+                "\nClose your eyes.\n\nListen.",
+                "You regularly emit a wave that outlines nearby creatures, even invisible ones or behind a wall.\n\nOnly you can see them.",
+                "A §7bat wing§r steeped in an §7awkward potion§r teaches you to see through sound.");
+        registerPotionLines(t, "warden_echo",
+                "\nThe depths have found their §3voice§r.",
+                "Reveals creatures like echolocation.\n\nOn command, unleashes the §3Warden's sonic boom§r on the target you are looking at: it goes through walls and armor.",
+                "Amplify a potion of §7echolocation§r with §7glowstone dust§r.");
+        registerPotionLines(t, "weight",
+                "\nYou haven't put on weight. §8Gravity§r has.",
+                "Too heavy to jump or swim: in water, you sink and walk on the bottom.\n\nWater carries you just enough to jump there. On land, you need §7Jump Boost§r.\n\n§4Watch your breath.§r",
+                "Corrupt a §7slow falling potion§r with a §7fermented spider eye§r so that the ground claims you.");
+        registerPotionLines(t, "counter_effect",
+                "\nNothing gets in. Nothing changes.",
+                "Blocks any new effect, §2good§r or §4bad§r, unless its level is higher than its own. The strong version also blocks level II effects.\n\nEffects you already have remain.",
+                "Seal a §7purification potion§r with §7honeycomb§r, the way copper is waxed.");
 
         // Minecraft Base Potions
         registerPotionLines(t, "fire_resistance",
@@ -838,6 +898,8 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.craft", "You need to go to every part of the nether to get the blocks.");
         t.add("book.potions-n-rituals.page.artifact.decoy.desc", "Create a decoy that distract hostile mobs.");
         t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "The stone can store some potion effects to apply them on the ground.");
+        t.add("book.potions-n-rituals.page.artifact.breakable_potion.desc", "Fragile vial to keep on you.\n\nBreaks when a §4hit§r hurts you.");
+        t.add("book.potions-n-rituals.page.artifact.breakable_potion.more", "Amethyst Shard and splash potion, in the brewing stand.\n\nOne vial per hit, then a 30 second wait.\n\nA third of the duration, and no help against a deadly hit.");
         t.add("book.potions-n-rituals.page.artifact.gauntlet.desc", "Stores multiple alchemical stones and allows you to cycle through them.");
         t.add("book.potions-n-rituals.page.artifact.gauntlet.craft", "Combine alchemical stones with the Gauntlet of the Absolute to add their effects.");
         t.add("book.potions-n-rituals.page.artifact.invisibility_ring.desc", "A ring that renders its wearer invisible while equipped.");

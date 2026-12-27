@@ -18,6 +18,7 @@ import net.minecraft.client.data.models.blockstates.ConditionBuilder;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.renderer.block.dispatch.VariantMutator;
@@ -230,6 +231,11 @@ public class ModModelProvider extends FabricModelProvider {
 
         gen.generateItemWithTintedOverlay(ModItems.ALCHEMICAL_STONE, new ModItemTintSources.TintItemColor(0xFFFFFFFF));
         gen.generateItemWithTintedOverlay(ModItems.SYRINGE, new ModItemTintSources.TintItemColor(0xFFFFFFFF));
+
+        gen.itemModelOutput.accept(ModItems.BREAKABLE_POTION, ItemModelUtils.tintedModel(
+                gen.generateLayeredItem(ModelLocationUtils.getModelLocation(ModItems.BREAKABLE_POTION),
+                        new Material(Identifier.withDefaultNamespace("item/potion_overlay")), new Material(ModUtils.id("item/breakable_potion"))),
+                new ModItemTintSources.TintItemColor(0xFFFFFFFF)));
 
         Identifier modelTarget = ModUtils.id("item/potion");
         Identifier idOverlay = ModUtils.id("item/potion_overlay");

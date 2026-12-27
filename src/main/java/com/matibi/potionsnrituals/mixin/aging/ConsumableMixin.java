@@ -3,10 +3,12 @@ package com.matibi.potionsnrituals.mixin.aging;
 import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.horcrux.HorcruxManager;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,7 +26,9 @@ public abstract class ConsumableMixin {
     private void pnr$onConsume(Level level, LivingEntity entity, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
         if (level.isClientSide()) return;
 
-        if (entity instanceof ServerPlayer player && stack.is(Items.POTION))
+        // La nourriture infusée porte les mêmes effets qu'une potion.
+        PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+        if (entity instanceof ServerPlayer player && (stack.is(Items.POTION) || contents != null && contents.hasEffects()))
             AgingManager.onPotionDrunk(player);
 
         UUID horcrux = stack.get(ModDataComponents.HORCRUX_ID);

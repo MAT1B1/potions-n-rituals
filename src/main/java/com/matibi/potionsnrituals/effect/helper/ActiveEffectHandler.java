@@ -1,6 +1,7 @@
 package com.matibi.potionsnrituals.effect.helper;
 
 import com.matibi.potionsnrituals.effect.ActiveEffect;
+import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.network.ActiveEffectPayload;
 import com.matibi.potionsnrituals.network.CooldownSyncPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -28,8 +29,7 @@ public class ActiveEffectHandler {
                     if (isOnCooldown(player, effectId)) return;
 
                     int amplifier = Math.max(0, instance.getAmplifier());
-                    int[] cooldowns = active.getCooldowns(amplifier);
-                    int cooldownTicks = cooldowns[Math.min(amplifier, cooldowns.length - 1)];
+                    int cooldownTicks = cooldownTicks(player, active, amplifier);
 
                     boolean success = active.useOnKeybind(player.level(), player, 0, amplifier);
 
@@ -42,6 +42,14 @@ public class ActiveEffectHandler {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, _) ->
                 COOLDOWNS.remove(handler.getPlayer().getUUID())
         );
+    }
+
+    /** Même règle que pour les potions jetables : Cooldown réduit l'emporte si les deux effets sont actifs. */
+    public static int cooldownTicks(ServerPlayer player, ActiveEffect active, int amplifier) {
+        int[] cooldowns = active.getCooldowns(amplifier);
+        if (player.hasEffect(ModEffects.SHORT_COOLDOWN)) return cooldowns[0];
+        if (player.hasEffect(ModEffects.LONG_COOLDOWN)) return cooldowns[2];
+        return cooldowns[1];
     }
 
     private static boolean isOnCooldown(ServerPlayer player, Identifier effectId) {

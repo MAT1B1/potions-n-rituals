@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "potions-n-rituals:breakable_potion",
+    "potion_contents": {
+      "potions": "potions-n-rituals:alcohol"
+    }
+  },
+  "output": {
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "potions-n-rituals:clumsiness"
+      }
+    },
+    "id": "potions-n-rituals:breakable_potion"
+  },
+  "reagent": {
+    "item": "minecraft:fermented_spider_eye"
+  }
+}

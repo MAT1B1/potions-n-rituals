@@ -1,5 +1,7 @@
 package com.matibi.potionsnrituals.effect.custom.terrain;
 
+import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.ActiveEffect;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -9,15 +11,18 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class IgnitionEffect extends MobEffect implements TerrainEffect {
+public class IgnitionEffect extends MobEffect implements TerrainEffect, ActiveEffect {
     private static final Map<Block, Block> SMELTABLE = new HashMap<>();
 
     static {
@@ -50,6 +55,25 @@ public class IgnitionEffect extends MobEffect implements TerrainEffect {
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return true;
+    }
+
+    @Override
+    public boolean useOnKeybind(ServerLevel world, Player player, int duration, int amplifier) {
+        Vec3 look = player.getLookAngle();
+        Vec3 pos = player.getEyePosition().add(look.scale(1.5));
+
+        LargeFireball fireball = new LargeFireball(world, player, look.scale(ModConfig.get().fireball_speed), 1);
+        fireball.setPos(pos.x, pos.y, pos.z);
+        return world.addFreshEntity(fireball);
+    }
+
+    @Override
+    public int[] getCooldowns(int amplifier) {
+        return new int[]{
+                ModConfig.get().fireball_short_cooldown,
+                ModConfig.get().fireball_cooldown,
+                ModConfig.get().fireball_long_cooldown
+        };
     }
 
     @Override

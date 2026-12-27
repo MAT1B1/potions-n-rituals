@@ -25,10 +25,11 @@ This Mod is a rework of **The Alchemist's Touch**
 > and your creations can change the world… literally.
 
 ### Main Features
-- **55+ new potions** with new unique effects.
+- **60+ new potions** with new unique effects.
 - **Alchemical Stones**: apply some effects to the **terrain**.
 - New potions uses:
-  - Mix up to 3 potions into a cauldron to get a multi-effect brew.
+  - Mix up to 3 potions into a cauldron to get a multi-effect brew (durations are shared between the bottles).
+  - **Breakable potions**: keep them in your inventory, they break and apply their effect when you get hurt.
   - **Imbued Weapons**: apply a potion effect for a **number of hits**.
   - **Potion-infused food**: consume enchanted meals to gain effects.
   - **Stackable potions** up to 16 units.
@@ -142,6 +143,13 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 | Clumsiness           | Alcohol                   | Fermented Spider Eye   | Long         |
 | Asthma               | Awkward                   | Zombie Lung            | Long         |
 | Paranoia             | Awkward                   | Creeper Head           | Long         |
+| Bouncing             | Awkward                   | Slimeball              | Long, Strong |
+| Recall               | Teleportation             | Clock                  | Long         |
+| Activation           | Awkward                   | Block of Redstone      | Long         |
+| Echolocation         | Awkward                   | Bat Wing               | Long         |
+| Warden's Echo        | Echolocation              | Glowstone Dust         | Long         |
+| Weight               | Slow Falling              | Fermented Spider Eye   | Long         |
+| Counter-effect       | Purification              | Honeycomb              | Long, Strong |
 | Infinity             | *(not directly brewable)* | *(ritual / creative)*  | —            |
 
 </div>
@@ -168,21 +176,21 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 | Liquid Walker        | Neutral    | Walk on water. A stronger version is required to walk on lava.                                                                                                                 |
 | Ore Sense            | Beneficial | Grants an X-ray overlay highlighting nearby ores.                                                                                                                              |
 | Resonance            | Neutral    | Transmits your active effects to nearby entities within a certain radius.                                                                                                      |
-| Reactivation         | Beneficial | Adds extra time to all currently active effects.                                                                                                                               |
+| Reactivation         | Beneficial | Multiplies the time left on active effects, up to 16 minutes (not Berserk).                                                                   |
 | Purification         | Beneficial | Instantly cleanses all negative effects without removing active bonuses.                                                                                                       |
-| Petrification        | Harmful    | Completely immobilizes the entity but grants extreme damage resistance.                                                                                                        |
+| Petrification        | Harmful    | Completely immobilizes the entity but makes it immune to damage.                                                                                                             |
 | Acidity              | Harmful    | Deals continuous damage to entities and melts weak blocks in the terrain.                                                                                                      |
-| Ignition             | Harmful    | Sets the entity on fire and allows the player to throw fireballs on command. Protects from freezing. Smelts blocks when used on terrain.                                       |
+| Ignition             | Active     | Sets the entity on fire. Throws fireballs via keybind. Protects from freezing. Smelts blocks when used on terrain.                                       |
 | Teleportation        | Neutral    | Teleports the entity randomly. The Strong version guarantees teleportation to the player's home/spawn point.                                                                   |
 | Thorns               | Beneficial | Same as the enchantement, damage whoever attacked you.                                                                                                                         |
 | Brain Washing        | Harmful    | Rallies undead mobs to attack your enemies, scrambles villager prices, and disorients the player.                                                                              |
 | Freezing             | Harmful    | Vanilla effect: gradually freezes the entity, slowing then damaging it. Ignition protects from it. Freezes nearby water when used on terrain.                                  |
-| Alchemist            | Beneficial | Instantly transmutes coal/charcoal items into their gold variants.                                                                                                             |
+| Alchemist            | Beneficial | Turns up to 8 coal/charcoal items into their gold variants.                                                                                                                    |
 | Death                | Harmful    | Inflicts massive, unavoidable damage that rapidly consumes health until death. Don't work to full efficiency on bosses.                                                        |
 | Saturation           | Beneficial | Progressively restores the hunger and saturation bars over time.                                                                                                               |
 | Double Health        | Beneficial | Instantly doubles max health with absorption hearts (these do not regenerate).                                                                                                 |
 | Resurrection         | Beneficial | Acts as a Totem of Undying, cheating death and teleporting the player to an anchor point when used on terrain.                                                                 |
-| Infinity             | Beneficial | Makes active effects permanent, but permanently reduces max health by 2 hearts per effect.                                                                                     |
+| Infinity             | Beneficial | Makes active effects permanent, but permanently reduces max health by 2 hearts per effect. No effect on Berserk, Ghost Walk and Counter-effect.                                              |
 | Short Cooldown       | Beneficial | Drastically reduces the cooldown times for potions and active abilities.                                                                                                       |
 | Long Cooldown        | Harmful    | Drastically increases the cooldown times for potions and active abilities.                                                                                                     |
 | Masking              | Neutral    | Hides visible potion effects on items and entities.                                                                                                                            |
@@ -206,7 +214,7 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 | Medusa Benediction   | Active     | Petrifies any entity that looks directly at you.                                                                                                                               |
 | Active Teleportation | Active     | Instantly teleports the player to the exact block in their crosshair on command. <br/>                                                                                         |
 | Pregnant             | Neutral    | Triggers a gestation period that eventually spawns baby mobs.                                                                                                                  |
-| Love                 | Active     | Allows the player to breed any compatible species of animals instantly giving the affected entity the status effect Pregnant (Ear me out... not as weird as it seems... ok ?). |
+| Love                 | Active     | Allows the player to breed any compatible species of animals instantly giving the affected entity the status effect Pregnant (Ear me out... not as weird as it seems... ok ?). Thrown at mobs: hostile ones stop attacking the thrower, passive and neutral ones follow them. |
 | Midas Benediction    | Neutral    | Transforms the affected entity's equipped armors and weapons into their golden versions.                                                                                       |
 | Cold                 | Harmful    | Causes random coughing and transmits the disease to nearby entities.                                                                                                           |
 | Asthma               | Harmful    | Depletes the oxygen bar when running (even on land) and inflicts suffocation damage.                                                                                           |
@@ -219,6 +227,13 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 | Reality Check        | Harmful    | Applies a movement slowdown based on how full/heavy the player's inventory is.                                                                                                 |
 | Senescence           | Harmful    | Ages players, makes baby mobs grow up instantly, makes adult animals sterile and wears everything else down. Oxidizes copper and crumbles stone when used on terrain.          |
 | Rejuvenation         | Beneficial | Gradually rejuvenates players, turns mobs back into babies and cures zombie villagers.                                                                                         |
+| Bouncing             | Neutral    | Bounce off floors and walls without fall damage. Sneaking cancels both, like on a slime block.                                                                                 |
+| Recall               | Neutral    | When the effect runs out, returns the entity to where it received it, with the health it had. Milk or death cancels it.                                                        |
+| Activation           | Neutral    | The entity powers redstone components around it like a block of redstone.                                                                                                      |
+| Echolocation         | Beneficial | Regular pulses outline nearby creatures through walls, for the player only.                                                                                                    |
+| Warden's Echo        | Active     | Echolocation, plus the Warden's sonic boom on the targeted entity via keybind.                                                                                                 |
+| Weight               | Neutral    | Too heavy to jump on land or swim: the entity sinks and walks on the bottom, but can jump from there. Jump Boost restores a normal jump on land. |
+| Counter-effect       | Neutral    | Blocks every new effect, good or bad, unless its level is higher than its own.                                                                                                 |
 | Ageless              | Beneficial | Aging is frozen. Granted by the Philosopher's Stone (not brewable).                                                                                                            |
 
 ![Séparateur Simple](asset/separate_simple.png)
@@ -227,10 +242,12 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 
 </div>
 
-- **Pour a potion (Splash and Lingering potion included)** into a vanilla cauldron so you can mix them together.
+- **Pour a potion (Splash, Lingering and Breakable potion included)** into a vanilla cauldron so you can mix them together.
+- **Sharing**: a mixture never creates potency. Durations are split between the bottles, and a mixture with an instant effect fits in a single bottle.
+- Permanent elixirs, Infinity, Death and Resurrection cannot be mixed with other potions (same rule in the Crafting Table).
 - **Extract**: 
   - right-click with a glass bottle to bottle the mixture back out.
-  - right-click with arrows to create tipped arrows imbued with the cauldron's effects.
+  - right-click with arrows to create tipped arrows imbued with the cauldron's effects (8 arrows per level for Death).
   - right-click with an Alchemical Stone to charge it from the cauldron's contents (must be a available alchemical stone).
 - Be careful, if you make an unstable mixture or add an unstable potion to the cauldron, it will explode.
 
@@ -263,7 +280,8 @@ Items capable of **storing potion essences** and **applying the effect to the te
 
 </div>
 
-- **Weapon Imbuing**: Combine a weapon with a potion in a Crafting Table. Each hit delivers the effect for a number of hits based on the potion's duration (minimum 10 hits).
+- **Breakable Potions**: Brew a splash potion with an Amethyst Shard. Exists for every potion. The first hit worth at least one heart breaks one bottle (hotbar first) and applies its effect for a third of its duration, then nothing breaks for 30 s (15 s with Short Cooldown, 60 s with Long Cooldown). They do not stack, do not save you from a deadly hit, ignore fire, drowning, poison and self-inflicted damage, and count as a drunk potion for aging. Double Health and Petrification bottles do not break by default: the list of blocked effects can be changed in the config.
+- **Weapon Imbuing**: Combine a weapon with a potion in a Crafting Table. Each hit delivers the effect for a number of hits based on the potion's duration (minimum 10 hits, a single hit for instant effects).
 - **Food Imbuing**: Combine any food item with one or more potions in a Crafting Table. Eating applies all imbued effects.
 
 <div align="center">
@@ -380,7 +398,7 @@ Your character ages, and age catches up with everyone... almost.
 </div>
 
 * **Death of old age**: once Senescence is over, there is a daily chance to die of old age. It resets your spawn point, sends you back to Youth and leaves **Alchemist's Ashes** on your body.
-* **Accelerators**: drinking too many potions in a row, dying in combat, using the Phoenix Quill and performing great rituals make you age.
+* **Accelerators**: taking too many potions in a row (drunk, thrown on yourself, in imbued food or by syringe), dying in combat, using the Phoenix Quill and performing great rituals make you age.
 * **Slowing time**:
   * **Transfusion**: use a Syringe on a baby mob to get a **Young Blood Bag**, then right-click it (with a Syringe in your inventory) to rejuvenate slightly, with side effects like Paranoia.
   * The **Spirit Dimension** freezes time and aging.

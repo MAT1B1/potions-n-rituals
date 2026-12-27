@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.block.custom.cauldron;
 
 import net.minecraft.util.Prediction;
 import com.matibi.potionsnrituals.block.ModBlocks;
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
@@ -14,6 +15,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SpellParticleOption;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -117,21 +119,22 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
             return InteractionResult.PASS;
 
         if (!level.isClientSide()) {
-            List<MobEffectInstance> allEffects = new ArrayList<>();
+            List<CombinationUtils.Portion> portions = new ArrayList<>();
             if (!be.isEmpty())
-                be.getPotionContents().getAllEffects().forEach(allEffects::add);
-            itemContents.getAllEffects().forEach(allEffects::add);
+                portions.add(CombinationUtils.Portion.of(be.getPotionContents(), be.getLiquidLevel()));
+            portions.add(CombinationUtils.Portion.of(itemContents, 1));
+            if (!CombinationUtils.canMix(portions)) {
+                player.sendOverlayMessage(Component.translatable("message.potions-n-rituals.mix.refused"));
+                return InteractionResult.SUCCESS;
+            }
 
-            List<MobEffectInstance> combined = CombinationUtils.combineEffect(allEffects);
-            int newLevel = be.getLiquidLevel() + 1;
-
-            // Une potion seule garde son identité ; dès qu'il y a un mélange on conserve la meilleure version de chaque effet.
-            PotionContents newContents = be.isEmpty() && combined.size() == 1
-                    && combined.getFirst().getEffect() != ModEffects.UNSTABLE ?
-                    itemContents :
-                    new PotionContents(Optional.empty(), Optional.empty(), combined, Optional.of("mixed"));
-
-            level.setBlock(pos, state.setValue(LEVEL, newLevel), 3);
+            CombinationUtils.Portion mixture = CombinationUtils.mix(portions);
+            List<MobEffectInstance> combined = mixture.effects();
+            // Des potions identiques gardent leur identité.
+            PotionContents newContents = CombinationUtils.areIdentical(portions)
+                    ? itemContents
+                    : new PotionContents(Optional.empty(), Optional.empty(), combined, Optional.of("mixed"));
+            level.setBlock(pos, state.setValue(LEVEL, mixture.doses()), 3);
 
             if (combined.getFirst().getEffect() == ModEffects.UNSTABLE) {
                 level.explode(null, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 4.0F, Level.ExplosionInteraction.TNT);
@@ -187,7 +190,7 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
     private boolean isPotionItem(ItemStack stack) {
         return stack.is(Items.POTION)
                 || stack.is(Items.SPLASH_POTION)
-                || stack.is(Items.LINGERING_POTION);
+                || stack.is(Items.LINGERING_POTION) || stack.is(ModItems.BREAKABLE_POTION);
     }
 
     private InteractionResult tryDipArrows(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, BrewingCauldronBlockEntity be) {
@@ -198,7 +201,11 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
             PotionContents contents = be.getPotionContents();
             int newLevel = be.getLiquidLevel() - 1;
 
-            ItemStack tippedStack = new ItemStack(Items.TIPPED_ARROW, stack.getCount());
+            int dipped = stack.getCount();
+            for (MobEffectInstance effect : contents.getAllEffects())
+                if (effect.is(ModEffects.DEATH)) dipped = Math.min(dipped, ModConfig.get().death_arrows_per_level);
+
+            ItemStack tippedStack = new ItemStack(Items.TIPPED_ARROW, dipped);
             tippedStack.set(DataComponents.POTION_CONTENTS, contents);
 
             if (newLevel == 0)
@@ -213,7 +220,7 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
             level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
 
             if (!player.isCreative())
-                stack.shrink(stack.count());
+                stack.shrink(dipped);
 
             if (!player.getInventory().add(tippedStack))
                 player.drop(tippedStack, false, Prediction.SERVER_ONLY);

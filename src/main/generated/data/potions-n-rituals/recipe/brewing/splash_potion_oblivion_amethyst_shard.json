@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:splash_potion",
+    "potion_contents": {
+      "potions": "potions-n-rituals:oblivion"
+    }
+  },
+  "output": {
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "potions-n-rituals:oblivion"
+      }
+    },
+    "id": "potions-n-rituals:breakable_potion"
+  },
+  "reagent": {
+    "item": "minecraft:amethyst_shard"
+  }
+}

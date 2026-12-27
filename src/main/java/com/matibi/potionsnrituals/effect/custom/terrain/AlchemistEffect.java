@@ -1,8 +1,10 @@
 package com.matibi.potionsnrituals.effect.custom.terrain;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -10,6 +12,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -47,16 +50,19 @@ public class AlchemistEffect extends MobEffect implements TerrainEffect {
         if (!(target instanceof Player player)) return;
 
         ItemStack offhand = player.getOffhandItem();
-        int count = offhand.getCount();
+        Item gold;
+        if (offhand.is(Items.COAL) || offhand.is(Items.CHARCOAL)) gold = Items.GOLD_INGOT;
+        else if (offhand.is(Items.COAL_BLOCK)) gold = Items.GOLD_BLOCK;
+        else if (offhand.is(Items.COAL_ORE)) gold = Items.GOLD_ORE;
+        else if (offhand.is(Items.DEEPSLATE_COAL_ORE)) gold = Items.DEEPSLATE_GOLD_ORE;
+        else return;
 
-        if (offhand.is(Items.COAL) || offhand.is(Items.CHARCOAL))
-            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.GOLD_INGOT, count));
-        else if (offhand.is(Items.COAL_BLOCK))
-            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.GOLD_BLOCK, count));
-        else if (offhand.is(Items.COAL_ORE))
-            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.GOLD_ORE, count));
-        else if (offhand.is(Items.DEEPSLATE_COAL_ORE))
-            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.DEEPSLATE_GOLD_ORE, count));
+        ItemStack result = new ItemStack(gold, Math.min(offhand.getCount(), ModConfig.get().alchemist_max_items));
+        offhand.shrink(result.getCount());
+        if (offhand.isEmpty())
+            player.setItemInHand(InteractionHand.OFF_HAND, result);
+        else if (!player.getInventory().add(result))
+            player.drop(result, false, Prediction.SERVER_ONLY);
     }
 
     @Override

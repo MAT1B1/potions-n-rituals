@@ -11,6 +11,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+
+import java.util.List;
 
 public class AlbedoBookItem extends CustomBookItem {
     public AlbedoBookItem() {
@@ -55,6 +59,12 @@ public class AlbedoBookItem extends CustomBookItem {
                                         BookUtils.createTalismanChapter(sub, ModItems.DECOY,
                                                 "book.potions-n-rituals.page.artifact.decoy.desc",
                                                 ""))
+                                .subChapter(BookUtils.getName(ModItems.BREAKABLE_POTION), sub -> sub
+                                        .page(new BookPage.ImagePage("breakable_potion", Component.literal("§l" + BookUtils.getName(ModItems.BREAKABLE_POTION)),
+                                                List.of(BookPage.Image.fromItem(PotionContents.createItemStack(ModItems.BREAKABLE_POTION, Potions.HEALING))),
+                                                Component.translatable("book.potions-n-rituals.page.artifact.breakable_potion.desc")))
+                                        .page(new BookPage.TextPage(null, Component.translatable("book.potions-n-rituals.page.how_to_obtain"),
+                                                Component.translatable("book.potions-n-rituals.page.artifact.breakable_potion.more"))))
                                 .subChapter(BookUtils.getName(ModItems.ALCHEMICAL_STONE), sub ->
                                         BookUtils.createTalismanChapter(sub, ModItems.ALCHEMICAL_STONE,
                                                 "book.potions-n-rituals.page.artifact.alchemical_stone.desc",

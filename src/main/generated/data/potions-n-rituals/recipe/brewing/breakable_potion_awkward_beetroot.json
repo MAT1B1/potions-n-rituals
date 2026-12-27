@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "potions-n-rituals:breakable_potion",
+    "potion_contents": {
+      "potions": "minecraft:awkward"
+    }
+  },
+  "output": {
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "potions-n-rituals:saturation"
+      }
+    },
+    "id": "potions-n-rituals:breakable_potion"
+  },
+  "reagent": {
+    "item": "minecraft:beetroot"
+  }
+}

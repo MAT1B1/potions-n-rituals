@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,7 +36,11 @@ public class DeathEffect extends MobEffect {
 
     @Override
     public void applyInstantaneousEffect(@NonNull ServerLevel world, @Nullable Entity effectEntity, @Nullable Entity attacker, @NonNull LivingEntity target, int amplifier, double proximity) {
-        applyEffect(world, effectEntity, target);
+        // Potion lancée : effectEntity est la potion elle-même, le lanceur est dans attacker.
+        Entity author = attacker != null ? attacker : effectEntity;
+        // Un nuage soigne le même mort-vivant en boucle : son contrecoup tuerait le lanceur.
+        if (effectEntity instanceof AreaEffectCloud && isUndead(target) && !isBoss(target)) author = null;
+        applyEffect(world, author, target);
         // Pas d'appel à super : il rejouerait applyEffectTick, donc l'effet une seconde fois.
     }
 
@@ -55,8 +60,9 @@ public class DeathEffect extends MobEffect {
         float maxHealth = target.getMaxHealth();
         float currentHealth = target.getHealth();
 
-        if (currentHealth > maxHealth * ModConfig.get().boss_death_damage)
-            target.setHealth(maxHealth * ModConfig.get().boss_death_damage);
+        // Un nuage frappe plusieurs fois : sans effet sur le boss, pas de contrecoup non plus.
+        if (currentHealth <= maxHealth * ModConfig.get().boss_death_damage) return;
+        target.setHealth(maxHealth * ModConfig.get().boss_death_damage);
 
         if (attacker instanceof LivingEntity livingAttacker)
             livingAttacker.hurtServer(world, world.damageSources().magic(), livingAttacker.getMaxHealth() * ModConfig.get().boss_death_backlash);

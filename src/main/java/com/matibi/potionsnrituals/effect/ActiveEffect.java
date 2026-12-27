@@ -7,6 +7,7 @@ public interface ActiveEffect {
 
     boolean useOnKeybind(ServerLevel world, Player player, int duration, int amplifier);
 
+    /** Recharges en ticks : {Cooldown réduit, normale, Cooldown allongé}. */
     default int[] getCooldowns(int amplifier) {
         return new int[]{0, 0, 0};
     }

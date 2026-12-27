@@ -5,6 +5,7 @@ import com.matibi.potionsnrituals.effect.custom.*;
 import com.matibi.potionsnrituals.effect.custom.active.ActiveTeleportationEffect;
 import com.matibi.potionsnrituals.effect.custom.active.LoveEffect;
 import com.matibi.potionsnrituals.effect.custom.active.MedusaBenedictionEffect;
+import com.matibi.potionsnrituals.effect.custom.active.WardenEchoEffect;
 import com.matibi.potionsnrituals.effect.custom.active.ZeusBenedictionEffect;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.BrainwashingEffect;
 import com.matibi.potionsnrituals.effect.custom.permanent.PermanentHealthEffect;
@@ -84,7 +85,14 @@ public class ModEffects {
             EMPATHY             = reg("empathy",            new EmpathyEffect()),
             MAGNETISM           = reg("magnetism",          new MagnetismEffect()),
             MIDAS_BENEDICTION   = reg("midas",              new MidasBenedictionEffect()),
-            REALITY_CHECK       = reg("reality_check",      new RealityCheckEffect());
+            REALITY_CHECK       = reg("reality_check",      new RealityCheckEffect()),
+            BOUNCING            = reg("bouncing",           new BouncingEffect()),
+            RECALL              = reg("recall",             new RecallEffect()),
+            ACTIVATION          = reg("activation",         new ActivationEffect()),
+            ECHOLOCATION        = reg("echolocation",       new EcholocationEffect()),
+            WARDEN_ECHO         = reg("warden_echo",        new WardenEchoEffect()),
+            WEIGHT              = reg("weight",             new WeightEffect()),
+            COUNTER_EFFECT      = reg("counter_effect",     new CounterEffect());
 
     private static Holder<MobEffect> reg(String name, MobEffect effect) {
         return Registry.registerForHolder(

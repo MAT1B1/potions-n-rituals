@@ -52,16 +52,15 @@ public class InfinityEffect extends MobEffect {
             if (effect.getEffect().equals(ModEffects.INFINITY)) continue;
 
             if (effect.getDuration() <= 0 ) continue;
-            cost++;
-
-            target.addEffect(new MobEffectInstance(
+            // Un effet refusé (Contre-effet) ne coûte pas de vie.
+            if (target.addEffect(new MobEffectInstance(
                     effect.getEffect(),
                     -1,
                     effect.getAmplifier(),
                     effect.isAmbient(),
                     effect.isVisible(),
                     effect.showIcon()
-            ));
+            ))) cost++;
         }
         if (target instanceof Player player)
             AttributeUtils.changeHealthBy(player, - cost * ModConfig.get().max_health_lost_per_effect);

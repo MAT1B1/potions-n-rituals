@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.recipe;
 
+import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.util.CombinationUtils;
 import com.mojang.serialization.MapCodec;
@@ -58,7 +59,7 @@ public class FoodWithEffectRecipe extends CustomRecipe {
     }
 
     private boolean isPotionItem(ItemStack stack) {
-        return stack.is(Items.POTION) || stack.is(Items.SPLASH_POTION) || stack.is(Items.LINGERING_POTION);
+        return stack.is(Items.POTION) || stack.is(Items.SPLASH_POTION) || stack.is(Items.LINGERING_POTION) || stack.is(ModItems.BREAKABLE_POTION);
     }
 
     @Override

@@ -100,6 +100,13 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         register("magnetism", "Magnétisme");
         register("reality_check", "Retour à la Réalité");
         register("active_tp", "Téléportation Active");
+        register("bouncing", "Rebond");
+        register("recall", "Rappel");
+        register("activation", "Activation", "d'Activation");
+        register("echolocation", "Écholocalisation", "d'Écholocalisation");
+        register("warden_echo", "Écho du Warden", "d'Écho du Warden");
+        register("weight", "Poids");
+        register("counter_effect", "Contre-effet");
         register("rejuvenation", "Rajeunissement");
         t.add("effect.potions-n-rituals.ageless", "Éternel");
 
@@ -162,6 +169,10 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         registerVanilla("mixed", "multi-effets");
 
         addItem("syringe", "Seringue");
+        addItem("breakable_potion", "Potion cassable");
+        addItem("breakable_potion.named", "%s cassable");
+        addItem("breakable_potion.tooltip", "Se casse quand vous êtes blessé");
+        addItem("breakable_potion.blocked", "Bloquée : elle ne se cassera pas");
         addItem("syringe.effect.isEmpty", "Seringue");
 
         BuiltInRegistries.MOB_EFFECT.entrySet().forEach(entry -> {
@@ -234,6 +245,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.aging.older", "Vous vous sentez plus vieux... (%s)");
         t.add("message.potions-n-rituals.aging.younger", "Vous vous sentez plus jeune... (%s)");
         t.add("message.potions-n-rituals.aging.beyond", "Vous avez dépassé votre temps. La mort peut venir vous chercher n'importe quel jour...");
+        t.add("message.potions-n-rituals.mix.refused", "Ces essences refusent de se mélanger.");
         t.add("message.potions-n-rituals.aging.overdose", "Trop de potions... votre corps en paie le prix et vieillit.");
         t.add("message.potions-n-rituals.aging.old_age_death", "%s est mort de vieillesse");
         t.add("message.potions-n-rituals.aging.ageless_kept", "Un Horcruxe a été sacrifié à votre place. Vous restez éternel.");

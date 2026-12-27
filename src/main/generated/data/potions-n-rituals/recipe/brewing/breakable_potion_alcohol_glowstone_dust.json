@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "potions-n-rituals:breakable_potion",
+    "potion_contents": {
+      "potions": "potions-n-rituals:alcohol"
+    }
+  },
+  "output": {
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "potions-n-rituals:strong_alcohol"
+      }
+    },
+    "id": "potions-n-rituals:breakable_potion"
+  },
+  "reagent": {
+    "item": "minecraft:glowstone_dust"
+  }
+}

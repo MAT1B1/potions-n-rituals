@@ -2,7 +2,6 @@
     – saut avec LiquidWalker
 
 ajouter nouveau effet:
-    - activation : active les truc comme un bloc de redstone
     - vie liée : lie la vie a un item du joueur
     - time stop : stop le temps (pas sur si realisable)
     - metamorphose : transforme le joueur en un autre mob (avec une hotkey)

@@ -31,6 +31,7 @@ public final class ModNetworking {
         PayloadTypeRegistry.serverboundPlay().register(GauntletCyclePayload.TYPE, GauntletCyclePayload.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ActiveEffectPayload.TYPE, ActiveEffectPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OreSensePayload.TYPE, OreSensePayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(EcholocationPayload.TYPE, EcholocationPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(CooldownSyncPayload.TYPE, CooldownSyncPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(UpdateBookmarksPayload.TYPE, UpdateBookmarksPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(CommandPricePayload.TYPE, CommandPricePayload.CODEC);

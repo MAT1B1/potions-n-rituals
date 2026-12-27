@@ -103,6 +103,7 @@ public class ModItemGroups {
                         addPotionType(Items.POTION, entries, all);
                         addPotionType(Items.SPLASH_POTION, entries, all);
                         addPotionType(Items.LINGERING_POTION, entries, all);
+                        addPotionType(ModItems.BREAKABLE_POTION, entries, all);
 
                         entries.accept(ModItems.ALCHEMICAL_STONE);
                         ModAlchemicalStone.ALCHEMICAL_STONE_REGISTRY.asHolderIdMap().forEach( entry -> {

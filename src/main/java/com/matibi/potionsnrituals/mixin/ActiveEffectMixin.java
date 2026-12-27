@@ -4,6 +4,7 @@ import com.matibi.potionsnrituals.effect.ActiveEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -16,6 +17,8 @@ public class ActiveEffectMixin {
     private void preventMultipleActiveEffects(MobEffectInstance instance, Entity source, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity self = (LivingEntity) (Object) this;
 
+        // Seuls les joueurs ont une touche d'activation : un mob peut cumuler Amour et Ignition.
+        if (!(self instanceof Player)) return;
         if (!(instance.getEffect().value() instanceof ActiveEffect)) return;
 
         for (MobEffectInstance existing : self.getActiveEffects()) {

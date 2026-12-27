@@ -1,11 +1,13 @@
 package com.matibi.potionsnrituals.item.custom;
 
 import net.minecraft.util.Prediction;
+import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.item.ModItems;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
@@ -59,6 +61,7 @@ public class SyringeItem extends Item {
                         instance.showIcon()
                 ));
             });
+            if (player instanceof ServerPlayer patient) AgingManager.onPotionDrunk(patient);
             resetSyringe(stack);
         } else if (!player.getActiveEffects().isEmpty()) {
             fillSyringe(stack, player);

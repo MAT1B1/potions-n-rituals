@@ -229,7 +229,30 @@ public class ModPotions {
 
             EMPATHY = reg(ModEffects.EMPATHY, ModConfig.get().dur_short, 0, "empathy", "empathy"),
             LONG_EMPATHY = reg(ModEffects.EMPATHY, ModConfig.get().dur_long, 0, "empathy", "long_empathy"),
-            STRONG_EMPATHY = reg(ModEffects.EMPATHY, ModConfig.get().dur_short, 1, "empathy", "strong_empathy");
+            STRONG_EMPATHY = reg(ModEffects.EMPATHY, ModConfig.get().dur_short, 1, "empathy", "strong_empathy"),
+
+            BOUNCING = reg(ModEffects.BOUNCING, ModConfig.get().dur_basic, 0, "bouncing", "bouncing"),
+            LONG_BOUNCING = reg(ModEffects.BOUNCING, ModConfig.get().dur_long, 0, "bouncing", "long_bouncing"),
+            STRONG_BOUNCING = reg(ModEffects.BOUNCING, ModConfig.get().dur_basic, 1, "bouncing", "strong_bouncing"),
+
+            RECALL = reg(ModEffects.RECALL, ModConfig.get().dur_short, 0, "recall", "recall"),
+            LONG_RECALL = reg(ModEffects.RECALL, ModConfig.get().dur_basic, 0, "recall", "long_recall"),
+
+            ACTIVATION = reg(ModEffects.ACTIVATION, ModConfig.get().dur_basic, 0, "activation", "activation"),
+            LONG_ACTIVATION = reg(ModEffects.ACTIVATION, ModConfig.get().dur_long, 0, "activation", "long_activation"),
+
+            ECHOLOCATION = reg(ModEffects.ECHOLOCATION, ModConfig.get().dur_basic, 0, "echolocation", "echolocation"),
+            LONG_ECHOLOCATION = reg(ModEffects.ECHOLOCATION, ModConfig.get().dur_long, 0, "echolocation", "long_echolocation"),
+
+            WARDEN_ECHO = reg(ModEffects.WARDEN_ECHO, ModConfig.get().dur_basic, 0, "warden_echo", "warden_echo"),
+            LONG_WARDEN_ECHO = reg(ModEffects.WARDEN_ECHO, ModConfig.get().dur_long, 0, "warden_echo", "long_warden_echo"),
+
+            WEIGHT = reg(ModEffects.WEIGHT, ModConfig.get().dur_basic, 0, "weight", "weight"),
+            LONG_WEIGHT = reg(ModEffects.WEIGHT, ModConfig.get().dur_long, 0, "weight", "long_weight"),
+
+            COUNTER_EFFECT = reg(ModEffects.COUNTER_EFFECT, ModConfig.get().dur_basic, 0, "counter_effect", "counter_effect"),
+            LONG_COUNTER_EFFECT = reg(ModEffects.COUNTER_EFFECT, ModConfig.get().dur_long, 0, "counter_effect", "long_counter_effect"),
+            STRONG_COUNTER_EFFECT = reg(ModEffects.COUNTER_EFFECT, ModConfig.get().dur_basic, 1, "counter_effect", "strong_counter_effect");
 
     static {
         defineMixes();
@@ -254,6 +277,13 @@ public class ModPotions {
         DefaultItemComponentEvents.MODIFY.register(context -> context.modify(item ->
                         item == Items.POTION || item == Items.SPLASH_POTION || item == Items.LINGERING_POTION,
                 (builder, _) -> builder.set(DataComponents.MAX_STACK_SIZE, ModConfig.get().max_potion_stack)
+        ));
+
+        DefaultItemComponentEvents.MODIFY.register(context -> context.modify(
+                item -> item == ModItems.BREAKABLE_POTION,
+                (builder, _) -> builder
+                        .set(DataComponents.MAX_STACK_SIZE, ModConfig.get().breakable_potion_stack)
+                        .set(DataComponents.POTION_DURATION_SCALE, ModConfig.get().breakable_duration_scale)
         ));
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(output ->
@@ -355,6 +385,13 @@ public class ModPotions {
             addMix(Potions.AWKWARD, Items.GOLDEN_DANDELION, ModPotions.REJUVENATION);
             addMix(ModPotions.REJUVENATION, Items.FERMENTED_SPIDER_EYE, ModPotions.SENESCENCE);
 
+            addMix(Potions.AWKWARD, Items.SLIME_BALL, ModPotions.BOUNCING);
+            addMix(ModPotions.TELEPORTATION, Items.CLOCK, ModPotions.RECALL);
+            addMix(Potions.AWKWARD, Items.REDSTONE_BLOCK, ModPotions.ACTIVATION);
+            addMix(Potions.AWKWARD, ModItems.BAT_WING, ModPotions.ECHOLOCATION);
+            addMix(Potions.SLOW_FALLING, Items.FERMENTED_SPIDER_EYE, ModPotions.WEIGHT);
+            addMix(ModPotions.PURIFICATION, Items.HONEYCOMB, ModPotions.COUNTER_EFFECT);
+
             // version longue
             addLong(ModPotions.REJUVENATION, ModPotions.LONG_REJUVENATION);
             addLong(ModPotions.SENESCENCE, ModPotions.LONG_SENESCENCE);
@@ -409,6 +446,15 @@ public class ModPotions {
             addLong(ModPotions.EMPATHY, ModPotions.LONG_EMPATHY);
             addMix(ModPotions.LONG_THORNS, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_EMPATHY);
 
+            addLong(ModPotions.BOUNCING, ModPotions.LONG_BOUNCING);
+            addLong(ModPotions.RECALL, ModPotions.LONG_RECALL);
+            addLong(ModPotions.ACTIVATION, ModPotions.LONG_ACTIVATION);
+            addLong(ModPotions.ECHOLOCATION, ModPotions.LONG_ECHOLOCATION);
+            addLong(ModPotions.WARDEN_ECHO, ModPotions.LONG_WARDEN_ECHO);
+            addLong(ModPotions.WEIGHT, ModPotions.LONG_WEIGHT);
+            addMix(Potions.LONG_SLOW_FALLING, Items.FERMENTED_SPIDER_EYE, ModPotions.LONG_WEIGHT);
+            addLong(ModPotions.COUNTER_EFFECT, ModPotions.LONG_COUNTER_EFFECT);
+
             // version strong
             addStrong(ModPotions.ALCOHOL, ModPotions.STRONG_ALCOHOL);
             addStrong(ModPotions.ORE_SENSE, ModPotions.STRONG_ORE_SENSE);
@@ -435,6 +481,11 @@ public class ModPotions {
             addStrong(ModPotions.MAGNETISM, ModPotions.STRONG_MAGNETISM);
             addStrong(ModPotions.EMPATHY, ModPotions.STRONG_EMPATHY);
             addMix(ModPotions.STRONG_THORNS, Items.FERMENTED_SPIDER_EYE, ModPotions.STRONG_EMPATHY);
+            addStrong(ModPotions.BOUNCING, ModPotions.STRONG_BOUNCING);
+            // La version forte est un effet à part : elle ajoute l'attaque sonique.
+            addStrong(ModPotions.ECHOLOCATION, ModPotions.WARDEN_ECHO);
+            addStrong(ModPotions.LONG_ECHOLOCATION, ModPotions.LONG_WARDEN_ECHO);
+            addStrong(ModPotions.COUNTER_EFFECT, ModPotions.STRONG_COUNTER_EFFECT);
 
     }
 

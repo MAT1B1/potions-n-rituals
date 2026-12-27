@@ -4,14 +4,39 @@ import com.matibi.potionsnrituals.command.test.TestRegistry;
 import com.matibi.potionsnrituals.command.test.TestResult;
 import com.matibi.potionsnrituals.command.test.TestContext;
 import com.matibi.potionsnrituals.command.test.TestHelper;
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ActiveEffect;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.effect.custom.EcholocationEffect;
+import com.matibi.potionsnrituals.effect.custom.active.LoveEffect;
+import com.matibi.potionsnrituals.effect.custom.active.WardenEchoEffect;
+import com.matibi.potionsnrituals.effect.helper.ActiveEffectHandler;
+import com.matibi.potionsnrituals.item.ModItems;
+import com.matibi.potionsnrituals.potion.ModPotions;
+import com.matibi.potionsnrituals.recipe.CombinationRecipe;
+import com.matibi.potionsnrituals.util.CombinationUtils;
+import com.matibi.potionsnrituals.world.data.ModAttachments;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 
@@ -75,6 +100,27 @@ public final class EffectTests {
         TestRegistry.register("xp_boost_increases_xp", EffectTests::testXpBoost);
         TestRegistry.register("xp_reduction_decreases_xp", EffectTests::testXpReduction);
         TestRegistry.register("xp_life_uses_xp_as_health", EffectTests::testXpLifeHealth);
+        TestRegistry.register("bouncing_bounces", EffectTests::testBouncing);
+        TestRegistry.registerAsync("recall_returns", EffectTests::testRecall);
+        TestRegistry.registerAsync("activation_powers_redstone", EffectTests::testActivation);
+        TestRegistry.register("echolocation_finds_mobs", EffectTests::testEcholocation);
+        TestRegistry.registerAsync("warden_echo_sonic_boom", EffectTests::testWardenEcho);
+        TestRegistry.register("ignition_throws_fireball", EffectTests::testIgnitionFireball);
+        TestRegistry.register("love_pacifies_hostile", EffectTests::testLoveHostile);
+        TestRegistry.register("love_makes_passive_follow", EffectTests::testLovePassive);
+        TestRegistry.register("weight_prevents_jump", EffectTests::testWeight);
+        TestRegistry.register("counter_effect_blocks_effects", EffectTests::testCounterEffect);
+        TestRegistry.register("petrification_blocks_damage", EffectTests::testPetrificationImmunity);
+        TestRegistry.register("infinity_refuses_berserk", EffectTests::testInfinityBerserk);
+        TestRegistry.register("reactivation_is_capped", EffectTests::testReactivationCap);
+        TestRegistry.register("alchemist_is_limited", EffectTests::testAlchemistLimit);
+        TestRegistry.register("mixing_shares_durations", EffectTests::testMixing);
+        TestRegistry.register("mixing_refuses_elixirs", EffectTests::testMixingRefused);
+        TestRegistry.register("death_backlash_hits_thrower", EffectTests::testDeathBacklash);
+        TestRegistry.register("reactivation_ignores_berserk", EffectTests::testReactivationBerserk);
+        TestRegistry.register("breakable_breaks_once_per_hit", EffectTests::testBreakable);
+        TestRegistry.register("breakable_ignores_blocked_and_small_hits", EffectTests::testBreakableRefused);
+        TestRegistry.register("breakable_mixing_keeps_every_bottle", EffectTests::testBreakableMixing);
         TestRegistry.register("permanent_health_persists", EffectTests::testPermHealthPersist);
         TestRegistry.register("permanent_speed_persists", EffectTests::testPermSpeedPersist);
         TestRegistry.register("permanent_strength_persists", EffectTests::testPermStrengthPersist);
@@ -368,7 +414,10 @@ public final class EffectTests {
         TestHelper helper = ctx.helper();
         helper.giveEffect(ModEffects.LONG_COOLDOWN, 200, 0);
         helper.assertTrue(helper.hasEffect(helper.player(), ModEffects.LONG_COOLDOWN, 200), "Should have LONG_COOLDOWN effect");
+        var zeus = (ActiveEffect) ModEffects.ZEUS_BENEDICTION.value();
+        helper.assertEquals(ModConfig.get().zeus_long_cooldown, ActiveEffectHandler.cooldownTicks(helper.player(), zeus, 0), "Zeus cooldown with the potion");
         helper.clearEffects();
+        helper.assertEquals(ModConfig.get().zeus_cooldown, ActiveEffectHandler.cooldownTicks(helper.player(), zeus, 0), "Zeus cooldown without any potion");
         return TestResult.pass();
     }
 
@@ -443,7 +492,10 @@ public final class EffectTests {
         TestHelper helper = ctx.helper();
         helper.giveEffect(ModEffects.SHORT_COOLDOWN, 200, 0);
         helper.assertTrue(helper.hasEffect(helper.player(), ModEffects.SHORT_COOLDOWN, 200), "Should have SHORT_COOLDOWN effect");
+        var zeus = (ActiveEffect) ModEffects.ZEUS_BENEDICTION.value();
+        helper.assertEquals(ModConfig.get().zeus_short_cooldown, ActiveEffectHandler.cooldownTicks(helper.player(), zeus, 0), "Zeus cooldown with the potion");
         helper.clearEffects();
+        helper.assertEquals(ModConfig.get().zeus_cooldown, ActiveEffectHandler.cooldownTicks(helper.player(), zeus, 0), "Zeus cooldown without any potion");
         return TestResult.pass();
     }
 
@@ -573,5 +625,404 @@ public final class EffectTests {
     private static void testResurrection(TestContext ctx, Consumer<TestResult> cb) {
         ctx.helper().giveEffect(ModEffects.RESURRECTION, 200, 0);
         ctx.helper().waitTicks(1, () -> cb.accept(TestResult.pass()));
+    }
+
+    // ── Rebond, Rappel, Activation, Écholocalisation, Écho du Warden ──────────
+
+    /** Suite d'un test asynchrone : une assertion ratée y est signalée au lieu d'être avalée par le TickManager. */
+    private static void step(TestHelper helper, int ticks, Consumer<TestResult> cb, Runnable body) {
+        helper.waitTicks(ticks, () -> {
+            try {
+                body.run();
+            } catch (TestHelper.TestAssertionError e) {
+                helper.clearEffects();
+                cb.accept(TestResult.fail(e.getMessage()));
+            }
+        });
+    }
+
+    private static TestResult testBouncing(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        // Un joueur en créatif ne subit jamais de dégâts de chute.
+        var pig = helper.spawnLiving(EntityTypes.PIG, new Vec3(2, 0, 0));
+        try {
+            pig.addEffect(new MobEffectInstance(ModEffects.BOUNCING, 200, 0));
+            helper.assertEquals(0.75, pig.getAttributeValue(Attributes.BOUNCINESS), "Level I bounciness");
+            helper.assertFalse(pig.causeFallDamage(20, 1.0F, helper.level().damageSources().fall()), "No fall damage while bouncing");
+            pig.setShiftKeyDown(true);
+            helper.assertTrue(pig.causeFallDamage(8, 1.0F, helper.level().damageSources().fall()), "Sneaking should restore fall damage");
+            pig.setShiftKeyDown(false);
+            pig.addEffect(new MobEffectInstance(ModEffects.BOUNCING, 200, 1));
+            helper.assertEquals(1.0, pig.getAttributeValue(Attributes.BOUNCINESS), "Level II bounciness");
+            pig.removeEffect(ModEffects.BOUNCING);
+            helper.assertEquals(0.0, pig.getAttributeValue(Attributes.BOUNCINESS), "Bounciness should be removed with the effect");
+            return TestResult.pass();
+        } finally {
+            pig.discard();
+        }
+    }
+
+    private static void testRecall(TestContext ctx, Consumer<TestResult> cb) {
+        TestHelper helper = ctx.helper();
+        helper.clearEffects();
+        Vec3 start = helper.player().position();
+        float health = helper.player().getHealth();
+        helper.giveEffect(ModEffects.RECALL, 10, 0);
+        helper.setPlayerPos(start.add(30, 5, 0));
+        helper.player().setHealth(4.0F);
+        step(helper, 15, cb, () -> {
+            helper.assertTrue(helper.playerAt(start, 1.5), "Player should be back at the anchor");
+            helper.assertEquals(health, helper.player().getHealth(), "Health should be restored");
+
+            helper.giveEffect(ModEffects.RECALL, 100, 0);
+            helper.setPlayerPos(start.add(10, 0, 0));
+            helper.player().removeEffect(ModEffects.RECALL);
+            step(helper, 5, cb, () -> {
+                helper.assertFalse(helper.playerAt(start, 5), "Removing the effect early should cancel the recall");
+                helper.setPlayerPos(start);
+                cb.accept(TestResult.pass());
+            });
+        });
+    }
+
+    private static void testActivation(TestContext ctx, Consumer<TestResult> cb) {
+        TestHelper helper = ctx.helper();
+        helper.clearEffects();
+        BlockPos lamp = helper.player().blockPosition().east();
+        BlockPos wire = helper.player().blockPosition().west();
+        var level = helper.level();
+        var oldLamp = level.getBlockState(lamp);
+        var oldWire = level.getBlockState(wire);
+        level.setBlockAndUpdate(lamp, Blocks.REDSTONE_LAMP.defaultBlockState());
+        level.setBlockAndUpdate(wire, Blocks.REDSTONE_WIRE.defaultBlockState());
+        Consumer<TestResult> done = result -> {
+            level.setBlockAndUpdate(lamp, oldLamp);
+            level.setBlockAndUpdate(wire, oldWire);
+            cb.accept(result);
+        };
+        helper.giveEffect(ModEffects.ACTIVATION, 200, 0);
+        step(helper, 4, done, () -> {
+            helper.assertTrue(level.getBlockState(lamp).getValue(BlockStateProperties.LIT), "Lamp next to the player should be lit");
+            helper.assertEquals(15, level.getBlockState(wire).getValue(BlockStateProperties.POWER), "Wire next to the player");
+            helper.clearEffects();
+            step(helper, 10, done, () -> {
+                helper.assertFalse(level.getBlockState(lamp).getValue(BlockStateProperties.LIT), "Lamp should turn off with the effect");
+                helper.assertEquals(0, level.getBlockState(wire).getValue(BlockStateProperties.POWER), "Wire after the effect");
+                done.accept(TestResult.pass());
+            });
+        });
+    }
+
+    private static TestResult testEcholocation(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var near = helper.spawnLiving(EntityTypes.PIG, new Vec3(5, 0, 0));
+        var far = helper.spawnLiving(EntityTypes.PIG, new Vec3(28, 0, 0));
+        try {
+            var found = EcholocationEffect.scan(helper.level(), helper.player(), 0);
+            helper.assertTrue(found.contains(near), "Near mob should be revealed");
+            helper.assertFalse(found.contains(far), "Mob out of range should not be revealed");
+            helper.assertFalse(found.contains(helper.player()), "Player should not reveal themself");
+            return TestResult.pass();
+        } finally {
+            near.discard();
+            far.discard();
+        }
+    }
+
+    private static TestResult testIgnitionFireball(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var ignition = (ActiveEffect) ModEffects.IGNITION.value();
+        var area = helper.player().getBoundingBox().inflate(6);
+        helper.assertTrue(ignition.useOnKeybind(helper.level(), helper.player(), 0, 0), "Fireball should be thrown");
+        var fireballs = helper.level().getEntitiesOfClass(LargeFireball.class, area);
+        fireballs.forEach(Entity::discard);
+        helper.assertEquals(1, fireballs.size(), "Fireballs thrown");
+        helper.assertEquals(ModConfig.get().fireball_cooldown, ActiveEffectHandler.cooldownTicks(helper.player(), ignition, 0), "Fireball cooldown");
+        return TestResult.pass();
+    }
+
+    private static TestResult testLoveHostile(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var husk = helper.spawnLiving(EntityTypes.HUSK, new Vec3(0, 0, 3));
+        try {
+            husk.addEffect(new MobEffectInstance(ModEffects.LOVE, 200, 0), helper.player());
+            helper.assertFalse(husk.canAttack(helper.player()), "A loving hostile mob should spare the player");
+            husk.setTarget(helper.player());
+            helper.assertNull(husk.getTarget(), "It should not target the player");
+            helper.assertFalse(LoveEffect.follows(husk), "A hostile mob should not follow");
+            husk.setAttached(ModAttachments.LOVE_TARGET, java.util.UUID.randomUUID());
+            helper.assertFalse(LoveEffect.loves(husk, helper.player()), "Only the thrower should be spared");
+        } finally {
+            husk.discard();
+        }
+        return TestResult.pass();
+    }
+
+    private static TestResult testLovePassive(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var cow = helper.spawnLiving(EntityTypes.COW, new Vec3(0, 0, 6));
+        try {
+            helper.assertTrue(LoveEffect.follows(cow), "A passive mob should follow");
+            helper.assertNull(LoveEffect.findBeloved(cow), "Without the effect, nobody is loved");
+            cow.addEffect(new MobEffectInstance(ModEffects.LOVE, 200, 0), helper.player());
+            helper.assertEquals(helper.player(), LoveEffect.findBeloved(cow), "The cow should follow the thrower");
+        } finally {
+            cow.discard();
+        }
+        return TestResult.pass();
+    }
+
+    private static TestResult testPetrificationImmunity(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var pig = helper.spawnLiving(EntityTypes.PIG, new Vec3(0, 0, 3));
+        try {
+            pig.addEffect(new MobEffectInstance(ModEffects.PETRIFICATION, 200, 0));
+            pig.hurtServer(helper.level(), helper.level().damageSources().magic(), 5.0F);
+            helper.assertEquals(pig.getMaxHealth(), pig.getHealth(), "Stone feels nothing");
+            pig.hurtServer(helper.level(), helper.level().damageSources().genericKill(), 1000.0F);
+            helper.assertFalse(pig.isAlive(), "/kill should still work");
+        } finally {
+            pig.discard();
+        }
+        return TestResult.pass();
+    }
+
+    private static TestResult testInfinityBerserk(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        double health = helper.player().getMaxHealth();
+        helper.giveEffect(ModEffects.BERSERK, 200, 0);
+        ModEffects.INFINITY.value().applyEffectTick(helper.level(), helper.player(), 0);
+        int duration = helper.player().getEffect(ModEffects.BERSERK).getDuration();
+        helper.player().removeEffect(ModEffects.BERSERK);
+        helper.clearEffects();
+        helper.assertTrue(duration > 0, "Berserk should not become infinite");
+        helper.assertEquals(health, (double) helper.player().getMaxHealth(), "A refused effect should cost nothing");
+        return TestResult.pass();
+    }
+
+    private static TestResult testReactivationCap(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        int cap = ModConfig.get().reactivation_max_duration;
+        helper.giveEffect(MobEffects.SPEED, 20 * 180, 0);
+        for (int i = 0; i < 6; i++)
+            new PotionContents(ModPotions.REACTIVATION).applyToLivingEntity(helper.player(), 1.0F);
+        int duration = helper.player().getEffect(MobEffects.SPEED).getDuration();
+        helper.clearEffects();
+        helper.assertEquals(cap, duration, "Reactivation should stop at its cap");
+        return TestResult.pass();
+    }
+
+    private static TestResult testAlchemistLimit(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var player = helper.player();
+        ItemStack before = player.getOffhandItem();
+        int max = ModConfig.get().alchemist_max_items;
+        try {
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.COAL_BLOCK, 64));
+            int gold = player.getInventory().countItem(Items.GOLD_BLOCK);
+            ModEffects.ALCHEMIST.value().applyInstantaneousEffect(helper.level(), player, player, player, 0, 1.0);
+            helper.assertEquals(64 - max, player.getOffhandItem().getCount(), "Only a few items should be used");
+            helper.assertEquals(max, player.getInventory().countItem(Items.GOLD_BLOCK) - gold, "Gold received");
+        } finally {
+            player.setItemInHand(InteractionHand.OFF_HAND, before);
+        }
+        return TestResult.pass();
+    }
+
+    private static CombinationUtils.Portion portion(Holder<Potion> potion, int doses) {
+        return CombinationUtils.Portion.of(new PotionContents(potion), doses);
+    }
+
+    private static TestResult testMixing(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var mixed = CombinationUtils.mix(List.of(portion(Potions.SWIFTNESS, 1), portion(Potions.NIGHT_VISION, 2)));
+        helper.assertEquals(3, mixed.doses(), "Mixing should keep the number of bottles");
+        for (var effect : mixed.effects())
+            helper.assertEquals(effect.is(MobEffects.SPEED) ? 20 * 60 : 20 * 120, effect.getDuration(), "Durations should be shared");
+
+        var healing = CombinationUtils.mix(List.of(portion(Potions.SWIFTNESS, 1), portion(Potions.HEALING, 1)));
+        helper.assertEquals(1, healing.doses(), "An instant effect cannot be split");
+        helper.assertEquals(2, CombinationUtils.mix(List.of(portion(Potions.HEALING, 1), portion(Potions.HEALING, 1))).doses(),
+                "Identical potions should stay as they are");
+        return TestResult.pass();
+    }
+
+    private static TestResult testMixingRefused(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        for (var potion : List.of(ModPotions.PERM_HEALTH, ModPotions.INFINITY, ModPotions.DEATH, ModPotions.RESURRECTION)) {
+            helper.assertFalse(CombinationUtils.canMix(List.of(portion(potion, 1), portion(Potions.NIGHT_VISION, 1))), "Should refuse to mix");
+            helper.assertTrue(CombinationUtils.canMix(List.of(portion(potion, 1), portion(potion, 1))), "Should pour with itself");
+        }
+        return TestResult.pass();
+    }
+
+    private static TestResult testDeathBacklash(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var warden = helper.spawnLiving(EntityTypes.WARDEN, new Vec3(0, 0, 3));
+        var thrower = helper.spawnLiving(EntityTypes.PIG, new Vec3(0, 0, -3));
+        try {
+            ModEffects.DEATH.value().applyInstantaneousEffect(helper.level(), null, thrower, warden, 0, 1.0);
+            helper.assertEquals(warden.getMaxHealth() / 2, warden.getHealth(), "The boss should lose half its health");
+            helper.assertEquals(thrower.getMaxHealth() / 2, thrower.getHealth(), "The thrower should take the backlash");
+        } finally {
+            warden.discard();
+            thrower.discard();
+        }
+        return TestResult.pass();
+    }
+
+    private static TestResult testReactivationBerserk(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        helper.giveEffect(ModEffects.BERSERK, 200, 0);
+        new PotionContents(ModPotions.REACTIVATION).applyToLivingEntity(helper.player(), 1.0F);
+        int duration = helper.player().getEffect(ModEffects.BERSERK).getDuration();
+        helper.clearEffects();
+        helper.assertTrue(duration <= 200, "Berserk should not be extended");
+        return TestResult.pass();
+    }
+
+    /** Le joueur des tests est en créatif : on le rend vulnérable le temps d'un coup de zombie. */
+    private static void zombieHit(TestHelper helper, float damage) {
+        var player = helper.player();
+        var zombie = helper.spawnLiving(EntityTypes.ZOMBIE, new Vec3(0, 0, 3));
+        boolean invulnerable = player.getAbilities().invulnerable;
+        try {
+            player.setHealth(player.getMaxHealth());
+            player.getAbilities().invulnerable = false;
+            player.damageCooldownTime = 0;
+            player.hurtServer(helper.level(), helper.level().damageSources().mobAttack(zombie), damage);
+        } finally {
+            player.getAbilities().invulnerable = invulnerable;
+            player.setHealth(player.getMaxHealth());
+            zombie.discard();
+        }
+    }
+
+    private static int breakables(TestHelper helper) {
+        return helper.player().getInventory().countItem(ModItems.BREAKABLE_POTION);
+    }
+
+    private static void resetBreakables(TestHelper helper) {
+        helper.clearInventory();
+        helper.clearEffects();
+        var cooldowns = helper.player().getCooldowns();
+        cooldowns.removeCooldown(cooldowns.getCooldownGroup(new ItemStack(ModItems.BREAKABLE_POTION)));
+    }
+
+    private static TestResult testBreakable(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var inventory = helper.player().getInventory();
+        resetBreakables(helper);
+        try {
+            inventory.setItem(20, PotionContents.createItemStack(ModItems.BREAKABLE_POTION, Potions.NIGHT_VISION));
+            inventory.setItem(3, PotionContents.createItemStack(ModItems.BREAKABLE_POTION, Potions.SWIFTNESS));
+            zombieHit(helper, 6.0F);
+            helper.assertTrue(inventory.getItem(3).isEmpty() && !inventory.getItem(20).isEmpty(), "The hotbar should break first");
+            var speed = helper.player().getEffect(MobEffects.SPEED);
+            helper.assertNotNull(speed, "The effect should be applied");
+            helper.assertTrue(Math.abs(speed.getDuration() - 20 * 60) <= 1, "A third of the duration should be kept");
+            zombieHit(helper, 6.0F);
+            helper.assertEquals(1, breakables(helper), "Nothing should break during the cooldown");
+        } finally {
+            resetBreakables(helper);
+        }
+        return TestResult.pass();
+    }
+
+    private static TestResult testBreakableRefused(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var inventory = helper.player().getInventory();
+        resetBreakables(helper);
+        try {
+            for (var potion : List.of(ModPotions.STRONG_DOUBLE_HEALTH, ModPotions.PETRIFICATION, Potions.WATER)) {
+                inventory.setItem(0, PotionContents.createItemStack(ModItems.BREAKABLE_POTION, potion));
+                zombieHit(helper, 6.0F);
+                helper.assertEquals(1, breakables(helper), "This potion should not break");
+            }
+            inventory.setItem(0, PotionContents.createItemStack(ModItems.BREAKABLE_POTION, Potions.SWIFTNESS));
+            zombieHit(helper, 1.0F);
+            helper.assertEquals(1, breakables(helper), "Small hits should not break anything");
+        } finally {
+            resetBreakables(helper);
+        }
+        return TestResult.pass();
+    }
+
+    private static TestResult testBreakableMixing(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var recipe = new CombinationRecipe();
+        ItemStack speed = PotionContents.createItemStack(ModItems.BREAKABLE_POTION, Potions.SWIFTNESS);
+        ItemStack vision = PotionContents.createItemStack(ModItems.BREAKABLE_POTION, Potions.NIGHT_VISION);
+        var input = CraftingInput.of(2, 1, List.of(speed, vision));
+        helper.assertTrue(recipe.matches(input, helper.level()), "Breakable potions should mix");
+        int bottles = recipe.assemble(input).getCount();
+        for (ItemStack left : recipe.getRemainingItems(input)) bottles += left.getCount();
+        helper.assertEquals(2, bottles, "No bottle should be lost or created");
+        helper.assertFalse(recipe.matches(CraftingInput.of(2, 1, List.of(speed, speed.copy())), helper.level()), "Identical ones cannot stack");
+        return TestResult.pass();
+    }
+
+    private static TestResult testWeight(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var pig = helper.spawnLiving(EntityTypes.PIG, new Vec3(0, 0, 3));
+        try {
+            pig.setDeltaMovement(Vec3.ZERO);
+            pig.addEffect(new MobEffectInstance(ModEffects.WEIGHT, 200, 0));
+            pig.jumpFromGround();
+            helper.assertEquals(0.0, pig.getDeltaMovement().y, "No jump on land");
+            pig.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 200, 1));
+            pig.jumpFromGround();
+            double compensated = pig.getDeltaMovement().y;
+            pig.removeEffect(MobEffects.JUMP_BOOST);
+            pig.setDeltaMovement(Vec3.ZERO);
+            pig.removeEffect(ModEffects.WEIGHT);
+            pig.jumpFromGround();
+            helper.assertTrue(pig.getDeltaMovement().y > 0.3, "Normal jump without the effect");
+            helper.assertTrue(Math.abs(pig.getDeltaMovement().y - compensated) < 1.0E-4, "Jump Boost should only restore a normal jump");
+        } finally {
+            pig.discard();
+        }
+        return TestResult.pass();
+    }
+
+    private static TestResult testCounterEffect(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        var pig = helper.spawnLiving(EntityTypes.PIG, new Vec3(0, 0, 3));
+        try {
+            pig.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 0));
+            pig.addEffect(new MobEffectInstance(ModEffects.COUNTER_EFFECT, 200, 0));
+            helper.assertTrue(pig.hasEffect(MobEffects.STRENGTH), "Existing effects should stay");
+            helper.assertFalse(pig.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 0)), "Level I should be blocked");
+            helper.assertTrue(pig.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 1)), "Level II should pass");
+            helper.assertTrue(pig.addEffect(new MobEffectInstance(ModEffects.COUNTER_EFFECT, 400, 0)), "Drinking it again should extend it");
+            pig.addEffect(new MobEffectInstance(ModEffects.COUNTER_EFFECT, 400, 1));
+            helper.assertFalse(pig.addEffect(new MobEffectInstance(MobEffects.POISON, 200, 1)), "The strong version should block level II");
+        } finally {
+            pig.discard();
+        }
+        return TestResult.pass();
+    }
+
+    private static void testWardenEcho(TestContext ctx, Consumer<TestResult> cb) {
+        TestHelper helper = ctx.helper();
+        helper.clearEffects();
+        helper.giveEffect(ModEffects.WARDEN_ECHO, 200, 0);
+        helper.setPlayerLook(0, 0);
+        var golem = helper.spawnLiving(EntityTypes.IRON_GOLEM, new Vec3(0, 0, 6));
+        golem.setNoAi(true);
+        float before = golem.getHealth();
+        Consumer<TestResult> done = result -> {
+            golem.discard();
+            helper.clearEffects();
+            cb.accept(result);
+        };
+        step(helper, 2, done, () -> {
+            helper.assertTrue(((ActiveEffect) ModEffects.WARDEN_ECHO.value()).useOnKeybind(helper.level(), helper.player(), 0, 0), "Target in sight");
+            helper.assertEquals(before, golem.getHealth(), "No damage while charging");
+            step(helper, WardenEchoEffect.CHARGE_TICKS + 2, done, () -> {
+                helper.assertEquals(before - 10.0F, golem.getHealth(), "Sonic boom damage");
+                done.accept(TestResult.pass());
+            });
+        });
     }
 }

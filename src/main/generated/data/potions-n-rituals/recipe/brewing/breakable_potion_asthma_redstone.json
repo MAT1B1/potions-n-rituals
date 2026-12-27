@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "potions-n-rituals:breakable_potion",
+    "potion_contents": {
+      "potions": "potions-n-rituals:asthma"
+    }
+  },
+  "output": {
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "potions-n-rituals:long_asthma"
+      }
+    },
+    "id": "potions-n-rituals:breakable_potion"
+  },
+  "reagent": {
+    "item": "minecraft:redstone"
+  }
+}

@@ -5,9 +5,12 @@ import com.matibi.potionsnrituals.aging.AgingData;
 import com.matibi.potionsnrituals.horcrux.HorcruxRegistry;
 import com.matibi.potionsnrituals.util.ModUtils;
 import com.mojang.serialization.Codec;
+import net.minecraft.core.UUIDUtil;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+
+import java.util.UUID;
 
 public class ModAttachments {
 
@@ -39,6 +42,18 @@ public class ModAttachments {
             builder -> builder
                     .initializer(HorcruxRegistry::empty)
                     .persistent(HorcruxRegistry.CODEC)
+    );
+
+    /** Point de retour de l'effet Rappel ; survit à une déconnexion, pas à la mort. */
+    public static final AttachmentType<RecallAnchor> RECALL_ANCHOR = AttachmentRegistry.createPersistent(
+            ModUtils.id("recall_anchor"),
+            RecallAnchor.CODEC
+    );
+
+    /** Joueur aimé par un mob sous l'effet Amour (celui qui a lancé la potion). */
+    public static final AttachmentType<UUID> LOVE_TARGET = AttachmentRegistry.createPersistent(
+            ModUtils.id("love_target"),
+            UUIDUtil.CODEC
     );
 
     public static void register() {

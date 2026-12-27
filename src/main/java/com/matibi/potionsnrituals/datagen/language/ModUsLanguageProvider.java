@@ -99,6 +99,13 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         register("magnetism", "Magnetism");
         register("reality_check", "Reality Check");
         register("active_tp", "Active Teleportation");
+        register("bouncing", "Bouncing");
+        register("recall", "Recall");
+        register("activation", "Activation");
+        register("echolocation", "Echolocation");
+        register("warden_echo", "Warden's Echo");
+        register("weight", "Weight");
+        register("counter_effect", "Counter-effect");
         register("rejuvenation", "Rejuvenation");
         t.add("effect.potions-n-rituals.ageless", "Ageless");
 
@@ -165,6 +172,10 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         registerVanillaReverse("mixed", "Multi-effect");
 
         addItem("syringe", "Syringe");
+        addItem("breakable_potion", "Breakable Potion");
+        addItem("breakable_potion.named", "Breakable %s");
+        addItem("breakable_potion.tooltip", "Breaks when you get hurt");
+        addItem("breakable_potion.blocked", "Blocked: it will not break");
         addItem("syringe.effect.isEmpty", "Syringe");
 
         BuiltInRegistries.MOB_EFFECT.entrySet().forEach(entry -> {
@@ -237,6 +248,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.aging.older", "You feel older... (%s)");
         t.add("message.potions-n-rituals.aging.younger", "You feel younger... (%s)");
         t.add("message.potions-n-rituals.aging.beyond", "You have outlived your time. Death may come for you any day now...");
+        t.add("message.potions-n-rituals.mix.refused", "These essences refuse to mix.");
         t.add("message.potions-n-rituals.aging.overdose", "Too many potions... your body pays the price and ages.");
         t.add("message.potions-n-rituals.aging.old_age_death", "%s died of old age");
         t.add("message.potions-n-rituals.aging.ageless_kept", "A Horcrux was sacrificed in your place. You remain ageless.");

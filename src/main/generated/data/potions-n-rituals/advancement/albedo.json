@@ -187,7 +187,23 @@
                   "potions-n-rituals:long_senescence",
                   "potions-n-rituals:empathy",
                   "potions-n-rituals:long_empathy",
-                  "potions-n-rituals:strong_empathy"
+                  "potions-n-rituals:strong_empathy",
+                  "potions-n-rituals:bouncing",
+                  "potions-n-rituals:long_bouncing",
+                  "potions-n-rituals:strong_bouncing",
+                  "potions-n-rituals:recall",
+                  "potions-n-rituals:long_recall",
+                  "potions-n-rituals:activation",
+                  "potions-n-rituals:long_activation",
+                  "potions-n-rituals:echolocation",
+                  "potions-n-rituals:long_echolocation",
+                  "potions-n-rituals:warden_echo",
+                  "potions-n-rituals:long_warden_echo",
+                  "potions-n-rituals:weight",
+                  "potions-n-rituals:long_weight",
+                  "potions-n-rituals:counter_effect",
+                  "potions-n-rituals:long_counter_effect",
+                  "potions-n-rituals:strong_counter_effect"
                 ]
               }
             }

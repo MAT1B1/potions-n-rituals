@@ -1,9 +1,12 @@
 package com.matibi.potionsnrituals.effect.custom.terrain;
 
+import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import com.matibi.potionsnrituals.util.ModUtils;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -68,6 +71,12 @@ public class PetrificationEffect extends MobEffect implements TerrainEffect {
                 -1.0D,
                 AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
         );
+    }
+
+    /** La pierre ne sent rien : seuls le vide et /kill passent, comme pour l'invulnérabilité vanilla. */
+    public static void registerImmunity() {
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, _) ->
+                !entity.hasEffect(ModEffects.PETRIFICATION) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY));
     }
 
     @Override

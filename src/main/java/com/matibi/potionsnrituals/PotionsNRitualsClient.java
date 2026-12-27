@@ -7,6 +7,7 @@ import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.entity.ModEntities;
 import com.matibi.potionsnrituals.keybind.KeyInputHandler;
 import com.matibi.potionsnrituals.renderer.CooldownOverlayRenderer;
+import com.matibi.potionsnrituals.renderer.EcholocationOutlines;
 import com.matibi.potionsnrituals.renderer.OreSenseOverlayRenderer;
 import com.matibi.potionsnrituals.util.ModItemTintSources;
 import com.matibi.potionsnrituals.network.CommandPricePayload;
@@ -28,6 +29,7 @@ public class PotionsNRitualsClient implements ClientModInitializer {
 				CommandPricePayload.clientPrice = payload.price());
 		ClientPlayConnectionEvents.DISCONNECT.register((_, _) -> CommandPricePayload.clientPrice = -1);
 		OreSenseOverlayRenderer.register();
+		EcholocationOutlines.register();
 		CooldownOverlayRenderer.register();
 		KeyInputHandler.register();
 		ModItemTintSources.register();

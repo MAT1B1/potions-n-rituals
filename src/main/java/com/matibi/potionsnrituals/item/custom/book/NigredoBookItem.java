@@ -365,6 +365,48 @@ public class NigredoBookItem extends CustomBookItem {
                                                 "book.potions-n-rituals.page.reality_check.explanation",
                                                 "book.potions-n-rituals.page.reality_check.brew")
                                 )
+                                .subChapter(BookUtils.getEffectName(ModPotions.BOUNCING), sub ->
+                                        BookUtils.createPotionChapter(sub, ModPotions.BOUNCING,
+                                                "book.potions-n-rituals.page.bouncing.resume",
+                                                "book.potions-n-rituals.page.bouncing.explanation",
+                                                "book.potions-n-rituals.page.bouncing.brew")
+                                )
+                                .subChapter(BookUtils.getEffectName(ModPotions.RECALL), sub ->
+                                        BookUtils.createPotionChapter(sub, ModPotions.RECALL,
+                                                "book.potions-n-rituals.page.recall.resume",
+                                                "book.potions-n-rituals.page.recall.explanation",
+                                                "book.potions-n-rituals.page.recall.brew")
+                                )
+                                .subChapter(BookUtils.getEffectName(ModPotions.ACTIVATION), sub ->
+                                        BookUtils.createPotionChapter(sub, ModPotions.ACTIVATION,
+                                                "book.potions-n-rituals.page.activation.resume",
+                                                "book.potions-n-rituals.page.activation.explanation",
+                                                "book.potions-n-rituals.page.activation.brew")
+                                )
+                                .subChapter(BookUtils.getEffectName(ModPotions.ECHOLOCATION), sub ->
+                                        BookUtils.createPotionChapter(sub, ModPotions.ECHOLOCATION,
+                                                "book.potions-n-rituals.page.echolocation.resume",
+                                                "book.potions-n-rituals.page.echolocation.explanation",
+                                                "book.potions-n-rituals.page.echolocation.brew")
+                                )
+                                .subChapter(BookUtils.getEffectName(ModPotions.WARDEN_ECHO), sub ->
+                                        BookUtils.createPotionChapter(sub, ModPotions.WARDEN_ECHO,
+                                                "book.potions-n-rituals.page.warden_echo.resume",
+                                                "book.potions-n-rituals.page.warden_echo.explanation",
+                                                "book.potions-n-rituals.page.warden_echo.brew")
+                                )
+                                .subChapter(BookUtils.getEffectName(ModPotions.WEIGHT), sub ->
+                                        BookUtils.createPotionChapter(sub, ModPotions.WEIGHT,
+                                                "book.potions-n-rituals.page.weight.resume",
+                                                "book.potions-n-rituals.page.weight.explanation",
+                                                "book.potions-n-rituals.page.weight.brew")
+                                )
+                                .subChapter(BookUtils.getEffectName(ModPotions.COUNTER_EFFECT), sub ->
+                                        BookUtils.createPotionChapter(sub, ModPotions.COUNTER_EFFECT,
+                                                "book.potions-n-rituals.page.counter_effect.resume",
+                                                "book.potions-n-rituals.page.counter_effect.explanation",
+                                                "book.potions-n-rituals.page.counter_effect.brew")
+                                )
                                 .subChapter(BookUtils.getEffectName(Potions.FIRE_RESISTANCE), sub ->
                                         BookUtils.createPotionChapter(sub, Potions.FIRE_RESISTANCE,
                                                 "book.potions-n-rituals.page.fire_resistance.resume",

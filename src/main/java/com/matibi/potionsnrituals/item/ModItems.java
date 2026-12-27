@@ -6,6 +6,7 @@ import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStoneItem;
 import com.matibi.potionsnrituals.item.custom.book.*;
 import com.matibi.potionsnrituals.item.custom.AlchemicalNailItem;
+import com.matibi.potionsnrituals.item.custom.BreakablePotionItem;
 import com.matibi.potionsnrituals.item.custom.OxidationFragmentItem;
 import com.matibi.potionsnrituals.item.custom.PhilosophersStoneItem;
 import com.matibi.potionsnrituals.item.custom.YoungBloodBagItem;
@@ -61,6 +62,8 @@ public class ModItems {
                     new MobEffectInstance(MobEffects.POISON, 120, 1), 0.6f
             ),
             SYRINGE = register("syringe", new SyringeItem(props("syringe"))),
+            BREAKABLE_POTION = register("breakable_potion", new BreakablePotionItem(props("breakable_potion")
+                    .component(DataComponents.POTION_CONTENTS, PotionContents.EMPTY))),
             YOUNG_BLOOD_BAG = register("young_blood_bag", new YoungBloodBagItem(props("young_blood_bag"))),
 
             // Vieillissement

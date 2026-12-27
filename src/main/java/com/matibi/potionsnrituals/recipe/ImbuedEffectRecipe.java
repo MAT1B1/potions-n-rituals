@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.recipe;
 
+import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ImbuedEffect;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
@@ -57,7 +58,7 @@ public class ImbuedEffectRecipe extends CustomRecipe {
     private boolean isPotionItem(ItemStack stack) {
         return stack.is(Items.POTION)
                 || stack.is(Items.SPLASH_POTION)
-                || stack.is(Items.LINGERING_POTION);
+                || stack.is(Items.LINGERING_POTION) || stack.is(ModItems.BREAKABLE_POTION);
     }
 
     private boolean isWeapon(ItemStack stack) {
@@ -83,7 +84,9 @@ public class ImbuedEffectRecipe extends CustomRecipe {
         MobEffectInstance chosen = effects.getFirst();
         ItemStack result = weapon.copyWithCount(1);
 
-        int hits = ModConfig.get().default_hit + chosen.getDuration() / (20 * 60) * 2;
+        int hits = chosen.getEffect().value().isInstantaneous()
+                ? ModConfig.get().instant_hit
+                : ModConfig.get().default_hit + chosen.getDuration() / (20 * 60) * 2;
 
         result.set(ModDataComponents.IMBUED_EFFECT,
                 new ImbuedEffect(chosen.getEffect(), hits, chosen.getAmplifier()));

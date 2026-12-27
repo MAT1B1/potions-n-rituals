@@ -9,7 +9,11 @@ import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.custom.BerserkEffect;
+import com.matibi.potionsnrituals.effect.custom.CounterEffect;
+import com.matibi.potionsnrituals.effect.custom.active.LoveEffect;
+import com.matibi.potionsnrituals.effect.custom.terrain.PetrificationEffect;
 import com.matibi.potionsnrituals.effect.helper.ActiveEffectHandler;
+import com.matibi.potionsnrituals.effect.helper.RedstoneAura;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientMobHandler;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientVillagerHandler;
 import com.matibi.potionsnrituals.effect.custom.terrain.ResurrectionEffect;
@@ -21,6 +25,7 @@ import com.matibi.potionsnrituals.item.custom.talisman.LockItem;
 import com.matibi.potionsnrituals.item.custom.talisman.TalismanItem;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
 import com.matibi.potionsnrituals.network.ModNetworking;
+import com.matibi.potionsnrituals.potion.BreakablePotions;
 import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.recipe.ModRecipeSerializer;
 import com.matibi.potionsnrituals.ritual.RitualManager;
@@ -87,11 +92,16 @@ public class PotionsNRituals implements ModInitializer {
 		LockItem.blockChest();
 		ResurrectionEffect.registerDeathHandler();
 		BerserkEffect.registerDeathHandler();
+		LoveEffect.registerPeace();
+		PetrificationEffect.registerImmunity();
+		BreakablePotions.register();
+		CounterEffect.register();
 		DisorientMobHandler.register();
 		DisorientVillagerHandler.register();
 
 		com.matibi.potionsnrituals.effect.GhostWalkItemBlocker.register();
 		ActiveEffectHandler.register();
+		RedstoneAura.register();
 		ModMobDrops.register();
 	}
 }

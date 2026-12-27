@@ -18,6 +18,11 @@ import java.util.Set;
 
 public class ModConfig {
 
+    /** Effets dont la potion cassable existe mais ne se casse pas : ils rendraient son porteur intouchable. */
+    public static final List<String> DEFAULT_BREAKABLE_BLOCKED_EFFECTS = List.of(
+            "potions-n-rituals:double_health", "potions-n-rituals:petrification"
+    );
+
     /** Commandes d'administration que la Plume de Phénix refuse d'écrire, même derrière {@code /execute ... run}. */
     public static final List<String> DEFAULT_QUILL_FORBIDDEN_COMMANDS = List.of(
             "op", "deop", "ban", "ban-ip", "banlist", "pardon", "pardon-ip", "kick", "whitelist",
@@ -38,7 +43,21 @@ public class ModConfig {
     public List<Holder<Potion>> blacklist_potions;
     public List<Holder<AlchemicalStone>> blacklist_stone;
 
-    public Set<Holder<MobEffect>> infinity_blacklist = Set.of(ModEffects.RESONANCE);
+    public Set<Holder<MobEffect>> infinity_blacklist = Set.of(
+            ModEffects.RESONANCE, ModEffects.BERSERK, ModEffects.GHOST_WALK, ModEffects.COUNTER_EFFECT
+    );
+
+    /** Berserk empêche de mourir : le prolonger rendrait immortel, et Résurrection est déjà sans durée. */
+    public Set<Holder<MobEffect>> reactivation_blacklist = Set.of(ModEffects.RESURRECTION, ModEffects.BERSERK);
+
+    /** Effets trop puissants pour être dilués dans un mélange. */
+    public Set<Holder<MobEffect>> mix_blacklist = Set.of(
+            ModEffects.PERM_HEALTH, ModEffects.PERM_SPEED, ModEffects.PERM_STRENGTH,
+            ModEffects.INFINITY, ModEffects.DEATH, ModEffects.RESURRECTION
+    );
+
+    /** États posés par le mod lui-même, que Contre-effet ne doit pas bloquer. */
+    public Set<Holder<MobEffect>> counter_effect_bypass = Set.of(ModEffects.AGELESS, ModEffects.PREGNANT);
 
     public List<Holder<MobEffect>> unstable_pool = List.of(
             MobEffects.POISON, MobEffects.WEAKNESS, MobEffects.BLINDNESS,
@@ -64,6 +83,15 @@ public class ModConfig {
     @SerialEntry public int splash_potion_short_cooldown = 20;
     @SerialEntry public int splash_potion_long_cooldown = 10 * 20;
 
+    // ── Breakable Potion ──────────────────────────────────────────────────────
+    @SerialEntry public int breakable_potion_cooldown = 30 * 20;
+    @SerialEntry public int breakable_potion_short_cooldown = 15 * 20;
+    @SerialEntry public int breakable_potion_long_cooldown = 60 * 20;
+    @SerialEntry public int breakable_potion_stack = 1;
+    @SerialEntry public float breakable_duration_scale = 1.0f / 3.0f;
+    @SerialEntry public float breakable_min_damage = 2.0f;
+    @SerialEntry public List<String> breakable_blocked_effects = new ArrayList<>(DEFAULT_BREAKABLE_BLOCKED_EFFECTS);
+
     // ── Brewing Stand Alternative Fuel ────────────────────────────────────────
     @SerialEntry public int blaze_replacer_fuel = 4;
 
@@ -80,6 +108,7 @@ public class ModConfig {
 
     // ── Imbued Effect Hit ─────────────────────────────────────────────────────
     @SerialEntry public int default_hit = 10;
+    @SerialEntry public int instant_hit = 1;
 
     // ── Effect Combination ────────────────────────────────────────────────────
     @SerialEntry public int max_diff = 1;
@@ -156,7 +185,9 @@ public class ModConfig {
 
     // ── Ignition ──────────────────────────────────────────────────────────────
     @SerialEntry public double fireball_speed = 1.5;
+    @SerialEntry public int fireball_short_cooldown = 20;
     @SerialEntry public int fireball_cooldown = 5 * 20;
+    @SerialEntry public int fireball_long_cooldown = 10 * 20;
 
     // ── Vampirism ─────────────────────────────────────────────────────────────
     @SerialEntry public float vampirism_heal = 0.20f;
@@ -196,6 +227,10 @@ public class ModConfig {
     @SerialEntry public float undead_death_heal = 1.0f;
     @SerialEntry public float boss_death_backlash = 0.5f;
     @SerialEntry public float undead_death_backlash = 0.2f;
+    @SerialEntry public int death_arrows_per_level = 8;
+
+    // ── Alchemist ─────────────────────────────────────────────────────────────
+    @SerialEntry public int alchemist_max_items = 8;
 
     // ── Oblivion ──────────────────────────────────────────────────────────────
     @SerialEntry public float inventory_forgotten = 0.25f;
@@ -258,6 +293,7 @@ public class ModConfig {
     // ── Reactivation ──────────────────────────────────────────────────────────
     @SerialEntry public int reactivation_duration = 2;
     @SerialEntry public int reactivation_duration_per_level = 1;
+    @SerialEntry public int reactivation_max_duration = 20 * 60 * 16;
 
     // ── Infinity ──────────────────────────────────────────────────────────────
     @SerialEntry public double max_health_lost_per_effect = 4.0D;
@@ -279,6 +315,22 @@ public class ModConfig {
     @SerialEntry public float magnetism_range = 5.0f;
     @SerialEntry public float magnetism_range_per_level = 5.0f;
     @SerialEntry public double magnetism_pull_strength = 0.1D;
+
+    // ── Bouncing ──────────────────────────────────────────────────────────────
+    @SerialEntry public double bouncing_restitution = 0.75D;
+
+    // ── Echolocation ──────────────────────────────────────────────────────────
+    @SerialEntry public double echolocation_range = 24.0D;
+    @SerialEntry public double echolocation_range_per_level = 8.0D;
+    @SerialEntry public int echolocation_interval = 20 * 3;
+    @SerialEntry public int echolocation_reveal_duration = 20 * 2;
+
+    // ── Love ──────────────────────────────────────────────────────────────────
+    @SerialEntry public double love_follow_range = 16.0D;
+    @SerialEntry public double love_follow_speed = 1.2D;
+
+    // ── Weight ────────────────────────────────────────────────────────────────
+    @SerialEntry public double weight_water_gravity = 0.03D;
 
     // ── Zombie Contagion ──────────────────────────────────────────────────────
     @SerialEntry public int zombie_contagion_duration = 20 * 60 * 10;
@@ -308,6 +360,13 @@ public class ModConfig {
     @SerialEntry public int zeus_short_cooldown = 20;
     @SerialEntry public int zeus_cooldown = 20 * 5;
     @SerialEntry public int zeus_long_cooldown = 20 * 10;
+
+    @SerialEntry public double warden_echo_range = 15.0;
+    @SerialEntry public double warden_echo_vertical_range = 20.0;
+    @SerialEntry public float warden_echo_damage = 10.0f;
+    @SerialEntry public int warden_echo_short_cooldown = 20 * 3;
+    @SerialEntry public int warden_echo_cooldown = 20 * 5;
+    @SerialEntry public int warden_echo_long_cooldown = 20 * 10;
 
     // ── Static accessor (replaces old static fields) ────────────────────────────────────
     public static ModConfig get() {

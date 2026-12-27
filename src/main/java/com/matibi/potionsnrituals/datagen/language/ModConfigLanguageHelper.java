@@ -14,6 +14,14 @@ public class ModConfigLanguageHelper {
         // Écran ModConfig — Groupes d'options
         t.add("group.potions-n-rituals.lingering_potion_cooldown", "Cooldown des potions persistantes");
         t.add("group.potions-n-rituals.splash_potion_cooldown", "Cooldown des potions jetables");
+        t.add("group.potions-n-rituals.breakable_potion", "Potions cassables");
+        t.add("group.potions-n-rituals.breakable_blocked_effects", "Potions cassables : effets bloqués");
+        t.add("option.potions-n-rituals.breakable_potion.cooldown", "Recharge entre deux casses (ticks)");
+        t.add("option.potions-n-rituals.breakable_potion.short_cooldown", "Recharge avec Cooldown réduit (ticks)");
+        t.add("option.potions-n-rituals.breakable_potion.long_cooldown", "Recharge avec Cooldown allongé (ticks)");
+        t.add("option.potions-n-rituals.breakable_potion.stack", "Taille max d'une pile (redémarrage requis)");
+        t.add("option.potions-n-rituals.breakable_potion.duration_scale", "Part de la durée conservée (redémarrage requis)");
+        t.add("option.potions-n-rituals.breakable_potion.min_damage", "Dégâts minimum pour casser (points de vie)");
         t.add("group.potions-n-rituals.brewing_stand_alternative_fuel", "Carburant alternatif d'alambic");
         t.add("group.potions-n-rituals.quill_forbidden_commands", "Plume de Phénix : commandes interdites");
         t.add("group.potions-n-rituals.potion_stacks", "Piles de potions");
@@ -29,7 +37,7 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.misc.pocket_dimension_height", "Hauteur de la dimension de poche");
         t.add("option.potions-n-rituals.misc.xp_command_price", "Prix en niveaux de la Plume de Phénix");
         t.add("option.potions-n-rituals.misc.gauntlet_cooldown", "Cooldown du Gantelet (ticks)");
-        t.add("option.potions-n-rituals.misc.gauntlet_durability", "Durabilité du Gantelet (redémarrage requis)");
+        t.add("option.potions-n-rituals.misc.gauntlet_durability", "Durabilité du Gantelet");
         t.add("option.potions-n-rituals.misc.lightning_attractor_min_threshold", "Seuil min d'attraction de foudre (ticks)");
         t.add("option.potions-n-rituals.misc.lightning_attractor_max_threshold", "Seuil max d'attraction de foudre (ticks)");
 
@@ -60,6 +68,7 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.potion_duration.infinite", "Infinie (-1 = infini)");
 
         t.add("option.potions-n-rituals.imbued_effect_hit.default_hit", "Coups par défaut");
+        t.add("option.potions-n-rituals.imbued_effect_hit.instant_hit", "Coups pour un effet instantané");
         t.add("option.potions-n-rituals.effect_combination.max_diff", "Différence max de niveau");
 
         t.add("option.potions-n-rituals.permanent_potion.perm_heal", "Soin permanent");
@@ -70,7 +79,9 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.ghost_walk.y_movement", "Mouvement vertical (Y)");
         t.add("option.potions-n-rituals.ghost_walk.movement_absorber", "Amortisseur de mouvement");
         t.add("option.potions-n-rituals.ignition.fireball_speed", "Vitesse des boules de feu");
+        t.add("option.potions-n-rituals.ignition.fireball_short_cooldown", "Cooldown court des boules de feu (ticks)");
         t.add("option.potions-n-rituals.ignition.fireball_cooldown", "Cooldown des boules de feu (ticks)");
+        t.add("option.potions-n-rituals.ignition.fireball_long_cooldown", "Cooldown long des boules de feu (ticks)");
 
         t.add("option.potions-n-rituals.vampirism.heal", "Soin de base");
         t.add("option.potions-n-rituals.vampirism.heal_per_level", "Soin par niveau");
@@ -97,6 +108,8 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.death.undead_death_heal", "Soin à la mort d'un mort-vivant");
         t.add("option.potions-n-rituals.death.boss_death_backlash", "Dégats renvoyés par les boss (%)");
         t.add("option.potions-n-rituals.death.undead_death_backlash", "Dégats renvoyés par les mort-vivants (%)");
+        t.add("option.potions-n-rituals.death.arrows_per_level", "Flèches trempées par niveau de chaudron");
+        t.add("option.potions-n-rituals.alchemist.max_items", "Objets transformés par potion");
 
         t.add("option.potions-n-rituals.oblivion.inventory_forgotten_chance", "Chance de perte d'inventaire");
         t.add("option.potions-n-rituals.oblivion.teleport_max_tries", "Essais max de téléportation");
@@ -150,6 +163,7 @@ public class ModConfigLanguageHelper {
 
         t.add("option.potions-n-rituals.reactivation.duration", "Multiplicateur de durée");
         t.add("option.potions-n-rituals.reactivation.duration_per_level", "Multiplicateur ajouté par niveau");
+        t.add("option.potions-n-rituals.reactivation.max_duration", "Durée maximale atteinte (ticks)");
         t.add("option.potions-n-rituals.infinity.max_health_lost", "Vie max perdue par effet");
 
         t.add("option.potions-n-rituals.pregnancy.duration", "Durée de grossesse (ticks)");
@@ -172,6 +186,15 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.magnetism.range_per_level", "Portée par niveau");
         t.add("option.potions-n-rituals.magnetism.pull_strength", "Force d'attraction");
 
+        t.add("option.potions-n-rituals.bouncing.restitution", "Force du rebond");
+        t.add("option.potions-n-rituals.love.follow_range", "Distance à laquelle un mob vous suit");
+        t.add("option.potions-n-rituals.love.follow_speed", "Vitesse du mob qui vous suit");
+        t.add("option.potions-n-rituals.weight.water_gravity", "Gravité ajoutée dans l'eau");
+        t.add("option.potions-n-rituals.echolocation.range", "Portée");
+        t.add("option.potions-n-rituals.echolocation.range_per_level", "Portée par niveau");
+        t.add("option.potions-n-rituals.echolocation.interval", "Intervalle entre les ondes (ticks)");
+        t.add("option.potions-n-rituals.echolocation.reveal_duration", "Durée de révélation (ticks)");
+
         t.add("option.potions-n-rituals.zombie_contagion.duration", "Durée (ticks)");
         t.add("option.potions-n-rituals.reality_check.max_slowdown", "Ralentissement max");
 
@@ -191,6 +214,12 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.active_effect.zeus_short_cooldown", "Cooldown court de Zeus (ticks)");
         t.add("option.potions-n-rituals.active_effect.zeus_cooldown", "Cooldown de Zeus (ticks)");
         t.add("option.potions-n-rituals.active_effect.zeus_long_cooldown", "Cooldown long de Zeus (ticks)");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_range", "Portée horizontale de l'attaque sonique");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_vertical_range", "Portée verticale de l'attaque sonique");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_damage", "Dégâts de l'attaque sonique");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_short_cooldown", "Cooldown court de l'attaque sonique (ticks)");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_cooldown", "Cooldown de l'attaque sonique (ticks)");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_long_cooldown", "Cooldown long de l'attaque sonique (ticks)");
         generateAgingConfig(t, true);
     }
 
@@ -204,6 +233,14 @@ public class ModConfigLanguageHelper {
         // ModConfig Screen — Option Groups
         t.add("group.potions-n-rituals.lingering_potion_cooldown", "Lingering Potion Cooldown");
         t.add("group.potions-n-rituals.splash_potion_cooldown", "Splash Potion Cooldown");
+        t.add("group.potions-n-rituals.breakable_potion", "Breakable Potions");
+        t.add("group.potions-n-rituals.breakable_blocked_effects", "Breakable Potions: blocked effects");
+        t.add("option.potions-n-rituals.breakable_potion.cooldown", "Cooldown Between Breaks (ticks)");
+        t.add("option.potions-n-rituals.breakable_potion.short_cooldown", "Cooldown With Short Cooldown (ticks)");
+        t.add("option.potions-n-rituals.breakable_potion.long_cooldown", "Cooldown With Long Cooldown (ticks)");
+        t.add("option.potions-n-rituals.breakable_potion.stack", "Max Stack Size (restart required)");
+        t.add("option.potions-n-rituals.breakable_potion.duration_scale", "Share Of Duration Kept (restart required)");
+        t.add("option.potions-n-rituals.breakable_potion.min_damage", "Minimum Damage To Break (health points)");
         t.add("group.potions-n-rituals.brewing_stand_alternative_fuel", "Brewing Stand Alternative Fuel");
         t.add("group.potions-n-rituals.quill_forbidden_commands", "Phoenix Quill: forbidden commands");
         t.add("group.potions-n-rituals.potion_stacks", "Potion Stacks");
@@ -219,7 +256,7 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.misc.pocket_dimension_height", "Pocket Dimension Height");
         t.add("option.potions-n-rituals.misc.xp_command_price", "Phoenix Quill Price (levels)");
         t.add("option.potions-n-rituals.misc.gauntlet_cooldown", "Gauntlet Cooldown (ticks)");
-        t.add("option.potions-n-rituals.misc.gauntlet_durability", "Gauntlet Durability (restart required)");
+        t.add("option.potions-n-rituals.misc.gauntlet_durability", "Gauntlet Durability");
         t.add("option.potions-n-rituals.misc.lightning_attractor_min_threshold", "Min Lightning Attractor Threshold (ticks)");
         t.add("option.potions-n-rituals.misc.lightning_attractor_max_threshold", "Max Lightning Attractor Threshold (ticks)");
 
@@ -250,6 +287,7 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.potion_duration.infinite", "Infinite (-1 = inf)");
 
         t.add("option.potions-n-rituals.imbued_effect_hit.default_hit", "Default Hit");
+        t.add("option.potions-n-rituals.imbued_effect_hit.instant_hit", "Hits For Instant Effects");
         t.add("option.potions-n-rituals.effect_combination.max_diff", "Max Diff");
 
         t.add("option.potions-n-rituals.permanent_potion.perm_heal", "Perm Heal");
@@ -260,7 +298,9 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.ghost_walk.y_movement", "Y Movement");
         t.add("option.potions-n-rituals.ghost_walk.movement_absorber", "Movement Absorber");
         t.add("option.potions-n-rituals.ignition.fireball_speed", "Fireball Speed");
+        t.add("option.potions-n-rituals.ignition.fireball_short_cooldown", "Fireball Short Cooldown (ticks)");
         t.add("option.potions-n-rituals.ignition.fireball_cooldown", "Fireball Cooldown (ticks)");
+        t.add("option.potions-n-rituals.ignition.fireball_long_cooldown", "Fireball Long Cooldown (ticks)");
 
         t.add("option.potions-n-rituals.vampirism.heal", "Heal");
         t.add("option.potions-n-rituals.vampirism.heal_per_level", "Heal Per Level");
@@ -287,6 +327,8 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.death.undead_death_heal", "Undead Death Heal");
         t.add("option.potions-n-rituals.death.boss_death_backlash", "Boss Death Backlash");
         t.add("option.potions-n-rituals.death.undead_death_backlash", "Undead Death Backlash");
+        t.add("option.potions-n-rituals.death.arrows_per_level", "Arrows Dipped Per Cauldron Level");
+        t.add("option.potions-n-rituals.alchemist.max_items", "Items Turned Per Potion");
 
         t.add("option.potions-n-rituals.oblivion.inventory_forgotten_chance", "Inventory Forgotten Chance");
         t.add("option.potions-n-rituals.oblivion.teleport_max_tries", "Teleport Max Tries");
@@ -340,6 +382,7 @@ public class ModConfigLanguageHelper {
 
         t.add("option.potions-n-rituals.reactivation.duration", "Duration Multiplier");
         t.add("option.potions-n-rituals.reactivation.duration_per_level", "Multiplier Added Per Level");
+        t.add("option.potions-n-rituals.reactivation.max_duration", "Maximum Duration Reached (ticks)");
         t.add("option.potions-n-rituals.infinity.max_health_lost", "Max Health Lost Per Effect");
 
         t.add("option.potions-n-rituals.pregnancy.duration", "Duration (ticks)");
@@ -362,6 +405,15 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.magnetism.range_per_level", "Range Per Level");
         t.add("option.potions-n-rituals.magnetism.pull_strength", "Pull Strength");
 
+        t.add("option.potions-n-rituals.bouncing.restitution", "Bounce Strength");
+        t.add("option.potions-n-rituals.love.follow_range", "Mob Follow Range");
+        t.add("option.potions-n-rituals.love.follow_speed", "Mob Follow Speed");
+        t.add("option.potions-n-rituals.weight.water_gravity", "Added Gravity in Water");
+        t.add("option.potions-n-rituals.echolocation.range", "Range");
+        t.add("option.potions-n-rituals.echolocation.range_per_level", "Range Per Level");
+        t.add("option.potions-n-rituals.echolocation.interval", "Pulse Interval (ticks)");
+        t.add("option.potions-n-rituals.echolocation.reveal_duration", "Reveal Duration (ticks)");
+
         t.add("option.potions-n-rituals.zombie_contagion.duration", "Duration (ticks)");
         t.add("option.potions-n-rituals.reality_check.max_slowdown", "Max Slowdown");
 
@@ -381,6 +433,12 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.active_effect.zeus_short_cooldown", "Zeus Short Cooldown (ticks)");
         t.add("option.potions-n-rituals.active_effect.zeus_cooldown", "Zeus Cooldown (ticks)");
         t.add("option.potions-n-rituals.active_effect.zeus_long_cooldown", "Zeus Long Cooldown (ticks)");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_range", "Sonic Boom Horizontal Range");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_vertical_range", "Sonic Boom Vertical Range");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_damage", "Sonic Boom Damage");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_short_cooldown", "Sonic Boom Short Cooldown (ticks)");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_cooldown", "Sonic Boom Cooldown (ticks)");
+        t.add("option.potions-n-rituals.active_effect.warden_echo_long_cooldown", "Sonic Boom Long Cooldown (ticks)");
         generateAgingConfig(t, false);
     }
 
