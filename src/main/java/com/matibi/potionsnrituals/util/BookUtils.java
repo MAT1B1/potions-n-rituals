@@ -188,14 +188,13 @@ public class BookUtils {
     public static void createPotionChapter(BookStructure.Chapter sub, Holder<Potion> potion,
                                            String resume, String explanation, String brew) {
         String id = getIdString(potion);
-        sub .page(createPotionPage(potion, resume))
+        sub .page(createPotionPage(potion, resume).onLeftSide())
             .page(createStandardPage(id + "_explanation", "book.potions-n-rituals.page.how_it_works", explanation))
             .page(createBrewingPage(
                     id + "_brewing",
                     "book.potions-n-rituals.page.how_to_obtain",
                     potion,
-                    brew))
-            .page(new BookPage.EmptyPage());
+                    brew));
     }
 
     @Environment(EnvType.CLIENT)

@@ -135,6 +135,12 @@ public class CustomBookScreen extends Screen {
 
         for (int i = 0; i < this.originalPages.size(); i++) {
             BookPage originalPage = this.originalPages.get(i);
+            // Vérifié ici et non à la construction : un texte trop long ajoute des pages, selon la langue.
+            if (originalPage instanceof BookPage.SidedPage(BookPage page, BookPage.Side side)) {
+                if (!side.accepts(result.size()))
+                    result.add(new BookPage.EmptyPage());
+                originalPage = page;
+            }
             this.originalToPaginatedIndex[i] = result.size();
 
             Component text = getPageBodyText(originalPage);
@@ -175,6 +181,7 @@ public class CustomBookScreen extends Screen {
             case BookPage.TextPage t -> t.bodyText();
             case BookPage.ImagePage i -> i.bodyText();
             case BookPage.RecipePage r -> r.bodyText();
+            case BookPage.SidedPage s -> getPageBodyText(s.page());
             case BookPage.EmptyPage _ -> null;
         };
     }
@@ -185,6 +192,7 @@ public class CustomBookScreen extends Screen {
             case BookPage.TextPage t -> new BookPage.TextPage(t.id(), t.title(), newText);
             case BookPage.ImagePage i -> new BookPage.ImagePage(i.id(), i.title(), i.images(), newText);
             case BookPage.RecipePage r -> new BookPage.RecipePage(r.id(), r.title(), r.recipe(), newText);
+            case BookPage.SidedPage s -> reconstructPageWithLines(s.page(), lines);
             case BookPage.EmptyPage e -> e;
         };
     }
@@ -216,13 +224,7 @@ public class CustomBookScreen extends Screen {
     private List<FormattedCharSequence> wrapBody(@Nullable BookPage page) {
         if (page == null) return List.of();
 
-        Component text = switch (page) {
-            case BookPage.TextPage t -> t.bodyText();
-            case BookPage.ImagePage i -> i.bodyText();
-            case BookPage.RecipePage r -> r.bodyText();
-            case BookPage.EmptyPage _ -> null;
-        };
-
+        Component text = getPageBodyText(page);
         if (text == null) return List.of();
         return this.font.split(text, PAGE_CONTENT_WIDTH);
     }

@@ -12,10 +12,49 @@ public sealed interface BookPage permits
         BookPage.EmptyPage,
         BookPage.ImagePage,
         BookPage.RecipePage,
+        BookPage.SidedPage,
         BookPage.TextPage
 {
     @Nullable String id();
     @Nullable Component title();
+
+    /** Impose la page de gauche : si elle tombait à droite, une page vide est laissée avant. */
+    default BookPage onLeftSide() {
+        return new SidedPage(this, Side.LEFT);
+    }
+
+    /** Impose la page de droite : si elle tombait à gauche, une page vide est laissée avant. */
+    default BookPage onRightSide() {
+        return new SidedPage(this, Side.RIGHT);
+    }
+
+    enum Side {
+        LEFT,
+        RIGHT;
+
+        /** Dans une double page, l'index pair est à gauche. */
+        public boolean accepts(int pageIndex) {
+            return (pageIndex % 2 == 0) == (this == LEFT);
+        }
+    }
+
+    /** Page dont le côté est imposé. CustomBookScreen la remplace par son contenu au moment de répartir les pages. */
+    record SidedPage(BookPage page, Side side) implements BookPage {
+        public SidedPage {
+            // Le dernier côté demandé l'emporte.
+            if (page instanceof SidedPage sided) page = sided.page();
+        }
+
+        @Override
+        public @Nullable String id() {
+            return page.id();
+        }
+
+        @Override
+        public @Nullable Component title() {
+            return page.title();
+        }
+    }
 
     record TextPage(
             @Nullable String id,
