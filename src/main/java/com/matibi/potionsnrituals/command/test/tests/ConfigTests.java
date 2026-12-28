@@ -6,14 +6,15 @@ import com.matibi.potionsnrituals.command.test.TestRegistry;
 import com.matibi.potionsnrituals.command.test.TestResult;
 import com.matibi.potionsnrituals.config.ConfigCatalog;
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.config.SerialEntry;
 import com.matibi.potionsnrituals.config.Setting;
 import com.matibi.potionsnrituals.effect.ModEffects;
-import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.lang.reflect.Field;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /** L'écran de configuration ne doit oublier ni réglage, ni effet. */
@@ -23,6 +24,7 @@ public final class ConfigTests {
         TestRegistry.register("config_every_setting_has_a_page", ConfigTests::testSettings);
         TestRegistry.register("config_every_effect_has_a_page", ConfigTests::testEffects);
         TestRegistry.register("config_values_survive_the_screen", ConfigTests::testValues);
+        TestRegistry.register("config_file_is_read_back", ConfigTests::testFile);
         TestRegistry.register("config_attributes_follow_the_config", ConfigTests::testAttributes);
     }
 
@@ -64,6 +66,29 @@ public final class ConfigTests {
             h.assertEquals(value, setting.get(config), setting.name() + " is kept");
         }
         h.assertEquals(before, config.toJson(), "same file");
+        return TestResult.pass();
+    }
+
+    /** Le fichier garde tout, et une option abîmée ne fait pas perdre les autres. */
+    private static TestResult testFile(TestContext ctx) {
+        var h = ctx.helper();
+        ModConfig config = new ModConfig();
+        config.nether_open = true;
+        config.vampirism_heal = 0.375f;
+        config.ore_blocks = List.of("minecraft:spawner=#12AB34");
+        h.assertEquals(config.toFile(), ModConfig.parse(config.toFile()).toFile(), "same file once read back");
+        h.assertTrue(config.toFile().contains("minecraft:spawner=#12AB34"), "blocks stay readable in the file");
+
+        ModConfig damaged = ModConfig.parse("""
+                {
+                    "syringe_durability": "abc", "max_potion_stack": null, "breakable_blocked_effects": 3,
+                    "not_an_option": {"a": [1]}, "vampirism_heal": 0.375
+                }""");
+        ModConfig normal = ModConfig.defaults();
+        h.assertEquals(normal.syringe_durability, damaged.syringe_durability, "a word instead of a number");
+        h.assertEquals(normal.max_potion_stack, damaged.max_potion_stack, "an empty value");
+        h.assertEquals(normal.breakable_blocked_effects, damaged.breakable_blocked_effects, "a number instead of a list");
+        h.assertEquals(0.375f, damaged.vampirism_heal, "the next options are still read");
         return TestResult.pass();
     }
 

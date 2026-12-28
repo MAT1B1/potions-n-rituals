@@ -1,23 +1,26 @@
 package com.matibi.potionsnrituals.config;
 
-import com.matibi.potionsnrituals.config.ModConfig;
 import com.google.gson.ExclusionStrategy;
 import com.google.gson.FieldAttributes;
 import com.google.gson.Gson;
+import com.google.gson.FormattingStyle;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.effect.ModEffects;
-import com.matibi.potionsnrituals.util.ModUtils;
-import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
-import dev.isxander.yacl3.config.v2.api.SerialEntry;
-import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import org.jspecify.annotations.Nullable;
 
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -48,14 +51,11 @@ public class ModConfig {
     /** États posés par le mod lui-même, que Contre-effet ne doit pas bloquer. */
     public static final List<String> DEFAULT_COUNTER_EFFECT_EXCEPTIONS = List.of("ageless", "pregnant");
 
-    // Doit rester avant HANDLER : YACL crée une instance dès son initialisation.
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("potionsnrituals.json");
 
-    public static final ConfigClassHandler<ModConfig> HANDLER = ConfigClassHandler.createBuilder(ModConfig.class)
-            .id(ModUtils.id("config"))
-            .serializer(config -> GsonConfigSerializerBuilder.create(config)
-                    .setPath(FabricLoader.getInstance().getConfigDir().resolve("potionsnrituals.json"))
-                    .build())
-            .build();
+    // Doivent rester après les listes ci-dessus, dont chaque instance se sert.
+    private static final ModConfig DEFAULTS = new ModConfig();
+    private static volatile ModConfig local = new ModConfig();
 
     // ── Non-serialized (runtime only) ──────────────────────────────────────────────────
     public Set<Holder<MobEffect>> infinity_blacklist = Set.of(
@@ -518,7 +518,7 @@ public class ModConfig {
 
     // ── Accès ───────────────────────────────────────────────────────────────────────────
 
-    /** Seules les options enregistrées dans le fichier voyagent. */
+    /** Ne voit que les options marquées {@link SerialEntry}, dans le fichier comme sur le réseau. */
     private static final Gson GSON = new GsonBuilder().setExclusionStrategies(new ExclusionStrategy() {
         @Override
         public boolean shouldSkipField(FieldAttributes field) {
@@ -530,6 +530,10 @@ public class ModConfig {
             return false;
         }
     }).create();
+
+    /** Une option par ligne, pour qu'un joueur puisse modifier le fichier à la main. */
+    private static final Gson FILE_GSON = GSON.newBuilder()
+            .setFormattingStyle(FormattingStyle.PRETTY.withIndent("\t")).disableHtmlEscaping().create();
 
     /** Config du serveur distant, {@code null} en solo ou sur le serveur lui-même. */
     private static volatile @Nullable ModConfig remote;
@@ -547,7 +551,12 @@ public class ModConfig {
 
     /** Config de cette machine, la seule que l'écran d'options modifie et enregistre. */
     public static ModConfig local() {
-        return HANDLER.instance();
+        return local;
+    }
+
+    /** Les valeurs d'origine ; à ne pas modifier. */
+    public static ModConfig defaults() {
+        return DEFAULTS;
     }
 
     public String toJson() {
@@ -568,8 +577,57 @@ public class ModConfig {
     }
 
     public static void register() {
-        // Un fichier illisible n'est pas réécrit : le joueur pourra le réparer.
-        if (HANDLER.load() && local().upgrade()) HANDLER.save();
+        load();
+    }
+
+    /** Relit le fichier, ou le crée. Faux s'il est illisible : il n'est pas réécrit, le joueur pourra le réparer. */
+    public static boolean load() {
+        boolean complete = false;
+        if (Files.exists(FILE)) {
+            ModConfig read;
+            try {
+                String text = Files.readString(FILE);
+                read = parse(text);
+                complete = JsonParser.parseString(text).getAsJsonObject().keySet()
+                        .containsAll(GSON.toJsonTree(read).getAsJsonObject().keySet());
+            } catch (IOException | JsonParseException | IllegalStateException e) {
+                PotionsNRituals.LOGGER.error("Config illisible, elle est laissée telle quelle : {}", FILE, e);
+                return false;
+            }
+            local = read;
+        }
+        // Réécrit seulement pour ajouter les options que le fichier ne connaissait pas encore.
+        if (local.upgrade() || !complete) save();
+        return true;
+    }
+
+    public static void save() {
+        try {
+            Files.createDirectories(FILE.getParent());
+            Files.writeString(FILE, local.toFile());
+        } catch (IOException e) {
+            PotionsNRituals.LOGGER.error("Config impossible à enregistrer : {}", FILE, e);
+        }
+    }
+
+    public String toFile() {
+        return FILE_GSON.toJson(this);
+    }
+
+    /** Une option absente ou mal écrite garde sa valeur d'origine, sans gêner les autres. */
+    public static ModConfig parse(String text) {
+        JsonObject json = JsonParser.parseString(text).getAsJsonObject();
+        ModConfig config = new ModConfig();
+        for (Field field : ModConfig.class.getFields()) {
+            JsonElement value = json.get(field.getName());
+            if (!field.isAnnotationPresent(SerialEntry.class) || value == null || value.isJsonNull()) continue;
+            try {
+                field.set(config, GSON.fromJson(value, field.getGenericType()));
+            } catch (JsonParseException | IllegalStateException | NumberFormatException | IllegalAccessException e) {
+                PotionsNRituals.LOGGER.error("Option de config illisible, elle reprend sa valeur d'origine : {} = {}", field.getName(), value, e);
+            }
+        }
+        return config;
     }
 
     /** Ajoute une seule fois à une ancienne config ce qu'elle ne peut pas connaître ; le joueur peut ensuite l'enlever. */

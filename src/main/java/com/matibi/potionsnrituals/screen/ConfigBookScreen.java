@@ -174,7 +174,7 @@ public class ConfigBookScreen extends Screen {
 
     private void save() {
         this.edits.forEach((setting, value) -> setting.set(ModConfig.local(), value));
-        ModConfig.HANDLER.save();
+        ModConfig.save();
         this.edits.clear();
         ModItemGroups.refresh();
         // Partie ouverte en réseau : les invités lisent la config de l'hôte.

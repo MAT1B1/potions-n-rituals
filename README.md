@@ -44,7 +44,7 @@ This Mod is a rework of **The Alchemist's Touch**
 - **Gameplay changes**:
   - You can't go to the Nether without a Ritual (You can unseal it in-game to get access to nether portal again, or allow normal portals in the config)
   - When you wear a piece of metal armor during a thunderstorm, you are more likely to be struck by lightning
-- **Fully configurable** via YACL + ModMenu.
+- **Fully configurable** via ModMenu.
 
 **⚠️Not playable in Peaceful ⚠️**
 
@@ -561,7 +561,7 @@ Operators can use `/miasma get|set`.
 
 </div>
 
-- **[ModMenu](https://modrinth.com/mod/modmenu)** + **[YACL](https://modrinth.com/mod/yacl)** integration
+- **[ModMenu](https://modrinth.com/mod/modmenu)** integration, no other library needed
 - A grimoire with 7 chapters: Potions, Items, Effects, Aging, Miasma, Display, Banned, plus a list of everything you changed
 - A page for every effect of the mod, a search field, and the result at levels I to IV
 - Tweak every number: durations, cooldowns, strengths, ranges, colors
@@ -582,21 +582,6 @@ You are free to add Potions & Rituals to any modpack, and to use any of the mod 
 
 *Alchemy isn't just a craft. It's a transformation.*
 
-
-<div align="center">
-
-![Séparateur Principal](asset/separate_simple.png)
-
-## Building
-
-</div>
-
-Texts, models, recipes and rituals are generated and not stored in Git. Generate them before the first build:
-
-```
-./gradlew runDatagen
-./gradlew build
-```
 
 <div align="center">
 

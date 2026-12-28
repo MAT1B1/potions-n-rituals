@@ -61,7 +61,7 @@ public final class Setting {
         this.potion = null;
         this.unit = unit;
         this.max = max;
-        this.defaultValue = get(ModConfig.HANDLER.defaults());
+        this.defaultValue = get(ModConfig.defaults());
     }
 
     /** Durée d'une potion : 0 tant que rien n'est choisi, et l'écran montre alors celle que la potion a déjà. */
