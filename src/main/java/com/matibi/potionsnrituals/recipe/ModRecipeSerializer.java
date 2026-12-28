@@ -32,6 +32,7 @@ public class ModRecipeSerializer {
     }
 
     public static void register() {
+        EffectPotionIngredient.register();
         reg("rune_from_potion",         RUNE_FROM_POTION);
         reg("combination",              COMBINATION);
         reg("food_with_effect_recipe",  FOOD_WITH_EFFECT);

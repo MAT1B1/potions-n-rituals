@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.datagen;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.potion.ModPotions;
+import com.matibi.potionsnrituals.recipe.EffectPotionIngredient;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import com.matibi.potionsnrituals.ritual.datagen.RitualRecipeProvider;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -38,7 +39,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .save();
 
         addRitual(Blocks.ANCIENT_DEBRIS, 1)
-                .duration(20 * 60 * 5)
+                .duration(20 * 60)
                 .pattern("D   D")
                 .pattern(" SSS ")
                 .pattern(" S S ")
@@ -51,7 +52,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
 
         addRitual("random_effect")
                 .pattern("P")
-                .define('P', Items.POTION)
+                .define('P', EffectPotionIngredient.INSTANCE.toVanilla())
                 .catalyst(Ritual.Catalysts.IGNITE)
                 .save();
 
@@ -204,7 +205,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
         // Rubedo : la Pierre Philosophale. Les trois Principes aux points cardinaux (le Sel à l'est),
         // la Materia Prima au centre et les Cendres d'Alchimiste au sud.
         addRitual(ModItems.PHILOSOPHERS_STONE, 1)
-                .duration(20 * 60 * 3)
+                .duration(20 * 60)
                 .pattern("  BSB  ")
                 .pattern(" B   B ")
                 .pattern("B     B")

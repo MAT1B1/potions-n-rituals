@@ -1,7 +1,6 @@
 package com.matibi.potionsnrituals.ritual;
 
 import com.matibi.potionsnrituals.config.ModConfig;
-import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.entity.RitualControllerEntity;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -22,8 +21,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -41,15 +42,19 @@ public class RitualActions {
 
     public static RitualAction get(Identifier id) { return REGISTRY.get(id); }
 
+    /** Effets que le rituel aléatoire peut donner : ni les mortels, ni ceux que seul un grand rituel accorde. */
+    public static List<Holder.Reference<MobEffect>> randomPool() {
+        // Holders du registre (pas Holder.direct, non sérialisable).
+        return BuiltInRegistries.MOB_EFFECT.listElements()
+                .filter(effect -> !ModConfig.get().random_ritual_blacklist.contains(effect))
+                .toList();
+    }
+
     static {
         register("random_effect", (level, entity, _, _) -> {
             Player player = level.getNearestPlayer(entity, 10.0);
             if (player != null) {
-                // Holders du registre (pas Holder.direct, non sérialisable) ; les effets mortels du mod sont exclus du tirage.
-                var allEffects = BuiltInRegistries.MOB_EFFECT.listElements()
-                        .filter(h -> !h.equals(ModEffects.DEATH) && !h.equals(ModEffects.ZOMBIE_CONTAGION)
-                                && !h.equals(ModEffects.UNSTABLE))
-                        .toList();
+                var allEffects = randomPool();
                 Holder<MobEffect> chosenHolder = allEffects
                         .get(level.getRandom().nextInt(allEffects.size()));
                 int duration = chosenHolder.value().isInstantaneous() ? ModConfig.get().dur_instant : ModConfig.get().dur_short;
@@ -95,20 +100,17 @@ public class RitualActions {
                     double currentX = serverPlayer.getX();
                     double currentY = serverPlayer.getY();
                     double currentZ = serverPlayer.getZ();
-                    double destX = currentX / 8.0;
-                    double destZ = currentZ / 8.0;
-                    double destY = Math.clamp(currentY, 32.0, 100.0);
+                    Vec3 dest = ModUtils.safeNetherArrival(netherLevel, currentX / 8.0, currentY, currentZ / 8.0);
                     serverLevel.playSound(null, serverPlayer.blockPosition(), SoundEvents.ILLUSIONER_PREPARE_BLINDNESS, SoundSource.PLAYERS, 1.0f, 0.5f);
-                    serverPlayer.addEffect(new MobEffectInstance(ModEffects.GHOST_WALK, ModConfig.get().nether_ghost_duration, 0));
                     serverPlayer.teleportTo(
                             netherLevel,
-                            destX, destY, destZ,
+                            dest.x, dest.y, dest.z,
                             Set.of(),
                             serverPlayer.getYRot(),
                             serverPlayer.getXRot(),
                             true
                     );
-                    netherLevel.playSound(null, BlockPos.containing(destX, destY, destZ), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 1.0f);
+                    netherLevel.playSound(null, BlockPos.containing(dest), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 1.0f);
                 }
             }
         });

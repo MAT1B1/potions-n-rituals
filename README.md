@@ -38,6 +38,7 @@ This Mod is a rework of **The Alchemist's Touch**
 - **10+ Artifacts** that can do all sort of powerful things. Like the **Phoenix Quill** (A pretty op item): write and execute commands at the cost of health and xp 
 (I don't really know how to balance it, but I really like it)
 - **Aging**: your character goes through 4 life stages, and eventually dies of old age... unless you find the **Philosopher's Stone** and bind your soul to **Horcruxes**
+- **Miasma**: alchemy leaves **toxic residue** around your workstations and in your body. Abuse potions and you will pay for it
 - 5 **In-game Book** to help you progress through the mod
 - **Gameplay changes**:
   - You can't go to the Nether without a Ritual (You can unseal it it-game to get access to nether portal again)
@@ -162,9 +163,9 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 
 | Elixir             | Effect                    |
 |--------------------|---------------------------|
-| Permanent Health   | +1 max heart (permanent)  |
-| Permanent Speed    | +base speed (permanent)   |
-| Permanent Strength | +melee damage (permanent) |
+| Permanent Health   | +1 max heart (until death) |
+| Permanent Speed    | +20% base speed (until death) |
+| Permanent Strength | +1 melee damage (until death) |
 
 ![Séparateur Simple](asset/separation_bar.png)
 
@@ -298,10 +299,12 @@ Rituals are **data-driven transmutations** — patterns of blocks and pedestals 
 
 Each ritual defines:
 - A **pattern grid** of blocks and pedestal items
-- A **catalyst** (kill a specific entity nearby, or ignite a charge)
+- A **catalyst** (kill a creature on the pattern, light one of its pedestals with flint and steel, or have lightning strike it)
 - Optional **conditions** (biome, time, weather, moon phase, health, XP, dimension, height, brightness, effects, offhand item)
 - **During-actions** (particles, effects while the ritual runs)
 - A **result** (spawn items/blocks/entities, run custom actions)
+
+The books show each ritual with its conditions and duration. All ingredients are consumed, whether they lie on a pedestal or are placed as blocks. A ritual that cannot start gives a **hint**; one whose pattern or conditions change before the end **explodes**.
 
 <div align="center">
 
@@ -309,11 +312,11 @@ Each ritual defines:
 |------------------------------|----------------|---------------------------------------------------------------------|--------------------------------------------|
 | Skeleton Horse               | Kill           | —                                                                   | Spawns a skeletal steed                    |
 | Ancient Debris               | Ignite         | —                                                                   | Spawns ancient debris                      |
-| Random Effect                | Ignite         | —                                                                   | Gives a random effect                      |
+| Random Effect                | Ignite         | —                                                                   | Turns a potion that has an effect into a random effect, never a permanent bonus, Infinity or Resurrection |
 | Thunderstorm                 | Ignite         | Height: 120–321                                                     | Summons a thunderstorm                     |
 | Echo Shard                   | Kill           | Time: night                                                         | Spawns echo shards                         |
 | Summon Dawn                  | Ignite         | —                                                                   | Sets time to dawn                          |
-| Nether Gate                  | Kill           | Dimension: Overworld                                                | Teleports player to Nether with Ghost Walk |
+| Nether Gate                  | Kill           | Dimension: Overworld                                                | Tears away almost all your health, then teleports you to a safe spot in the Nether |
 | Seal Nether                  | Ignite         | —                                                                   | Seals the Nether permanently               |
 | Phoenix Quill                | Ignite         | - Health: ≤3,<br>- XP: ≥50,<br>- Time: night,<br>- Weather: thunder | Crafts a Phoenix Quill                     |
 | Elixir of Permanent Health   | Kill           | - Health: ≥9,<br>- XP: ≥50,<br>- Time: day,<br>- Weather: clear     | Spawns Elixir of Permanent Health          |
@@ -402,9 +405,9 @@ Your character ages, and age catches up with everyone... almost.
 * **Death of old age**: once Senescence is over, there is a daily chance to die of old age. It resets your spawn point, sends you back to Youth and leaves **Alchemist's Ashes** on your body. Holding a **Totem of Undying** turns it into a **rebirth**: the totem is used up, you go back to Youth and drop the ashes without dying (also in Hardcore).
 * **Accelerators**: taking too many potions in a row (drunk, thrown on yourself, in imbued food or by syringe), dying in combat, using the Phoenix Quill and performing great rituals make you age.
 * **Slowing time**:
-  * **Transfusion**: use a Syringe on a baby mob to get a **Young Blood Bag**, then right-click it (with a Syringe in your inventory) to rejuvenate slightly, with side effects like Paranoia.
+  * **Transfusion**: use a Syringe on a baby mob to get a **Young Blood Bag**, then right-click it (with a Syringe in your inventory) to rejuvenate by a quarter of a day, with side effects like Paranoia. It works once per 20 minutes of play (configurable).
   * The **Spirit Dimension** freezes time and aging.
-  * The **Rejuvenation** and **Senescence** potions.
+  * The **Rejuvenation** and **Senescence** potions. A Rejuvenation gives back about 9 hours of a Minecraft day and a long one a full day, always more than a transfusion.
 
 ### The Philosopher's Stone
 
@@ -414,12 +417,53 @@ Your character ages, and age catches up with everyone... almost.
 
 ### Horcruxes
 
-* **Craft**: Iron Ingot + Philosopher's Stone = Alchemical Nail.
+* **Craft**: Iron Ingot + Philosopher's Stone = 3 Alchemical Nails.
 * **Binding**: right-click a **mob** with the nail; for an **item** or a **block**, combine it with the nail in a crafting table (a block becomes a Horcrux once placed).
 * **Protection**: when you should die, a Horcrux is sacrificed instead (the mob dies, the item vanishes, the placed block shatters). It works like a much weaker Totem: you keep your effects and your Ageless status, but you are left at half a heart with no bonus. A Totem in hand is used first. Against `/kill` and the void, a Horcrux only saves the Ageless status.
 * **Backlash**: if a Horcrux is destroyed first (mob killed, item burned, broken or used up in a craft, capture sphere holding the mob lost, placed block mined/exploded/moved), the link snaps and you take huge damage from afar.
 
 Operators can inspect and change ages with `/aging get|set|add|stage|ageless`.
+
+<div align="center">
+
+![Séparateur Simple](asset/separate_simple.png)
+
+## Miasma
+
+</div>
+
+Alchemy pollutes both the world and your body.
+
+### Miasmatic Residue
+
+* **Appears** on the ground up to 2 blocks away, with a 25% chance each time a brewing stand finishes a brew or two different potions are mixed in a cauldron.
+* **Layers**: it piles up like snow, up to 8 layers. The first one is as thin as a carpet.
+* **Exposure**: standing on it or right next to it gives +2% Miasma per second.
+* **Withering**: after 5 minutes, it starts to destroy nearby flowers and turn grass into coarse dirt. Each small flower has a 10% chance to become a **Wither Rose** instead.
+* **Breaking it**, or the block below it, releases a cloud that gives +80% to +90% Miasma at once to you and to every player less than 3 blocks away.
+* **Collecting it**: right-click it with a Bucket to remove one layer and get a **Miasmatic Bucket**. Place it back anywhere, also on top of another residue to add a layer, or throw the bucket into lava, fire or a cactus to destroy it.
+
+### Your body
+
+Your Miasma level is shown above your inventory, and dark stains spread from the edges of your screen as it rises (their opacity can be changed in the config). Potions add 0.0025% per tick of effect and 10% per amplifier level, permanent elixirs add 50% to 70%. Potions you throw on yourself, breakable potions and imbued food count too.
+
+<div align="center">
+
+| Miasma   | Stage        | Penalties (they add up)                              |
+|----------|--------------|------------------------------------------------------|
+| 0 – 24%  | Healthy      | —                                                    |
+| 25 – 49% | Irritation   | Hunger, natural regeneration halved                  |
+| 50 – 74% | Intoxication | Slowness, Mining Fatigue                             |
+| 75 – 94% | Poisoning    | Paranoia, Clumsiness, Asthma                         |
+| 95%+     | Overdose     | Nausea, Poison, all beneficial effects are removed   |
+
+</div>
+
+* **Decay**: -1% every 4.5 seconds away from any residue. Dying resets it.
+* **Milk Bucket**: -25%.
+* **Purification**: -35% per dose if you are above 50%. No penalty applies while it lasts.
+
+Operators can use `/miasma get|set`.
 
 ## Artifacts
 
@@ -431,10 +475,10 @@ Operators can inspect and change ages with `/aging get|set|add|stage|ageless`.
 | Portal Seal Breaker      | Break the nether portal seal and builds a Nether portal                                                                |
 | Spirit Mirror            | Teleports to the Spirit Dimension, use it again there to come back to the Overworld (6 uses)                           |
 | Decoy                    | Distracts hostile mobs                                                                                                 |
-| Gauntlet of the Absolute | Stores up to 5 alchemical stone effects; cycle & apply on terrain (64 uses, 5 s cooldown, both configurable) |
+| Gauntlet of the Absolute | Stores up to 5 alchemical stone effects; cycle & apply on terrain (64 uses, 5 s cooldown, both configurable). Refuses Resurrection stones, and some effects cost more uses (8 for Alchemist by default, set per effect in the config) |
 | Invisibility Ring        | Grants invisibility while held                                                                                         |
 | Invisibility Cloak       | Wearable chestplate granting invisibility +2 armor                                                                     |
-| Phoenix Quill            | Write and execute any command at the cost of your health and xp. The price depends on the command (`/gamemode`, `/kill` cost the most, `/give`, `/tp` about half, `/effect` less, chat commands are free) and is shown while writing (still pretty op if you know what you are doing). Server administration commands (`/op`, `/ban`, `/stop`, `/datapack`...) are refused; the list is in the config |
+| Phoenix Quill            | Write and execute any command at the cost of your health and xp. The price depends on the command (`/gamemode`, `/kill` cost the most, `/give`, `/item`, `/tp` about half, `/effect` less, chat commands are free) and is shown while writing (still pretty op if you know what you are doing). Server administration commands (`/op`, `/ban`, `/stop`, `/datapack`...) are refused; the list is in the config. The Quill cannot write another Quill |
 | Lock                     | Locks any chest or container, double chests included, against players, hoppers and copper golems (people might still steal your stuff as the container just gets 10 times harder to break) |
 | Key                      | Not craftable: you get it when placing a Lock. Unlocks the matching container (consumed on use)                        |
 | Capture Sphere           | Thrown projectile that captures mobs inside or releases them, with their name, owner, inventory and trades |
@@ -461,7 +505,7 @@ Operators can inspect and change ages with `/aging get|set|add|stage|ageless`.
 </div>
 
 - **[ModMenu](https://modrinth.com/mod/modmenu)** + **[YACL](https://modrinth.com/mod/yacl)** integration
-- 4 tabs: Potions & Items, Mob Effects, Active Effects, Aging
+- 5 tabs: Potions & Items, Mob Effects, Active Effects, Aging, Miasma
 - Tweak every number: durations, cooldowns, strengths, ranges, colors
 - Runtime blacklists for effects, potions, and alchemical stones
 

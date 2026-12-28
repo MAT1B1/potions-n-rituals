@@ -57,7 +57,9 @@
     "aging.HorcruxCrafterMixin",
     "aging.HorcruxPlaceMixin",
     "aging.SpiritAgeMixin",
-    "aging.SplashDoseMixin"
+    "aging.SplashDoseMixin",
+    "miasma.BrewingPollutionMixin",
+    "miasma.NaturalRegenMixin"
   ],
   "client": [
     "InvisibilityRingMixin",

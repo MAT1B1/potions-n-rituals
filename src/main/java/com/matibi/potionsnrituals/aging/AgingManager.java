@@ -3,8 +3,10 @@ package com.matibi.potionsnrituals.aging;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.effect.helper.PersistentEffects;
 import com.matibi.potionsnrituals.horcrux.HorcruxManager;
 import com.matibi.potionsnrituals.item.ModItems;
+import com.matibi.potionsnrituals.miasma.MiasmaManager;
 import com.matibi.potionsnrituals.util.ModUtils;
 import com.matibi.potionsnrituals.world.data.ModAttachments;
 import com.matibi.potionsnrituals.world.dimension.ModDimensions;
@@ -192,10 +194,25 @@ public final class AgingManager {
         set(player, data.withDoses(doses));
     }
 
+    /** Ticks à attendre avant qu'une transfusion agisse de nouveau, 0 si elle est possible. */
+    public static long transfusionDelay(ServerPlayer player) {
+        Long last = player.getAttached(ModAttachments.LAST_TRANSFUSION);
+        if (last == null) return 0;
+        long elapsed = gameTime(player) - last;
+        // Un temps négatif vient d'un monde restauré : on ne bloque pas le joueur.
+        return elapsed < 0 ? 0 : Math.max(0, ModConfig.get().transfusion_cooldown - elapsed);
+    }
+
+    /** Temps réel de jeu : dormir ne l'avance pas, contrairement à l'heure du monde. */
+    private static long gameTime(ServerPlayer player) {
+        return player.level().getServer().overworld().getGameTime();
+    }
+
     /** Transfusion de sang jeune : rajeunit légèrement, avec des effets secondaires. */
     public static void transfuse(ServerPlayer player) {
         ModConfig cfg = ModConfig.get();
         addAge(player, -(long) cfg.transfusion_rejuvenation);
+        player.setAttached(ModAttachments.LAST_TRANSFUSION, gameTime(player));
 
         player.addEffect(new MobEffectInstance(ModEffects.PARANOIA, cfg.transfusion_paranoia_duration, 0));
         if (player.getRandom().nextFloat() < cfg.transfusion_nausea_chance)
@@ -295,20 +312,18 @@ public final class AgingManager {
         boolean asthma = !ageless && stage.ordinal() >= AgeStage.MATURE.ordinal();
         boolean clumsiness = !ageless && stage == AgeStage.SENESCENCE;
 
-        keepEffect(player, ModEffects.ASTHMA, asthma);
-        keepEffect(player, ModEffects.CLUMSINESS, clumsiness);
+        // Le Miasme inflige aussi ces effets : on ne les retire que si personne ne les veut.
+        PersistentEffects.keep(player, ModEffects.ASTHMA, asthma || MiasmaManager.imposes(player, ModEffects.ASTHMA));
+        PersistentEffects.keep(player, ModEffects.CLUMSINESS, clumsiness || MiasmaManager.imposes(player, ModEffects.CLUMSINESS));
         applyHealthPenalty(player, ageless ? 0.0D : healthPenaltyOf(stage));
     }
 
-    /** Maintient un effet d'âge discret (ambiant, sans particules) tant qu'il est voulu. */
-    private static void keepEffect(ServerPlayer player, Holder<MobEffect> effect, boolean wanted) {
-        MobEffectInstance current = player.getEffect(effect);
-        if (wanted) {
-            if (current == null || current.getDuration() < 3 * STEP)
-                player.addEffect(new MobEffectInstance(effect, 6 * STEP, 0, true, false, true));
-        } else if (current != null && current.isAmbient() && !current.isVisible()) {
-            player.removeEffect(effect);
-        }
+    /** Vrai si l'âge du joueur lui inflige en ce moment cet effet. */
+    public static boolean imposes(ServerPlayer player, Holder<MobEffect> effect) {
+        if (!ModConfig.get().aging_enabled || isAgeless(player)) return false;
+        AgeStage stage = stage(player);
+        return effect.equals(ModEffects.ASTHMA) && stage.ordinal() >= AgeStage.MATURE.ordinal()
+                || effect.equals(ModEffects.CLUMSINESS) && stage == AgeStage.SENESCENCE;
     }
 
     private static void applyHealthPenalty(ServerPlayer player, double penalty) {

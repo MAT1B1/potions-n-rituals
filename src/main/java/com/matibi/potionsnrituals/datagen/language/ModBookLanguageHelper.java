@@ -7,31 +7,94 @@ public class ModBookLanguageHelper {
     public static void generateBookFrFrTranslations(TranslationBuilder t) {
         // --- GUIDE DE BASE (BASIC_GUIDE) ---
         t.add("book.potions-n-rituals.basic.toc", "Sommaire");
-        t.add("book.potions-n-rituals.basic.toc2", "Cliquez sur une section pour débuter :\n\n");
+        t.add("book.potions-n-rituals.basic.toc2", "Touchez un titre, et la page viendra à vous :\n\n");
 
         t.add("book.potions-n-rituals.basic.opus.chapter", "Le Grand Œuvre");
         t.add("book.potions-n-rituals.basic.opus.title", "La Voie de l'Alchimiste");
-        t.add("book.potions-n-rituals.basic.opus.body", "L'accomplissement de l'Art se divise en quatre grandes étapes successives. Ce premier volume pose les bases de votre voyage. Comprendre l'ordre des œuvres est la clé pour ne pas vous perdre dans les méandres de la création.");
+        t.add("book.potions-n-rituals.basic.opus.body", "Quatre couleurs mènent au Grand Œuvre : le §8Noir§r, le §7Blanc§r, le §6Jaune§r et le §4Rouge§r.\n\nSuivez-les dans l'ordre. Qui brûle une étape finit en cendres.");
 
         t.add("book.potions-n-rituals.basic.nigredo.chapter", "I. L'Œuvre au Noir");
-        t.add("book.potions-n-rituals.basic.nigredo.title", "I. Nigredo");
-        t.add("book.potions-n-rituals.basic.nigredo.body", "Le Nigredo est la phase de décomposition et d'extraction. C'est ici que vous séparez les composants de base du monde pour isoler les trois principes fondamentaux : le Soufre, le Mercure et le Sel, afin de façonner la Materia Prima.");
-        t.add("book.potions-n-rituals.basic.nigredo.sulfur", "Le Soufre");
-        t.add("book.potions-n-rituals.basic.nigredo.mercury", "Le Mercure");
-        t.add("book.potions-n-rituals.basic.nigredo.salt", "Le Sel");
+        t.add("book.potions-n-rituals.basic.nigredo.title", "♄ I. Nigredo");
+        t.add("book.potions-n-rituals.basic.nigredo.body", "Avant de créer, laissez pourrir.\n\nArrachez au monde ses trois Principes : Soufre, Mercure et Sel. Unis, ils forment la §5Materia Prima§r, chair de toute chose.");
+        t.add("book.potions-n-rituals.basic.nigredo.sulfur", "🜍 Le Soufre");
+        t.add("book.potions-n-rituals.basic.nigredo.mercury", "☿ Le Mercure");
+        t.add("book.potions-n-rituals.basic.nigredo.salt", "🜔 Le Sel");
         t.add("book.potions-n-rituals.basic.nigredo.materia", "Materia Prima");
 
+        t.add("book.potions-n-rituals.basic.miasma.chapter", "Le Miasme");
+        t.add("book.potions-n-rituals.basic.miasma.residue.title", "Le Dépôt Miasmatique");
+        t.add("book.potions-n-rituals.basic.miasma.residue.body", "Tout Art laisse sa crasse. Distiller et mélanger peut couvrir le sol d'un dépôt, qui s'empile en couches. Il empoisonne qui l'approche, stérilise l'herbe et tue les fleurs ; certaines renaissent en roses du Wither.\n\n§4Ne le brisez jamais§r : recueillez chaque couche au §2Seau§r. Versez-la ailleurs, ou jetez-la dans la lave, le feu ou un cactus.");
+        t.add("book.potions-n-rituals.basic.miasma.body.title", "Le Sang Noirci");
+        t.add("book.potions-n-rituals.basic.miasma.body.body", "Potions, élixirs et dépôts vous emplissent de Miasme. À §825 %§r, §850 %§r, §875 %§r et §495 %§r, un mal nouveau s'ajoute.\n\nLoin des dépôts, il se dissipe. §2Lait§r et §2Purification§r le chassent.");
+        t.add("book.potions-n-rituals.basic.aging.chapter", "Le Temps qui Passe");
+        t.add("book.potions-n-rituals.basic.aging.stages.title", "Le Sablier");
+        t.add("book.potions-n-rituals.basic.aging.stages.body", "Chaque aube vous prend un grain. Votre âge se lit au-dessus de l'inventaire.\n\nAprès la §2Jeunesse§r et l'âge adulte, le corps s'use : moins de cœurs, le souffle court... puis la §4mort§r.");
+        t.add("book.potions-n-rituals.basic.aging.slow.title", "Tromper le Temps");
+        t.add("book.potions-n-rituals.basic.aging.slow.body", "Trop de potions d'affilée, une mort au combat, et le sable fuit d'un coup.\n\nLe §4sang jeune§r d'un bébé mob rend quelques grains, une fois par jour. Les vrais remèdes viennent plus tard.");
+        t.add("book.potions-n-rituals.nigredo.craft.chapter", "Le Savoir-Faire");
+        t.add("book.potions-n-rituals.nigredo.craft.mixing.title", "Les Mélanges");
+        t.add("book.potions-n-rituals.nigredo.craft.mixing.body", "Un §2chaudron§r vide accueille jusqu'à trois potions. Leurs âmes s'y mêlent et partagent leur durée.\n\n§4Au-delà de deux effets, équilibrez bien et mal, ou tout explose.§r");
+        t.add("book.potions-n-rituals.nigredo.craft.dipping.title", "Tremper");
+        t.add("book.potions-n-rituals.nigredo.craft.dipping.body", "Une dose du chaudron imprègne :\n\n• une §2fiole§r vide\n\n• une pile de §2flèches§r\n\n• huit §2Pierres§r Alchimiques, si leur pouvoir existe");
+        t.add("book.potions-n-rituals.nigredo.craft.imbuing.title", "Armes et Repas");
+        t.add("book.potions-n-rituals.nigredo.craft.imbuing.body", "À l'établi, une potion peut hanter :\n\n• une §2arme§r non enchantée : ses prochains coups la portent.\n\n• un §2repas§r : qui le mange la reçoit.");
+        t.add("book.potions-n-rituals.nigredo.craft.syringe.title", "La Seringue");
+        t.add("book.potions-n-rituals.nigredo.craft.syringe.craft", "Une fiole, une pépite de fer, et peu de scrupules.");
+        t.add("book.potions-n-rituals.nigredo.craft.blood.title", "Le Sang");
+        t.add("book.potions-n-rituals.nigredo.craft.blood.body", "Frappez une créature avec la seringue : elle cède ses effets ou, si elle n'en a pas, son §4sang§r. Un clic droit la tourne contre vous.\n\nVersé au sol, le sang trace les §4rituels§r.");
+        t.add("book.potions-n-rituals.citrinitas.how.chapter", "Accomplir un Rituel");
+        t.add("book.potions-n-rituals.citrinitas.how.pedestal.title", "Le Piédestal");
+        t.add("book.potions-n-rituals.citrinitas.how.pedestal.body", "Tapis rouge, dalle de pierre, muret en pierre taillée.\n\nPosez-y l'offrande.");
+        t.add("book.potions-n-rituals.citrinitas.how.pattern.title", "Le Tracé");
+        t.add("book.potions-n-rituals.citrinitas.how.pattern.body", "Tracez-le à plat, le §2haut de la page au nord§r.\n\nLes offrandes vont sur des piédestaux. Le sang et les blocs reposent à même le sol.");
+        t.add("book.potions-n-rituals.citrinitas.how.trigger.title", "L'Étincelle");
+        t.add("book.potions-n-rituals.citrinitas.how.trigger.body", "§4Briquet§r : allumez un piédestal du motif.\n\n§4Sacrifice§r : ôtez une vie sur le motif.\n\n§4Foudre§r : que le ciel frappe le motif.");
+        t.add("book.potions-n-rituals.citrinitas.how.price.title", "Le Prix");
+        t.add("book.potions-n-rituals.citrinitas.how.price.body", "Restez à moins de 10 blocs. Toute offrande est dévorée.\n\nUn rituel qui se refuse souffle un §2indice§r.\n\n§4Troublé avant la fin, il explose.§r");
+        t.add("book.potions-n-rituals.sheet.title", "Conditions");
+        t.add("book.potions-n-rituals.sheet.catalyst.ignite", "Au briquet");
+        t.add("book.potions-n-rituals.sheet.catalyst.kill", "Par un sacrifice");
+        t.add("book.potions-n-rituals.sheet.catalyst.suicide", "Par votre mort");
+        t.add("book.potions-n-rituals.sheet.catalyst.thunder_strike", "Par la foudre");
+        t.add("book.potions-n-rituals.sheet.catalyst.moonlight", "Au clair de lune");
+        t.add("book.potions-n-rituals.sheet.xp.min", "Niveau %s ou plus");
+        t.add("book.potions-n-rituals.sheet.xp.max", "Niveau %s au plus");
+        t.add("book.potions-n-rituals.sheet.xp.range", "Niveau %s à %s");
+        t.add("book.potions-n-rituals.sheet.health.min", "Dès %s cœurs");
+        t.add("book.potions-n-rituals.sheet.health.max", "Max. %s cœurs");
+        t.add("book.potions-n-rituals.sheet.health.range", "%s à %s cœurs");
+        t.add("book.potions-n-rituals.sheet.height.min", "Y = %s ou plus");
+        t.add("book.potions-n-rituals.sheet.height.max", "Y = %s au plus");
+        t.add("book.potions-n-rituals.sheet.height.range", "Y = %s à %s");
+        t.add("book.potions-n-rituals.sheet.brightness.min", "Lumière %s ou plus");
+        t.add("book.potions-n-rituals.sheet.brightness.max", "Lumière %s au plus");
+        t.add("book.potions-n-rituals.sheet.brightness.range", "Lumière %s à %s");
+        t.add("book.potions-n-rituals.sheet.time", "De %s à %s");
+        t.add("book.potions-n-rituals.sheet.weather.rain", "Sous la pluie");
+        t.add("book.potions-n-rituals.sheet.weather.thunder", "Sous l'orage");
+        t.add("book.potions-n-rituals.sheet.weather.clear", "Par temps clair");
+        t.add("book.potions-n-rituals.sheet.dimension", "Dans %s");
+        t.add("book.potions-n-rituals.sheet.dimension.overworld", "l'Overworld");
+        t.add("book.potions-n-rituals.sheet.dimension.the_nether", "le Nether");
+        t.add("book.potions-n-rituals.sheet.dimension.the_end", "l'End");
+        t.add("book.potions-n-rituals.sheet.biome", "Biome : %s");
+        t.add("book.potions-n-rituals.sheet.effect", "Effet : %s %s");
+        t.add("book.potions-n-rituals.sheet.offhand", "Main gauche : %s");
+        t.add("book.potions-n-rituals.sheet.duration.seconds", "Dure %s s");
+        t.add("book.potions-n-rituals.sheet.duration.minutes", "Dure %s min");
+        t.add("book.potions-n-rituals.sheet.ages", "Vous vieillit");
+
         t.add("book.potions-n-rituals.basic.albedo.chapter", "II. L'Œuvre au Blanc");
-        t.add("book.potions-n-rituals.basic.albedo.title", "II. Albedo");
-        t.add("book.potions-n-rituals.basic.albedo.body", "L'Albedo marque le début de la purification. Une fois la Materia Prima obtenue, vous apprendrez à la dissoudre et à la lier pour infuser des essences volatiles. C'est l'art de concevoir des Potions alchimiques avancées aux vertus insoupçonnées.");
+        t.add("book.potions-n-rituals.basic.albedo.title", "☽ II. Albedo");
+        t.add("book.potions-n-rituals.basic.albedo.body", "Après la nuit, la lune.\n\nLa Materia Prima se dissout et s'unit aux essences volatiles. De ces noces naissent des §2Potions§r aux vertus insoupçonnées.");
 
         t.add("book.potions-n-rituals.basic.citrinitas.chapter", "III. L'Œuvre au Jaune");
-        t.add("book.potions-n-rituals.basic.citrinitas.title", "III. Citrinitas");
-        t.add("book.potions-n-rituals.basic.citrinitas.body", "Le Citrinitas pousse la matière vers sa cristallisation et son éveil. En capturant les effets volatils de vos potions pour les fixer dans la matière, vous deviendrez capable de forger des Talismans et des Artefacts magiques transmettant des pouvoirs permanents.");
+        t.add("book.potions-n-rituals.basic.citrinitas.title", "✶ III. Citrinitas");
+        t.add("book.potions-n-rituals.basic.citrinitas.body", "Puis vient l'aube.\n\nCe qui s'évapore peut être retenu. Fixez les effets dans la matière : §2Talismans§r et §2Artefacts§r garderont leur pouvoir.");
 
         t.add("book.potions-n-rituals.basic.rubedo.chapter", "IV. L'Œuvre au Rouge");
-        t.add("book.potions-n-rituals.basic.rubedo.title", "IV. Rubedo");
-        t.add("book.potions-n-rituals.basic.rubedo.body", "L'accomplissement ultime et la maîtrise absolue du Grand Œuvre. Le Rubedo est l'aboutissement où toutes vos connaissances fusionnent. En combinant la matière, les fluides et vos artefacts, vous pourrez ériger de puissants Rituels capables de plier la réalité à votre volonté.");
+        t.add("book.potions-n-rituals.basic.rubedo.title", "☉ IV. Rubedo");
+        t.add("book.potions-n-rituals.basic.rubedo.body", "Enfin, le soleil.\n\nMatière, sang et artefacts ne font plus qu'un. Les §4Rituels§r plient la réalité, et la §4Pierre Philosophale§r arrête le sablier.");
 
         // --- TRAITÉ NIGREDO (NigredoBookItem) ---
         t.add("book.potions-n-rituals.nigredo.chapter.potions", "Potions");
@@ -374,31 +437,31 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.citrinitas.chapter.rituals", "Les Rituels");
 
         t.add("book.potions-n-rituals.page.citrinitas.skeleton_horse", "Cheval Squelette");
-        t.add("book.potions-n-rituals.page.citrinitas.skeleton_horse.desc", "Invoque un cheval squelette.");
+        t.add("book.potions-n-rituals.page.citrinitas.skeleton_horse.desc", "Des os blanchis se relèvent, et hennissent.\n\nInvoque un cheval squelette.");
         t.add("book.potions-n-rituals.page.citrinitas.ancient_debris", "Débris Antiques");
-        t.add("book.potions-n-rituals.page.citrinitas.ancient_debris.desc", "Fait apparaître des débris antiques, la clé pour l'équipement en Netherite.");
+        t.add("book.potions-n-rituals.page.citrinitas.ancient_debris.desc", "La terre rend ce que le Nether gardait.\n\nDonne un débris antique, source de Netherite.");
         t.add("book.potions-n-rituals.page.citrinitas.random_effect", "Effet Aléatoire");
-        t.add("book.potions-n-rituals.page.citrinitas.random_effect.desc", "Applique un effet aléatoire à vous-même.");
+        t.add("book.potions-n-rituals.page.citrinitas.random_effect.desc", "Le destin goûte votre potion et rend ce qu'il veut.\n\nEffet aléatoire sur vous. Ni eau, ni potion étrange.");
         t.add("book.potions-n-rituals.page.citrinitas.summon_thunderstorm", "Orage");
-        t.add("book.potions-n-rituals.page.citrinitas.summon_thunderstorm.desc", "Déclenche un violent orage.");
+        t.add("book.potions-n-rituals.page.citrinitas.summon_thunderstorm.desc", "Le ciel se souvient de sa colère.\n\nDéclenche un violent orage.");
         t.add("book.potions-n-rituals.page.citrinitas.echo_shard", "Éclat d'Écho");
-        t.add("book.potions-n-rituals.page.citrinitas.echo_shard.desc", "Produit un éclat d'écho, une ressource rare des profondeurs.");
+        t.add("book.potions-n-rituals.page.citrinitas.echo_shard.desc", "Un cri ancien se fige en cristal.\n\nDonne un éclat d'écho.");
         t.add("book.potions-n-rituals.page.citrinitas.summon_dawn", "Aube");
-        t.add("book.potions-n-rituals.page.citrinitas.summon_dawn.desc", "Fait apparaître les premières lueurs de l'aube.");
+        t.add("book.potions-n-rituals.page.citrinitas.summon_dawn.desc", "La nuit cède avant son heure.\n\nFait lever le jour.");
         t.add("book.potions-n-rituals.page.citrinitas.nether_gate", "Portail du Nether");
-        t.add("book.potions-n-rituals.page.citrinitas.nether_gate.desc", "Ouvre un portail vers le Nether et vous y téléporte.");
+        t.add("book.potions-n-rituals.page.citrinitas.nether_gate.desc", "Le sang ouvre la voie.\n\nVous mène au Nether, contre presque toute votre vie.");
         t.add("book.potions-n-rituals.page.citrinitas.seal_nether", "Sceau du Nether");
-        t.add("book.potions-n-rituals.page.citrinitas.seal_nether.desc", "Scelle le Nether pour empêcher tout accès.");
+        t.add("book.potions-n-rituals.page.citrinitas.seal_nether.desc", "Ce qui fut ouvert se referme.\n\nScelle le Nether et en interdit l'accès.");
         t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill", "Plume de Phénix");
-        t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill.desc", "Invoque une plume enflammée capable d'exécuter des commandes au prix d'un terrible coût.");
+        t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill.desc", "Elle écrit vos commandes. Le monde obéit, et vous payez.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_health", "Élixir de Vie Permanent");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_health.desc", "Un rituel qui augmente vos cœurs maximaux, jusqu'à votre mort.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_health.desc", "Plus de cœurs, jusqu'à la tombe.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_strength", "Élixir de Force Permanent");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_strength.desc", "Un rituel qui augmente la puissance de vos coups, jusqu'à votre mort.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_strength.desc", "Des coups de titan, jusqu'à la tombe.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_speed", "Élixir de Vitesse Permanent");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_speed.desc", "Un rituel qui accroît votre vitesse de déplacement, jusqu'à votre mort.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_speed.desc", "Le pas du vent, jusqu'à la tombe.");
         t.add("book.potions-n-rituals.page.citrinitas.infinity", "Infini");
-        t.add("book.potions-n-rituals.page.citrinitas.infinity.desc", "Un rituel qui confère une potion avec l'effet Infinity.");
+        t.add("book.potions-n-rituals.page.citrinitas.infinity.desc", "Le flacon oublie de se vider.\n\nDonne une potion d'Infinité.");
 
         // --- AJOUTS ALBEDO (AlbedoBookItem) ---
         t.add("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.path", "Chemin vers le Citrinitas");
@@ -407,35 +470,35 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.artifacts", "Les Artefacts");
 
         // Textes des pages
-        t.add("book.potions-n-rituals.page.nether_gate.text", "Vous aurez besoin de partir en enfer avec un rituel. Pour l'activer, il faut sacrifier une entité à l'intérieur du rituel.");
-        t.add("book.potions-n-rituals.page.nether_gate.warning.title", "Le retour");
-        t.add("book.potions-n-rituals.page.nether_gate.warning", "Ce rituel est un aller simple : le Nether est scellé, et aucun portail ne s'y allumera. Sans talisman, il vous sera difficile de rentrer.");
-        t.add("book.potions-n-rituals.page.how_to_obtain", "Comment l'obtenir");
-        t.add("book.potions-n-rituals.page.how_it_works", "Comment ça marche");
-        t.add("book.potions-n-rituals.page.ritual_pattern", "Structure du Rituel");
+        t.add("book.potions-n-rituals.page.nether_gate.text", "Le Nether dort sous un seuil de sang. Tracez-le, puis tuez une créature en son sein.\n\n§4Il prendra presque toute votre vie.§r\n\nPartez en pleine santé.");
+        t.add("book.potions-n-rituals.page.nether_gate.warning.title", "Sans Retour");
+        t.add("book.potions-n-rituals.page.nether_gate.warning", "Ce seuil ne se franchit que dans un sens : le Nether est scellé, et aucun portail ne s'y allumera. Sans talisman, l'enfer vous gardera longtemps.");
+        t.add("book.potions-n-rituals.page.how_to_obtain", "Sa Confection");
+        t.add("book.potions-n-rituals.page.how_it_works", "Ses Vertus");
+        t.add("book.potions-n-rituals.page.ritual_pattern", "Le Tracé");
         t.add("book.potions-n-rituals.page.talisman_recipe", "Recette du Talisman");
-        t.add("book.potions-n-rituals.page.talisman.desc", "Fabriquer un Talisman pour être capable d'avoir des artefacts puissants.");
-        t.add("book.potions-n-rituals.page.talisman.more", "Vous aurez besoin de récupérer du pouvoir spirituelle en tuant des entités pour avoir un Talisman Chargé.");
+        t.add("book.potions-n-rituals.page.talisman.desc", "Une coquille avide d'âmes. Tout grand artefact naît d'elle.");
+        t.add("book.potions-n-rituals.page.talisman.more", "Tuez : chaque vie ôtée nourrit le talisman. Repu, il devient un §2Talisman Chargé§r.");
 
         // --- AJOUTS ARTEFACTS (Chapitre : Les Artefacts) ---
         t.add("book.potions-n-rituals.page.alchemy_guide_albedo.artifact_page", "Les Artefacts");
-        t.add("book.potions-n-rituals.page.artifact.alchemical_bag.desc", "Permet de stocker des objets dans une dimension séparée.");
-        t.add("book.potions-n-rituals.page.artifact.alchemical_bag.craft", "Vous donnez du pouvoir à un bundle avec un talisman.");
-        t.add("book.potions-n-rituals.page.artifact.spirit_mirror.desc", "Permet de naviguer vers une dimension différente.");
-        t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.desc", "Brise le sceau du Nether et crée un portail.");
-        t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.craft", "Vous devez visiter chaque partie du Nether pour récupérer les blocs nécessaires.");
-        t.add("book.potions-n-rituals.page.artifact.decoy.desc", "Crée un Leurre qui distrait les mobs hostiles.");
-        t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "La pierre peut stocker des effets de potions pour les appliquer au sol.");
-        t.add("book.potions-n-rituals.page.artifact.breakable_potion.desc", "Fiole fragile à garder sur soi.\n\nSe casse quand un §4coup§r vous blesse.");
+        t.add("book.potions-n-rituals.page.artifact.alchemical_bag.desc", "Son fond s'ouvre sur un lieu qui n'est pas ici. Vos objets y dorment.");
+        t.add("book.potions-n-rituals.page.artifact.alchemical_bag.craft", "Nourrissez un sac d'un talisman : il n'aura plus de fond.");
+        t.add("book.potions-n-rituals.page.artifact.spirit_mirror.desc", "L'autre côté vous regarde.\n\nMène à une autre dimension.");
+        t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.desc", "Brise le sceau du Nether et ouvre un portail. Rien n'est éternel.");
+        t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.craft", "Chaque contrée du Nether garde un bloc de cette clé.");
+        t.add("book.potions-n-rituals.page.artifact.decoy.desc", "Un double sans âme. Les monstres s'y acharnent, et vous oublient.");
+        t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "Elle boit une potion, puis la rend à la terre : posez son effet sur le sol.");
+        t.add("book.potions-n-rituals.page.artifact.breakable_potion.desc", "Elle guette votre douleur : gardée sur vous, un §4coup§r la brise.");
         t.add("book.potions-n-rituals.page.artifact.breakable_potion.more", "Éclat d'améthyste et potion jetable, à l'alambic.\n\nUne seule fiole par coup, puis 30 secondes d'attente.\n\nUn tiers de la durée, et aucun secours contre un coup mortel.");
-        t.add("book.potions-n-rituals.page.artifact.gauntlet.desc", "Permet de stocker plusieurs pierre alchimique et de cycler parmis eux.");
-        t.add("book.potions-n-rituals.page.artifact.gauntlet.craft", "Ajouter des pierres alchimiques avec le Gant de l'Absolu pour les ajouter.");
-        t.add("book.potions-n-rituals.page.artifact.invisibility_ring.desc", "Un anneau qui rend son porteur invisible tant qu'il est équipé.");
-        t.add("book.potions-n-rituals.page.artifact.invisibility_cloak.desc", "Une cape qui vous rend invisible, estompant votre présence.");
-        t.add("book.potions-n-rituals.page.artifact.phoenix_quill.desc", "Une plume enflammée qui permet d'exécuter des commandes au prix d'un terrible coût.");
-        t.add("book.potions-n-rituals.page.artifact.lock.desc", "Un verrou magique qui permet de sécuriser vos coffres et contenants.");
-        t.add("book.potions-n-rituals.page.artifact.key.desc", "La clé associée à un verrou, seule elle peut déverrouiller ce qui a été scellé.");
-        t.add("book.potions-n-rituals.page.artifact.key.craft", "Une fois le cadenas utilisé, vous obtenez la clé correspondante.");
+        t.add("book.potions-n-rituals.page.artifact.gauntlet.desc", "Cinq pierres, un poing. Il ne les use pas, mais certaines le rongent.");
+        t.add("book.potions-n-rituals.page.artifact.gauntlet.craft", "À l'établi, offrez-lui des pierres alchimiques. Il refuse la §7Résurrection§r.");
+        t.add("book.potions-n-rituals.page.artifact.invisibility_ring.desc", "Au doigt, il efface jusqu'à votre ombre : vous êtes invisible.");
+        t.add("book.potions-n-rituals.page.artifact.invisibility_cloak.desc", "Tissée de brume et d'oubli, elle vous rend invisible.");
+        t.add("book.potions-n-rituals.page.artifact.phoenix_quill.desc", "Vos §4commandes§r s'accomplissent, et votre chair paie.");
+        t.add("book.potions-n-rituals.page.artifact.lock.desc", "Un serment de fer. Vos coffres ne s'ouvriront plus qu'à sa clé.");
+        t.add("book.potions-n-rituals.page.artifact.key.desc", "Sœur du cadenas. Elle seule défait ce qu'il a scellé.");
+        t.add("book.potions-n-rituals.page.artifact.key.craft", "Posez le cadenas : sa clé naîtra.");
 
         // --- VIEILLISSEMENT (potions) ---
         registerPotionLines(t, "rejuvenation",
@@ -450,59 +513,122 @@ public class ModBookLanguageHelper {
         // --- AJOUTS RUBEDO (RubedoBookItem) ---
         t.add("book.potions-n-rituals.rubedo.chapter.aging", "Le Vieillissement");
         t.add("book.potions-n-rituals.rubedo.aging.stages.title", "Les Quatre Âges");
-        t.add("book.potions-n-rituals.rubedo.aging.stages.body", "Votre corps traverse quatre âges.\n\n§2Jeunesse§r : vous vieillissez vite et apprenez peu.\n§2Âge adulte§r : le cours normal du temps.\n§2Âge mûr§r : le temps ralentit, mais votre corps s'use. Asthme, moins de vie, plus d'expérience et des potions plus durables.\n§2Sénescence§r : tout cela, en pire.");
+        t.add("book.potions-n-rituals.rubedo.aging.stages.body", "Quatre âges traversent la chair.\n\n§2Jeunesse§r : vous vieillissez vite et apprenez peu.\n§2Âge adulte§r : le sable coule sans hâte.\n§2Âge mûr§r : il ralentit, mais le corps s'use. Asthme, moins de vie, plus d'expérience et des potions plus durables.\n§2Sénescence§r : tout cela, en pire.");
         t.add("book.potions-n-rituals.rubedo.aging.accelerators.title", "Ce qui Précipite le Temps");
-        t.add("book.potions-n-rituals.rubedo.aging.accelerators.body", "Boire trop de potions d'affilée, mourir au combat, graver une commande avec une Plume de Phénix ou accomplir un grand rituel vous vieillit d'un coup.");
+        t.add("book.potions-n-rituals.rubedo.aging.accelerators.body", "Trop de potions d'affilée, une mort au combat, une commande gravée à la Plume de Phénix, un grand rituel : chacun renverse une poignée de votre sable.");
         t.add("book.potions-n-rituals.rubedo.aging.death.title", "La Mort de Vieillesse");
-        t.add("book.potions-n-rituals.rubedo.aging.death.body", "Une fois la Sénescence achevée, la mort peut venir chaque jour. Vous renaîtrez au spawn du monde, au stade de la Jeunesse, et votre corps laissera des §7Cendres d'Alchimiste§r.\n\nUn §7Totem d'Éternité§r en main change cette mort en renaissance : vous rajeunissez sur place et laissez vos cendres sans mourir.");
+        t.add("book.potions-n-rituals.rubedo.aging.death.body", "La Sénescence achevée, la mort peut frapper chaque jour. Vous renaîtrez jeune, au spawn du monde, et votre corps laissera des §7Cendres d'Alchimiste§r.\n\nUn §7Totem d'Éternité§r en main change cette mort en renaissance : vous rajeunissez sur place, et vos cendres restent.");
         t.add("book.potions-n-rituals.rubedo.aging.slow.title", "Ralentir le Temps");
-        t.add("book.potions-n-rituals.rubedo.aging.slow.body", "Une transfusion de §4sang jeune§r, prélevé avec une Seringue sur un bébé mob, vous rajeunit légèrement, au prix de la Paranoïa.\n\nDans la Dimension Spirituelle, le temps est figé.\n\nLes potions de Rajeunissement et de Sénescence jouent aussi avec le temps.");
+        t.add("book.potions-n-rituals.rubedo.aging.slow.body", "Le §4sang jeune§r d'un bébé mob, tiré à la Seringue, vous rend un quart de jour, une fois par jour, au prix de la Paranoïa.\n\nLa potion de §2Rajeunissement§r rend davantage ; celle de §4Sénescence§r le reprend.\n\nDans la Dimension Spirituelle, le sable ne coule plus.");
         t.add("book.potions-n-rituals.rubedo.chapter.stone", "La Pierre Philosophale");
         t.add("book.potions-n-rituals.rubedo.stone.ritual", "Le Grand Rituel");
         t.add("book.potions-n-rituals.rubedo.stone.ritual.desc", "Les trois Principes, la Materia Prima et des Cendres d'Alchimiste, par une nuit noire.");
         t.add("book.potions-n-rituals.rubedo.stone.effect", "Son Pouvoir");
-        t.add("book.potions-n-rituals.rubedo.stone.effect.body", "Consommée, elle ramène immédiatement à l'Âge Adulte et fige le vieillissement : vous devenez §6Éternel§r.");
+        t.add("book.potions-n-rituals.rubedo.stone.effect.body", "Avalée, elle vous ramène à l'Âge Adulte et brise le sablier : vous devenez §6Éternel§r.");
         t.add("book.potions-n-rituals.rubedo.stone.limit", "Sa Limite");
-        t.add("book.potions-n-rituals.rubedo.stone.limit.body", "Ce n'est pas une invincibilité. Si vous mourez une seule fois (hors Résurrection, Totem ou Horcruxe), le charme se brise et vous recommencez à vieillir.");
+        t.add("book.potions-n-rituals.rubedo.stone.limit.body", "Éternel n'est pas invincible. Mourez une seule fois (hors Résurrection, Totem ou Horcruxe) et le charme se rompt : le temps reprend son dû.");
         t.add("book.potions-n-rituals.rubedo.chapter.horcrux", "Les Horcruxes");
         t.add("book.potions-n-rituals.rubedo.horcrux.nail", "Le Clou Alchimique");
-        t.add("book.potions-n-rituals.rubedo.horcrux.nail.desc", "Du fer, et une Pierre Philosophale sacrifiée.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.nail.desc", "Du fer, et une Pierre Philosophale sacrifiée : de quoi forger trois clous.");
         t.add("book.potions-n-rituals.rubedo.horcrux.bind", "La Liaison");
-        t.add("book.potions-n-rituals.rubedo.horcrux.bind.body", "Clic droit avec le clou sur un §2mob§r. Pour un §2objet§r ou un §2bloc§r, combinez-les avec le clou dans une table de craft ; le bloc devient un Horcruxe une fois posé.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.bind.body", "Clouez-y un éclat de votre âme : clic droit sur un §2mob§r, ou à l'établi avec un §2objet§r ou un §2bloc§r. Le bloc devient Horcruxe une fois posé.");
         t.add("book.potions-n-rituals.rubedo.horcrux.protection", "La Protection");
-        t.add("book.potions-n-rituals.rubedo.horcrux.protection.body", "Au moment de mourir, un Horcruxe est sacrifié à votre place : le mob meurt, l'objet disparaît, le bloc se brise.\n\nVous restez Éternel et gardez vos effets, mais à un demi-cœur, sans aucune aide. Un §7Totem§r en main passe en premier.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.protection.body", "Quand vient la mort, un Horcruxe la reçoit à votre place : le mob meurt, l'objet disparaît, le bloc se brise.\n\nVous restez Éternel et gardez vos effets, mais à un demi-cœur, sans aucune aide. Un §7Totem§r en main passe en premier.");
         t.add("book.potions-n-rituals.rubedo.horcrux.backlash", "Le Contrecoup");
-        t.add("book.potions-n-rituals.rubedo.horcrux.backlash.body", "Si un Horcruxe est détruit avant d'avoir été sacrifié (mob tué, objet brûlé ou cassé, bloc miné ou explosé), le lien se rompt et vous subissez d'énormes dégâts, où que vous soyez.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.backlash.body", "Un Horcruxe détruit avant son heure (mob tué, objet brûlé ou cassé, bloc miné ou soufflé) déchire votre âme : d'énormes dégâts, où que vous soyez.");
     }
 
     public static void generateBookEnUsTranslations(TranslationBuilder t) {
         // --- GUIDE DE BASE (BASIC_GUIDE) ---
-        t.add("book.potions-n-rituals.basic.toc", "Summary");
-        t.add("book.potions-n-rituals.basic.toc2", "Click on a section to begin:\n\n");
+        t.add("book.potions-n-rituals.basic.toc", "Contents");
+        t.add("book.potions-n-rituals.basic.toc2", "Touch a title, and the page will come to you:\n\n");
 
         t.add("book.potions-n-rituals.basic.opus.chapter", "The Great Work");
         t.add("book.potions-n-rituals.basic.opus.title", "The Way of the Alchemist");
-        t.add("book.potions-n-rituals.basic.opus.body", "The fulfillment of the Art is divided into four major successive stages. This first volume lays the foundations of your journey. Understanding the order of the works is the key to not getting lost in the twists and turns of creation.");
+        t.add("book.potions-n-rituals.basic.opus.body", "Four colors lead to the Great Work: §8Black§r, §7White§r, §6Yellow§r and §4Red§r.\n\nFollow them in order. Those who skip a step end as ashes.");
 
         t.add("book.potions-n-rituals.basic.nigredo.chapter", "I. The Work in Black");
-        t.add("book.potions-n-rituals.basic.nigredo.title", "I. Nigredo");
-        t.add("book.potions-n-rituals.basic.nigredo.body", "Nigredo is the phase of decomposition and extraction. It is here that you separate the basic components of the world to isolate the three fundamental principles: Sulfur, Mercury, and Salt, in order to shape the Materia Prima.");
-        t.add("book.potions-n-rituals.basic.nigredo.sulfur", "Sulfur");
-        t.add("book.potions-n-rituals.basic.nigredo.mercury", "Mercury");
-        t.add("book.potions-n-rituals.basic.nigredo.salt", "Salt");
+        t.add("book.potions-n-rituals.basic.nigredo.title", "♄ I. Nigredo");
+        t.add("book.potions-n-rituals.basic.nigredo.body", "Before creating, let things rot.\n\nTear from the world its three Principles: Sulfur, Mercury and Salt. United, they form the §5Materia Prima§r, flesh of all things.");
+        t.add("book.potions-n-rituals.basic.nigredo.sulfur", "🜍 Sulfur");
+        t.add("book.potions-n-rituals.basic.nigredo.mercury", "☿ Mercury");
+        t.add("book.potions-n-rituals.basic.nigredo.salt", "🜔 Salt");
         t.add("book.potions-n-rituals.basic.nigredo.materia", "Materia Prima");
 
+        t.add("book.potions-n-rituals.basic.miasma.chapter", "The Miasma");
+        t.add("book.potions-n-rituals.basic.miasma.residue.title", "Miasmatic Residue");
+        t.add("book.potions-n-rituals.basic.miasma.residue.body", "Every Art leaves its filth. Brewing and mixing can cover the ground with a residue that piles up in layers. It poisons whoever comes near, turns grass barren and kills flowers; some are reborn as Wither Roses.\n\n§4Never break it§r: gather each layer with a §2Bucket§r. Pour it elsewhere, or throw it into lava, fire or a cactus.");
+        t.add("book.potions-n-rituals.basic.miasma.body.title", "Blackened Blood");
+        t.add("book.potions-n-rituals.basic.miasma.body.body", "Potions, elixirs and residues fill you with Miasma. At §825%§r, §850%§r, §875%§r and §495%§r, a new ill is added.\n\nAway from residues, it fades. §2Milk§r and §2Purification§r drive it out.");
+        t.add("book.potions-n-rituals.basic.aging.chapter", "The Passing of Time");
+        t.add("book.potions-n-rituals.basic.aging.stages.title", "The Hourglass");
+        t.add("book.potions-n-rituals.basic.aging.stages.body", "Each dawn steals a grain from you. Your age is written above your inventory.\n\nAfter §2Youth§r and adulthood, the body wears out: fewer hearts, short breath... then §4death§r.");
+        t.add("book.potions-n-rituals.basic.aging.slow.title", "Cheating Time");
+        t.add("book.potions-n-rituals.basic.aging.slow.body", "Too many potions in a row, a death in combat, and the sand rushes out.\n\nThe §4young blood§r of a baby mob returns a few grains, once a day. The true remedies come later.");
+        t.add("book.potions-n-rituals.nigredo.craft.chapter", "Know-How");
+        t.add("book.potions-n-rituals.nigredo.craft.mixing.title", "Mixing");
+        t.add("book.potions-n-rituals.nigredo.craft.mixing.body", "An empty §2cauldron§r welcomes up to three potions. Their souls blend and share their duration.\n\n§4Beyond two effects, balance good and evil, or it all explodes.§r");
+        t.add("book.potions-n-rituals.nigredo.craft.dipping.title", "Dipping");
+        t.add("book.potions-n-rituals.nigredo.craft.dipping.body", "One dose from the cauldron seeps into:\n\n• an empty §2bottle§r\n\n• a stack of §2arrows§r\n\n• eight Alchemical §2Stones§r, if their power exists");
+        t.add("book.potions-n-rituals.nigredo.craft.imbuing.title", "Weapons and Meals");
+        t.add("book.potions-n-rituals.nigredo.craft.imbuing.body", "At a crafting table, a potion can haunt:\n\n• an unenchanted §2weapon§r: its next hits carry it.\n\n• a §2meal§r: whoever eats it receives it.");
+        t.add("book.potions-n-rituals.nigredo.craft.syringe.title", "The Syringe");
+        t.add("book.potions-n-rituals.nigredo.craft.syringe.craft", "A glass bottle, an iron nugget, and few scruples.");
+        t.add("book.potions-n-rituals.nigredo.craft.blood.title", "Blood");
+        t.add("book.potions-n-rituals.nigredo.craft.blood.body", "Hit a creature with the syringe: it yields its effects or, if it has none, its §4blood§r. Right-click to turn it on yourself.\n\nPoured on the ground, blood draws §4rituals§r.");
+        t.add("book.potions-n-rituals.citrinitas.how.chapter", "Performing a Ritual");
+        t.add("book.potions-n-rituals.citrinitas.how.pedestal.title", "The Pedestal");
+        t.add("book.potions-n-rituals.citrinitas.how.pedestal.body", "Red carpet, stone slab, stone brick wall.\n\nPlace the offering.");
+        t.add("book.potions-n-rituals.citrinitas.how.pattern.title", "The Tracing");
+        t.add("book.potions-n-rituals.citrinitas.how.pattern.body", "Trace it flat, the §2top of the page facing north§r.\n\nOfferings go on pedestals. Blood and blocks rest on the bare ground.");
+        t.add("book.potions-n-rituals.citrinitas.how.trigger.title", "The Spark");
+        t.add("book.potions-n-rituals.citrinitas.how.trigger.body", "§4Flint and steel§r: light a pedestal of the pattern.\n\n§4Sacrifice§r: take a life on the pattern.\n\n§4Lightning§r: let the sky strike the pattern.");
+        t.add("book.potions-n-rituals.citrinitas.how.price.title", "The Price");
+        t.add("book.potions-n-rituals.citrinitas.how.price.body", "Stay within 10 blocks. Every offering is devoured.\n\nA ritual that refuses you whispers a §2hint§r.\n\n§4Disturbed before the end, it explodes.§r");
+        t.add("book.potions-n-rituals.sheet.title", "Conditions");
+        t.add("book.potions-n-rituals.sheet.catalyst.ignite", "Flint and steel");
+        t.add("book.potions-n-rituals.sheet.catalyst.kill", "By sacrifice");
+        t.add("book.potions-n-rituals.sheet.catalyst.suicide", "By your death");
+        t.add("book.potions-n-rituals.sheet.catalyst.thunder_strike", "By lightning");
+        t.add("book.potions-n-rituals.sheet.catalyst.moonlight", "By moonlight");
+        t.add("book.potions-n-rituals.sheet.xp.min", "Level %s or more");
+        t.add("book.potions-n-rituals.sheet.xp.max", "Level %s at most");
+        t.add("book.potions-n-rituals.sheet.xp.range", "Level %s to %s");
+        t.add("book.potions-n-rituals.sheet.health.min", "From %s hearts");
+        t.add("book.potions-n-rituals.sheet.health.max", "Max. %s hearts");
+        t.add("book.potions-n-rituals.sheet.health.range", "%s to %s hearts");
+        t.add("book.potions-n-rituals.sheet.height.min", "Y = %s or more");
+        t.add("book.potions-n-rituals.sheet.height.max", "Y = %s at most");
+        t.add("book.potions-n-rituals.sheet.height.range", "Y = %s to %s");
+        t.add("book.potions-n-rituals.sheet.brightness.min", "Light %s or more");
+        t.add("book.potions-n-rituals.sheet.brightness.max", "Light %s at most");
+        t.add("book.potions-n-rituals.sheet.brightness.range", "Light %s to %s");
+        t.add("book.potions-n-rituals.sheet.time", "From %s to %s");
+        t.add("book.potions-n-rituals.sheet.weather.rain", "In the rain");
+        t.add("book.potions-n-rituals.sheet.weather.thunder", "In a thunderstorm");
+        t.add("book.potions-n-rituals.sheet.weather.clear", "In clear weather");
+        t.add("book.potions-n-rituals.sheet.dimension", "In %s");
+        t.add("book.potions-n-rituals.sheet.dimension.overworld", "the Overworld");
+        t.add("book.potions-n-rituals.sheet.dimension.the_nether", "the Nether");
+        t.add("book.potions-n-rituals.sheet.dimension.the_end", "the End");
+        t.add("book.potions-n-rituals.sheet.biome", "Biome: %s");
+        t.add("book.potions-n-rituals.sheet.effect", "Effect: %s %s");
+        t.add("book.potions-n-rituals.sheet.offhand", "Offhand: %s");
+        t.add("book.potions-n-rituals.sheet.duration.seconds", "Lasts %s s");
+        t.add("book.potions-n-rituals.sheet.duration.minutes", "Lasts %s min");
+        t.add("book.potions-n-rituals.sheet.ages", "Ages you");
+
         t.add("book.potions-n-rituals.basic.albedo.chapter", "II. The Work in White");
-        t.add("book.potions-n-rituals.basic.albedo.title", "II. Albedo");
-        t.add("book.potions-n-rituals.basic.albedo.body", "Albedo marks the beginning of purification. Once the Materia Prima is obtained, you will learn to dissolve and bind it to infuse volatile essences. This is the art of designing advanced alchemical Potions with unsuspected virtues.");
+        t.add("book.potions-n-rituals.basic.albedo.title", "☽ II. Albedo");
+        t.add("book.potions-n-rituals.basic.albedo.body", "After the night, the moon.\n\nThe Materia Prima dissolves and weds the volatile essences. From this union come §2Potions§r of unsuspected virtues.");
 
         t.add("book.potions-n-rituals.basic.citrinitas.chapter", "III. The Work in Yellow");
-        t.add("book.potions-n-rituals.basic.citrinitas.title", "III. Citrinitas");
-        t.add("book.potions-n-rituals.basic.citrinitas.body", "Citrinitas pushes matter towards its crystallization and awakening. By capturing the volatile effects of your potions to fix them into matter, you will become able to forge magical Talismans and Artifacts transmitting permanent powers.");
+        t.add("book.potions-n-rituals.basic.citrinitas.title", "✶ III. Citrinitas");
+        t.add("book.potions-n-rituals.basic.citrinitas.body", "Then comes the dawn.\n\nWhat evaporates can be held. Bind effects into matter: §2Talismans§r and §2Artifacts§r will keep their power.");
 
         t.add("book.potions-n-rituals.basic.rubedo.chapter", "IV. The Work in Red");
-        t.add("book.potions-n-rituals.basic.rubedo.title", "IV. Rubedo");
-        t.add("book.potions-n-rituals.basic.rubedo.body", "The ultimate achievement and absolute mastery of the Great Work. Rubedo is the culmination where all your knowledge merges. By combining matter, fluids, and your artifacts, you can erect powerful Rituals capable of bending reality to your will.");
+        t.add("book.potions-n-rituals.basic.rubedo.title", "☉ IV. Rubedo");
+        t.add("book.potions-n-rituals.basic.rubedo.body", "At last, the sun.\n\nMatter, blood and artifacts become one. §4Rituals§r bend reality, and the §4Philosopher's Stone§r stops the hourglass.");
 
         // --- TRAITÉ NIGREDO (NigredoBookItem) ---
         t.add("book.potions-n-rituals.nigredo.chapter.potions", "Potions");
@@ -846,31 +972,31 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.citrinitas.chapter.rituals", "Rituals");
 
         t.add("book.potions-n-rituals.page.citrinitas.skeleton_horse", "Skeleton Horse");
-        t.add("book.potions-n-rituals.page.citrinitas.skeleton_horse.desc", "Summons a skeleton horse.");
+        t.add("book.potions-n-rituals.page.citrinitas.skeleton_horse.desc", "Bleached bones rise, and neigh.\n\nSummons a skeleton horse.");
         t.add("book.potions-n-rituals.page.citrinitas.ancient_debris", "Ancient Debris");
-        t.add("book.potions-n-rituals.page.citrinitas.ancient_debris.desc", "Conjures ancient debris, the key to Netherite equipment.");
+        t.add("book.potions-n-rituals.page.citrinitas.ancient_debris.desc", "The earth returns what the Nether kept.\n\nGives one ancient debris, the source of Netherite.");
         t.add("book.potions-n-rituals.page.citrinitas.random_effect", "Random Effect");
-        t.add("book.potions-n-rituals.page.citrinitas.random_effect.desc", "Applies a random effect to yourself.");
+        t.add("book.potions-n-rituals.page.citrinitas.random_effect.desc", "Fate tastes your potion and returns what it likes.\n\nRandom effect on you. No water, no awkward potion.");
         t.add("book.potions-n-rituals.page.citrinitas.summon_thunderstorm", "Thunderstorm");
-        t.add("book.potions-n-rituals.page.citrinitas.summon_thunderstorm.desc", "Triggers a violent thunderstorm.");
+        t.add("book.potions-n-rituals.page.citrinitas.summon_thunderstorm.desc", "The sky remembers its wrath.\n\nTriggers a violent thunderstorm.");
         t.add("book.potions-n-rituals.page.citrinitas.echo_shard", "Echo Shard");
-        t.add("book.potions-n-rituals.page.citrinitas.echo_shard.desc", "Produces an echo shard, a rare resource from the deep.");
+        t.add("book.potions-n-rituals.page.citrinitas.echo_shard.desc", "An ancient cry freezes into crystal.\n\nGives an echo shard.");
         t.add("book.potions-n-rituals.page.citrinitas.summon_dawn", "Dawn");
-        t.add("book.potions-n-rituals.page.citrinitas.summon_dawn.desc", "Brings forth the first light of dawn.");
+        t.add("book.potions-n-rituals.page.citrinitas.summon_dawn.desc", "The night yields before its time.\n\nBrings the dawn.");
         t.add("book.potions-n-rituals.page.citrinitas.nether_gate", "Nether Portal");
-        t.add("book.potions-n-rituals.page.citrinitas.nether_gate.desc", "Opens a portal to the Nether and teleports you there.");
+        t.add("book.potions-n-rituals.page.citrinitas.nether_gate.desc", "Blood opens the way.\n\nTakes you to the Nether, for almost all your life.");
         t.add("book.potions-n-rituals.page.citrinitas.seal_nether", "Seal the Nether");
-        t.add("book.potions-n-rituals.page.citrinitas.seal_nether.desc", "Seals the Nether to prevent any access.");
+        t.add("book.potions-n-rituals.page.citrinitas.seal_nether.desc", "What was opened closes again.\n\nSeals the Nether and bars all access.");
         t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill", "Phoenix Quill");
-        t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill.desc", "Conjures a flaming quill that can execute commands at a terrible cost.");
+        t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill.desc", "It writes commands. The world obeys, you pay.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_health", "Permanent Health Elixir");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_health.desc", "A ritual that increases your maximum hearts, until you die.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_health.desc", "More hearts, until the grave.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_strength", "Permanent Strength Elixir");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_strength.desc", "A ritual that increases the power of your melee strikes, until you die.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_strength.desc", "A titan's blows, until the grave.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_speed", "Permanent Speed Elixir");
-        t.add("book.potions-n-rituals.page.citrinitas.perm_speed.desc", "A ritual that increases your movement speed, until you die.");
+        t.add("book.potions-n-rituals.page.citrinitas.perm_speed.desc", "The wind's stride, until the grave.");
         t.add("book.potions-n-rituals.page.citrinitas.infinity", "Infinity");
-        t.add("book.potions-n-rituals.page.citrinitas.infinity.desc", "A ritual that grants a potion with the effect Infinity.");
+        t.add("book.potions-n-rituals.page.citrinitas.infinity.desc", "The vial forgets to run dry.\n\nGives a potion of Infinity.");
 
         // --- AJOUTS ALBEDO (AlbedoBookItem) ---
         t.add("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.path", "Path to Citrinitas");
@@ -879,35 +1005,35 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.artifacts", "Artifacts");
 
         // Textes des pages
-        t.add("book.potions-n-rituals.page.nether_gate.text", "You will need to go to the Nether with a ritual. To activate it, you must sacrifice an entity inside the ritual.");
-        t.add("book.potions-n-rituals.page.nether_gate.warning.title", "The Way Back");
-        t.add("book.potions-n-rituals.page.nether_gate.warning", "This ritual is a one-way trip: the Nether is sealed, and no portal will light there. Without a talisman, it will be hard to get back.");
-        t.add("book.potions-n-rituals.page.how_to_obtain", "How to obtain");
-        t.add("book.potions-n-rituals.page.how_it_works", "How it works");
-        t.add("book.potions-n-rituals.page.ritual_pattern", "Ritual Pattern");
+        t.add("book.potions-n-rituals.page.nether_gate.text", "The Nether sleeps under a threshold of blood. Trace it, then kill a creature within.\n\n§4It will take almost all your life.§r\n\nLeave in full health.");
+        t.add("book.potions-n-rituals.page.nether_gate.warning.title", "No Return");
+        t.add("book.potions-n-rituals.page.nether_gate.warning", "This threshold is crossed one way only: the Nether is sealed, and no portal will light there. Without a talisman, hell will keep you long.");
+        t.add("book.potions-n-rituals.page.how_to_obtain", "The Making");
+        t.add("book.potions-n-rituals.page.how_it_works", "Its Virtues");
+        t.add("book.potions-n-rituals.page.ritual_pattern", "The Tracing");
         t.add("book.potions-n-rituals.page.talisman_recipe", "Talisman Recipe");
-        t.add("book.potions-n-rituals.page.talisman.desc", "Craft a Talisman to be able to get powerfull artefact.");
-        t.add("book.potions-n-rituals.page.talisman.more", "You will then need to gather soul power by killing entities to get a Charged Talisman.");
+        t.add("book.potions-n-rituals.page.talisman.desc", "A shell hungry for souls. Every great artifact is born of it.");
+        t.add("book.potions-n-rituals.page.talisman.more", "Kill: each life taken feeds the talisman. Once sated, it becomes a §2Charged Talisman§r.");
 
         // --- AJOUTS ARTEFACTS (Chapter: Artifacts) ---
         t.add("book.potions-n-rituals.page.alchemy_guide_albedo.artifact_page", "Artifacts");
-        t.add("book.potions-n-rituals.page.artifact.alchemical_bag.desc", "Allows you to store in a separate dimension.");
-        t.add("book.potions-n-rituals.page.artifact.alchemical_bag.craft", "You give power to a bundle with a talisman.");
-        t.add("book.potions-n-rituals.page.artifact.spirit_mirror.desc", "Allows you to navigate to a different dimension.");
-        t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.desc", "Break the nether seal and create a portal.");
-        t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.craft", "You need to go to every part of the nether to get the blocks.");
-        t.add("book.potions-n-rituals.page.artifact.decoy.desc", "Create a decoy that distract hostile mobs.");
-        t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "The stone can store some potion effects to apply them on the ground.");
-        t.add("book.potions-n-rituals.page.artifact.breakable_potion.desc", "Fragile vial to keep on you.\n\nBreaks when a §4hit§r hurts you.");
+        t.add("book.potions-n-rituals.page.artifact.alchemical_bag.desc", "Its bottom opens onto a place that is not here. Your items sleep there.");
+        t.add("book.potions-n-rituals.page.artifact.alchemical_bag.craft", "Feed a talisman to a bundle: it will have no bottom.");
+        t.add("book.potions-n-rituals.page.artifact.spirit_mirror.desc", "The other side looks back.\n\nLeads to another dimension.");
+        t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.desc", "Breaks the Nether's seal and opens a portal. Nothing is eternal.");
+        t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.craft", "Each region of the Nether guards one block of this key.");
+        t.add("book.potions-n-rituals.page.artifact.decoy.desc", "A soulless double. Monsters hound it, and forget you.");
+        t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "It drinks a potion, then returns it to the earth: lay its effect on the ground.");
+        t.add("book.potions-n-rituals.page.artifact.breakable_potion.desc", "It waits for your pain: kept on you, a §4hit§r breaks it.");
         t.add("book.potions-n-rituals.page.artifact.breakable_potion.more", "Amethyst Shard and splash potion, in the brewing stand.\n\nOne vial per hit, then a 30 second wait.\n\nA third of the duration, and no help against a deadly hit.");
-        t.add("book.potions-n-rituals.page.artifact.gauntlet.desc", "Stores multiple alchemical stones and allows you to cycle through them.");
-        t.add("book.potions-n-rituals.page.artifact.gauntlet.craft", "Combine alchemical stones with the Gauntlet of the Absolute to add their effects.");
-        t.add("book.potions-n-rituals.page.artifact.invisibility_ring.desc", "A ring that renders its wearer invisible while equipped.");
-        t.add("book.potions-n-rituals.page.artifact.invisibility_cloak.desc", "A cloak that grants invisibility, fading your presence.");
-        t.add("book.potions-n-rituals.page.artifact.phoenix_quill.desc", "A flaming quill that can execute commands, but it cost a lot.");
-        t.add("book.potions-n-rituals.page.artifact.lock.desc", "A magical lock that secures your chests and containers.");
-        t.add("book.potions-n-rituals.page.artifact.key.desc", "The key bound to the lock, only it can unlock what has been sealed.");
-        t.add("book.potions-n-rituals.page.artifact.key.craft", "Once you use a lock, you obtain the affiliated key.");
+        t.add("book.potions-n-rituals.page.artifact.gauntlet.desc", "Five stones, one fist. It never drains them, but some gnaw at it.");
+        t.add("book.potions-n-rituals.page.artifact.gauntlet.craft", "At a crafting table, offer it alchemical stones. It refuses §7Resurrection§r.");
+        t.add("book.potions-n-rituals.page.artifact.invisibility_ring.desc", "On your finger, it erases even your shadow: you are invisible.");
+        t.add("book.potions-n-rituals.page.artifact.invisibility_cloak.desc", "Woven from mist and oblivion, it makes you invisible.");
+        t.add("book.potions-n-rituals.page.artifact.phoenix_quill.desc", "Your §4commands§r come true, and your flesh pays.");
+        t.add("book.potions-n-rituals.page.artifact.lock.desc", "An iron oath. Your chests will open only to its key.");
+        t.add("book.potions-n-rituals.page.artifact.key.desc", "Sister of the lock. It alone undoes what was sealed.");
+        t.add("book.potions-n-rituals.page.artifact.key.craft", "Use the lock: its key will be born.");
 
         // --- AGING (potions) ---
         registerPotionLines(t, "rejuvenation",
@@ -922,29 +1048,29 @@ public class ModBookLanguageHelper {
         // --- RUBEDO ADDITIONS (RubedoBookItem) ---
         t.add("book.potions-n-rituals.rubedo.chapter.aging", "Aging");
         t.add("book.potions-n-rituals.rubedo.aging.stages.title", "The Four Ages");
-        t.add("book.potions-n-rituals.rubedo.aging.stages.body", "Your body goes through four ages.\n\n§2Youth§r: you age fast and learn little.\n§2Adulthood§r: time flows normally.\n§2Maturity§r: time slows down, but your body wears out. Asthma, less health, more experience and longer-lasting potions.\n§2Senescence§r: all of that, only worse.");
+        t.add("book.potions-n-rituals.rubedo.aging.stages.body", "Four ages pass through the flesh.\n\n§2Youth§r: you age fast and learn little.\n§2Adulthood§r: the sand flows unhurried.\n§2Maturity§r: it slows, but the body wears out. Asthma, less health, more experience and longer-lasting potions.\n§2Senescence§r: all of that, only worse.");
         t.add("book.potions-n-rituals.rubedo.aging.accelerators.title", "What Hastens Time");
-        t.add("book.potions-n-rituals.rubedo.aging.accelerators.body", "Drinking too many potions in a row, dying in combat, engraving a command with a Phoenix Quill or performing a great ritual ages you at once.");
+        t.add("book.potions-n-rituals.rubedo.aging.accelerators.body", "Too many potions in a row, a death in combat, a command engraved with a Phoenix Quill, a great ritual: each spills a handful of your sand.");
         t.add("book.potions-n-rituals.rubedo.aging.death.title", "Death of Old Age");
-        t.add("book.potions-n-rituals.rubedo.aging.death.body", "Once Senescence is over, death may come any day. You will be reborn at the world spawn, back in Youth, and your body will leave §7Alchemist's Ashes§r behind.\n\nA §7Totem of Undying§r in hand turns this death into a rebirth: you grow young again on the spot and leave your ashes without dying.");
+        t.add("book.potions-n-rituals.rubedo.aging.death.body", "Once Senescence is over, death may knock any day. You will be reborn young, at the world spawn, and your body will leave §7Alchemist's Ashes§r.\n\nA §7Totem of Undying§r in hand turns this death into a rebirth: you grow young on the spot, and your ashes remain.");
         t.add("book.potions-n-rituals.rubedo.aging.slow.title", "Slowing Time");
-        t.add("book.potions-n-rituals.rubedo.aging.slow.body", "A transfusion of §4young blood§r, drawn with a Syringe from a baby mob, makes you slightly younger, at the cost of Paranoia.\n\nIn the Spirit Dimension, time stands still.\n\nPotions of Rejuvenation and Senescence also toy with time.");
+        t.add("book.potions-n-rituals.rubedo.aging.slow.body", "The §4young blood§r of a baby mob, drawn with a Syringe, returns a quarter of a day, once a day, at the cost of Paranoia.\n\nThe potion of §2Rejuvenation§r returns more; that of §4Senescence§r takes it back.\n\nIn the Spirit Dimension, the sand no longer flows.");
         t.add("book.potions-n-rituals.rubedo.chapter.stone", "The Philosopher's Stone");
         t.add("book.potions-n-rituals.rubedo.stone.ritual", "The Great Ritual");
         t.add("book.potions-n-rituals.rubedo.stone.ritual.desc", "The three Principles, Materia Prima and Alchemist's Ashes, on a dark night.");
         t.add("book.potions-n-rituals.rubedo.stone.effect", "Its Power");
-        t.add("book.potions-n-rituals.rubedo.stone.effect.body", "Consumed, it instantly brings you back to Adulthood and freezes aging: you become §6Ageless§r.");
+        t.add("book.potions-n-rituals.rubedo.stone.effect.body", "Swallowed, it brings you back to Adulthood and shatters the hourglass: you become §6Ageless§r.");
         t.add("book.potions-n-rituals.rubedo.stone.limit", "Its Limit");
-        t.add("book.potions-n-rituals.rubedo.stone.limit.body", "It is not invincibility. If you die even once (not counting Resurrection, a Totem or a Horcrux), the charm breaks and you start aging again.");
+        t.add("book.potions-n-rituals.rubedo.stone.limit.body", "Ageless is not invincible. Die even once (not counting Resurrection, a Totem or a Horcrux) and the charm breaks: time reclaims its due.");
         t.add("book.potions-n-rituals.rubedo.chapter.horcrux", "Horcruxes");
         t.add("book.potions-n-rituals.rubedo.horcrux.nail", "The Alchemical Nail");
-        t.add("book.potions-n-rituals.rubedo.horcrux.nail.desc", "Iron, and a sacrificed Philosopher's Stone.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.nail.desc", "Iron, and a sacrificed Philosopher's Stone: enough to forge three nails.");
         t.add("book.potions-n-rituals.rubedo.horcrux.bind", "Binding");
-        t.add("book.potions-n-rituals.rubedo.horcrux.bind.body", "Right-click a §2mob§r with the nail. For an §2item§r or a §2block§r, combine it with the nail in a crafting table; a block becomes a Horcrux once placed.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.bind.body", "Nail a shard of your soul to it: right-click a §2mob§r, or use a crafting table with an §2item§r or a §2block§r. The block becomes a Horcrux once placed.");
         t.add("book.potions-n-rituals.rubedo.horcrux.protection", "Protection");
-        t.add("book.potions-n-rituals.rubedo.horcrux.protection.body", "When you should die, a Horcrux is sacrificed in your place: the mob dies, the item vanishes, the block shatters.\n\nYou stay Ageless and keep your effects, but at half a heart and with no help. A §7Totem§r in hand goes first.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.protection.body", "When death comes, a Horcrux receives it in your place: the mob dies, the item vanishes, the block shatters.\n\nYou stay Ageless and keep your effects, but at half a heart and with no help. A §7Totem§r in hand goes first.");
         t.add("book.potions-n-rituals.rubedo.horcrux.backlash", "Backlash");
-        t.add("book.potions-n-rituals.rubedo.horcrux.backlash.body", "If a Horcrux is destroyed before being sacrificed (mob killed, item burned or broken, block mined or blown up), the bond snaps and you take enormous damage, wherever you are.");
+        t.add("book.potions-n-rituals.rubedo.horcrux.backlash.body", "A Horcrux destroyed before its hour (mob killed, item burned or broken, block mined or blown up) tears your soul: enormous damage, wherever you are.");
 
     }
 

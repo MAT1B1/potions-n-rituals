@@ -6,6 +6,7 @@ import com.matibi.potionsnrituals.horcrux.HorcruxRegistry;
 import com.matibi.potionsnrituals.util.ModUtils;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -34,6 +35,23 @@ public class ModAttachments {
                     .persistent(AgingData.CODEC)
                     .copyOnDeath()
                     .syncWith(AgingData.STREAM_CODEC, AttachmentSyncPredicate.targetOnly())
+    );
+
+    /** Temps de jeu de la dernière transfusion ; conservé à la mort, sinon mourir permettrait d'en refaire une. */
+    public static final AttachmentType<Long> LAST_TRANSFUSION = AttachmentRegistry.create(
+            ModUtils.id("last_transfusion"),
+            builder -> builder
+                    .persistent(Codec.LONG)
+                    .copyOnDeath()
+    );
+
+    /** Taux de Miasme du joueur, de 0 à 100 ; remis à zéro par la mort. */
+    public static final AttachmentType<Float> MIASMA = AttachmentRegistry.create(
+            ModUtils.id("miasma"),
+            builder -> builder
+                    .initializer(() -> 0.0f)
+                    .persistent(Codec.FLOAT)
+                    .syncWith(ByteBufCodecs.FLOAT, AttachmentSyncPredicate.targetOnly())
     );
 
     /** Registre des Horcruxes, porté par l'Overworld. */

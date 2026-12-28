@@ -111,7 +111,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.GLASS_BOTTLE), has(Items.GLASS_BOTTLE))
                         .save(output);
 
-                shapeless(RecipeCategory.MISC, ModItems.ALCHEMICAL_NAIL)
+                shapeless(RecipeCategory.MISC, ModItems.ALCHEMICAL_NAIL, 3)
                         .requires(ModItems.PHILOSOPHERS_STONE)
                         .requires(Items.IRON_INGOT)
                         .unlockedBy(getHasName(ModItems.PHILOSOPHERS_STONE), has(ModItems.PHILOSOPHERS_STONE))

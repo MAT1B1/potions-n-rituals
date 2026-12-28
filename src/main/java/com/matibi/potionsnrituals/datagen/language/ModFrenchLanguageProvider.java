@@ -135,6 +135,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         addItem("witch_finger", "Doigt de Sorcière");
         addItem("blood_bag", "Poche de Sang");
         addItem("young_blood_bag", "Poche de Sang Jeune");
+        addItem("miasmatic_bucket", "Seau Miasmatique");
         addItem("alchemist_ashes", "Cendres d'Alchimiste");
         addItem("philosophers_stone", "Pierre Philosophale");
         addItem("alchemical_nail", "Clou Alchimique");
@@ -190,6 +191,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
     private void generateBlocks() {
         t.add("block.potions-n-rituals.pedestal", "Piédestal");
         t.add("block.potions-n-rituals.brewing_cauldron", "Chaudron alchimique");
+        t.add("block.potions-n-rituals.miasmatic_residue", "Dépôt Miasmatique");
     }
 
     private void generateAdvancements() {
@@ -257,11 +259,47 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.horcrux.already_bound", "Cette créature est déjà un Horcruxe.");
         t.add("message.potions-n-rituals.horcrux.backlash", "Un fragment de votre âme vient d'être détruit !");
         t.add("message.potions-n-rituals.transfusion.done", "Du sang jeune circule dans vos veines...");
+        t.add("message.potions-n-rituals.transfusion.too_soon", "Votre corps n'accepte qu'un sang jeune par jour : encore %s min.");
+        t.add("message.potions-n-rituals.gauntlet.refused", "Le gantelet refuse le pouvoir de cette pierre.");
+        t.add("message.potions-n-rituals.ritual.hint.no_match", "Ce motif ne répond à aucun rituel...");
+        t.add("message.potions-n-rituals.ritual.hint.broken", "Le motif a été rompu !");
+        t.add("message.potions-n-rituals.ritual.hint.catalyst.ignite", "Ce motif attend une flamme...");
+        t.add("message.potions-n-rituals.ritual.hint.catalyst.kill", "Ce motif réclame un sacrifice, pas une flamme...");
+        t.add("message.potions-n-rituals.ritual.hint.catalyst.suicide", "Ce motif réclame votre propre vie...");
+        t.add("message.potions-n-rituals.ritual.hint.catalyst.thunder_strike", "Ce motif attend le feu du ciel, pas le vôtre...");
+        t.add("message.potions-n-rituals.ritual.hint.catalyst.moonlight", "Ce motif attend la lune...");
+        t.add("message.potions-n-rituals.ritual.hint.weather.rain", "Le ciel est trop sec...");
+        t.add("message.potions-n-rituals.ritual.hint.weather.thunder", "Le ciel est trop calme...");
+        t.add("message.potions-n-rituals.ritual.hint.weather.clear", "Le ciel est trop agité...");
+        t.add("message.potions-n-rituals.ritual.hint.xp.low", "Vous manquez d'expérience...");
+        t.add("message.potions-n-rituals.ritual.hint.xp.high", "Vous avez trop d'expérience...");
+        t.add("message.potions-n-rituals.ritual.hint.health.low", "Vous êtes trop faible...");
+        t.add("message.potions-n-rituals.ritual.hint.health.high", "Vous êtes trop loin de la mort...");
+        t.add("message.potions-n-rituals.ritual.hint.height.low", "Le ciel est trop loin...");
+        t.add("message.potions-n-rituals.ritual.hint.height.high", "La terre est trop loin...");
+        t.add("message.potions-n-rituals.ritual.hint.brightness.low", "Il fait trop sombre...");
+        t.add("message.potions-n-rituals.ritual.hint.brightness.high", "Il y a trop de lumière...");
+        t.add("message.potions-n-rituals.ritual.hint.time", "Ce n'est pas la bonne heure...");
+        t.add("message.potions-n-rituals.ritual.hint.dimension", "Ce monde n'entend pas votre appel...");
+        t.add("message.potions-n-rituals.ritual.hint.biome", "Cette terre ne convient pas...");
+        t.add("message.potions-n-rituals.ritual.hint.effect", "Il manque un pouvoir dans vos veines...");
+        t.add("message.potions-n-rituals.ritual.hint.offhand", "Votre autre main ne tient pas ce qu'il faut...");
         t.add("message.potions-n-rituals.transfusion.need_syringe", "Il vous faut une Seringue pour effectuer une transfusion.");
         t.add("message.potions-n-rituals.transfusion.ageless", "Vous ne vieillissez plus, ce sang serait gaspillé.");
         t.add("commands.potions-n-rituals.aging.info", "%1$s : âge %2$s/%5$s (%3$s, %4$s)");
         t.add("commands.potions-n-rituals.aging.ageless", "éternel");
         t.add("commands.potions-n-rituals.aging.mortal", "mortel");
+
+        // miasme
+        t.add("gui.potions-n-rituals.miasma", "Miasme : %s %% (%s)");
+        t.add("message.potions-n-rituals.miasma.stage.healthy", "Sain");
+        t.add("message.potions-n-rituals.miasma.stage.irritation", "Irritation");
+        t.add("message.potions-n-rituals.miasma.stage.intoxication", "Intoxication");
+        t.add("message.potions-n-rituals.miasma.stage.poisoning", "Empoisonnement");
+        t.add("message.potions-n-rituals.miasma.stage.overdose", "Overdose");
+        t.add("message.potions-n-rituals.miasma.worse", "Le miasme vous ronge... (%s)");
+        t.add("message.potions-n-rituals.miasma.better", "Le miasme se dissipe... (%s)");
+        t.add("commands.potions-n-rituals.miasma.info", "%1$s : Miasme %2$s %% (%3$s)");
 
         // screen
         t.add("screen.potions-n-rituals.command_write.title", "Graver une commande");

@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.datagen;
 
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.block.custom.BloodTrailBlock;
+import com.matibi.potionsnrituals.block.custom.MiasmaticResidueBlock;
 import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlock;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
 import com.matibi.potionsnrituals.item.ModItems;
@@ -45,6 +46,7 @@ public class ModModelProvider extends FabricModelProvider {
         generatePedestalModel(gen);
         generateCauldronModel(gen);
         generateBloodTrailModel(gen);
+        generateResidueModel(gen);
     }
 
     private void generateBlockNItem(BlockModelGenerators gen, Block block) {
@@ -138,6 +140,52 @@ public class ModModelProvider extends FabricModelProvider {
         gen.blockStateOutput.accept(bloodMultipart);
     }
 
+    /** Un modèle par nombre de couches, comme la neige. Pas de rotation : les vagues de la texture se suivent d'un dépôt à l'autre. */
+    private void generateResidueModel(BlockModelGenerators gen) {
+        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.MIASMATIC_RESIDUE)
+                .with(PropertyDispatch.initial(MiasmaticResidueBlock.LAYERS).generate(layers ->
+                        BlockModelGenerators.plainVariant(createResidueModel(gen, MiasmaticResidueBlock.height(layers))))));
+    }
+
+    private Identifier createResidueModel(BlockModelGenerators gen, int height) {
+        Identifier modelId = ModUtils.id("block/miasmatic_residue_height" + height);
+        gen.modelOutput.accept(modelId, () -> {
+            String texture = ModUtils.id("block/miasmatic_residue").toString();
+            JsonObject textures = new JsonObject();
+            textures.addProperty("particle", texture);
+            textures.addProperty("texture", texture);
+
+            JsonObject faces = new JsonObject();
+            faces.add("up", createFace(0.0F, null));
+            faces.add("down", createFace(0.0F, "down"));
+            for (String side : List.of("north", "south", "west", "east"))
+                faces.add(side, createFace(16.0F - height, side));
+
+            JsonObject element = new JsonObject();
+            element.add("from", createVector(0.0F, 0.0F, 0.0F));
+            element.add("to", createVector(16.0F, height, 16.0F));
+            element.add("faces", faces);
+            JsonArray elements = new JsonArray();
+            elements.add(element);
+
+            JsonObject model = new JsonObject();
+            model.addProperty("parent", "minecraft:block/thin_block");
+            model.add("textures", textures);
+            model.add("elements", elements);
+            return model;
+        });
+        return modelId;
+    }
+
+    /** Face texturée du bas de l'image jusqu'à {@code top}. */
+    private JsonObject createFace(float top, String cullface) {
+        JsonObject face = new JsonObject();
+        face.add("uv", createVector(0.0F, top, 16.0F, 16.0F));
+        face.addProperty("texture", "#texture");
+        if (cullface != null) face.addProperty("cullface", cullface);
+        return face;
+    }
+
     private Identifier createBloodBaseModel(BlockModelGenerators gen) {
         Identifier modelId = ModUtils.id("block/blood_base");
         gen.modelOutput.accept(modelId, () -> {
@@ -224,7 +272,8 @@ public class ModModelProvider extends FabricModelProvider {
                 ModItems.ALCHEMICAL_NAIL,
                 ModItems.ALCHEMIST_ASHES,
                 ModItems.PHILOSOPHERS_STONE,
-                ModItems.YOUNG_BLOOD_BAG
+                ModItems.YOUNG_BLOOD_BAG,
+                ModItems.MIASMATIC_BUCKET
         );
 
         items.forEach(item -> gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM));

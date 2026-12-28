@@ -1,14 +1,13 @@
 package com.matibi.potionsnrituals.potion;
 
-import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.ModItems;
+import com.matibi.potionsnrituals.miasma.MiasmaManager;
+import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -81,6 +80,7 @@ public final class BreakablePotions {
         level.levelEvent(LevelEvent.PARTICLES_SPELL_POTION_SPLASH, player.blockPosition(), contents.getColor());
 
         AgingManager.onPotionDrunk(player);
+        MiasmaManager.onPotionDrunk(player, contents, scale);
         contents.applyToLivingEntity(player, scale);
         return true;
     }
@@ -97,11 +97,7 @@ public final class BreakablePotions {
     public static boolean isBlocked(ItemStack stack) {
         List<String> blocked = ModConfig.get().breakable_blocked_effects;
         for (MobEffectInstance effect : stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getAllEffects()) {
-            Identifier id = BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value());
-            if (id == null) continue;
-            if (blocked.contains(id.toString())) return true;
-            // Le nom court est accepté pour les effets du mod.
-            if (id.getNamespace().equals(PotionsNRituals.MOD_ID) && blocked.contains(id.getPath())) return true;
+            if (ModUtils.effectNames(effect.getEffect()).stream().anyMatch(blocked::contains)) return true;
         }
         return false;
     }

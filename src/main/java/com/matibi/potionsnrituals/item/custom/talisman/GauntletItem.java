@@ -3,12 +3,15 @@ package com.matibi.potionsnrituals.item.custom.talisman;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
+import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -61,6 +64,13 @@ public class GauntletItem extends Item {
 
         MobEffectInstance activeEffect = effectList.get(activeIndex);
 
+        // Gantelets chargés avant que cette pierre ne soit refusée.
+        if (ModConfig.get().gauntlet_blacklist.contains(activeEffect.getEffect())) {
+            if (player != null)
+                player.sendOverlayMessage(Component.translatable("message.potions-n-rituals.gauntlet.refused"));
+            return InteractionResult.FAIL;
+        }
+
         if (activeEffect.getEffect().value() instanceof TerrainEffect terrainEffect) {
             if (player != null && (!serverLevel.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), stack)))
                 return InteractionResult.FAIL;
@@ -74,11 +84,33 @@ public class GauntletItem extends Item {
             // Le gantelet ne consomme pas ses pierres : le cooldown et l'usure limitent les transformations.
             if (player != null && !player.isCreative()) {
                 player.getCooldowns().addCooldown(stack, ModConfig.get().gauntlet_cooldown);
-                stack.hurtAndBreak(1, player, context.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+                int wear = wear(activeEffect.getEffect());
+                stack.hurtAndBreak(wear, player, context.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
         }
 
         return InteractionResult.SUCCESS;
+    }
+
+    /** Usure d'une utilisation : celle de la config si l'effet y figure, sinon 1. Une ligne mal écrite est ignorée. */
+    public static int wear(Holder<MobEffect> effect) {
+        List<String> names = ModUtils.effectNames(effect);
+        for (String line : ModConfig.get().gauntlet_effect_wear) {
+            String[] parts = line.split("=", 2);
+            if (parts.length < 2 || !names.contains(parts[0].trim())) continue;
+            try {
+                return Math.max(0, Integer.parseInt(parts[1].trim()));
+            } catch (NumberFormatException _) {
+            }
+        }
+        return 1;
+    }
+
+    /** Vrai si la pierre porte un effet trop puissant pour un gantelet qui ne consomme pas ses pierres. */
+    public static boolean refuses(PotionContents stone) {
+        for (MobEffectInstance effect : stone.getAllEffects())
+            if (ModConfig.get().gauntlet_blacklist.contains(effect.getEffect())) return true;
+        return false;
     }
 
     public static void cycleActiveEffect(ItemStack stack, Player player) {

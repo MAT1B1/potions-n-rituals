@@ -1,6 +1,7 @@
 package com.matibi.potionsnrituals.util;
 
 import java.util.Collection;
+import java.util.Locale;
 import java.util.Map;
 import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.context.CommandContextBuilder;
@@ -35,6 +36,7 @@ public class CommandPricing {
             Map.entry("xp", 0.5F),
             Map.entry("attribute", 0.5F),
             Map.entry("give", 0.5F),
+            Map.entry("item", 0.5F),
             Map.entry("fill", 0.5F),
             Map.entry("clone", 0.5F),
             Map.entry("setblock", 0.5F),
@@ -45,7 +47,6 @@ public class CommandPricing {
             Map.entry("advancement", 0.1F),
             Map.entry("recipe", 0.1F),
             Map.entry("clear", 0.1F),
-            Map.entry("item", 0.1F),
 
             Map.entry("spectate", 0.0F),
             Map.entry("trigger", 0.0F),
@@ -96,6 +97,11 @@ public class CommandPricing {
             if (matches(command, forbidden) || matches(command.getRedirect(), forbidden)) return true;
         }
         return false;
+    }
+
+    /** Vrai si la commande parle de la Plume : elle ne peut pas en écrire une autre. */
+    public static boolean mentionsQuill(String command) {
+        return command.toLowerCase(Locale.ROOT).contains("phoenix_quill");
     }
 
     private static boolean matches(@Nullable CommandNode<?> node, Collection<String> forbidden) {

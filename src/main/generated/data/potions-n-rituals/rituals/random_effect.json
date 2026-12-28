@@ -2,9 +2,9 @@
   "type": "potions-n-rituals:ritual",
   "catalyst": "ignite",
   "key": {
-    "P": [
-      "minecraft:potion"
-    ]
+    "P": {
+      "fabric:type": "potions-n-rituals:effect_potion"
+    }
   },
   "pattern": [
     "P"

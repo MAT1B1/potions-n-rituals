@@ -20,6 +20,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -42,6 +43,8 @@ public class ModItems {
                     new BlockItem(ModBlocks.BLOOD_TRAIL, props("blood_bag"))
             ),
             CHARGED_COPPER = registerSimple("charged_copper"),
+            MIASMATIC_BUCKET = register("miasmatic_bucket", new SolidBucketItem(
+                    ModBlocks.MIASMATIC_RESIDUE, SoundEvents.BUCKET_EMPTY_POWDER_SNOW, props("miasmatic_bucket").stacksTo(1))),
             OXYDATION = register("oxydation", new OxidationFragmentItem(props("oxydation"))),
             ZOMBIE_BRAIN = registerFoodWithEffect(
                 "zombie_brain", 1, 0.1f,

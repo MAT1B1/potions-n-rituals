@@ -138,6 +138,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         addItem("witch_finger", "Witch's Finger");
         addItem("blood_bag", "Blood Bag");
         addItem("young_blood_bag", "Young Blood Bag");
+        addItem("miasmatic_bucket", "Miasmatic Bucket");
         addItem("alchemist_ashes", "Alchemist's Ashes");
         addItem("philosophers_stone", "Philosopher's Stone");
         addItem("alchemical_nail", "Alchemical Nail");
@@ -193,6 +194,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
     private void generateBlocks() {
         t.add("block.potions-n-rituals.pedestal", "Pedestal");
         t.add("block.potions-n-rituals.brewing_cauldron", "Brewing Cauldron");
+        t.add("block.potions-n-rituals.miasmatic_residue", "Miasmatic Residue");
     }
 
     private void generateAdvancements() {
@@ -260,11 +262,47 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.horcrux.already_bound", "This creature is already a Horcrux.");
         t.add("message.potions-n-rituals.horcrux.backlash", "A fragment of your soul has been destroyed!");
         t.add("message.potions-n-rituals.transfusion.done", "Young blood courses through your veins...");
+        t.add("message.potions-n-rituals.transfusion.too_soon", "Your body accepts young blood only once a day: %s min left.");
+        t.add("message.potions-n-rituals.gauntlet.refused", "The gauntlet refuses the power of this stone.");
+        t.add("message.potions-n-rituals.ritual.hint.no_match", "This pattern answers to no ritual...");
+        t.add("message.potions-n-rituals.ritual.hint.broken", "The pattern was broken!");
+        t.add("message.potions-n-rituals.ritual.hint.catalyst.ignite", "This pattern awaits a flame...");
+        t.add("message.potions-n-rituals.ritual.hint.catalyst.kill", "This pattern demands a sacrifice, not a flame...");
+        t.add("message.potions-n-rituals.ritual.hint.catalyst.suicide", "This pattern demands your own life...");
+        t.add("message.potions-n-rituals.ritual.hint.catalyst.thunder_strike", "This pattern awaits fire from the sky, not yours...");
+        t.add("message.potions-n-rituals.ritual.hint.catalyst.moonlight", "This pattern awaits the moon...");
+        t.add("message.potions-n-rituals.ritual.hint.weather.rain", "The sky is too dry...");
+        t.add("message.potions-n-rituals.ritual.hint.weather.thunder", "The sky is too calm...");
+        t.add("message.potions-n-rituals.ritual.hint.weather.clear", "The sky is too restless...");
+        t.add("message.potions-n-rituals.ritual.hint.xp.low", "You lack experience...");
+        t.add("message.potions-n-rituals.ritual.hint.xp.high", "You have too much experience...");
+        t.add("message.potions-n-rituals.ritual.hint.health.low", "You are too weak...");
+        t.add("message.potions-n-rituals.ritual.hint.health.high", "You are too far from death...");
+        t.add("message.potions-n-rituals.ritual.hint.height.low", "The sky is too far away...");
+        t.add("message.potions-n-rituals.ritual.hint.height.high", "The earth is too far away...");
+        t.add("message.potions-n-rituals.ritual.hint.brightness.low", "It is too dark...");
+        t.add("message.potions-n-rituals.ritual.hint.brightness.high", "There is too much light...");
+        t.add("message.potions-n-rituals.ritual.hint.time", "This is not the right hour...");
+        t.add("message.potions-n-rituals.ritual.hint.dimension", "This world does not hear your call...");
+        t.add("message.potions-n-rituals.ritual.hint.biome", "This land is not suitable...");
+        t.add("message.potions-n-rituals.ritual.hint.effect", "A power is missing from your veins...");
+        t.add("message.potions-n-rituals.ritual.hint.offhand", "Your other hand does not hold what is needed...");
         t.add("message.potions-n-rituals.transfusion.need_syringe", "You need a Syringe to perform a transfusion.");
         t.add("message.potions-n-rituals.transfusion.ageless", "You no longer age, the blood is wasted on you.");
         t.add("commands.potions-n-rituals.aging.info", "%1$s: age %2$s/%5$s (%3$s, %4$s)");
         t.add("commands.potions-n-rituals.aging.ageless", "ageless");
         t.add("commands.potions-n-rituals.aging.mortal", "mortal");
+
+        // miasma
+        t.add("gui.potions-n-rituals.miasma", "Miasma: %s%% (%s)");
+        t.add("message.potions-n-rituals.miasma.stage.healthy", "Healthy");
+        t.add("message.potions-n-rituals.miasma.stage.irritation", "Irritation");
+        t.add("message.potions-n-rituals.miasma.stage.intoxication", "Intoxication");
+        t.add("message.potions-n-rituals.miasma.stage.poisoning", "Poisoning");
+        t.add("message.potions-n-rituals.miasma.stage.overdose", "Overdose");
+        t.add("message.potions-n-rituals.miasma.worse", "The miasma gnaws at you... (%s)");
+        t.add("message.potions-n-rituals.miasma.better", "The miasma fades... (%s)");
+        t.add("commands.potions-n-rituals.miasma.info", "%1$s: Miasma %2$s%% (%3$s)");
 
         // screen
         t.add("screen.potions-n-rituals.command_write.title", "Engrave a Command");

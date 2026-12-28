@@ -48,6 +48,7 @@ public class GauntletLoadRecipe extends CustomRecipe {
                     stoneEffects++;
                 // Une pierre vide ne sert à rien : on refuse la recette plutôt que de la gaspiller.
                 if (stoneEffects == 0) return false;
+                if (GauntletItem.refuses(stoneContents)) return false;
                 stoneCount += stoneEffects;
             }
             else

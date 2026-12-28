@@ -5,6 +5,7 @@
     "minecraft:iron_ingot"
   ],
   "result": {
+    "count": 3,
     "id": "potions-n-rituals:alchemical_nail"
   }
 }

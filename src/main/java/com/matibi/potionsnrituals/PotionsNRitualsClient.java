@@ -8,6 +8,7 @@ import com.matibi.potionsnrituals.entity.ModEntities;
 import com.matibi.potionsnrituals.keybind.KeyInputHandler;
 import com.matibi.potionsnrituals.renderer.CooldownOverlayRenderer;
 import com.matibi.potionsnrituals.renderer.EcholocationOutlines;
+import com.matibi.potionsnrituals.renderer.MiasmaBorderRenderer;
 import com.matibi.potionsnrituals.renderer.OreSenseOverlayRenderer;
 import com.matibi.potionsnrituals.util.ModItemTintSources;
 import com.matibi.potionsnrituals.network.CommandPricePayload;
@@ -31,6 +32,7 @@ public class PotionsNRitualsClient implements ClientModInitializer {
 		OreSenseOverlayRenderer.register();
 		EcholocationOutlines.register();
 		CooldownOverlayRenderer.register();
+		MiasmaBorderRenderer.register();
 		KeyInputHandler.register();
 		ModItemTintSources.register();
 		ModDataComponents.registerTooltips();

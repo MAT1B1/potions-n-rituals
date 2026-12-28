@@ -79,7 +79,7 @@ public final class ModNetworking {
                 return;
             }
 
-            if (CommandPricing.isForbidden(parsed, ModConfig.get().quill_forbidden_commands)) {
+            if (CommandPricing.mentionsQuill(command) || CommandPricing.isForbidden(parsed, ModConfig.get().quill_forbidden_commands)) {
                 player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.forbidden"));
                 return;
             }
@@ -96,8 +96,18 @@ public final class ModNetworking {
             }
 
             quillStack.shrink(1);
+            int quills = player.getInventory().countItem(ModItems.PHOENIX_QUILL);
 
             context.server().getCommands().performPrefixedCommand(elevatedSource, command);
+            // Une copie (/item ... from) ne nomme pas la Plume : on reprend celles qu'elle a fait apparaître.
+            int copies = player.getInventory().countItem(ModItems.PHOENIX_QUILL) - quills;
+            for (int slot = player.getInventory().getContainerSize() - 1; slot >= 0 && copies > 0; slot--) {
+                ItemStack copy = player.getInventory().getItem(slot);
+                if (!copy.is(ModItems.PHOENIX_QUILL)) continue;
+                int removed = Math.min(copies, copy.getCount());
+                copy.shrink(removed);
+                copies -= removed;
+            }
             AgingManager.addAge(player, ModConfig.get().aging_quill_penalty);
 
             if (cost >= player.getMaxHealth())

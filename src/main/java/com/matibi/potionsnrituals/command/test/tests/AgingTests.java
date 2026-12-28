@@ -34,6 +34,8 @@ public final class AgingTests {
         TestRegistry.register("aging_add_age_clamps", AgingTests::testAddAge);
         TestRegistry.register("aging_ageless_freezes", AgingTests::testAgelessFreezes);
         TestRegistry.register("aging_xp_multiplier", AgingTests::testXpMultiplier);
+        TestRegistry.register("transfusion_once_a_day", AgingTests::testTransfusionDelay);
+        TestRegistry.register("transfusion_weaker_than_potion", AgingTests::testTransfusionStrength);
         TestRegistry.register("horcrux_bind_recipe", AgingTests::testBindRecipe);
         TestRegistry.register("horcrux_bind_and_sacrifice_mob", AgingTests::testMobHorcrux);
         TestRegistry.register("aging_totem_rebirth", AgingTests::testTotemRebirth);
@@ -125,6 +127,31 @@ public final class AgingTests {
             ctx.helper().assertEquals(cfg.aging_senescence_xp_multiplier, AgingManager.xpMultiplier(ctx.player()), "senescence xp");
             return TestResult.pass();
         });
+    }
+
+    /** Sur les valeurs par défaut : la config du joueur est libre. */
+    private static TestResult testTransfusionStrength(TestContext ctx) {
+        ModConfig cfg = new ModConfig();
+        ctx.helper().assertTrue(cfg.transfusion_rejuvenation < cfg.dur_basic / 20 * cfg.rejuvenation_age_per_second, "even the basic potion gives back more");
+        return TestResult.pass();
+    }
+
+    private static TestResult testTransfusionDelay(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        Long before = player.getAttached(ModAttachments.LAST_TRANSFUSION);
+        try {
+            player.removeAttached(ModAttachments.LAST_TRANSFUSION);
+            ctx.helper().assertEquals(0L, AgingManager.transfusionDelay(player), "the first transfusion is free");
+            long now = ctx.server().overworld().getGameTime();
+            player.setAttached(ModAttachments.LAST_TRANSFUSION, now);
+            ctx.helper().assertEquals((long) ModConfig.get().transfusion_cooldown, AgingManager.transfusionDelay(player), "then a full day");
+            player.setAttached(ModAttachments.LAST_TRANSFUSION, now - ModConfig.get().transfusion_cooldown);
+            ctx.helper().assertEquals(0L, AgingManager.transfusionDelay(player), "until the day is over");
+            return TestResult.pass();
+        } finally {
+            if (before == null) player.removeAttached(ModAttachments.LAST_TRANSFUSION);
+            else player.setAttached(ModAttachments.LAST_TRANSFUSION, before);
+        }
     }
 
     private static TestResult testBindRecipe(TestContext ctx) {

@@ -98,6 +98,7 @@ public class ModItemGroups {
                         entries.accept(ModItems.SYRINGE);
                         entries.accept(ModItems.BLOOD_BAG);
                         entries.accept(ModItems.YOUNG_BLOOD_BAG);
+                        entries.accept(ModItems.MIASMATIC_BUCKET);
 
                         entries.accept(Items.GLASS_BOTTLE);
                         addPotionType(Items.POTION, entries, all);

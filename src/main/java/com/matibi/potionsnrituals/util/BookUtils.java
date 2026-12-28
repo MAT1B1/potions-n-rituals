@@ -7,10 +7,12 @@ import com.matibi.potionsnrituals.book.BookStructure;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.potion.PotionIconHelper;
 import com.matibi.potionsnrituals.ritual.RitualManager;
+import com.matibi.potionsnrituals.ritual.RitualText;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.ClientRecipeBook;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -18,6 +20,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.effect.MobEffect;
@@ -32,11 +36,15 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.crafting.display.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import org.jspecify.annotations.Nullable;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 
 public class BookUtils {
+    private static final FontDescription RUNES = new FontDescription.Resource(Identifier.withDefaultNamespace("alt"));
+
     public static String getIdString(Holder<?> holder) {
         return holder.unwrapKey()
                 .map(key -> key.identifier().getPath())
@@ -184,6 +192,27 @@ public class BookUtils {
         );
     }
 
+    /** Le texte dans l'alphabet de la table d'enchantement, qui ne connaît ni accents ni ponctuation. */
+    @Environment(EnvType.CLIENT)
+    private static Component runes(Component text) {
+        String letters = Normalizer.normalize(text.getString(), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "").replaceAll("[^A-Za-z]+", " ").trim();
+        return Component.literal(letters).withStyle(style -> style.withFont(RUNES).withColor(ChatFormatting.DARK_RED));
+    }
+
+    /** Fiche tirée des données du rituel (déclencheur, conditions, durée), suivie de sa description si elle est donnée. */
+    @Environment(EnvType.CLIENT)
+    public static BookPage createRitualSheetPage(Component title, String ritualId, @Nullable String description) {
+        MutableComponent body = Component.empty();
+        Ritual ritual = RitualManager.getAllRituals().get(ModUtils.id(ritualId));
+        if (ritual != null) body.append(RitualText.sheet(ritual));
+        if (description != null) {
+            if (ritual != null) body.append("\n\n");
+            body.append(Component.translatable(description));
+        }
+        return new BookPage.TextPage(ritualId + "_sheet", title, body);
+    }
+
     @Environment(EnvType.CLIENT)
     public static void createPotionChapter(BookStructure.Chapter sub, Holder<Potion> potion,
                                            String resume, String explanation, String brew) {
@@ -199,8 +228,9 @@ public class BookUtils {
 
     @Environment(EnvType.CLIENT)
     public static void createRitualChapter(BookStructure.Chapter sub, String title, String ritualId, String description) {
-        sub .page(createRitualPage(title, ritualId, ""))
-            .page(new BookPage.TextPage(null, Component.translatable(title), Component.translatable(description)));
+        // Le motif à gauche, sa fiche en face.
+        sub .page(createRitualPage(title, ritualId, "").onLeftSide())
+            .page(createRitualSheetPage(runes(Component.translatable(title)), ritualId, description));
     }
 
     @Environment(EnvType.CLIENT)
@@ -219,7 +249,8 @@ public class BookUtils {
         sub .page(new BookPage.ImagePage(id, Component.literal("§l" + getName(item)),
                         List.of(BookPage.Image.fromItem(new ItemStack(item))),
                         Component.translatable(explanation)))
-                .page(createRitualPage("book.potions-n-rituals.page.how_to_obtain", idRitual, ""));
+                .page(createRitualPage("book.potions-n-rituals.page.how_to_obtain", idRitual, ""))
+                .page(createRitualSheetPage(runes(Component.literal(getName(item))), idRitual, null));
     }
 
     @Environment(EnvType.CLIENT)

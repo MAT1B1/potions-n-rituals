@@ -32,6 +32,12 @@ public class YoungBloodBagItem extends Item {
             return InteractionResult.FAIL;
         }
 
+        long delay = AgingManager.transfusionDelay(serverPlayer);
+        if (delay > 0) {
+            serverPlayer.sendOverlayMessage(Component.translatable("message.potions-n-rituals.transfusion.too_soon", (delay + 1199) / 1200));
+            return InteractionResult.FAIL;
+        }
+
         ItemStack syringe = findSyringe(serverPlayer.getInventory());
         if (syringe.isEmpty()) {
             serverPlayer.sendOverlayMessage(Component.translatable("message.potions-n-rituals.transfusion.need_syringe"));

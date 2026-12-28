@@ -7,6 +7,7 @@ import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
+import com.matibi.potionsnrituals.miasma.MiasmaManager;
 import com.matibi.potionsnrituals.util.CombinationUtils;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.renderer.BiomeColors;
@@ -16,6 +17,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SpellParticleOption;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -144,6 +146,10 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
             BlockEntity currentBe = level.getBlockEntity(pos);
             if (currentBe instanceof BrewingCauldronBlockEntity updatedBe)
                 updatedBe.setPotionContents(newContents);
+
+            // Compléter le chaudron avec la même potion n'est pas un mélange.
+            if (level instanceof ServerLevel serverLevel && !CombinationUtils.areIdentical(portions))
+                MiasmaManager.tryPollute(serverLevel, pos);
 
             level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
 

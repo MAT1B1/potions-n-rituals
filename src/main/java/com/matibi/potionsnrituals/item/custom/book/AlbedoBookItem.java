@@ -32,6 +32,7 @@ public class AlbedoBookItem extends CustomBookItem {
                                         Component.translatable("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.rituals"),
                                         Component.translatable("book.potions-n-rituals.page.nether_gate.text")))
                                 .page(BookUtils.createRitualPage("book.potions-n-rituals.page.ritual_pattern", "nether_gate_final", ""))
+                                .page(BookUtils.createRitualSheetPage(Component.translatable("book.potions-n-rituals.sheet.title"), "nether_gate_final", null))
                                 .page(new BookPage.TextPage(null,
                                         Component.translatable("book.potions-n-rituals.page.nether_gate.warning.title"),
                                         Component.translatable("book.potions-n-rituals.page.nether_gate.warning")))

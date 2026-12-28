@@ -24,6 +24,7 @@ import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.talisman.LockItem;
 import com.matibi.potionsnrituals.item.custom.talisman.TalismanItem;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
+import com.matibi.potionsnrituals.miasma.MiasmaManager;
 import com.matibi.potionsnrituals.network.ModNetworking;
 import com.matibi.potionsnrituals.potion.BreakablePotions;
 import com.matibi.potionsnrituals.potion.ModPotions;
@@ -68,6 +69,7 @@ public class PotionsNRituals implements ModInitializer {
 		ModDimensions.register();
 		ModAttachments.register();
 		AgingManager.register();
+		MiasmaManager.register();
 		HorcruxManager.register();
 		ModCommands.register();
 		ModTests.registerAll();

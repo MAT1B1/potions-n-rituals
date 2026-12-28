@@ -4,6 +4,7 @@ import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.block.custom.BagExitBlock;
 import com.matibi.potionsnrituals.block.custom.BagWallBlock;
 import com.matibi.potionsnrituals.block.custom.BloodTrailBlock;
+import com.matibi.potionsnrituals.block.custom.MiasmaticResidueBlock;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
 import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlock;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -17,7 +18,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,6 +38,15 @@ public class ModBlocks {
 
             BREWING_CAULDRON = regBlockOnly("brewing_cauldron",
                 properties -> new BrewingCauldronBlock(properties.strength(2.0F).noOcclusion())),
+
+            MIASMATIC_RESIDUE = regBlockOnly("miasmatic_residue", properties ->
+                    new MiasmaticResidueBlock(properties
+                            .strength(0.5F)
+                            .sound(BlockSoundSets.SCULK_VEIN)
+                            .forceSolidOff()
+                            .noOcclusion()
+                            .noLootTable()
+                            .pushReaction(PushReaction.POPPED))),
 
             BAG_WALL = regBlockOnly("bag_wall", properties ->
                     new BagWallBlock(properties

@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.item.custom.book;
 
 import com.matibi.potionsnrituals.book.BookPage;
 import com.matibi.potionsnrituals.book.BookStructure;
+import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.util.BookUtils;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -19,6 +20,17 @@ public class NigredoBookItem extends CustomBookItem {
                 new BookStructure("item.potions-n-rituals.alchemy_guide_nigredo")
                         .tableOfContents("book.potions-n-rituals.basic.toc")
 
+                        // ── Chapitre : Le Savoir-Faire ──────────────────────────────────
+                        .chapter("book.potions-n-rituals.nigredo.craft.chapter", c -> c
+                                .subChapter("book.potions-n-rituals.nigredo.craft.mixing.title", sub -> sub
+                                        .page(BookUtils.createStandardPage("mixing", "book.potions-n-rituals.nigredo.craft.mixing.title", "book.potions-n-rituals.nigredo.craft.mixing.body"))
+                                        .page(BookUtils.createStandardPage("dipping", "book.potions-n-rituals.nigredo.craft.dipping.title", "book.potions-n-rituals.nigredo.craft.dipping.body")))
+                                .subChapter("book.potions-n-rituals.nigredo.craft.imbuing.title", sub -> sub
+                                        .page(BookUtils.createStandardPage("imbuing", "book.potions-n-rituals.nigredo.craft.imbuing.title", "book.potions-n-rituals.nigredo.craft.imbuing.body")))
+                                .subChapter("book.potions-n-rituals.nigredo.craft.syringe.title", sub -> sub
+                                        .page(BookUtils.createCraftingPage("syringe", "book.potions-n-rituals.nigredo.craft.syringe.title", ModItems.SYRINGE, "book.potions-n-rituals.nigredo.craft.syringe.craft"))
+                                        .page(BookUtils.createStandardPage("blood", "book.potions-n-rituals.nigredo.craft.blood.title", "book.potions-n-rituals.nigredo.craft.blood.body")))
+                        )
                         // ── Chapitre : Potions Customs ──────────────────────────────────
                         .chapter("book.potions-n-rituals.nigredo.chapter.potions", alch -> alch
                                 .page(new BookPage.EmptyPage())

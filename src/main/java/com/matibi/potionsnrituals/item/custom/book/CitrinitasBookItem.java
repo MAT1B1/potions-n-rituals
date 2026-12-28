@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.item.custom.book;
 
+import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.book.BookStructure;
 import com.matibi.potionsnrituals.util.BookUtils;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -16,6 +17,13 @@ public class CitrinitasBookItem extends CustomBookItem {
                 new BookStructure("item.potions-n-rituals.alchemy_guide_citrinitas")
                         .tableOfContents("book.potions-n-rituals.basic.toc")
 
+                        // ── Chapitre : Accomplir un Rituel ──────────────────────────────
+                        .chapter("book.potions-n-rituals.citrinitas.how.chapter", c -> c
+                                .page(BookUtils.createCraftingPage("pedestal", "book.potions-n-rituals.citrinitas.how.pedestal.title", ModBlocks.PEDESTAL.asItem(), "book.potions-n-rituals.citrinitas.how.pedestal.body"))
+                                .page(BookUtils.createStandardPage("ritual_pattern", "book.potions-n-rituals.citrinitas.how.pattern.title", "book.potions-n-rituals.citrinitas.how.pattern.body"))
+                                .page(BookUtils.createStandardPage("ritual_trigger", "book.potions-n-rituals.citrinitas.how.trigger.title", "book.potions-n-rituals.citrinitas.how.trigger.body"))
+                                .page(BookUtils.createStandardPage("ritual_price", "book.potions-n-rituals.citrinitas.how.price.title", "book.potions-n-rituals.citrinitas.how.price.body"))
+                        )
                         .chapter("book.potions-n-rituals.citrinitas.chapter.rituals", c -> c
                                 .subChapter("book.potions-n-rituals.page.citrinitas.skeleton_horse", sub ->
                                         BookUtils.createRitualChapter(sub,

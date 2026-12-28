@@ -4,9 +4,12 @@ import com.matibi.potionsnrituals.aging.AgeStage;
 import com.matibi.potionsnrituals.aging.AgingData;
 import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.command.test.TestCommand;
+import com.matibi.potionsnrituals.miasma.MiasmaManager;
+import com.matibi.potionsnrituals.miasma.MiasmaStage;
 import com.matibi.potionsnrituals.world.dimension.ModDimensions;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.FloatArgument;
 import net.minecraft.commands.arguments.LongArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -30,6 +33,7 @@ public class ModCommands {
         CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
             registerSpiritCommand(dispatcher);
             registerAgingCommand(dispatcher);
+            registerMiasmaCommand(dispatcher);
             TestCommand.register(dispatcher);
         });
     }
@@ -108,6 +112,34 @@ public class ModCommands {
         else
             AgingManager.breakAgeless(target);
         return agingInfo(ctx, target);
+    }
+
+    private static void registerMiasmaCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("miasma")
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                .then(Commands.literal("get")
+                        .executes(ctx -> miasmaInfo(ctx, ctx.getSource().getPlayerOrException()))
+                        .then(Commands.argument("target", EntityArgument.player())
+                                .executes(ctx -> miasmaInfo(ctx, EntityArgument.getPlayer(ctx, "target")))))
+                .then(Commands.literal("set")
+                        .then(Commands.argument("percent", FloatArgument.floatArg(0.0F, MiasmaManager.MAX))
+                                .executes(ctx -> miasmaSet(ctx, ctx.getSource().getPlayerOrException()))
+                                .then(Commands.argument("target", EntityArgument.player())
+                                        .executes(ctx -> miasmaSet(ctx, EntityArgument.getPlayer(ctx, "target")))))));
+    }
+
+    private static int miasmaInfo(CommandContext<CommandSourceStack> ctx, ServerPlayer target) {
+        float miasma = MiasmaManager.get(target);
+        ctx.getSource().sendSuccess(() -> Component.translatable("commands.potions-n-rituals.miasma.info",
+                target.getDisplayName(),
+                String.format(Locale.ROOT, "%.1f", miasma),
+                Component.translatable(MiasmaStage.of(miasma).translationKey())), false);
+        return 1;
+    }
+
+    private static int miasmaSet(CommandContext<CommandSourceStack> ctx, ServerPlayer target) {
+        MiasmaManager.set(target, FloatArgument.getFloat(ctx, "percent"));
+        return miasmaInfo(ctx, target);
     }
 
     private static void registerSpiritCommand(CommandDispatcher<CommandSourceStack> dispatcher) {

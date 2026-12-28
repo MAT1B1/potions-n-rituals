@@ -23,6 +23,9 @@ public class ModConfig {
             "potions-n-rituals:double_health", "potions-n-rituals:petrification"
     );
 
+    /** Usure du Gantelet pour certains effets, « effet=usure ». Les autres coûtent 1. */
+    public static final List<String> DEFAULT_GAUNTLET_EFFECT_WEAR = List.of("alchemist=8");
+
     /** Commandes d'administration que la Plume de Phénix refuse d'écrire, même derrière {@code /execute ... run}. */
     public static final List<String> DEFAULT_QUILL_FORBIDDEN_COMMANDS = List.of(
             "op", "deop", "ban", "ban-ip", "banlist", "pardon", "pardon-ip", "kick", "whitelist",
@@ -55,6 +58,16 @@ public class ModConfig {
             ModEffects.PERM_HEALTH, ModEffects.PERM_SPEED, ModEffects.PERM_STRENGTH,
             ModEffects.INFINITY, ModEffects.DEATH, ModEffects.RESURRECTION
     );
+
+    /** Effets que le rituel aléatoire ne donne jamais : les mortels, et ceux qui coûtent un grand rituel ou une potion rare. */
+    public Set<Holder<MobEffect>> random_ritual_blacklist = Set.of(
+            ModEffects.DEATH, ModEffects.ZOMBIE_CONTAGION, ModEffects.UNSTABLE,
+            ModEffects.PERM_HEALTH, ModEffects.PERM_SPEED, ModEffects.PERM_STRENGTH,
+            ModEffects.INFINITY, ModEffects.RESURRECTION
+    );
+
+    /** Effets que le Gantelet refuse : il ne consomme pas ses pierres, une seule Résurrection y vaudrait des dizaines de vies. */
+    public Set<Holder<MobEffect>> gauntlet_blacklist = Set.of(ModEffects.RESURRECTION);
 
     /** États posés par le mod lui-même, que Contre-effet ne doit pas bloquer. */
     public Set<Holder<MobEffect>> counter_effect_bypass = Set.of(ModEffects.AGELESS, ModEffects.PREGNANT);
@@ -114,13 +127,11 @@ public class ModConfig {
     @SerialEntry public int max_diff = 1;
 
     // ── Permanent Potion ──────────────────────────────────────────────────────
-    @SerialEntry public double perm_heal = 1.0D;
-    @SerialEntry public double perm_speed = 0.01D;
-    @SerialEntry public double perm_strength = 0.5D;
+    @SerialEntry public double perm_heal = 2.0D;
+    @SerialEntry public double perm_speed = 0.02D;
+    @SerialEntry public double perm_strength = 1.0D;
 
     // ── Misc ────────────────────────────────────────────────────────────────────────────
-
-    @SerialEntry public int nether_ghost_duration = 20 * 10;
 
     @SerialEntry public int pocket_dimension_width = 3;
     @SerialEntry public int pocket_dimension_length = 3;
@@ -128,6 +139,7 @@ public class ModConfig {
     @SerialEntry public int xp_command_price = 50;
     @SerialEntry public int gauntlet_cooldown = 5 * 20;
     @SerialEntry public int gauntlet_durability = 64;
+    @SerialEntry public List<String> gauntlet_effect_wear = new ArrayList<>(DEFAULT_GAUNTLET_EFFECT_WEAR);
     @SerialEntry public List<String> quill_forbidden_commands = new ArrayList<>(DEFAULT_QUILL_FORBIDDEN_COMMANDS);
 
     // ── Lightning Attractor ─────────────────────────────────────────────────────────────
@@ -161,16 +173,50 @@ public class ModConfig {
     @SerialEntry public int aging_quill_penalty = 12000;
     @SerialEntry public int aging_ritual_penalty = 12000;
 
+    // ── Miasma ──────────────────────────────────────────────────────────────────────────
+    // Tous les taux sont en points de pourcentage (jauge de 0 à 100).
+    @SerialEntry public boolean miasma_enabled = true;
+    /** Opacité de la bordure d'écran à 100 % de Miasme ; 0 la masque. */
+    @SerialEntry public float miasma_border_opacity = 1.0f;
+    @SerialEntry public float miasma_deposit_chance = 0.25f;
+    @SerialEntry public int miasma_deposit_radius = 2;
+    /** Entre 1 et 8. */
+    @SerialEntry public int miasma_deposit_max_layers = 8;
+    @SerialEntry public float miasma_exposure_per_second = 2.0f;
+    @SerialEntry public int miasma_exposure_radius = 1;
+    @SerialEntry public float miasma_burst_min = 80.0f;
+    @SerialEntry public float miasma_burst_max = 90.0f;
+    @SerialEntry public float miasma_burst_radius = 3.0f;
+    @SerialEntry public int miasma_wither_delay = 20 * 60 * 5;
+    @SerialEntry public int miasma_wither_interval = 20 * 10;
+    @SerialEntry public int miasma_wither_radius = 1;
+    @SerialEntry public float miasma_wither_rose_chance = 0.1f;
+    @SerialEntry public float miasma_potion_per_tick = 0.0025f;
+    @SerialEntry public float miasma_potion_per_level = 10.0f;
+    @SerialEntry public float miasma_elixir_min = 50.0f;
+    @SerialEntry public float miasma_elixir_max = 70.0f;
+    @SerialEntry public float miasma_irritation_threshold = 25.0f;
+    @SerialEntry public float miasma_intoxication_threshold = 50.0f;
+    @SerialEntry public float miasma_poisoning_threshold = 75.0f;
+    @SerialEntry public float miasma_overdose_threshold = 95.0f;
+    @SerialEntry public float miasma_regen_multiplier = 0.5f;
+    @SerialEntry public float miasma_decay_amount = 1.0f;
+    @SerialEntry public int miasma_decay_interval = 90;
+    @SerialEntry public float miasma_milk_reduction = 25.0f;
+    @SerialEntry public float miasma_purification_reduction = 35.0f;
+    @SerialEntry public float miasma_purification_threshold = 50.0f;
+
     // ── Transfusion ───────────────────────────────────────────────────────────
-    @SerialEntry public int transfusion_rejuvenation = 24000;
+    @SerialEntry public int transfusion_rejuvenation = 6000;
+    @SerialEntry public int transfusion_cooldown = 24000;
     @SerialEntry public int transfusion_paranoia_duration = 20 * 60;
     @SerialEntry public float transfusion_nausea_chance = 0.5f;
 
     // ── Senescence / Rejuvenation ─────────────────────────────────────────────
     @SerialEntry public int senescence_age_per_second = 200;
     @SerialEntry public int senescence_age_per_level = 200;
-    @SerialEntry public int rejuvenation_age_per_second = 200;
-    @SerialEntry public int rejuvenation_age_per_level = 200;
+    @SerialEntry public int rejuvenation_age_per_second = 50;
+    @SerialEntry public int rejuvenation_age_per_level = 50;
     @SerialEntry public int senescence_radius = 2;
     @SerialEntry public int senescence_radius_per_level = 1;
 

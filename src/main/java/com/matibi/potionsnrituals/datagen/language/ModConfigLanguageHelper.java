@@ -31,13 +31,14 @@ public class ModConfigLanguageHelper {
         t.add("group.potions-n-rituals.permanent_potion", "Potions permanentes");
 
         t.add("group.potions-n-rituals.misc", "Divers");
-        t.add("option.potions-n-rituals.misc.nether_ghost_duration", "Durée du fantôme du Nether (ticks)");
         t.add("option.potions-n-rituals.misc.pocket_dimension_width", "Largeur de la dimension de poche");
         t.add("option.potions-n-rituals.misc.pocket_dimension_length", "Longueur de la dimension de poche");
         t.add("option.potions-n-rituals.misc.pocket_dimension_height", "Hauteur de la dimension de poche");
         t.add("option.potions-n-rituals.misc.xp_command_price", "Prix en niveaux de la Plume de Phénix");
         t.add("option.potions-n-rituals.misc.gauntlet_cooldown", "Cooldown du Gantelet (ticks)");
         t.add("option.potions-n-rituals.misc.gauntlet_durability", "Durabilité du Gantelet");
+        t.add("group.potions-n-rituals.gauntlet_effect_wear", "Gantelet : usure par effet");
+        t.add("group.potions-n-rituals.gauntlet_effect_wear.desc", "Une ligne par effet, sous la forme effet=usure. Exemple : alchemist=8. Un effet de Minecraft s'écrit en entier : minecraft:freezing=3. Les effets absents de la liste usent le Gantelet de 1, et 0 le rend gratuit.");
         t.add("option.potions-n-rituals.misc.lightning_attractor_min_threshold", "Seuil min d'attraction de foudre (ticks)");
         t.add("option.potions-n-rituals.misc.lightning_attractor_max_threshold", "Seuil max d'attraction de foudre (ticks)");
 
@@ -221,6 +222,7 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.active_effect.warden_echo_cooldown", "Cooldown de l'attaque sonique (ticks)");
         t.add("option.potions-n-rituals.active_effect.warden_echo_long_cooldown", "Cooldown long de l'attaque sonique (ticks)");
         generateAgingConfig(t, true);
+        generateMiasmaConfig(t, true);
     }
 
     public static void generateConfigEnUsTranslations(TranslationBuilder t) {
@@ -250,13 +252,14 @@ public class ModConfigLanguageHelper {
         t.add("group.potions-n-rituals.permanent_potion", "Permanent Potion");
 
         t.add("group.potions-n-rituals.misc", "Miscellaneous");
-        t.add("option.potions-n-rituals.misc.nether_ghost_duration", "Nether Ghost Duration (ticks)");
         t.add("option.potions-n-rituals.misc.pocket_dimension_width", "Pocket Dimension Width");
         t.add("option.potions-n-rituals.misc.pocket_dimension_length", "Pocket Dimension Length");
         t.add("option.potions-n-rituals.misc.pocket_dimension_height", "Pocket Dimension Height");
         t.add("option.potions-n-rituals.misc.xp_command_price", "Phoenix Quill Price (levels)");
         t.add("option.potions-n-rituals.misc.gauntlet_cooldown", "Gauntlet Cooldown (ticks)");
         t.add("option.potions-n-rituals.misc.gauntlet_durability", "Gauntlet Durability");
+        t.add("group.potions-n-rituals.gauntlet_effect_wear", "Gauntlet: wear per effect");
+        t.add("group.potions-n-rituals.gauntlet_effect_wear.desc", "One line per effect, written as effect=wear. Example: alchemist=8. Write Minecraft effects in full: minecraft:freezing=3. Effects missing from the list wear the Gauntlet by 1, and 0 makes them free.");
         t.add("option.potions-n-rituals.misc.lightning_attractor_min_threshold", "Min Lightning Attractor Threshold (ticks)");
         t.add("option.potions-n-rituals.misc.lightning_attractor_max_threshold", "Max Lightning Attractor Threshold (ticks)");
 
@@ -440,6 +443,55 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.active_effect.warden_echo_cooldown", "Sonic Boom Cooldown (ticks)");
         t.add("option.potions-n-rituals.active_effect.warden_echo_long_cooldown", "Sonic Boom Long Cooldown (ticks)");
         generateAgingConfig(t, false);
+        generateMiasmaConfig(t, false);
+    }
+
+    /** Textes de l'onglet « Miasme » : {français, anglais} pour chaque clé. */
+    private static void generateMiasmaConfig(TranslationBuilder t, boolean french) {
+        String[][] entries = {
+                {"category.potions-n-rituals.miasma", "Miasme", "Miasma"},
+
+                {"group.potions-n-rituals.miasma.general", "Général", "General"},
+                {"group.potions-n-rituals.miasma.deposit", "Dépôt Miasmatique", "Miasmatic Residue"},
+                {"group.potions-n-rituals.miasma.potions", "Potions & Élixirs", "Potions & Elixirs"},
+                {"group.potions-n-rituals.miasma.stages", "Paliers", "Stages"},
+                {"group.potions-n-rituals.miasma.remedies", "Dissipation & Remèdes", "Decay & Remedies"},
+
+                {"option.potions-n-rituals.miasma.enabled", "Miasme activé", "Miasma enabled"},
+
+                {"option.potions-n-rituals.miasma.border_opacity", "Opacité de la bordure d'écran (0 à 1)", "Screen border opacity (0 to 1)"},
+                {"option.potions-n-rituals.miasma.deposit_chance", "Chance d'apparition par distillation ou mélange", "Spawn chance per brew or mix"},
+                {"option.potions-n-rituals.miasma.deposit_radius", "Rayon d'apparition (blocs)", "Spawn radius (blocks)"},
+                {"option.potions-n-rituals.miasma.deposit_max_layers", "Couches maximum par dépôt (1 à 8)", "Max layers per deposit (1 to 8)"},
+                {"option.potions-n-rituals.miasma.exposure_per_second", "Miasme par seconde à proximité (%)", "Miasma per second nearby (%)"},
+                {"option.potions-n-rituals.miasma.exposure_radius", "Rayon de contamination (blocs)", "Exposure radius (blocks)"},
+                {"option.potions-n-rituals.miasma.burst_min", "Miasme minimum en le cassant (%)", "Minimum miasma when broken (%)"},
+                {"option.potions-n-rituals.miasma.burst_max", "Miasme maximum en le cassant (%)", "Maximum miasma when broken (%)"},
+                {"option.potions-n-rituals.miasma.burst_radius", "Rayon du nuage quand on casse un dépôt (blocs)", "Cloud radius when breaking a deposit (blocks)"},
+                {"option.potions-n-rituals.miasma.wither_delay", "Délai avant flétrissement (ticks)", "Delay before withering (ticks)"},
+                {"option.potions-n-rituals.miasma.wither_interval", "Intervalle entre deux flétrissements (ticks)", "Interval between witherings (ticks)"},
+                {"option.potions-n-rituals.miasma.wither_radius", "Rayon de flétrissement (blocs)", "Withering radius (blocks)"},
+                {"option.potions-n-rituals.miasma.wither_rose_chance", "Chance qu'une fleur devienne une rose du Wither", "Chance for a flower to become a Wither Rose"},
+
+                {"option.potions-n-rituals.miasma.potion_per_tick", "Miasme par tick d'effet (%)", "Miasma per effect tick (%)"},
+                {"option.potions-n-rituals.miasma.potion_per_level", "Miasme par niveau d'amplification (%)", "Miasma per amplifier level (%)"},
+                {"option.potions-n-rituals.miasma.elixir_min", "Miasme minimum d'un élixir permanent (%)", "Minimum miasma of a permanent elixir (%)"},
+                {"option.potions-n-rituals.miasma.elixir_max", "Miasme maximum d'un élixir permanent (%)", "Maximum miasma of a permanent elixir (%)"},
+
+                {"option.potions-n-rituals.miasma.irritation_threshold", "Seuil d'Irritation (%)", "Irritation threshold (%)"},
+                {"option.potions-n-rituals.miasma.intoxication_threshold", "Seuil d'Intoxication (%)", "Intoxication threshold (%)"},
+                {"option.potions-n-rituals.miasma.poisoning_threshold", "Seuil d'Empoisonnement (%)", "Poisoning threshold (%)"},
+                {"option.potions-n-rituals.miasma.overdose_threshold", "Seuil d'Overdose (%)", "Overdose threshold (%)"},
+                {"option.potions-n-rituals.miasma.regen_multiplier", "Régénération naturelle conservée dès l'Irritation", "Natural regeneration kept from Irritation"},
+
+                {"option.potions-n-rituals.miasma.decay_amount", "Miasme dissipé par intervalle (%)", "Miasma lost per interval (%)"},
+                {"option.potions-n-rituals.miasma.decay_interval", "Intervalle de dissipation (ticks)", "Decay interval (ticks)"},
+                {"option.potions-n-rituals.miasma.milk_reduction", "Miasme retiré par un Seau de lait (%)", "Miasma removed by a Milk Bucket (%)"},
+                {"option.potions-n-rituals.miasma.purification_reduction", "Miasme retiré par Purification (%)", "Miasma removed by Purification (%)"},
+                {"option.potions-n-rituals.miasma.purification_threshold", "Purification : taux minimum pour agir (%)", "Purification: minimum level to work (%)"},
+        };
+        for (String[] entry : entries)
+            t.add(entry[0], french ? entry[1] : entry[2]);
     }
 
     /** Textes de l'onglet « Vieillissement » : {français, anglais} pour chaque clé. */
@@ -484,6 +536,7 @@ public class ModConfigLanguageHelper {
                 {"option.potions-n-rituals.aging.ritual_penalty", "Vieillissement par grand rituel (ticks d'âge)", "Aging per great ritual (age ticks)"},
 
                 {"option.potions-n-rituals.aging.transfusion_rejuvenation", "Rajeunissement par transfusion (ticks d'âge)", "Rejuvenation per transfusion (age ticks)"},
+                {"option.potions-n-rituals.aging.transfusion_cooldown", "Délai entre deux transfusions (ticks)", "Delay between two transfusions (ticks)"},
                 {"option.potions-n-rituals.aging.transfusion_paranoia_duration", "Durée de la Paranoïa (ticks)", "Paranoia duration (ticks)"},
                 {"option.potions-n-rituals.aging.transfusion_nausea_chance", "Chance de Nausée", "Nausea chance"},
 

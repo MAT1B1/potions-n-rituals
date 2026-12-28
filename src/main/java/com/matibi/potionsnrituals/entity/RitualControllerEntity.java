@@ -14,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -121,7 +122,8 @@ public class RitualControllerEntity extends Entity {
                 return;
             }
 
-            if (RitualTriggerManager.isStillValid(this.level(), this.centerPos, ritual)) {
+            Component failure = RitualTriggerManager.findFailure(serverLevel, this.centerPos, ritual).orElse(null);
+            if (failure == null) {
                 consumeIngredients(serverLevel, ritual);
 
                 if (ritual.ages() && serverLevel.getNearestPlayer(this, 10.0) instanceof ServerPlayer performer)
@@ -189,8 +191,10 @@ public class RitualControllerEntity extends Entity {
                 });
 
                 serverLevel.sendParticles(ParticleTypes.ENCHANT, this.getX(), this.getY(), this.getZ(), 1, 0, 0, 0, 0);
-            } else
+            } else {
+                RitualTriggerManager.tellNearest(serverLevel, this.centerPos, failure);
                 triggerRitualFailure(serverLevel);
+            }
         }
         this.discard();
     }
@@ -233,6 +237,9 @@ public class RitualControllerEntity extends Entity {
                             checkPos.getX() + 0.5, checkPos.getY() + 0.1, checkPos.getZ() + 0.5,
                             5, 0.1, 0.1, 0.1, 0.02
                     );
+                } else if (!state.isAir()) {
+                    // Un ingrédient posé comme bloc est consommé, comme celui d'un piédestal.
+                    level.destroyBlock(checkPos, false);
                 }
             }
         }

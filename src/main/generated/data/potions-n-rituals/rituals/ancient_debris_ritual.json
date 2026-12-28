@@ -1,7 +1,7 @@
 {
   "type": "potions-n-rituals:ritual",
   "catalyst": "ignite",
-  "duration": 6000,
+  "duration": 1200,
   "key": {
     "D": [
       "minecraft:diamond_block"
