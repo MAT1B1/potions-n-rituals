@@ -21,6 +21,9 @@ jobs:
           distribution: 'microsoft'
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
+      # src/main/generated n'est pas dans Git : sans cette étape, le jar n'aurait ni textes, ni modèles, ni recettes.
+      - name: generate data
+        run: ./gradlew runDatagen
       - name: build
         run: ./gradlew build
       - name: capture build artifacts

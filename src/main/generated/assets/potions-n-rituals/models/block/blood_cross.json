@@ -1,7 +1,0 @@
-{
-  "parent": "potions-n-rituals:block/blood_base",
-  "textures": {
-    "particle": "potions-n-rituals:block/blood_cross",
-    "texture": "potions-n-rituals:block/blood_cross"
-  }
-}
