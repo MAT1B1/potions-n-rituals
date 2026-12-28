@@ -1,7 +1,7 @@
 package com.matibi.potionsnrituals.effect.helper;
 
 import com.matibi.potionsnrituals.config.ModConfig;
-import com.matibi.potionsnrituals.effect.custom.active.LoveEffect;
+import com.matibi.potionsnrituals.effect.custom.LoveEffect;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.goal.Goal;

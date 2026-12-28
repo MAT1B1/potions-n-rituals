@@ -1,5 +1,8 @@
 package com.matibi.potionsnrituals.command.test.tests;
 
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.LivingEntity;
+import java.util.ArrayList;
 import com.matibi.potionsnrituals.command.test.TestRegistry;
 import com.matibi.potionsnrituals.command.test.TestResult;
 import com.matibi.potionsnrituals.command.test.TestContext;
@@ -8,8 +11,8 @@ import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ActiveEffect;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.custom.EcholocationEffect;
-import com.matibi.potionsnrituals.effect.custom.active.LoveEffect;
-import com.matibi.potionsnrituals.effect.custom.active.WardenEchoEffect;
+import com.matibi.potionsnrituals.effect.custom.LoveEffect;
+import com.matibi.potionsnrituals.effect.custom.WardenEchoEffect;
 import com.matibi.potionsnrituals.effect.helper.ActiveEffectHandler;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.potion.ModPotions;
@@ -104,6 +107,7 @@ public final class EffectTests {
         TestRegistry.registerAsync("recall_returns", EffectTests::testRecall);
         TestRegistry.registerAsync("activation_powers_redstone", EffectTests::testActivation);
         TestRegistry.register("echolocation_finds_mobs", EffectTests::testEcholocation);
+        TestRegistry.register("warden_echo_has_its_own_range", EffectTests::testWardenEchoRange);
         TestRegistry.registerAsync("warden_echo_sonic_boom", EffectTests::testWardenEcho);
         TestRegistry.register("ignition_throws_fireball", EffectTests::testIgnitionFireball);
         TestRegistry.register("love_pacifies_hostile", EffectTests::testLoveHostile);
@@ -719,12 +723,39 @@ public final class EffectTests {
         var near = helper.spawnLiving(EntityTypes.PIG, new Vec3(5, 0, 0));
         var far = helper.spawnLiving(EntityTypes.PIG, new Vec3(28, 0, 0));
         try {
-            var found = EcholocationEffect.scan(helper.level(), helper.player(), 0);
+            var found = ((EcholocationEffect) ModEffects.ECHOLOCATION.value()).scan(helper.level(), helper.player(), 0);
             helper.assertTrue(found.contains(near), "Near mob should be revealed");
             helper.assertFalse(found.contains(far), "Mob out of range should not be revealed");
             helper.assertFalse(found.contains(helper.player()), "Player should not reveal themself");
             return TestResult.pass();
         } finally {
+            near.discard();
+            far.discard();
+        }
+    }
+
+    private static TestResult testWardenEchoRange(TestContext ctx) {
+        TestHelper helper = ctx.helper();
+        helper.clearEffects();
+        ModConfig config = ModConfig.get();
+        double detection = config.warden_echo_detection_range;
+        var near = helper.spawnLiving(EntityTypes.PIG, new Vec3(5, 0, 0));
+        var far = helper.spawnLiving(EntityTypes.PIG, new Vec3(20, 0, 0));
+        EcholocationEffect echo = (EcholocationEffect) ModEffects.WARDEN_ECHO.value();
+        try {
+            ModConfig normal = ModConfig.defaults();
+            helper.assertTrue(normal.warden_echo_attack_range > normal.warden_echo_detection_range, "It strikes a little further than it hears");
+
+            config.warden_echo_detection_range = 16;
+            var found = echo.scan(helper.level(), helper.player(), 0);
+            helper.assertTrue(found.contains(near), "Near mob should be revealed");
+            helper.assertFalse(found.contains(far), "Echolocation's range should not apply");
+            helper.giveEffect(ModEffects.ECHOLOCATION, 200, 0);
+            helper.assertTrue(echo.scan(helper.level(), helper.player(), 0).contains(far), "With both effects, the longest range applies");
+            return TestResult.pass();
+        } finally {
+            config.warden_echo_detection_range = detection;
+            helper.clearEffects();
             near.discard();
             far.discard();
         }
@@ -1004,24 +1035,37 @@ public final class EffectTests {
         return TestResult.pass();
     }
 
+    /** Tir libre : il part sans cible, tout droit, et touche tout ce qui est sur sa ligne jusqu'à sa portée. */
     private static void testWardenEcho(TestContext ctx, Consumer<TestResult> cb) {
         TestHelper helper = ctx.helper();
         helper.clearEffects();
         helper.giveEffect(ModEffects.WARDEN_ECHO, 200, 0);
-        helper.setPlayerLook(0, 0);
-        var golem = helper.spawnLiving(EntityTypes.IRON_GOLEM, new Vec3(0, 0, 6));
-        golem.setNoAi(true);
-        float before = golem.getHealth();
+        double range = ModConfig.get().warden_echo_attack_range;
+        ActiveEffect echo = (ActiveEffect) ModEffects.WARDEN_ECHO.value();
+        List<LivingEntity> golems = new ArrayList<>();
         Consumer<TestResult> done = result -> {
-            golem.discard();
+            golems.forEach(LivingEntity::discard);
             helper.clearEffects();
             cb.accept(result);
         };
+        // À la verticale : rien d'autre ne passe sur la ligne. Deux dessus, un à côté, un trop loin.
+        for (Vec3 pos : List.of(new Vec3(0, 5, 0), new Vec3(0, 10, 0), new Vec3(4, 5, 0), new Vec3(0, range + 5, 0))) {
+            LivingEntity golem = helper.spawnLiving(EntityTypes.IRON_GOLEM, pos);
+            ((Mob) golem).setNoAi(true);
+            golem.setNoGravity(true);
+            golems.add(golem);
+        }
+        float full = golems.getFirst().getHealth();
         step(helper, 2, done, () -> {
-            helper.assertTrue(((ActiveEffect) ModEffects.WARDEN_ECHO.value()).useOnKeybind(helper.level(), helper.player(), 0, 0), "Target in sight");
-            helper.assertEquals(before, golem.getHealth(), "No damage while charging");
+            helper.setPlayerLook(0, 90);
+            helper.assertTrue(echo.useOnKeybind(helper.level(), helper.player(), 0, 0), "It fires without any target");
+            helper.setPlayerLook(0, -90);
             step(helper, WardenEchoEffect.CHARGE_TICKS + 2, done, () -> {
-                helper.assertEquals(before - 10.0F, golem.getHealth(), "Sonic boom damage");
+                float hurt = full - ModConfig.get().warden_echo_damage;
+                helper.assertEquals(hurt, golems.get(0).getHealth(), "First on the line");
+                helper.assertEquals(hurt, golems.get(1).getHealth(), "Second on the line, behind the first");
+                helper.assertEquals(full, golems.get(2).getHealth(), "Beside the line");
+                helper.assertEquals(full, golems.get(3).getHealth(), "Out of range");
                 done.accept(TestResult.pass());
             });
         });

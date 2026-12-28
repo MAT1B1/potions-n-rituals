@@ -244,7 +244,8 @@ public final class ConfigCatalog {
                 effect("power", ModEffects.ZEUS_BENEDICTION, blocks("zeus_range", 256), blocks("zeus_range_per_level", 64),
                         time("zeus_cooldown", 60), time("zeus_short_cooldown", 60), time("zeus_long_cooldown", 60)),
                 effect("power", ModEffects.WARDEN_ECHO,
-                        hearts("warden_echo_damage", 60), blocks("warden_echo_range", 64), blocks("warden_echo_vertical_range", 64),
+                        blocks("warden_echo_detection_range", 96), blocks("warden_echo_detection_range_per_level", 32),
+                        hearts("warden_echo_damage", 60), blocks("warden_echo_attack_range", 96), blocks("warden_echo_attack_range_per_level", 32),
                         time("warden_echo_cooldown", 60), time("warden_echo_short_cooldown", 60), time("warden_echo_long_cooldown", 60)),
                 effect("power", ModEffects.LOVE, blocks("love_follow_range", 64), number("love_follow_speed", 4))
         ));
@@ -273,6 +274,8 @@ public final class ConfigCatalog {
         table("resonance_radius", "resonance_radius_per_level");
         table("ore_scan_range", "ore_scan_range_per_level");
         table("echolocation_range", "echolocation_range_per_level");
+        table("warden_echo_detection_range", "warden_echo_detection_range_per_level");
+        table("warden_echo_attack_range", "warden_echo_attack_range_per_level");
         table("magnetism_range", "magnetism_range_per_level");
         table("xp_boost_multiplier", "xp_boost_multiplier_per_level");
         table("xp_reduction_divisor", "xp_reduction_divisor_per_level");

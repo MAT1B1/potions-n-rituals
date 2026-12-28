@@ -1,4 +1,4 @@
-package com.matibi.potionsnrituals.effect.custom.active;
+package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ActiveEffect;

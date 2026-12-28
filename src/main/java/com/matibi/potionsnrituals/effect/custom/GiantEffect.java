@@ -1,4 +1,4 @@
-package com.matibi.potionsnrituals.effect.custom.terrain;
+package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.effect.helper.AttributeEffect;
 import com.matibi.potionsnrituals.config.ModConfig;

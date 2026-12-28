@@ -1,6 +1,6 @@
 package com.matibi.potionsnrituals.mixin.effect;
 
-import com.matibi.potionsnrituals.effect.custom.active.LoveEffect;
+import com.matibi.potionsnrituals.effect.custom.LoveEffect;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;

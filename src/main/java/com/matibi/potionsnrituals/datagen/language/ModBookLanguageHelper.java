@@ -359,7 +359,7 @@ public class ModBookLanguageHelper {
                 "Une §7aile de chauve-souris§r macérée dans une §7potion étrange§r vous apprend à voir par le son.");
         registerPotionLines(t, "warden_echo",
                 "\nLes profondeurs ont trouvé leur §3voix§r.",
-                "Révèle les créatures comme l'écholocalisation.\n\nSur commande, libère l'§3attaque sonique du Warden§r sur la cible que vous regardez : elle traverse les murs et les armures.",
+                "Révèle les créatures comme l'écholocalisation.\n\nSur commande, libère l'§3attaque sonique du Warden§r droit devant vous : elle traverse murs et armures et touche tout sur sa ligne.",
                 "Amplifiez une potion d'§7écholocalisation§r avec de la §7poudre lumineuse§r.");
         registerPotionLines(t, "weight",
                 "\nCe n'est pas vous qui avez grossi, c'est la §8gravité§r.",
@@ -909,7 +909,7 @@ public class ModBookLanguageHelper {
                 "A §7bat wing§r steeped in an §7awkward potion§r teaches you to see through sound.");
         registerPotionLines(t, "warden_echo",
                 "\nThe depths have found their §3voice§r.",
-                "Reveals creatures like echolocation.\n\nOn command, unleashes the §3Warden's sonic boom§r on the target you are looking at: it goes through walls and armor.",
+                "Reveals creatures like echolocation.\n\nOn command, unleashes the §3Warden's sonic boom§r straight ahead: it goes through walls and armor and hits everything in line.",
                 "Amplify a potion of §7echolocation§r with §7glowstone dust§r.");
         registerPotionLines(t, "weight",
                 "\nYou haven't put on weight. §8Gravity§r has.",

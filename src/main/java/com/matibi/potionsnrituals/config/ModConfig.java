@@ -509,8 +509,11 @@ public class ModConfig {
     @SerialEntry public int zeus_cooldown = 20 * 5;
     @SerialEntry public int zeus_long_cooldown = 20 * 10;
 
-    @SerialEntry public double warden_echo_range = 15.0;
-    @SerialEntry public double warden_echo_vertical_range = 20.0;
+    @SerialEntry public double warden_echo_detection_range = 16.0;
+    @SerialEntry public double warden_echo_detection_range_per_level = 4.0;
+    /** À peine plus que la détection : ce qu'on entend tout juste reste à portée de tir. */
+    @SerialEntry public double warden_echo_attack_range = 18.0;
+    @SerialEntry public double warden_echo_attack_range_per_level = 4.0;
     @SerialEntry public float warden_echo_damage = 10.0f;
     @SerialEntry public int warden_echo_short_cooldown = 20 * 3;
     @SerialEntry public int warden_echo_cooldown = 20 * 5;

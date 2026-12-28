@@ -9,20 +9,22 @@ import com.matibi.potionsnrituals.command.test.ModTests;
 import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
+import com.matibi.potionsnrituals.effect.GhostWalkItemBlocker;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.custom.BerserkEffect;
 import com.matibi.potionsnrituals.effect.custom.CounterEffect;
-import com.matibi.potionsnrituals.effect.custom.active.LoveEffect;
-import com.matibi.potionsnrituals.effect.custom.terrain.PetrificationEffect;
+import com.matibi.potionsnrituals.effect.custom.LoveEffect;
+import com.matibi.potionsnrituals.effect.custom.PetrificationEffect;
 import com.matibi.potionsnrituals.effect.helper.ActiveEffectHandler;
 import com.matibi.potionsnrituals.effect.helper.RedstoneAura;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientMobHandler;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientVillagerHandler;
-import com.matibi.potionsnrituals.effect.custom.terrain.ResurrectionEffect;
+import com.matibi.potionsnrituals.effect.custom.ResurrectionEffect;
 import com.matibi.potionsnrituals.entity.ModEntities;
 import com.matibi.potionsnrituals.group.ModItemGroups;
 import com.matibi.potionsnrituals.horcrux.HorcruxManager;
 import com.matibi.potionsnrituals.item.ModItems;
+import com.matibi.potionsnrituals.item.custom.talisman.DecoyItem;
 import com.matibi.potionsnrituals.item.custom.talisman.LockItem;
 import com.matibi.potionsnrituals.item.custom.talisman.TalismanItem;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
@@ -97,7 +99,7 @@ public class PotionsNRituals implements ModInitializer {
 		});
 
 		TalismanItem.registerEvents();
-		com.matibi.potionsnrituals.item.custom.talisman.DecoyItem.registerEvents();
+		DecoyItem.registerEvents();
 		LockItem.blockChest();
 		ResurrectionEffect.registerDeathHandler();
 		BerserkEffect.registerDeathHandler();
@@ -109,7 +111,7 @@ public class PotionsNRituals implements ModInitializer {
 		DisorientMobHandler.register();
 		DisorientVillagerHandler.register();
 
-		com.matibi.potionsnrituals.effect.GhostWalkItemBlocker.register();
+		GhostWalkItemBlocker.register();
 		ActiveEffectHandler.register();
 		RedstoneAura.register();
 		ModMobDrops.register();

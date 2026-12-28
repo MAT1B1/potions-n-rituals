@@ -45,8 +45,13 @@ public class EcholocationEffect extends MobEffect {
         return true;
     }
 
-    public static List<LivingEntity> scan(ServerLevel level, ServerPlayer player, int amplifier) {
-        double range = ModConfig.get().echolocation_range + amplifier * ModConfig.get().echolocation_range_per_level;
+    /** Distance à laquelle ce joueur entend les créatures. */
+    protected double range(ServerPlayer player, int amplifier) {
+        return ModConfig.get().echolocation_range + amplifier * ModConfig.get().echolocation_range_per_level;
+    }
+
+    public List<LivingEntity> scan(ServerLevel level, ServerPlayer player, int amplifier) {
+        double range = range(player, amplifier);
         return level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(range),
                 e -> e != player && e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand) && e.closerThan(player, range));
     }
