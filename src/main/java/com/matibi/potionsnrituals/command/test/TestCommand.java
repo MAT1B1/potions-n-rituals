@@ -1,6 +1,7 @@
 package com.matibi.potionsnrituals.command.test;
 
 import com.matibi.potionsnrituals.PotionsNRituals;
+import com.matibi.potionsnrituals.util.TickManager;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
@@ -82,13 +83,13 @@ public class TestCommand {
         float originalPitch = player.getXRot();
 
         player.sendSystemMessage(Component.literal("§6Running " + tests.size() + " test(s)..."));
-        runSequential(player, tests, 0, new ArrayList<>(), results -> {
+        whenLoaded(player, () -> runSequential(player, tests, 0, new ArrayList<>(), results -> {
             int passed = (int) results.stream().filter(TestResult::passed).count();
             int failed = results.size() - passed;
             player.sendSystemMessage(Component.literal(
                     String.format("§6Tests complete: §a%d passed §c%d failed", passed, failed)));
             player.teleportTo(player.level(), originalPos.x, originalPos.y, originalPos.z, Set.of(), originalYaw, originalPitch, true);
-        });
+        }));
         return 1;
     }
 
@@ -108,12 +109,12 @@ public class TestCommand {
 
         String name = StringArgument.getString(context, "name");
         TestRegistry.get(name).ifPresentOrElse(
-                test -> runTest(player, test, result -> {
+                test -> whenLoaded(player, () -> runTest(player, test, result -> {
                     String msg = result.passed()
                             ? "§a" + test.name()
                             : "§c" + test.name() + " fail: " + result.message();
                     player.sendSystemMessage(Component.literal(msg));
-                }),
+                })),
                 () -> player.sendSystemMessage(Component.literal("§cTest not found: " + name))
         );
         return 1;
@@ -145,6 +146,14 @@ public class TestCommand {
             player.sendSystemMessage(Component.literal("  " + type + " §f" + test.name()));
         }
         return 1;
+    }
+
+    /** Tant que son client charge le monde, le joueur est invulnérable : les tests de dégâts échoueraient. */
+    private static void whenLoaded(ServerPlayer player, Runnable tests) {
+        if (player.connection.hasClientLoaded())
+            tests.run();
+        else if (!player.hasDisconnected())
+            TickManager.runLater(1, _ -> whenLoaded(player, tests));
     }
 
     private static void runSequential(ServerPlayer player, List<TestEntry> tests, int index,
