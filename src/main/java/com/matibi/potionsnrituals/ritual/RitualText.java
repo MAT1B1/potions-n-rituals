@@ -96,12 +96,12 @@ public final class RitualText {
         };
     }
 
-    private static String number(float value) {
+    public static String number(float value) {
         return value == Math.round(value) ? String.valueOf(Math.round(value)) : String.format(Locale.ROOT, "%.1f", value);
     }
 
     /** Points de vie en cœurs : 3 donne « 1½ ». */
-    private static String hearts(float health) {
+    public static String hearts(float health) {
         int whole = (int) (health / 2);
         float rest = health - whole * 2;
         if (rest == 0) return String.valueOf(whole);

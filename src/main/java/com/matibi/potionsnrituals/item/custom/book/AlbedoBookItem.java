@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.item.custom.book;
 
 import com.matibi.potionsnrituals.book.BookPage;
 import com.matibi.potionsnrituals.book.BookStructure;
+import com.matibi.potionsnrituals.book.BookValues;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
@@ -39,9 +40,9 @@ public class AlbedoBookItem extends CustomBookItem {
                         )
                         // ── Chapitre : Les artefacts ────────────────────────────────────
                         .chapter("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.artifacts", c -> c
-                                .page(BookUtils.createIllustrationPage("artefact_page"))
+                                .page(BookUtils.createIllustrationPage("artefact_page").onRightSide())
                                 .subChapter("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.talisman", sub -> sub
-                                        .page(BookUtils.createCraftingPage("talisman", "book.potions-n-rituals.page.talisman_recipe", ModItems.TALISMAN, "book.potions-n-rituals.page.talisman.desc"))
+                                        .page(BookUtils.createCraftingPage("talisman", "book.potions-n-rituals.page.talisman_recipe", ModItems.TALISMAN, "book.potions-n-rituals.page.talisman.desc").onLeftSide())
                                         .page(new BookPage.TextPage(null, null, Component.translatable("book.potions-n-rituals.page.talisman.more")))
                                 )
                                 .subChapter(BookUtils.getName(ModItems.ALCHEMICAL_BAG), sub ->
@@ -63,9 +64,9 @@ public class AlbedoBookItem extends CustomBookItem {
                                 .subChapter(BookUtils.getName(ModItems.BREAKABLE_POTION), sub -> sub
                                         .page(new BookPage.ImagePage("breakable_potion", Component.literal("§l" + BookUtils.getName(ModItems.BREAKABLE_POTION)),
                                                 List.of(BookPage.Image.fromItem(PotionContents.createItemStack(ModItems.BREAKABLE_POTION, Potions.HEALING))),
-                                                Component.translatable("book.potions-n-rituals.page.artifact.breakable_potion.desc")))
+                                                Component.translatable("book.potions-n-rituals.page.artifact.breakable_potion.desc")).onLeftSide())
                                         .page(new BookPage.TextPage(null, Component.translatable("book.potions-n-rituals.page.how_to_obtain"),
-                                                Component.translatable("book.potions-n-rituals.page.artifact.breakable_potion.more"))))
+                                                Component.translatable("book.potions-n-rituals.page.artifact.breakable_potion.more", BookValues.breakablePotion()))))
                                 .subChapter(BookUtils.getName(ModItems.ALCHEMICAL_STONE), sub ->
                                         BookUtils.createTalismanChapter(sub, ModItems.ALCHEMICAL_STONE,
                                                 "book.potions-n-rituals.page.artifact.alchemical_stone.desc",

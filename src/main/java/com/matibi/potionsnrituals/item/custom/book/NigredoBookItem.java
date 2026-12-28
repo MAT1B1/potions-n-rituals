@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.item.custom.book;
 
 import com.matibi.potionsnrituals.book.BookPage;
 import com.matibi.potionsnrituals.book.BookStructure;
+import com.matibi.potionsnrituals.book.BookValues;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.util.BookUtils;
@@ -87,7 +88,8 @@ public class NigredoBookItem extends CustomBookItem {
                                         BookUtils.createPotionChapter(sub, ModPotions.ALCHEMIST,
                                                 "book.potions-n-rituals.page.alchemist.resume",
                                                 "book.potions-n-rituals.page.alchemist.explanation",
-                                                "book.potions-n-rituals.page.alchemist.brew")
+                                                "book.potions-n-rituals.page.alchemist.brew",
+                                                BookValues.alchemistItems())
                                 )
                                 .subChapter(BookUtils.getEffectName(ModPotions.GIANT), sub ->
                                         BookUtils.createPotionChapter(sub, ModPotions.GIANT,
@@ -225,7 +227,8 @@ public class NigredoBookItem extends CustomBookItem {
                                         BookUtils.createPotionChapter(sub, ModPotions.REACTIVATION,
                                                 "book.potions-n-rituals.page.reactivation.resume",
                                                 "book.potions-n-rituals.page.reactivation.explanation",
-                                                "book.potions-n-rituals.page.reactivation.brew")
+                                                "book.potions-n-rituals.page.reactivation.brew",
+                                                BookValues.reactivation())
                                 )
                                 .subChapter(BookUtils.getEffectName(ModPotions.RESONANCE), sub ->
                                         BookUtils.createPotionChapter(sub, ModPotions.RESONANCE,
@@ -237,7 +240,8 @@ public class NigredoBookItem extends CustomBookItem {
                                         BookUtils.createPotionChapter(sub, ModPotions.INFINITY,
                                                 "book.potions-n-rituals.page.infinity.resume",
                                                 "book.potions-n-rituals.page.infinity.explanation",
-                                                "book.potions-n-rituals.page.infinity.brew")
+                                                "book.potions-n-rituals.page.infinity.brew",
+                                                BookValues.infinityHearts())
                                 )
                                 .subChapter(BookUtils.getEffectName(ModPotions.RUST), sub ->
                                         BookUtils.createPotionChapter(sub, ModPotions.RUST,

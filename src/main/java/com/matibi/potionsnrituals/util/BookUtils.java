@@ -92,11 +92,11 @@ public class BookUtils {
     }
 
     @Environment(EnvType.CLIENT)
-    public static BookPage createStandardPage(String id, String title, String body) {
+    public static BookPage createStandardPage(String id, String title, String body, Object... values) {
         return new BookPage.TextPage(
                 id,
                 Component.translatable(title),
-                body != null ? Component.translatable(body) : null
+                body != null ? Component.translatable(body, values) : null
         );
     }
 
@@ -215,10 +215,10 @@ public class BookUtils {
 
     @Environment(EnvType.CLIENT)
     public static void createPotionChapter(BookStructure.Chapter sub, Holder<Potion> potion,
-                                           String resume, String explanation, String brew) {
+                                           String resume, String explanation, String brew, Object... values) {
         String id = getIdString(potion);
         sub .page(createPotionPage(potion, resume).onLeftSide())
-            .page(createStandardPage(id + "_explanation", "book.potions-n-rituals.page.how_it_works", explanation))
+            .page(createStandardPage(id + "_explanation", "book.potions-n-rituals.page.how_it_works", explanation, values))
             .page(createBrewingPage(
                     id + "_brewing",
                     "book.potions-n-rituals.page.how_to_obtain",
@@ -238,7 +238,7 @@ public class BookUtils {
         String id = getIdString(item);
         sub .page(new BookPage.ImagePage(id, Component.literal("§l" + getName(item)),
                         List.of(BookPage.Image.fromItem(new ItemStack(item))),
-                        Component.translatable(explanation)))
+                        Component.translatable(explanation)).onLeftSide())
                 .page(createCraftingPage(id + "_craft", "book.potions-n-rituals.page.how_to_obtain", item, recipe));
     }
 
@@ -248,7 +248,7 @@ public class BookUtils {
         String idRitual = id.split(":")[1] + "_ritual";
         sub .page(new BookPage.ImagePage(id, Component.literal("§l" + getName(item)),
                         List.of(BookPage.Image.fromItem(new ItemStack(item))),
-                        Component.translatable(explanation)))
+                        Component.translatable(explanation)).onLeftSide())
                 .page(createRitualPage("book.potions-n-rituals.page.how_to_obtain", idRitual, ""))
                 .page(createRitualSheetPage(runes(Component.literal(getName(item))), idRitual, null));
     }

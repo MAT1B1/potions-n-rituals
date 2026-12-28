@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.command.test.tests;
 
+import com.matibi.potionsnrituals.book.BookValues;
 import com.matibi.potionsnrituals.command.test.TestRegistry;
 import com.matibi.potionsnrituals.command.test.TestResult;
 import com.matibi.potionsnrituals.command.test.TestContext;
@@ -11,6 +12,7 @@ import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone
 import com.matibi.potionsnrituals.item.custom.talisman.GauntletItem;
 import com.matibi.potionsnrituals.recipe.GauntletLoadRecipe;
 import com.matibi.potionsnrituals.util.CommandPricing;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -22,6 +24,7 @@ public final class ItemTests {
     static {
         TestRegistry.register("gauntlet_refuses_resurrection", ItemTests::testGauntletRefusal);
         TestRegistry.register("gauntlet_wear_per_effect", ItemTests::testGauntletWear);
+        TestRegistry.register("book_values_follow_config", ItemTests::testBookValues);
         TestRegistry.register("quill_cannot_write_quills", ItemTests::testQuillPricing);
         //TestRegistry.registerAsync("syringe_extracts_blood", ItemTests::testSyringeExtract);
         //TestRegistry.registerAsync("talisman_charges_souls", ItemTests::testTalismanCharge);
@@ -64,6 +67,24 @@ public final class ItemTests {
             return TestResult.pass();
         } finally {
             cfg.gauntlet_effect_wear = before;
+        }
+    }
+
+    private static TestResult testBookValues(TestContext ctx) {
+        ModConfig cfg = ModConfig.get();
+        int cooldown = cfg.breakable_potion_cooldown;
+        float threshold = cfg.miasma_irritation_threshold;
+        try {
+            cfg.breakable_potion_cooldown = 20 * 90;
+            cfg.miasma_irritation_threshold = 12.5f;
+            ctx.helper().assertEquals(BookValues.time(20 * 90), BookValues.breakablePotion()[0], "the wait comes from the config");
+            ctx.helper().assertTrue(((Component) BookValues.miasmaStages()[0]).getString().contains("12.5"), "so do the Miasma stages");
+            ctx.helper().assertFalse(BookValues.every(24000).equals(BookValues.every(48000)), "one day and two days read differently");
+            ctx.helper().assertFalse(BookValues.age(6000).equals(BookValues.age(24000)), "hours and days too");
+            return TestResult.pass();
+        } finally {
+            cfg.breakable_potion_cooldown = cooldown;
+            cfg.miasma_irritation_threshold = threshold;
         }
     }
 

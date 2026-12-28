@@ -259,7 +259,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.horcrux.already_bound", "Cette créature est déjà un Horcruxe.");
         t.add("message.potions-n-rituals.horcrux.backlash", "Un fragment de votre âme vient d'être détruit !");
         t.add("message.potions-n-rituals.transfusion.done", "Du sang jeune circule dans vos veines...");
-        t.add("message.potions-n-rituals.transfusion.too_soon", "Votre corps n'accepte qu'un sang jeune par jour : encore %s min.");
+        t.add("message.potions-n-rituals.transfusion.too_soon", "Votre corps refuse encore le sang jeune : attendez %s min.");
         t.add("message.potions-n-rituals.gauntlet.refused", "Le gantelet refuse le pouvoir de cette pierre.");
         t.add("message.potions-n-rituals.ritual.hint.no_match", "Ce motif ne répond à aucun rituel...");
         t.add("message.potions-n-rituals.ritual.hint.broken", "Le motif a été rompu !");

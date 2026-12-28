@@ -25,12 +25,12 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.basic.miasma.residue.title", "Le Dépôt Miasmatique");
         t.add("book.potions-n-rituals.basic.miasma.residue.body", "Tout Art laisse sa crasse. Distiller et mélanger peut couvrir le sol d'un dépôt, qui s'empile en couches. Il empoisonne qui l'approche, stérilise l'herbe et tue les fleurs ; certaines renaissent en roses du Wither.\n\n§4Ne le brisez jamais§r : recueillez chaque couche au §2Seau§r. Versez-la ailleurs, ou jetez-la dans la lave, le feu ou un cactus.");
         t.add("book.potions-n-rituals.basic.miasma.body.title", "Le Sang Noirci");
-        t.add("book.potions-n-rituals.basic.miasma.body.body", "Potions, élixirs et dépôts vous emplissent de Miasme. À §825 %§r, §850 %§r, §875 %§r et §495 %§r, un mal nouveau s'ajoute.\n\nLoin des dépôts, il se dissipe. §2Lait§r et §2Purification§r le chassent.");
+        t.add("book.potions-n-rituals.basic.miasma.body.body", "Potions, élixirs et dépôts vous emplissent de Miasme. À %s, %s, %s et %s, un mal nouveau s'ajoute.\n\nLoin des dépôts, il se dissipe. §2Lait§r et §2Purification§r le chassent.");
         t.add("book.potions-n-rituals.basic.aging.chapter", "Le Temps qui Passe");
         t.add("book.potions-n-rituals.basic.aging.stages.title", "Le Sablier");
         t.add("book.potions-n-rituals.basic.aging.stages.body", "Chaque aube vous prend un grain. Votre âge se lit au-dessus de l'inventaire.\n\nAprès la §2Jeunesse§r et l'âge adulte, le corps s'use : moins de cœurs, le souffle court... puis la §4mort§r.");
         t.add("book.potions-n-rituals.basic.aging.slow.title", "Tromper le Temps");
-        t.add("book.potions-n-rituals.basic.aging.slow.body", "Trop de potions d'affilée, une mort au combat, et le sable fuit d'un coup.\n\nLe §4sang jeune§r d'un bébé mob rend quelques grains, une fois par jour. Les vrais remèdes viennent plus tard.");
+        t.add("book.potions-n-rituals.basic.aging.slow.body", "Trop de potions d'affilée, une mort au combat, et le sable fuit d'un coup.\n\nLe §4sang jeune§r d'un bébé mob rend quelques grains, %s. Les vrais remèdes viennent plus tard.");
         t.add("book.potions-n-rituals.nigredo.craft.chapter", "Le Savoir-Faire");
         t.add("book.potions-n-rituals.nigredo.craft.mixing.title", "Les Mélanges");
         t.add("book.potions-n-rituals.nigredo.craft.mixing.body", "Un §2chaudron§r vide accueille jusqu'à trois potions. Leurs âmes s'y mêlent et partagent leur durée.\n\n§4Au-delà de deux effets, équilibrez bien et mal, ou tout explose.§r");
@@ -52,6 +52,17 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.citrinitas.how.price.title", "Le Prix");
         t.add("book.potions-n-rituals.citrinitas.how.price.body", "Restez à moins de 10 blocs. Toute offrande est dévorée.\n\nUn rituel qui se refuse souffle un §2indice§r.\n\n§4Troublé avant la fin, il explose.§r");
         t.add("book.potions-n-rituals.sheet.title", "Conditions");
+        t.add("book.potions-n-rituals.unit.seconds", "%s s");
+        t.add("book.potions-n-rituals.unit.minutes", "%s min");
+        t.add("book.potions-n-rituals.unit.minutes_seconds", "%s min %s s");
+        t.add("book.potions-n-rituals.unit.every.always", "à volonté");
+        t.add("book.potions-n-rituals.unit.every.day", "une fois par jour");
+        t.add("book.potions-n-rituals.unit.every.days", "une fois tous les %s jours");
+        t.add("book.potions-n-rituals.unit.every.time", "une fois toutes les %s");
+        t.add("book.potions-n-rituals.unit.age.hours", "%s h");
+        t.add("book.potions-n-rituals.unit.age.day", "1 jour");
+        t.add("book.potions-n-rituals.unit.age.days", "%s jours");
+        t.add("book.potions-n-rituals.unit.percent", "%s %%");
         t.add("book.potions-n-rituals.sheet.catalyst.ignite", "Au briquet");
         t.add("book.potions-n-rituals.sheet.catalyst.kill", "Par un sacrifice");
         t.add("book.potions-n-rituals.sheet.catalyst.suicide", "Par votre mort");
@@ -132,7 +143,7 @@ public class ModBookLanguageHelper {
                 "Mélangez de la §2viande putréfiée§r et une §2potion de poison§r pour obtenir un mélange hautement toxique.");
         registerPotionLines(t, "alchemist",
                 "\nLe rêve de tout alchimiste,\n\ndu §7charbon§r qui devient de l'§6or§r.",
-                "Transforme jusqu'à 8 objets en §7Charbon§r de votre main secondaire en leur variante d'§6Or§r.",
+                "Transforme jusqu'à %s objets en §7Charbon§r de votre main secondaire en leur variante d'§6Or§r.",
                 "Prenez un objet d'alchimiste comme la §6boule de mercure§r et une §6potion étrange§r pour réaliser ce rêve.");
         registerPotionLines(t, "giant",
                 "\nFaites attention aux plafonds bas...\n\nNe regarder pas le monde de §3haut§r.",
@@ -224,7 +235,7 @@ public class ModBookLanguageHelper {
                 "Un §7seau de lait§r concentré et stabilisé dans une §7potion étrange§r purgera votre organisme.");
         registerPotionLines(t, "reactivation",
                 "\nLe §6temps§r est de votre côté.",
-                "Double le temps restant de tous les effets actifs, sans dépasser 16 minutes.",
+                "Multiplie par %s le temps restant de tous les effets actifs, sans dépasser %s.",
                 "Le pouvoir solaire d'un §7tournesol§r ajouté à une potion de §7cooldown réduit§r force le destin.");
         registerPotionLines(t, "resonance",
                 "\nVous émettez une certaine onde, les entités l'imitent.",
@@ -232,7 +243,7 @@ public class ModBookLanguageHelper {
                 "Réduisez un §7éclat d'écho§r en poudre dans une §7potion étrange§r pour réveiller cette capacité.");
         registerPotionLines(t, "infinity",
                 "\nLa matière se renouvelle d'elle-même.\n\n§5La source sans limites.§r",
-                "Vos effets actifs prennent une durée infinie, mais vous perdez 2 cœurs par effet.\n\nÀ la mort, votre nouveau corps retrouve ses cœurs, §cmais perd ces effets§r.",
+                "Vos effets actifs prennent une durée infinie, mais chacun prend %s de vos cœurs.\n\nÀ la mort, votre nouveau corps retrouve ses cœurs, §cmais perd ces effets§r.",
                 "Ce pouvoir divin ne s'obtient que par le biais de l'§5alchimie avancée§r.");
         registerPotionLines(t, "rust",
                 "\nL'acier se §6détériore§r, le fer se §6brise§r.",
@@ -490,7 +501,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.artifact.decoy.desc", "Un double sans âme. Les monstres s'y acharnent, et vous oublient.");
         t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "Elle boit une potion, puis la rend à la terre : posez son effet sur le sol.");
         t.add("book.potions-n-rituals.page.artifact.breakable_potion.desc", "Elle guette votre douleur : gardée sur vous, un §4coup§r la brise.");
-        t.add("book.potions-n-rituals.page.artifact.breakable_potion.more", "Éclat d'améthyste et potion jetable, à l'alambic.\n\nUne seule fiole par coup, puis 30 secondes d'attente.\n\nUn tiers de la durée, et aucun secours contre un coup mortel.");
+        t.add("book.potions-n-rituals.page.artifact.breakable_potion.more", "Éclat d'améthyste et potion jetable, à l'alambic.\n\nUne seule fiole par coup, puis %s d'attente.\n\n%s de la durée, et aucun secours contre un coup mortel.");
         t.add("book.potions-n-rituals.page.artifact.gauntlet.desc", "Cinq pierres, un poing. Il ne les use pas, mais certaines le rongent.");
         t.add("book.potions-n-rituals.page.artifact.gauntlet.craft", "À l'établi, offrez-lui des pierres alchimiques. Il refuse la §7Résurrection§r.");
         t.add("book.potions-n-rituals.page.artifact.invisibility_ring.desc", "Au doigt, il efface jusqu'à votre ombre : vous êtes invisible.");
@@ -517,9 +528,9 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.rubedo.aging.accelerators.title", "Ce qui Précipite le Temps");
         t.add("book.potions-n-rituals.rubedo.aging.accelerators.body", "Trop de potions d'affilée, une mort au combat, une commande gravée à la Plume de Phénix, un grand rituel : chacun renverse une poignée de votre sable.");
         t.add("book.potions-n-rituals.rubedo.aging.death.title", "La Mort de Vieillesse");
-        t.add("book.potions-n-rituals.rubedo.aging.death.body", "La Sénescence achevée, la mort peut frapper chaque jour. Vous renaîtrez jeune, au spawn du monde, et votre corps laissera des §7Cendres d'Alchimiste§r.\n\nUn §7Totem d'Éternité§r en main change cette mort en renaissance : vous rajeunissez sur place, et vos cendres restent.");
+        t.add("book.potions-n-rituals.rubedo.aging.death.body", "La Sénescence achevée, la mort frappe à votre porte %s. Vous renaîtrez jeune, au spawn du monde, et votre corps laissera des §7Cendres d'Alchimiste§r.\n\nUn §7Totem d'Éternité§r en main change cette mort en renaissance : vous rajeunissez sur place, et vos cendres restent.");
         t.add("book.potions-n-rituals.rubedo.aging.slow.title", "Ralentir le Temps");
-        t.add("book.potions-n-rituals.rubedo.aging.slow.body", "Le §4sang jeune§r d'un bébé mob, tiré à la Seringue, vous rend un quart de jour, une fois par jour, au prix de la Paranoïa.\n\nLa potion de §2Rajeunissement§r rend davantage ; celle de §4Sénescence§r le reprend.\n\nDans la Dimension Spirituelle, le sable ne coule plus.");
+        t.add("book.potions-n-rituals.rubedo.aging.slow.body", "Le §4sang jeune§r d'un bébé mob, tiré à la Seringue, vous rend %s de jeunesse, %s, au prix de la Paranoïa.\n\nLa potion de §2Rajeunissement§r en rend %s ; celle de §4Sénescence§r en vole %s.\n\nDans la Dimension Spirituelle, le sable ne coule plus.");
         t.add("book.potions-n-rituals.rubedo.chapter.stone", "La Pierre Philosophale");
         t.add("book.potions-n-rituals.rubedo.stone.ritual", "Le Grand Rituel");
         t.add("book.potions-n-rituals.rubedo.stone.ritual.desc", "Les trois Principes, la Materia Prima et des Cendres d'Alchimiste, par une nuit noire.");
@@ -559,12 +570,12 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.basic.miasma.residue.title", "Miasmatic Residue");
         t.add("book.potions-n-rituals.basic.miasma.residue.body", "Every Art leaves its filth. Brewing and mixing can cover the ground with a residue that piles up in layers. It poisons whoever comes near, turns grass barren and kills flowers; some are reborn as Wither Roses.\n\n§4Never break it§r: gather each layer with a §2Bucket§r. Pour it elsewhere, or throw it into lava, fire or a cactus.");
         t.add("book.potions-n-rituals.basic.miasma.body.title", "Blackened Blood");
-        t.add("book.potions-n-rituals.basic.miasma.body.body", "Potions, elixirs and residues fill you with Miasma. At §825%§r, §850%§r, §875%§r and §495%§r, a new ill is added.\n\nAway from residues, it fades. §2Milk§r and §2Purification§r drive it out.");
+        t.add("book.potions-n-rituals.basic.miasma.body.body", "Potions, elixirs and residues fill you with Miasma. At %s, %s, %s and %s, a new ill is added.\n\nAway from residues, it fades. §2Milk§r and §2Purification§r drive it out.");
         t.add("book.potions-n-rituals.basic.aging.chapter", "The Passing of Time");
         t.add("book.potions-n-rituals.basic.aging.stages.title", "The Hourglass");
         t.add("book.potions-n-rituals.basic.aging.stages.body", "Each dawn steals a grain from you. Your age is written above your inventory.\n\nAfter §2Youth§r and adulthood, the body wears out: fewer hearts, short breath... then §4death§r.");
         t.add("book.potions-n-rituals.basic.aging.slow.title", "Cheating Time");
-        t.add("book.potions-n-rituals.basic.aging.slow.body", "Too many potions in a row, a death in combat, and the sand rushes out.\n\nThe §4young blood§r of a baby mob returns a few grains, once a day. The true remedies come later.");
+        t.add("book.potions-n-rituals.basic.aging.slow.body", "Too many potions in a row, a death in combat, and the sand rushes out.\n\nThe §4young blood§r of a baby mob returns a few grains, %s. The true remedies come later.");
         t.add("book.potions-n-rituals.nigredo.craft.chapter", "Know-How");
         t.add("book.potions-n-rituals.nigredo.craft.mixing.title", "Mixing");
         t.add("book.potions-n-rituals.nigredo.craft.mixing.body", "An empty §2cauldron§r welcomes up to three potions. Their souls blend and share their duration.\n\n§4Beyond two effects, balance good and evil, or it all explodes.§r");
@@ -586,6 +597,17 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.citrinitas.how.price.title", "The Price");
         t.add("book.potions-n-rituals.citrinitas.how.price.body", "Stay within 10 blocks. Every offering is devoured.\n\nA ritual that refuses you whispers a §2hint§r.\n\n§4Disturbed before the end, it explodes.§r");
         t.add("book.potions-n-rituals.sheet.title", "Conditions");
+        t.add("book.potions-n-rituals.unit.seconds", "%s s");
+        t.add("book.potions-n-rituals.unit.minutes", "%s min");
+        t.add("book.potions-n-rituals.unit.minutes_seconds", "%s min %s s");
+        t.add("book.potions-n-rituals.unit.every.always", "at will");
+        t.add("book.potions-n-rituals.unit.every.day", "once a day");
+        t.add("book.potions-n-rituals.unit.every.days", "once every %s days");
+        t.add("book.potions-n-rituals.unit.every.time", "once every %s");
+        t.add("book.potions-n-rituals.unit.age.hours", "%s h");
+        t.add("book.potions-n-rituals.unit.age.day", "1 day");
+        t.add("book.potions-n-rituals.unit.age.days", "%s days");
+        t.add("book.potions-n-rituals.unit.percent", "%s%%");
         t.add("book.potions-n-rituals.sheet.catalyst.ignite", "Flint and steel");
         t.add("book.potions-n-rituals.sheet.catalyst.kill", "By sacrifice");
         t.add("book.potions-n-rituals.sheet.catalyst.suicide", "By your death");
@@ -667,7 +689,7 @@ public class ModBookLanguageHelper {
                 "Mix a §2rotten flesh§r and a §2poison potion§r to get a highly toxic mixture.");
         registerPotionLines(t, "alchemist",
                 "\nThe dream of every alchemist,\n\n§7coal§r that become §6gold§r.",
-                "Turns up to 8 §7Coal§r items in your off hand into their §6Gold§r variant.",
+                "Turns up to %s §7Coal§r items in your off hand into their §6Gold§r variant.",
                 "Take an alchemist item like the §6mercury ball§r and an §6awkward potion§r to achieve that dream.");
         registerPotionLines(t, "giant",
                 "\nWatch out for low ceilings...\n\nDo not look down upon the world from §3above§r.",
@@ -759,7 +781,7 @@ public class ModBookLanguageHelper {
                 "A §7milk bucket§r concentrated and stabilized in an §7awkward potion§r will purge your organism.");
         registerPotionLines(t, "reactivation",
                 "\n§6Time§r is on your side.",
-                "Doubles the time left on all active effects, up to 16 minutes.",
+                "Multiplies by %s the time left on all active effects, up to %s.",
                 "The solar power of a §7sunflower§r added to a §7short cooldown potion§r forces destiny.");
         registerPotionLines(t, "resonance",
                 "\nYou emit a certain wave; entities imitate it.",
@@ -767,7 +789,7 @@ public class ModBookLanguageHelper {
                 "Grind an §7echo shard§r into powder in an §7awkward potion§r to awaken this ability.");
         registerPotionLines(t, "infinity",
                 "\nMatter renews itself.\n\n§5The boundless source.§r",
-                "Your active effects take on an infinite duration, but you lose 2 hearts per effect.\n\nUpon death, your new body regains its hearts, §cbut loses these effects§r.",
+                "Your active effects take on an infinite duration, but each takes %s of your hearts.\n\nUpon death, your new body regains its hearts, §cbut loses these effects§r.",
                 "This divine power can only be obtained through §5advanced alchemy§r.");
         registerPotionLines(t, "rust",
                 "\nSteel §6deteriorates§r, iron §6breaks§r.",
@@ -1025,7 +1047,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.artifact.decoy.desc", "A soulless double. Monsters hound it, and forget you.");
         t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "It drinks a potion, then returns it to the earth: lay its effect on the ground.");
         t.add("book.potions-n-rituals.page.artifact.breakable_potion.desc", "It waits for your pain: kept on you, a §4hit§r breaks it.");
-        t.add("book.potions-n-rituals.page.artifact.breakable_potion.more", "Amethyst Shard and splash potion, in the brewing stand.\n\nOne vial per hit, then a 30 second wait.\n\nA third of the duration, and no help against a deadly hit.");
+        t.add("book.potions-n-rituals.page.artifact.breakable_potion.more", "Amethyst Shard and splash potion, in the brewing stand.\n\nOne vial per hit, then a wait of %s.\n\n%s of the duration, and no help against a deadly hit.");
         t.add("book.potions-n-rituals.page.artifact.gauntlet.desc", "Five stones, one fist. It never drains them, but some gnaw at it.");
         t.add("book.potions-n-rituals.page.artifact.gauntlet.craft", "At a crafting table, offer it alchemical stones. It refuses §7Resurrection§r.");
         t.add("book.potions-n-rituals.page.artifact.invisibility_ring.desc", "On your finger, it erases even your shadow: you are invisible.");
@@ -1052,9 +1074,9 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.rubedo.aging.accelerators.title", "What Hastens Time");
         t.add("book.potions-n-rituals.rubedo.aging.accelerators.body", "Too many potions in a row, a death in combat, a command engraved with a Phoenix Quill, a great ritual: each spills a handful of your sand.");
         t.add("book.potions-n-rituals.rubedo.aging.death.title", "Death of Old Age");
-        t.add("book.potions-n-rituals.rubedo.aging.death.body", "Once Senescence is over, death may knock any day. You will be reborn young, at the world spawn, and your body will leave §7Alchemist's Ashes§r.\n\nA §7Totem of Undying§r in hand turns this death into a rebirth: you grow young on the spot, and your ashes remain.");
+        t.add("book.potions-n-rituals.rubedo.aging.death.body", "Once Senescence is over, death knocks at your door %s. You will be reborn young, at the world spawn, and your body will leave §7Alchemist's Ashes§r.\n\nA §7Totem of Undying§r in hand turns this death into a rebirth: you grow young on the spot, and your ashes remain.");
         t.add("book.potions-n-rituals.rubedo.aging.slow.title", "Slowing Time");
-        t.add("book.potions-n-rituals.rubedo.aging.slow.body", "The §4young blood§r of a baby mob, drawn with a Syringe, returns a quarter of a day, once a day, at the cost of Paranoia.\n\nThe potion of §2Rejuvenation§r returns more; that of §4Senescence§r takes it back.\n\nIn the Spirit Dimension, the sand no longer flows.");
+        t.add("book.potions-n-rituals.rubedo.aging.slow.body", "The §4young blood§r of a baby mob, drawn with a Syringe, returns %s of youth, %s, at the cost of Paranoia.\n\nThe potion of §2Rejuvenation§r returns %s; that of §4Senescence§r steals %s.\n\nIn the Spirit Dimension, the sand no longer flows.");
         t.add("book.potions-n-rituals.rubedo.chapter.stone", "The Philosopher's Stone");
         t.add("book.potions-n-rituals.rubedo.stone.ritual", "The Great Ritual");
         t.add("book.potions-n-rituals.rubedo.stone.ritual.desc", "The three Principles, Materia Prima and Alchemist's Ashes, on a dark night.");

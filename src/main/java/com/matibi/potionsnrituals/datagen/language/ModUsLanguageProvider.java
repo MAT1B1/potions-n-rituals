@@ -262,7 +262,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.horcrux.already_bound", "This creature is already a Horcrux.");
         t.add("message.potions-n-rituals.horcrux.backlash", "A fragment of your soul has been destroyed!");
         t.add("message.potions-n-rituals.transfusion.done", "Young blood courses through your veins...");
-        t.add("message.potions-n-rituals.transfusion.too_soon", "Your body accepts young blood only once a day: %s min left.");
+        t.add("message.potions-n-rituals.transfusion.too_soon", "Your body still refuses young blood: wait %s min.");
         t.add("message.potions-n-rituals.gauntlet.refused", "The gauntlet refuses the power of this stone.");
         t.add("message.potions-n-rituals.ritual.hint.no_match", "This pattern answers to no ritual...");
         t.add("message.potions-n-rituals.ritual.hint.broken", "The pattern was broken!");

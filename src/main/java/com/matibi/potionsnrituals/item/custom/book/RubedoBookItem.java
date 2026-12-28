@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.item.custom.book;
 
 import com.matibi.potionsnrituals.book.BookPage;
 import com.matibi.potionsnrituals.book.BookStructure;
+import com.matibi.potionsnrituals.book.BookValues;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.util.BookUtils;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -12,8 +13,8 @@ import net.minecraft.world.item.Item;
 
 public class RubedoBookItem extends CustomBookItem {
 
-    private static BookPage text(String id, String title, String body) {
-        return new BookPage.TextPage(id, Component.translatable(title), Component.translatable(body));
+    private static BookPage text(String id, String title, String body, Object... values) {
+        return new BookPage.TextPage(id, Component.translatable(title), Component.translatable(body, values));
     }
 
     public RubedoBookItem() {
@@ -34,10 +35,12 @@ public class RubedoBookItem extends CustomBookItem {
                                         "book.potions-n-rituals.rubedo.aging.accelerators.body"))
                                 .page(text("aging_death",
                                         "book.potions-n-rituals.rubedo.aging.death.title",
-                                        "book.potions-n-rituals.rubedo.aging.death.body"))
+                                        "book.potions-n-rituals.rubedo.aging.death.body",
+                                        BookValues.oldAgeDeath()))
                                 .page(text("aging_slow",
                                         "book.potions-n-rituals.rubedo.aging.slow.title",
-                                        "book.potions-n-rituals.rubedo.aging.slow.body"))
+                                        "book.potions-n-rituals.rubedo.aging.slow.body",
+                                        BookValues.slowingAge()))
                         )
 
                         // ── Chapitre : La Pierre Philosophale ───────────────────────────

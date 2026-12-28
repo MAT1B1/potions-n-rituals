@@ -1,6 +1,7 @@
 package com.matibi.potionsnrituals.item.custom.book;
 
 import com.matibi.potionsnrituals.book.BookStructure;
+import com.matibi.potionsnrituals.book.BookValues;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.util.BookUtils;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -44,7 +45,8 @@ public class BasicBookItem extends CustomBookItem {
                                 .page(BookUtils.createStandardPage(
                                         "miasma_body",
                                         "book.potions-n-rituals.basic.miasma.body.title",
-                                        "book.potions-n-rituals.basic.miasma.body.body"
+                                        "book.potions-n-rituals.basic.miasma.body.body",
+                                        BookValues.miasmaStages()
                                 ))
                         )
                         .chapter("book.potions-n-rituals.basic.aging.chapter", c -> c
@@ -56,7 +58,8 @@ public class BasicBookItem extends CustomBookItem {
                                 .page(BookUtils.createStandardPage(
                                         "aging_basics_slow",
                                         "book.potions-n-rituals.basic.aging.slow.title",
-                                        "book.potions-n-rituals.basic.aging.slow.body"
+                                        "book.potions-n-rituals.basic.aging.slow.body",
+                                        BookValues.transfusionDelay()
                                 ))
                         )
                         .chapter("book.potions-n-rituals.basic.albedo.chapter", c -> c
