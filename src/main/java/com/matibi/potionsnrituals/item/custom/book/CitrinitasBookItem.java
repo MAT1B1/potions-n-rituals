@@ -60,11 +60,11 @@ public class CitrinitasBookItem extends CustomBookItem {
                                                 "book.potions-n-rituals.page.citrinitas.echo_shard.desc"
                                         )
                                 )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.summon_dawn",  sub ->
+                                .subChapter("book.potions-n-rituals.page.citrinitas.summon_night",  sub ->
                                         BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.summon_dawn",
-                                                "summon_dawn",
-                                                "book.potions-n-rituals.page.citrinitas.summon_dawn.desc"
+                                                "book.potions-n-rituals.page.citrinitas.summon_night",
+                                                "summon_night",
+                                                "book.potions-n-rituals.page.citrinitas.summon_night.desc"
                                         )
                                 )
                                 .subChapter("book.potions-n-rituals.page.citrinitas.nether_gate",  sub ->

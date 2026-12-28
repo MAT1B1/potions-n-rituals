@@ -7,6 +7,7 @@ import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.TrailParticleOption;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -16,9 +17,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.BiConsumer;
 
 /**
@@ -42,6 +46,15 @@ public final class Stage {
     private final List<BlockPos> blood = new ArrayList<>();
     private final List<BlockPos> others = new ArrayList<>();
 
+    private static final int ALERT_COLOR = 0xFF2010;
+    /** Part du chemin que l'objet fait en un tick, en retombant ou en remontant. */
+    private static final float SINKING = 0.12F;
+
+    private @Nullable BlockPos faltering;
+    private boolean alert = false;
+    private final Map<BlockPos, Float> sunk = new HashMap<>();
+    private Map<BlockPos, Float> sunkBefore = Map.of();
+
     private int previous;
     private int now;
     private boolean over = false;
@@ -52,9 +65,7 @@ public final class Stage {
         this.duration = duration;
         this.center = Vec3.atBottomCenterOf(centerPos);
         this.cells = cells(ritual, centerPos);
-        this.radius = this.cells.stream()
-                .mapToDouble(cell -> this.distance(Vec3.atBottomCenterOf(cell)))
-                .max().orElse(0) + 0.9;
+        this.radius = radius(this.cells, centerPos);
         this.now = startTick;
         this.previous = startTick;
     }
@@ -72,14 +83,54 @@ public final class Stage {
         return List.copyOf(cells);
     }
 
+    /** Rayon du cercle qui entoure ces cases. */
+    public static double radius(List<BlockPos> cells, BlockPos center) {
+        return cells.stream()
+                .mapToDouble(cell -> Math.hypot(cell.getX() - center.getX(), cell.getZ() - center.getZ()))
+                .max().orElse(0) + 0.9;
+    }
+
+    /** Ce que les épreuves du rituel signalent : le piédestal qui vacille, et le cercle déserté. */
+    public void signal(@Nullable BlockPos faltering, boolean alert) {
+        this.faltering = faltering;
+        this.alert = alert;
+    }
+
     /** Avance jusqu'à ce tick et joue ce qui s'y passe. Ne recule jamais. */
     public void advance(int tick) {
         this.previous = this.now;
+        this.sink();
         if (tick <= this.now) return;
         this.now = tick;
         this.readCells();
         for (StageEffect effect : this.staging.effects())
             effect.tick(this);
+        this.showTrials();
+    }
+
+    /** L'objet d'un piédestal qui vacille retombe, et remonte une fois rallumé. */
+    private void sink() {
+        this.sunkBefore = Map.copyOf(this.sunk);
+        if (this.faltering != null) this.sunk.merge(this.faltering, SINKING, (old, step) -> Math.min(1, old + step));
+        this.sunk.replaceAll((pedestal, depth) -> pedestal.equals(this.faltering) ? depth : depth - SINKING);
+        this.sunk.values().removeIf(depth -> depth <= 0);
+    }
+
+    private void showTrials() {
+        if (this.faltering != null) {
+            Vec3 top = Vec3.atBottomCenterOf(this.faltering).add(0, 0.9, 0);
+            this.particle(ParticleTypes.LARGE_SMOKE, this.scatter(top, 0.12), new Vec3(0, 0.03, 0));
+            for (int i = 0; i < 8; i++) {
+                double angle = this.random().nextDouble() * Math.PI * 2;
+                Vec3 pos = Vec3.atBottomCenterOf(this.faltering).add(Math.cos(angle) * 0.7, 0.1, Math.sin(angle) * 0.7);
+                this.glow(ALERT_COLOR, pos, pos.add(0, 3, 0), 18);
+            }
+        }
+        if (this.alert)
+            for (int i = 0; i < this.radius * 5; i++) {
+                Vec3 pos = this.onCircle(this.random().nextDouble() * Math.PI * 2, this.radius, 0.08);
+                this.glow(ALERT_COLOR, pos, pos.add(0, 0.8, 0), 14);
+            }
     }
 
     public void end() {
@@ -173,7 +224,8 @@ public final class Stage {
     /** D'où part l'énergie : les ingrédients, ou le sang d'un rituel qui n'a que lui. */
     public List<Vec3> sources() {
         List<Vec3> sources = new ArrayList<>();
-        for (BlockPos pedestal : this.pedestals) sources.add(this.itemPose(pedestal, this.now).position);
+        for (BlockPos pedestal : this.pedestals)
+            if (!pedestal.equals(this.faltering)) sources.add(this.itemPose(pedestal, this.now).position);
         for (BlockPos block : this.others) sources.add(Vec3.atCenterOf(block).add(0, 0.6, 0));
         if (sources.isEmpty())
             for (BlockPos cell : this.blood) sources.add(Vec3.atBottomCenterOf(cell).add(0, 0.1, 0));
@@ -189,7 +241,20 @@ public final class Stage {
         ItemPose pose = new ItemPose(restingItem(pedestal));
         for (StageEffect effect : this.staging.effects())
             effect.pose(this, pose, time);
+        this.sinkItem(pose, pedestal, time);
         return pose;
+    }
+
+    private void sinkItem(ItemPose pose, BlockPos pedestal, float time) {
+        float before = this.sunkBefore.getOrDefault(pedestal, 0F);
+        float after = this.sunk.getOrDefault(pedestal, 0F);
+        if (before == 0 && after == 0) return;
+        float partial = this.now == this.previous ? 1 : Math.clamp((time - this.previous) / (this.now - this.previous), 0F, 1F);
+        float depth = smooth(Mth.lerp(partial, before, after));
+        double tremble = Math.sin(time * 2.3) * 0.05 * depth;
+        pose.position = pose.position.lerp(restingItem(pedestal).add(tremble, 0, -tremble), depth);
+        pose.spin *= 1 - depth;
+        pose.scale = Mth.lerp(depth, pose.scale, 1);
     }
 
     public double distance(Vec3 point) {

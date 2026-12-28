@@ -18,7 +18,6 @@ import net.minecraft.world.clock.ClockTimeMarkers;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -70,28 +69,16 @@ public class RitualActions {
                     level.playSound(null, player.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 1.0f, 1.0f);
             }
         });
-        register("summon_dawn", (level, entity, _, _) -> {
+        register("summon_night", (level, entity, _, _) -> {
             if (level instanceof ServerLevel serverLevel) {
                 serverLevel.dimensionType().defaultClock().ifPresent(clock ->
-                    serverLevel.clockManager().moveToTimeMarker(clock, ClockTimeMarkers.WAKE_UP_FROM_SLEEP)
+                        serverLevel.clockManager().moveToTimeMarker(clock, ClockTimeMarkers.NIGHT)
                 );
                 Player player = level.getNearestPlayer(entity, 10.0);
                 if (player != null)
-                    level.playSound(null, player.blockPosition(), SoundEvents.ILLUSIONER_PREPARE_BLINDNESS, SoundSource.PLAYERS, 1.0f, 0.5f);
+                    level.playSound(null, player.blockPosition(), SoundEvents.AMBIENT_CAVE.value(), SoundSource.PLAYERS, 1.0f, 0.5f);
             }
         });
-        Items.BED.forEach(item ->
-            register("summon_night_" + item.getDescriptionId(), (level, entity, _, _) -> {
-                if (level instanceof ServerLevel serverLevel) {
-                    serverLevel.dimensionType().defaultClock().ifPresent(clock ->
-                            serverLevel.clockManager().moveToTimeMarker(clock, ClockTimeMarkers.NIGHT)
-                    );
-                    Player player = level.getNearestPlayer(entity, 10.0);
-                    if (player != null)
-                        level.playSound(null, player.blockPosition(), SoundEvents.AMBIENT_CAVE.value(), SoundSource.PLAYERS, 1.0f, 0.5f);
-                }
-            })
-        );
         register("nether_gate_final", (level, entity, _, _) -> {
             if (level instanceof ServerLevel serverLevel) {
                 ServerLevel netherLevel = serverLevel.getServer().getLevel(Level.NETHER);

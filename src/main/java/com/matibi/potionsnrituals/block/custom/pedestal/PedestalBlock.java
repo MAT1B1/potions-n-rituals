@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.block.custom.pedestal;
 import net.minecraft.util.Prediction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import com.matibi.potionsnrituals.entity.RitualControllerEntity;
 import com.matibi.potionsnrituals.ritual.RitualTriggerManager;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import net.minecraft.core.BlockPos;
@@ -63,6 +64,10 @@ public class PedestalBlock extends Block implements EntityBlock {
         if (player.isShiftKeyDown() && stack.getItem() instanceof BlockItem)
             return InteractionResult.PASS;
 
+        // L'objet en main garde son usage (lever un bouclier, boire) ; un bloc, lui, serait posé sur le piédestal.
+        if (RitualControllerEntity.isInUse(level, pos))
+            return stack.getItem() instanceof BlockItem ? InteractionResult.CONSUME : InteractionResult.PASS;
+
         if (level.getBlockEntity(pos) instanceof PedestalBlockEntity blockEntity) {
 
             if (!level.isClientSide()) {
@@ -86,6 +91,9 @@ public class PedestalBlock extends Block implements EntityBlock {
 
     @Override
     protected @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hitResult) {
+        if (RitualControllerEntity.isInUse(level, pos))
+            return InteractionResult.PASS;
+
         if (level.getBlockEntity(pos) instanceof PedestalBlockEntity blockEntity) {
             if (state.getValue(LIT)) {
                 level.setBlock(pos, state.setValue(LIT, false), Block.UPDATE_ALL);

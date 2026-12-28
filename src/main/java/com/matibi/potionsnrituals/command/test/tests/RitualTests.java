@@ -8,6 +8,7 @@ import com.matibi.potionsnrituals.command.test.TestRegistry;
 import com.matibi.potionsnrituals.command.test.TestResult;
 import com.matibi.potionsnrituals.command.test.TestContext;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.entity.ModEntities;
 import com.matibi.potionsnrituals.entity.RitualControllerEntity;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.ritual.RitualActions;
@@ -21,13 +22,21 @@ import com.matibi.potionsnrituals.ritual.staging.StageEffects;
 import com.matibi.potionsnrituals.ritual.staging.Staging;
 import com.matibi.potionsnrituals.ritual.staging.StagingManager;
 import com.matibi.potionsnrituals.ritual.staging.Timing;
+import com.matibi.potionsnrituals.ritual.trial.Trial;
+import com.matibi.potionsnrituals.ritual.trial.TrialScene;
+import com.matibi.potionsnrituals.ritual.trial.Trials;
 import com.matibi.potionsnrituals.util.ModUtils;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.monster.illager.Vindicator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -35,9 +44,11 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 public final class RitualTests {
@@ -50,6 +61,12 @@ public final class RitualTests {
         TestRegistry.register("ritual_sheets_are_complete", RitualTests::testSheets);
         TestRegistry.register("ritual_staging_json", RitualTests::testStagingJson);
         TestRegistry.register("ritual_staging_choice", RitualTests::testStagingChoice);
+        TestRegistry.register("ritual_trials_json", RitualTests::testTrialsJson);
+        TestRegistry.register("ritual_trial_stay", RitualTests::testTrialStay);
+        TestRegistry.register("ritual_trial_rekindle", RitualTests::testTrialRekindle);
+        TestRegistry.register("ritual_trial_defend", RitualTests::testTrialDefend);
+        TestRegistry.register("ritual_locks_pedestals", RitualTests::testPedestalLock);
+        TestRegistry.register("ritual_night_takes_any_bed", RitualTests::testNightBeds);
         TestRegistry.registerAsync("ritual_staging_plays", RitualTests::testStagingPlays);
         //TestRegistry.registerAsync("ritual_json_loads", RitualTests::testJsonLoad);
         //TestRegistry.registerAsync("ritual_pattern_matches", RitualTests::testPatternMatch);
@@ -181,17 +198,17 @@ public final class RitualTests {
         return TestResult.pass();
     }
 
-    /** Le rituel de l'aube : flammes éteintes en route, résultat à l'heure, puis un final qui n'empêche pas de recommencer. */
+    /** Le rituel de la nuit : flammes éteintes en route, résultat à l'heure, puis un final qui n'empêche pas de recommencer. */
     private static void testStagingPlays(TestContext ctx, Consumer<TestResult> cb) {
         ServerLevel level = ctx.level();
         BlockPos center = ctx.player().blockPosition().above(6);
-        List<BlockPos> cells = Stage.cells(RitualManager.getAllRituals().get(ModUtils.id("summon_dawn")), center);
+        List<BlockPos> cells = Stage.cells(RitualManager.getAllRituals().get(ModUtils.id("summon_night")), center);
         if (cells.stream().anyMatch(cell -> !level.isEmptyBlock(cell))) {
             cb.accept(TestResult.fail("Needs free space above the player"));
             return;
         }
         for (BlockPos cell : cells)
-            pedestal(level, cell, new ItemStack(cell.equals(center) ? Items.SUNFLOWER : Items.GLOWSTONE_DUST));
+            pedestal(level, cell, new ItemStack(cell.equals(center) ? Items.BED.red() : Items.INK_SAC));
         BlockPos first = cells.getFirst();
         level.setBlockAndUpdate(first, level.getBlockState(first).setValue(PedestalBlock.LIT, true));
         RitualTriggerManager.tryTriggerRitual(level, first, Ritual.Catalysts.IGNITE);
@@ -224,6 +241,143 @@ public final class RitualTests {
                         ? TestResult.pass() : TestResult.fail("The controller stays after the ending")));
             });
         });
+    }
+
+    /** Pendant un rituel, ni échange ni reprise d'objet ; le briquet marche toujours. Ensuite tout redevient libre. */
+    private static TestResult testPedestalLock(TestContext ctx) {
+        var h = ctx.helper();
+        ServerPlayer player = ctx.player();
+        ItemStack held = player.getMainHandItem().copy();
+        try {
+            return inTheSky(ctx, center -> {
+                ServerLevel level = ctx.level();
+                pedestal(level, center, new ItemStack(ModItems.WITCH_S_FINGER));
+                var pedestal = (PedestalBlockEntity) level.getBlockEntity(center);
+                var controller = new RitualControllerEntity(ModEntities.RITUAL_CONTROLLER, level);
+                controller.setPos(Vec3.atCenterOf(center));
+                controller.startRitual(ModUtils.id("potion_infinity_ritual"), 300, center);
+                level.addFreshEntity(controller);
+                level.setBlockAndUpdate(center, level.getBlockState(center).setValue(PedestalBlock.LIT, false));
+
+                for (ItemStack stack : List.of(new ItemStack(Items.DIAMOND_SWORD), new ItemStack(Items.STONE), ItemStack.EMPTY)) {
+                    use(player, center, stack);
+                    h.assertTrue(pedestal.getItem().is(ModItems.WITCH_S_FINGER), "the item stays, whatever is in hand: " + stack);
+                }
+                h.assertTrue(level.isEmptyBlock(center.above()), "no block placed on top");
+                use(player, center, new ItemStack(Items.FLINT_AND_STEEL));
+                h.assertTrue(level.getBlockState(center).getValue(PedestalBlock.LIT), "it can still be lit");
+                h.assertFalse(RitualControllerEntity.isInUse(level, center.offset(5, 0, 0)), "a pedestal outside the pattern is free");
+
+                controller.discard();
+                use(player, center, new ItemStack(Items.DIAMOND_SWORD));
+                h.assertTrue(pedestal.getItem().is(Items.DIAMOND_SWORD), "free again after the ritual");
+            });
+        } finally {
+            player.setItemInHand(InteractionHand.MAIN_HAND, held);
+        }
+    }
+
+    private static void use(ServerPlayer player, BlockPos pos, ItemStack stack) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack.copy());
+        player.gameMode.useItemOn(player, player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+    }
+
+    private static TestResult testNightBeds(TestContext ctx) {
+        var bed = RitualManager.getAllRituals().get(ModUtils.id("summon_night")).keys().get("B");
+        Items.BED.forEach(item -> ctx.helper().assertTrue(bed.test(new ItemStack(item)), item + " is accepted"));
+        ctx.helper().assertFalse(bed.test(new ItemStack(Items.INK_SAC)), "not everything is a bed");
+        return TestResult.pass();
+    }
+
+    /** Les épreuves ressortent du JSON comme elles y sont entrées, et les bons rituels en ont. */
+    private static TestResult testTrialsJson(TestContext ctx) {
+        var h = ctx.helper();
+        Map<String, List<String>> expected = Map.of(
+                "phoenix_quill_ritual", List.of("stay", "defend"),
+                "potion_perm_strength_ritual", List.of("defend"),
+                "potion_infinity_ritual", List.of("rekindle"),
+                "philosophers_stone_ritual", List.of("stay", "rekindle"));
+        RitualManager.getAllRituals().forEach((id, ritual) -> {
+            h.assertEquals(expected.getOrDefault(id.getPath(), List.of()),
+                    ritual.trials().stream().map(trial -> trial.type().name()).toList(), "trials of " + id);
+            for (Trial trial : ritual.trials()) {
+                var json = Trial.CODEC.encodeStart(JsonOps.INSTANCE, trial).getOrThrow();
+                h.assertEquals(trial, Trial.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow(), id + " survives JSON");
+            }
+        });
+        for (String bad : List.of("{\"type\":\"unknown\"}", "{\"type\":\"defend\"}", "{\"type\":\"defend\",\"creatures\":[]}"))
+            h.assertTrue(Trial.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString(bad)).isError(), "refused: " + bad);
+        return TestResult.pass();
+    }
+
+    private static TrialScene scene(ServerLevel level, RitualControllerEntity controller, BlockPos center, int tick) {
+        List<BlockPos> cells = List.of(center);
+        return new TrialScene(level, controller, center, cells, Stage.radius(cells, center) + 1, tick, 1000);
+    }
+
+    /** Dans le cercle tout va bien ; dehors, un sursis, puis l'échec. Revenir remet le sursis à zéro. */
+    private static TestResult testTrialStay(TestContext ctx) {
+        var h = ctx.helper();
+        var controller = new RitualControllerEntity(ModEntities.RITUAL_CONTROLLER, ctx.level());
+        TrialScene inside = scene(ctx.level(), controller, ctx.player().blockPosition(), 0);
+        TrialScene outside = scene(ctx.level(), controller, ctx.player().blockPosition().offset(60, 0, 0), 0);
+        Trial.Run run = new Trials.Stay(30).start();
+        h.assertNull(run.tick(inside), "inside is fine");
+        for (int i = 0; i < 29; i++) h.assertNull(run.tick(outside), "a short absence is tolerated");
+        h.assertTrue(controller.isAlert(), "the circle turns red");
+        h.assertNull(run.tick(inside), "coming back is fine");
+        h.assertFalse(controller.isAlert(), "the circle is calm again");
+        for (int i = 0; i < 30; i++) h.assertNull(run.tick(outside), "the delay starts over");
+        h.assertNotNull(run.tick(outside), "a long absence breaks the ritual");
+        return TestResult.pass();
+    }
+
+    /** Un piédestal vacille ; rallumé à temps le rituel continue, sinon il se brise. */
+    private static TestResult testTrialRekindle(TestContext ctx) {
+        var h = ctx.helper();
+        return inTheSky(ctx, center -> {
+            ServerLevel level = ctx.level();
+            pedestal(level, center, new ItemStack(Items.INK_SAC));
+            var controller = new RitualControllerEntity(ModEntities.RITUAL_CONTROLLER, level);
+            Trial.Run run = new Trials.Rekindle(Timing.between(0, 1), 40, 20).start();
+            int tick = 0;
+            h.assertNull(run.tick(scene(level, controller, center, tick++)), "it begins");
+            h.assertEquals(center, controller.getFaltering().orElse(null), "the pedestal falters");
+            for (int i = 0; i < 10; i++) h.assertNull(run.tick(scene(level, controller, center, tick++)), "there is time");
+
+            level.setBlockAndUpdate(center, level.getBlockState(center).setValue(PedestalBlock.LIT, true));
+            h.assertNull(run.tick(scene(level, controller, center, tick++)), "relit in time");
+            h.assertTrue(controller.getFaltering().isEmpty(), "it does not falter any more");
+            while (tick < 40) h.assertNull(run.tick(scene(level, controller, center, tick++)), "it holds");
+            h.assertFalse(level.getBlockState(center).getValue(PedestalBlock.LIT), "the flame was only a flare");
+
+            h.assertNull(run.tick(scene(level, controller, center, tick++)), "it falters again");
+            for (int i = 0; i < 20; i++) h.assertNull(run.tick(scene(level, controller, center, tick++)), "there is time again");
+            h.assertNotNull(run.tick(scene(level, controller, center, tick)), "too late");
+        });
+    }
+
+    /** Une vague arrive, vise les piédestaux, puis disparaît avec le rituel. */
+    private static TestResult testTrialDefend(TestContext ctx) {
+        var h = ctx.helper();
+        ServerLevel level = ctx.level();
+        BlockPos center = ctx.player().blockPosition();
+        var controller = new RitualControllerEntity(ModEntities.RITUAL_CONTROLLER, level);
+        AABB around = new AABB(center).inflate(20);
+        int before = level.getEntitiesOfClass(Vindicator.class, around).size();
+        Trial.Run run = new Trials.Defend(Timing.between(0, 1), 50, 3, List.of(EntityTypes.VINDICATOR), 0, 4).start();
+        try {
+            h.assertNull(run.tick(scene(level, controller, center, 0)), "the wave comes");
+            var wave = level.getEntitiesOfClass(Vindicator.class, around);
+            h.assertEquals(before + 3, wave.size(), "three creatures");
+            h.assertNull(run.tick(scene(level, controller, center, 1)), "no second wave yet");
+            h.assertEquals(before + 3, level.getEntitiesOfClass(Vindicator.class, around).size(), "still three");
+        } finally {
+            run.end(scene(level, controller, center, 2));
+        }
+        h.assertEquals(before, level.getEntitiesOfClass(Vindicator.class, around).size(), "they vanish");
+        return TestResult.pass();
     }
 
     private static List<RitualControllerEntity> controllers(ServerLevel level, BlockPos center) {

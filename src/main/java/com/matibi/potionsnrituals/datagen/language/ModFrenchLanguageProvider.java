@@ -338,6 +338,12 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.ritual.hint.biome", "Cette terre ne convient pas...");
         t.add("message.potions-n-rituals.ritual.hint.effect", "Il manque un pouvoir dans vos veines...");
         t.add("message.potions-n-rituals.ritual.hint.offhand", "Votre autre main ne tient pas ce qu'il faut...");
+        t.add("message.potions-n-rituals.ritual.trial.stay.warn", "Revenez dans le cercle ! %s s");
+        t.add("message.potions-n-rituals.ritual.trial.stay.failed", "Le cercle est resté vide...");
+        t.add("message.potions-n-rituals.ritual.trial.rekindle.warn", "Un piédestal vacille, rallumez-le ! %s s");
+        t.add("message.potions-n-rituals.ritual.trial.rekindle.failed", "La flamme s'est éteinte...");
+        t.add("message.potions-n-rituals.ritual.trial.defend.warn", "Ils viennent pour les piédestaux !");
+        t.add("message.potions-n-rituals.ritual.trial.defend.failed", "Un piédestal a cédé...");
         t.add("message.potions-n-rituals.transfusion.need_syringe", "Il vous faut une Seringue pour effectuer une transfusion.");
         t.add("message.potions-n-rituals.transfusion.ageless", "Vous ne vieillissez plus, ce sang serait gaspillé.");
         t.add("commands.potions-n-rituals.aging.info", "%1$s : âge %2$s/%5$s (%3$s, %4$s)");

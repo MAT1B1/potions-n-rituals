@@ -94,6 +94,9 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.sheet.duration.seconds", "Dure %s s");
         t.add("book.potions-n-rituals.sheet.duration.minutes", "Dure %s min");
         t.add("book.potions-n-rituals.sheet.ages", "Vous vieillit");
+        t.add("book.potions-n-rituals.sheet.trial.stay", "Gardez le cercle");
+        t.add("book.potions-n-rituals.sheet.trial.rekindle", "Ravivez les feux");
+        t.add("book.potions-n-rituals.sheet.trial.defend", "Vagues : %s");
 
         t.add("book.potions-n-rituals.basic.albedo.chapter", "II. L'Œuvre au Blanc");
         t.add("book.potions-n-rituals.basic.albedo.title", "☽ II. Albedo");
@@ -457,14 +460,14 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.citrinitas.summon_thunderstorm.desc", "Le ciel se souvient de sa colère.\n\nDéclenche un violent orage.");
         t.add("book.potions-n-rituals.page.citrinitas.echo_shard", "Éclat d'Écho");
         t.add("book.potions-n-rituals.page.citrinitas.echo_shard.desc", "Un cri ancien se fige en cristal.\n\nDonne un éclat d'écho.");
-        t.add("book.potions-n-rituals.page.citrinitas.summon_dawn", "Aube");
-        t.add("book.potions-n-rituals.page.citrinitas.summon_dawn.desc", "La nuit cède avant son heure.\n\nFait lever le jour.");
+        t.add("book.potions-n-rituals.page.citrinitas.summon_night", "Nuit");
+        t.add("book.potions-n-rituals.page.citrinitas.summon_night.desc", "Le jour cède avant son heure.\n\nFait tomber la nuit.");
         t.add("book.potions-n-rituals.page.citrinitas.nether_gate", "Portail du Nether");
         t.add("book.potions-n-rituals.page.citrinitas.nether_gate.desc", "Le sang ouvre la voie.\n\nVous mène au Nether, contre presque toute votre vie.");
         t.add("book.potions-n-rituals.page.citrinitas.seal_nether", "Sceau du Nether");
         t.add("book.potions-n-rituals.page.citrinitas.seal_nether.desc", "Ce qui fut ouvert se referme.\n\nScelle le Nether et en interdit l'accès.");
         t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill", "Plume de Phénix");
-        t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill.desc", "Elle écrit vos commandes. Le monde obéit, et vous payez.");
+        t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill.desc", "Elle commande, et vous payez.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_health", "Élixir de Vie Permanent");
         t.add("book.potions-n-rituals.page.citrinitas.perm_health.desc", "Plus de cœurs, jusqu'à la tombe.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_strength", "Élixir de Force Permanent");
@@ -625,7 +628,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.sheet.brightness.min", "Light %s or more");
         t.add("book.potions-n-rituals.sheet.brightness.max", "Light %s at most");
         t.add("book.potions-n-rituals.sheet.brightness.range", "Light %s to %s");
-        t.add("book.potions-n-rituals.sheet.time", "From %s to %s");
+        t.add("book.potions-n-rituals.sheet.time", "%s to %s");
         t.add("book.potions-n-rituals.sheet.weather.rain", "In the rain");
         t.add("book.potions-n-rituals.sheet.weather.thunder", "In a thunderstorm");
         t.add("book.potions-n-rituals.sheet.weather.clear", "In clear weather");
@@ -639,6 +642,9 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.sheet.duration.seconds", "Lasts %s s");
         t.add("book.potions-n-rituals.sheet.duration.minutes", "Lasts %s min");
         t.add("book.potions-n-rituals.sheet.ages", "Ages you");
+        t.add("book.potions-n-rituals.sheet.trial.stay", "Hold the circle");
+        t.add("book.potions-n-rituals.sheet.trial.rekindle", "Relight the fires");
+        t.add("book.potions-n-rituals.sheet.trial.defend", "Waves: %s");
 
         t.add("book.potions-n-rituals.basic.albedo.chapter", "II. The Work in White");
         t.add("book.potions-n-rituals.basic.albedo.title", "☽ II. Albedo");
@@ -1003,14 +1009,14 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.citrinitas.summon_thunderstorm.desc", "The sky remembers its wrath.\n\nTriggers a violent thunderstorm.");
         t.add("book.potions-n-rituals.page.citrinitas.echo_shard", "Echo Shard");
         t.add("book.potions-n-rituals.page.citrinitas.echo_shard.desc", "An ancient cry freezes into crystal.\n\nGives an echo shard.");
-        t.add("book.potions-n-rituals.page.citrinitas.summon_dawn", "Dawn");
-        t.add("book.potions-n-rituals.page.citrinitas.summon_dawn.desc", "The night yields before its time.\n\nBrings the dawn.");
+        t.add("book.potions-n-rituals.page.citrinitas.summon_night", "Nightfall");
+        t.add("book.potions-n-rituals.page.citrinitas.summon_night.desc", "The day yields before its time.\n\nBrings the night.");
         t.add("book.potions-n-rituals.page.citrinitas.nether_gate", "Nether Portal");
         t.add("book.potions-n-rituals.page.citrinitas.nether_gate.desc", "Blood opens the way.\n\nTakes you to the Nether, for almost all your life.");
         t.add("book.potions-n-rituals.page.citrinitas.seal_nether", "Seal the Nether");
         t.add("book.potions-n-rituals.page.citrinitas.seal_nether.desc", "What was opened closes again.\n\nSeals the Nether and bars all access.");
         t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill", "Phoenix Quill");
-        t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill.desc", "It writes commands. The world obeys, you pay.");
+        t.add("book.potions-n-rituals.page.citrinitas.phoenix_quill.desc", "It writes commands, and you pay.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_health", "Permanent Health Elixir");
         t.add("book.potions-n-rituals.page.citrinitas.perm_health.desc", "More hearts, until the grave.");
         t.add("book.potions-n-rituals.page.citrinitas.perm_strength", "Permanent Strength Elixir");

@@ -341,6 +341,12 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.ritual.hint.biome", "This land is not suitable...");
         t.add("message.potions-n-rituals.ritual.hint.effect", "A power is missing from your veins...");
         t.add("message.potions-n-rituals.ritual.hint.offhand", "Your other hand does not hold what is needed...");
+        t.add("message.potions-n-rituals.ritual.trial.stay.warn", "Get back in the circle! %s s");
+        t.add("message.potions-n-rituals.ritual.trial.stay.failed", "The circle stood empty...");
+        t.add("message.potions-n-rituals.ritual.trial.rekindle.warn", "A pedestal is failing, light it again! %s s");
+        t.add("message.potions-n-rituals.ritual.trial.rekindle.failed", "The flame went out...");
+        t.add("message.potions-n-rituals.ritual.trial.defend.warn", "They are coming for the pedestals!");
+        t.add("message.potions-n-rituals.ritual.trial.defend.failed", "A pedestal gave way...");
         t.add("message.potions-n-rituals.transfusion.need_syringe", "You need a Syringe to perform a transfusion.");
         t.add("message.potions-n-rituals.transfusion.ageless", "You no longer age, the blood is wasted on you.");
         t.add("commands.potions-n-rituals.aging.info", "%1$s: age %2$s/%5$s (%3$s, %4$s)");

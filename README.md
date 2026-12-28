@@ -317,7 +317,7 @@ The books show each ritual with its conditions and duration. All ingredients are
 | Random Effect                | Ignite         | —                                                                   | Turns a potion that has an effect into a random effect, never a permanent bonus, Infinity or Resurrection |
 | Thunderstorm                 | Ignite         | Height: 120–321                                                     | Summons a thunderstorm                     |
 | Echo Shard                   | Kill           | Time: night                                                         | Spawns echo shards                         |
-| Summon Dawn                  | Ignite         | —                                                                   | Sets time to dawn                          |
+| Nightfall                    | Ignite         | —                                                                   | Sets time to night                         |
 | Nether Gate                  | Kill           | Dimension: Overworld                                                | Tears away almost all your health, then teleports you to a safe spot in the Nether |
 | Seal Nether                  | Ignite         | —                                                                   | Seals the Nether permanently               |
 | Phoenix Quill                | Ignite         | - Health: ≤3,<br>- XP: ≥50,<br>- Time: night,<br>- Weather: thunder | Crafts a Phoenix Quill                     |
@@ -365,6 +365,27 @@ Times are fractions of the ritual: `"from": 0.2, "to": 0.8` for a period, `"at":
 | `sound`      | Any sound, once or repeated                              | `sound`, `volume`, `pitch`, `pitch_end`, `every`, `every_end`               |
 
 The height of the focus is set by `focus`, in blocks.
+
+### Ritual trials
+
+A ritual may also put its performers to the test. Failing a trial breaks the ritual, as a wrong condition would:
+
+```json
+"trials": [
+  { "type": "stay", "grace": 60 },
+  { "type": "rekindle", "from": 0.1, "to": 0.9, "every": 200, "time": 100 },
+  { "type": "defend", "from": 0.1, "to": 0.75, "every": 100, "count": 2,
+    "creatures": ["minecraft:zombie", "minecraft:husk"], "hunters": 0.5, "hits": 4 }
+]
+```
+
+| Trial      | What it asks                                                          | Settings                                                                                                                                                                                |
+|------------|-----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `stay`     | At least one player stays in the circle                               | `grace`: ticks allowed outside                                                                                                                                                          |
+| `rekindle` | Now and then a pedestal fails: light it again with a flint and steel | `every`: ticks between two failures, `time`: ticks to react                                                                                                                             |
+| `defend`   | Creatures come to break the pedestals                                 | `creatures`: any entity types, `count` per wave, `every`: ticks between waves, `hunters`: share that attacks players instead (0 to 1), `hits` a pedestal withstands |
+
+The creatures vanish when the ritual ends. While a ritual runs, the items on its pedestals cannot be swapped or taken. In datagen, use `.trial(new Trials.Stay(60))`, once per trial.
 
 > Pattern will be shown in-game with a book
 

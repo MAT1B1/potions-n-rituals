@@ -17,7 +17,7 @@ import java.util.Optional;
 
 /**
  * Critère de progrès « le joueur a vécu telle étape du mod », pour ce que les critères du jeu ne voient pas.
- * Un datapack peut s'en servir : {@code "trigger": "potions-n-rituals:milestone", "conditions": {"milestone": "ritual/summon_dawn"}}.
+ * Un datapack peut s'en servir : {@code "trigger": "potions-n-rituals:milestone", "conditions": {"milestone": "ritual/summon_night"}}.
  */
 public final class MilestoneTrigger extends SimpleCriterionTrigger<MilestoneTrigger.Instance> {
 
@@ -48,7 +48,7 @@ public final class MilestoneTrigger extends SimpleCriterionTrigger<MilestoneTrig
     /** Charge la classe, donc enregistre le critère. */
     public static void register() {}
 
-    /** Étape propre à un rituel : « ritual/summon_dawn », ou « ritual/pack:nom » s'il vient d'un datapack. */
+    /** Étape propre à un rituel : « ritual/summon_night », ou « ritual/pack:nom » s'il vient d'un datapack. */
     public static String ritual(Identifier id) {
         return "ritual/" + (id.getNamespace().equals(PotionsNRituals.MOD_ID) ? id.getPath() : id.toString());
     }

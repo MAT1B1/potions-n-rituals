@@ -9,10 +9,12 @@ import com.matibi.potionsnrituals.ritual.datagen.RitualRecipeProvider;
 import com.matibi.potionsnrituals.ritual.staging.StageEffects;
 import com.matibi.potionsnrituals.ritual.staging.Staging;
 import com.matibi.potionsnrituals.ritual.staging.Timing;
+import com.matibi.potionsnrituals.ritual.trial.Trials;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -89,14 +91,15 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .staging(Staging.SMALL, 0x1FA6A0)
                 .save();
 
-        addRitual("summon_dawn")
-                .pattern(" G ")
-                .pattern("GSG")
-                .pattern(" G ")
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('S', Blocks.SUNFLOWER)
+        // Un lit de n'importe quelle couleur.
+        addRitual("summon_night")
+                .pattern(" I ")
+                .pattern("IBI")
+                .pattern(" I ")
+                .define('I', Items.INK_SAC)
+                .define('B', ItemTags.BEDS)
                 .catalyst(Ritual.Catalysts.IGNITE)
-                .staging(Staging.MEDIUM, 0xFFE27A)
+                .staging(Staging.MEDIUM, 0x5A5FD6)
                 .save();
 
         addRitual("nether_gate_final")
@@ -126,6 +129,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .save();
 
         addRitual(ModItems.PHOENIX_QUILL, 1)
+                .duration(20 * 15)
                 .pattern("N   N   N")
                 .pattern(" BBBBBBB ")
                 .pattern(" BF R FB ")
@@ -147,6 +151,8 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .catalyst(Ritual.Catalysts.IGNITE)
                 .ages()
                 .staging(Staging.GRAND, 0xFF7A1E)
+                .trial(new Trials.Stay(60))
+                .trial(new Trials.Defend(Timing.between(0.07F, 0.75F), 70, 2, List.of(EntityTypes.ZOMBIE), 0, 4))
                 .save();
 
         addRitual(Items.POTION, 1, "perm_health")
@@ -170,6 +176,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .save();
 
         addRitual(Items.POTION, 1, "perm_strength")
+                .duration(20 * 20)
                 .component(DataComponents.POTION_CONTENTS, new PotionContents(ModPotions.PERM_STRENGTH))
                 .pattern("F R F")
                 .pattern(" BBB ")
@@ -186,6 +193,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .catalyst(Ritual.Catalysts.IGNITE)
                 .ages()
                 .staging(Staging.GRAND, 0xE0262A)
+                .trial(new Trials.Defend(Timing.between(0.1F, 0.75F), 80, 1, List.of(EntityTypes.VINDICATOR), 0.5F, 4))
                 .save();
 
         addRitual(Items.POTION, 1, "perm_speed")
@@ -208,6 +216,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .save();
 
         addRitual(Items.POTION, 1, "infinity")
+                .duration(20 * 15)
                 .component(DataComponents.POTION_CONTENTS, new PotionContents(ModPotions.INFINITY))
                 .pattern("BBB")
                 .pattern("BFB")
@@ -219,6 +228,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .catalyst(Ritual.Catalysts.IGNITE)
                 .ages()
                 .staging(Staging.GRAND, 0x8F5BFF)
+                .trial(new Trials.Rekindle(Timing.between(0.15F, 0.8F), 80, 60))
                 .save();
 
         // Rubedo : la Pierre Philosophale. Les trois Principes aux points cardinaux (le Sel à l'est),
@@ -242,6 +252,8 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .time(13000, 23000)
                 .catalyst(Ritual.Catalysts.IGNITE)
                 .staging(Staging.GRAND, 0xFFD700)
+                .trial(new Trials.Stay(60))
+                .trial(new Trials.Rekindle(Timing.between(0.1F, 0.9F), 200, 100))
                 .save();
     }
 }

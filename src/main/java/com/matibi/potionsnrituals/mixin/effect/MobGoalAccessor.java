@@ -9,4 +9,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface MobGoalAccessor {
     @Accessor("goalSelector")
     GoalSelector pnr$getGoalSelector();
+
+    @Accessor("targetSelector")
+    GoalSelector pnr$getTargetSelector();
 }

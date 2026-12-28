@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.ritual;
 
 import com.google.gson.JsonObject;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
+import com.matibi.potionsnrituals.ritual.trial.Trial;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -25,7 +26,7 @@ public final class RitualText {
 
     // ── Fiche du livre ──────────────────────────────────────────────────────────────────
 
-    /** Déclencheur, conditions, durée et prix du rituel, une ligne chacun. */
+    /** Déclencheur, conditions, épreuves, durée et prix du rituel, une ligne chacun. */
     public static MutableComponent sheet(Ritual ritual) {
         MutableComponent sheet = Component.empty();
         ritual.catalyst().ifPresent(catalyst ->
@@ -34,6 +35,8 @@ public final class RitualText {
             Component text = describe(condition);
             if (text != null) line(sheet, text, ChatFormatting.DARK_GREEN);
         }
+        for (Trial trial : ritual.trials())
+            line(sheet, trial.describe(), ChatFormatting.DARK_BLUE);
         line(sheet, duration(ritual.duration()), ChatFormatting.DARK_GRAY);
         if (ritual.ages())
             line(sheet, Component.translatable(SHEET + "ages"), ChatFormatting.DARK_PURPLE);
@@ -138,6 +141,17 @@ public final class RitualText {
 
     public static Component broken() {
         return message("broken");
+    }
+
+    /** Avertissement ou échec d'une épreuve. */
+    public static Component trial(String key, Object... args) {
+        return Component.translatable("message.potions-n-rituals.ritual.trial." + key, args)
+                .withStyle(key.endsWith(".failed") ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD);
+    }
+
+    /** Ligne d'une épreuve dans la fiche. */
+    public static Component trialSheet(String key, Object... args) {
+        return Component.translatable(SHEET + "trial." + key, args);
     }
 
     private static Component message(String key) {

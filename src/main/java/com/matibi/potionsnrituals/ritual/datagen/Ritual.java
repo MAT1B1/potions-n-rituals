@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.ritual.datagen;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.matibi.potionsnrituals.ritual.staging.Staging;
+import com.matibi.potionsnrituals.ritual.trial.Trial;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.ExtraCodecs;
@@ -24,7 +25,8 @@ public record Ritual(
         Optional<String> during,
         Result result,
         boolean ages,
-        Optional<Staging.Choice> staging
+        Optional<Staging.Choice> staging,
+        List<Trial> trials
 ) {
     public static final Codec<Ritual> CODEC = RecordCodecBuilder.create(inst -> inst.group(
             Codec.INT.optionalFieldOf("duration", 200).forGetter(Ritual::duration),
@@ -36,7 +38,8 @@ public record Ritual(
             Result.CODEC.fieldOf("result").forGetter(Ritual::result),
             // Un grand rituel vieillit celui qui l'accomplit (voir ModConfig#aging_ritual_penalty).
             Codec.BOOL.optionalFieldOf("ages", false).forGetter(Ritual::ages),
-            Staging.Choice.CODEC.optionalFieldOf("staging").forGetter(Ritual::staging)
+            Staging.Choice.CODEC.optionalFieldOf("staging").forGetter(Ritual::staging),
+            Trial.CODEC.listOf().optionalFieldOf("trials", List.of()).forGetter(Ritual::trials)
     ).apply(inst, Ritual::new));
 
     public record Result(

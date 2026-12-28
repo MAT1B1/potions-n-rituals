@@ -14,6 +14,8 @@ import com.matibi.potionsnrituals.ritual.staging.Stage;
 import com.matibi.potionsnrituals.ritual.staging.StageEffect;
 import com.matibi.potionsnrituals.ritual.staging.Staging;
 import com.matibi.potionsnrituals.ritual.staging.StagingManager;
+import com.matibi.potionsnrituals.ritual.trial.Trial;
+import com.matibi.potionsnrituals.ritual.trial.TrialScene;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -43,9 +45,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
 import java.util.Optional;
 
 public class RitualControllerEntity extends Entity {
@@ -54,6 +58,9 @@ public class RitualControllerEntity extends Entity {
     private static final EntityDataAccessor<String> RECIPE = SynchedEntityData.defineId(RitualControllerEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> PROGRESS = SynchedEntityData.defineId(RitualControllerEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> ACCOMPLISHED = SynchedEntityData.defineId(RitualControllerEntity.class, EntityDataSerializers.BOOLEAN);
+    /** Piédestal à rallumer, et cercle déserté : ce que les épreuves montrent aux joueurs. */
+    private static final EntityDataAccessor<Optional<BlockPos>> FALTERING = SynchedEntityData.defineId(RitualControllerEntity.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
+    private static final EntityDataAccessor<Boolean> ALERT = SynchedEntityData.defineId(RitualControllerEntity.class, EntityDataSerializers.BOOLEAN);
     /** Entre deux rappels du temps écoulé, chaque client compte seul. */
     private static final int PROGRESS_INTERVAL = 20;
 
@@ -63,6 +70,8 @@ public class RitualControllerEntity extends Entity {
     /** Ticks restants pour laisser finir la mise en scène, une fois le rituel accompli. */
     private int afterglow = 0;
     private @Nullable Staging staging;
+    /** Épreuves en cours, côté serveur ; {@code null} tant qu'elles n'ont pas commencé. */
+    private @Nullable List<Trial.Run> trials;
     /** Côté client seulement. */
     private @Nullable Stage stage;
 
@@ -77,6 +86,8 @@ public class RitualControllerEntity extends Entity {
         builder.define(RECIPE, "");
         builder.define(PROGRESS, 0);
         builder.define(ACCOMPLISHED, false);
+        builder.define(FALTERING, Optional.empty());
+        builder.define(ALERT, false);
     }
 
     public void startRitual(Identifier recipeId, int duration, BlockPos pos) {
@@ -116,6 +127,13 @@ public class RitualControllerEntity extends Entity {
                     action.execute(serverLevel, this, ritual, this.currentTicks);
             });
             this.beginEffects(serverLevel, ritual, maxDuration);
+
+            Component failure = this.tickTrials(serverLevel, ritual);
+            if (failure != null) {
+                this.breakRitual(serverLevel, failure);
+                this.discard();
+                return;
+            }
         }
 
         this.currentTicks++;
@@ -135,6 +153,15 @@ public class RitualControllerEntity extends Entity {
         return this.entityData.get(ACCOMPLISHED);
     }
 
+    /** Ce piédestal sert à un rituel en cours : on ne touche plus à son objet. Vaut des deux côtés. */
+    public static boolean isInUse(Level level, BlockPos pos) {
+        return !level.getEntitiesOfClass(RitualControllerEntity.class, new AABB(pos).inflate(16), controller -> {
+            Identifier id = Identifier.tryParse(controller.entityData.get(RECIPE));
+            Ritual ritual = id == null || controller.isAccomplished() ? null : RitualManager.getAllRituals().get(id);
+            return ritual != null && Stage.cells(ritual, controller.blockPosition()).contains(pos);
+        }).isEmpty();
+    }
+
     public @Nullable Stage getStage() {
         return this.stage;
     }
@@ -145,6 +172,57 @@ public class RitualControllerEntity extends Entity {
         for (StageEffect effect : this.staging.effects())
             if (effect.timing().start(duration) == this.currentTicks)
                 effect.begin(level, Stage.cells(ritual, this.centerPos));
+    }
+
+    private TrialScene scene(ServerLevel level, Ritual ritual) {
+        List<BlockPos> cells = Stage.cells(ritual, this.centerPos);
+        return new TrialScene(level, this, this.centerPos, cells, Stage.radius(cells, this.centerPos),
+                this.currentTicks, this.entityData.get(MAX_DURATION));
+    }
+
+    private @Nullable Component tickTrials(ServerLevel level, Ritual ritual) {
+        if (this.trials == null) this.trials = ritual.trials().stream().map(Trial::start).toList();
+        if (this.trials.isEmpty()) return null;
+        TrialScene scene = this.scene(level, ritual);
+        for (Trial.Run trial : this.trials) {
+            Component failure = trial.tick(scene);
+            if (failure != null) return failure;
+        }
+        return null;
+    }
+
+    private void endTrials() {
+        if (this.trials == null || !(this.level() instanceof ServerLevel level)) return;
+        List<Trial.Run> ended = this.trials;
+        this.trials = List.of();
+        this.setFaltering(null);
+        this.setAlert(false);
+        Ritual ritual = RitualManager.getAllRituals().get(this.recipeId);
+        if (ritual == null || ended.isEmpty()) return;
+        TrialScene scene = this.scene(level, ritual);
+        ended.forEach(trial -> trial.end(scene));
+    }
+
+    public void setFaltering(@Nullable BlockPos pedestal) {
+        this.entityData.set(FALTERING, Optional.ofNullable(pedestal));
+    }
+
+    public Optional<BlockPos> getFaltering() {
+        return this.entityData.get(FALTERING);
+    }
+
+    public void setAlert(boolean alert) {
+        this.entityData.set(ALERT, alert);
+    }
+
+    public boolean isAlert() {
+        return this.entityData.get(ALERT);
+    }
+
+    @Override
+    public void remove(@NonNull RemovalReason reason) {
+        if (reason.shouldDestroy()) this.endTrials();
+        super.remove(reason);
     }
 
     private void tickStage() {
@@ -164,6 +242,7 @@ public class RitualControllerEntity extends Entity {
             // Seul le serveur sait si le rituel aboutit : on attend son verdict au seuil du final.
             next = Math.min(next, duration - 1);
         }
+        this.stage.signal(this.getFaltering().orElse(null), this.isAlert());
         this.stage.advance(next);
     }
 
@@ -189,6 +268,7 @@ public class RitualControllerEntity extends Entity {
 
             Component failure = RitualTriggerManager.findFailure(serverLevel, this.centerPos, ritual).orElse(null);
             if (failure == null) {
+                this.endTrials();
                 reachNearby(serverLevel, MilestoneTrigger.ritual(this.recipeId));
                 consumeIngredients(serverLevel, ritual);
 
@@ -260,12 +340,16 @@ public class RitualControllerEntity extends Entity {
                 this.afterglow = StagingManager.of(ritual).afterglow(this.entityData.get(MAX_DURATION));
                 if (this.afterglow > 0) return;
             } else {
-                RitualTriggerManager.tellNearest(serverLevel, this.centerPos, failure);
-                reachNearby(serverLevel, MilestoneTrigger.RITUAL_FAILED);
-                triggerRitualFailure(serverLevel);
+                this.breakRitual(serverLevel, failure);
             }
         }
         this.discard();
+    }
+
+    private void breakRitual(ServerLevel level, Component reason) {
+        RitualTriggerManager.tellNearest(level, this.centerPos, reason);
+        reachNearby(level, MilestoneTrigger.RITUAL_FAILED);
+        triggerRitualFailure(level);
     }
 
     /** Tous ceux qui entourent le rituel y participent. */

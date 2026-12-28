@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.matibi.potionsnrituals.ritual.staging.StageEffect;
 import com.matibi.potionsnrituals.ritual.staging.Staging;
+import com.matibi.potionsnrituals.ritual.trial.Trial;
 import com.matibi.potionsnrituals.util.ModUtils;
 import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -14,12 +15,14 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
@@ -137,6 +140,7 @@ public abstract class RitualRecipeProvider implements DataProvider {
         private String duringAction = null;
         private boolean ages = false;
         private Staging.Choice staging = null;
+        private final List<Trial> trials = new ArrayList<>();
 
         private String resultItem = null;
         private String resultBlock = null;
@@ -191,6 +195,9 @@ public abstract class RitualRecipeProvider implements DataProvider {
         public RitualBuilder define(char symbol, Item item) { return this.define(symbol, Ingredient.of(item)); }
         public RitualBuilder define(char symbol, Block block) { return this.define(symbol, Ingredient.of(block)); }
         public RitualBuilder define(char symbol, HolderSet<Item> tag) { return this.define(symbol, Ingredient.of(tag)); }
+        public RitualBuilder define(char symbol, TagKey<Item> tag) {
+            return this.define(symbol, this.provider.lookup.lookupOrThrow(Registries.ITEM).getOrThrow(tag));
+        }
         public RitualBuilder catalyst(Ritual.Catalysts catalyst) { this.catalyst = catalyst; return this; }
         public RitualBuilder during(String action) { this.duringAction = action; return this; }
         /** Le rituel vieillit celui qui l'accomplit. */
@@ -204,6 +211,8 @@ public abstract class RitualRecipeProvider implements DataProvider {
             return staging(new Staging.Choice(preset, Optional.of(color), Optional.empty(), add, remove));
         }
         public RitualBuilder staging(Staging.Choice choice) { this.staging = choice; return this; }
+        /** Une épreuve à surmonter pendant le rituel ; peut s'appeler plusieurs fois. */
+        public RitualBuilder trial(Trial trial) { this.trials.add(trial); return this; }
 
 
         public enum WEATHER { RAIN, THUNDER, CLEAR }
@@ -340,10 +349,12 @@ public abstract class RitualRecipeProvider implements DataProvider {
                     Optional.ofNullable(this.resultCount)
             );
 
-            return new Ritual(this.duration, this.keys, this.pattern, Optional.ofNullable(this.catalyst), this.conditions, Optional.ofNullable(this.duringAction), ritualResult, this.ages, Optional.ofNullable(this.staging));
+            return new Ritual(this.duration, this.keys, this.pattern, Optional.ofNullable(this.catalyst), this.conditions, Optional.ofNullable(this.duringAction), ritualResult, this.ages, Optional.ofNullable(this.staging), List.copyOf(this.trials));
         }
 
         private JsonElement fixIngredientFormat(JsonElement element) {
+            // Une étiquette (« #minecraft:beds ») ne peut pas être mise dans une liste.
+            if (element.isJsonPrimitive() && element.getAsString().startsWith("#")) return element;
             if (element.isJsonArray()) {
                 JsonArray arr = new JsonArray();
                 for (JsonElement e : element.getAsJsonArray()) arr.add(normalizeEntry(e));
