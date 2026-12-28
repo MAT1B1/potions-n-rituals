@@ -47,7 +47,8 @@ public class AlchemicalStoneItem extends PotionItem {
 
         boolean applied = false;
         for (MobEffectInstance effect : contents.getAllEffects()) {
-            if (effect.getEffect().value() instanceof TerrainEffect terrainEffect) {
+            TerrainEffect terrainEffect = TerrainEffect.of(effect.getEffect());
+            if (terrainEffect != null) {
                 if (terrainEffect.isBlockNonApplicable(serverLevel, pos)) {
                     if (player != null)
                         player.sendOverlayMessage(

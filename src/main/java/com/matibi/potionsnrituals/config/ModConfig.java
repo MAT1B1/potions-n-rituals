@@ -278,9 +278,15 @@ public class ModConfig {
     @SerialEntry public int frost_radius = 1;
     @SerialEntry public int frost_radius_per_level = 1;
 
-    // ── Giant (pierre alchimique) ─────────────────────────────────────────────
+    // ── Photosynthesis (pierre alchimique) ────────────────────────────────────
+    @SerialEntry public int photosynthesis_radius = 1;
+    @SerialEntry public int photosynthesis_radius_per_level = 1;
     @SerialEntry public int growth_max_tries = 4;
     @SerialEntry public int growth_max_tries_per_level = 4;
+
+    // ── Levitation (pierre alchimique) ────────────────────────────────────────
+    @SerialEntry public int levitation_lift_radius = 1;
+    @SerialEntry public int levitation_lift_height = 3;
 
     // ── Resurrection ──────────────────────────────────────────────────────────
     @SerialEntry public int max_resurrection = 5;

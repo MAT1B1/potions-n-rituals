@@ -106,8 +106,10 @@ public class AlbedoBookItem extends CustomBookItem {
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ALCHEMIST))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.IGNITION)),
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.IGNITION))
-                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.GIANT)),
-                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.GIANT))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.PHOTOSYNTHESIS)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.PHOTOSYNTHESIS))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.LEVITATION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.LEVITATION))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.RESURRECTION)),
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.RESURRECTION))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.FREEZING)),

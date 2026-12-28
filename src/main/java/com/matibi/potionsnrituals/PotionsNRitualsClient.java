@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals;
 
+import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.block.ModBlockEntities;
 import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlock;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlockEntityRenderer;
@@ -62,6 +63,7 @@ public class PotionsNRitualsClient implements ClientModInitializer {
 		KeyInputHandler.register();
 		ModItemTintSources.register();
 		ModDataComponents.registerTooltips();
+		AlchemicalStone.registerTooltip();
 		ItemTooltipCallback.EVENT.register((stack, _, _, lines) -> {
 			if (Bans.isBanned(stack)) lines.add(Component.translatable("tooltip.potions-n-rituals.banned").withStyle(ChatFormatting.RED));
 		});

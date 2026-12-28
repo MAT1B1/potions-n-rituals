@@ -112,12 +112,14 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("effect.potions-n-rituals.ageless", "Éternel");
 
         registerWithAlchemicalStone("resurrection", "Résurrection");
+        // La pierre de Géant n'existe plus : son nom sert aux mondes qui en ont encore.
         registerWithAlchemicalStone("giant", "Géant");
         registerWithAlchemicalStone("petrification", "Pétrification");
         registerWithAlchemicalStone("acid", "Acidité", "d'Acidité");
         registerWithAlchemicalStone("ignition", "Ignition", "d'Ignition");
         registerWithAlchemicalStone("alchemist", "Alchimiste", "de l'Alchimiste");
         addItem("alchemical_stone.effect.freezing", "Pierre de Gel");
+        addItem("alchemical_stone.effect.levitation", "Pierre de Lévitation");
         registerWithAlchemicalStone("senescence", "Sénescence", "de Sénescence");
 
         registerElixir("perm_health", "Vie");
@@ -269,6 +271,20 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("key.category.potions-n-rituals.main", "Potions & Rituals");
 
         // Mod Text
+        addItem("alchemical_stone.desc.empty", "À charger dans un chaudron de potion");
+        addItem("alchemical_stone.desc.acid", "Dissout les blocs autour, sauf les plus durs");
+        addItem("alchemical_stone.desc.acid.strong", "Dissout une large zone, même l'obsidienne");
+        addItem("alchemical_stone.desc.petrification", "Change un bloc en pierres, et le sable en grès");
+        addItem("alchemical_stone.desc.petrification.strong", "Change un bloc en bedrock");
+        addItem("alchemical_stone.desc.alchemist", "Change un bloc ou un minerai de charbon en or");
+        addItem("alchemical_stone.desc.ignition", "Cuit un bloc, et change une bûche en bloc de charbon");
+        addItem("alchemical_stone.desc.photosynthesis", "Fait mûrir les cultures autour, à ciel ouvert");
+        addItem("alchemical_stone.desc.photosynthesis.strong", "Fait mûrir un champ entier");
+        addItem("alchemical_stone.desc.levitation", "Soulève le sol, et ceux qui s'y tiennent");
+        addItem("alchemical_stone.desc.resurrection", "Vous fait renaître sur le bloc touché");
+        addItem("alchemical_stone.desc.freezing", "Change l'eau proche en glace");
+        addItem("alchemical_stone.desc.freezing.strong", "Change en glace l'eau d'une large zone");
+        addItem("alchemical_stone.desc.senescence", "Oxyde le cuivre et effrite la pierre autour");
         addItem("alchemical_stone.block_only", "Les pierres alchimiques ne peuvent être utilisées que sur des blocs");
         addItem("alchemical_stone.block_not_good", "Le bloc n'est pas compatible");
         t.add("itemGroup.potions-n-rituals.alchemy", "Alchimie");

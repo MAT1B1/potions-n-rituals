@@ -118,11 +118,11 @@ public class BookUtils {
     @Environment(EnvType.CLIENT)
     public static void createStoneChapter(BookStructure.Chapter sub, Holder<AlchemicalStone> stone) {
         if (Bans.isItemBanned(ModItems.ALCHEMICAL_STONE) || Bans.isPotionBanned(AlchemicalStone.getPotion(stone))) return;
-        sub.page(createStonePage(stone, ""));
+        sub.page(createStonePage(stone));
     }
 
     @Environment(EnvType.CLIENT)
-    public static BookPage createStonePage(Holder<AlchemicalStone> stone, String body) {
+    public static BookPage createStonePage(Holder<AlchemicalStone> stone) {
         Holder<Potion> potion = AlchemicalStone.getPotion(stone);
         return new BookPage.ImagePage(
                 getIdString(stone),
@@ -131,8 +131,21 @@ public class BookUtils {
                         BookPage.Image.fromItem(AlchemicalStone.getItemStack(stone)),
                         BookPage.Image.fromTexture(getEffectTexture(potion), 64, 64, null, 0xFFE6D8BA)
                 ),
-                body != null ? Component.translatable(body) : null
+                stoneDescription(stone.value())
         );
+    }
+
+    /** Le texte de l'infobulle, suivi de celui de la pierre renforcée quand son action change. Le tout doit tenir sur une page. */
+    @Environment(EnvType.CLIENT)
+    private static Component stoneDescription(AlchemicalStone stone) {
+        String key = AlchemicalStone.descriptionKey(stone.effect(), 0);
+        String strongKey = AlchemicalStone.descriptionKey(stone.effect(), 1);
+        MutableComponent body = Component.translatable(key).append(".");
+        if (!strongKey.equals(key))
+            body.append("\n\n")
+                    .append(Component.translatable("potion.potency.1").withStyle(ChatFormatting.BOLD))
+                    .append(" - ").append(Component.translatable(strongKey)).append(".");
+        return body;
     }
 
     @Environment(EnvType.CLIENT)

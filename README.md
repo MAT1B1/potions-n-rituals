@@ -273,7 +273,8 @@ Items capable of **storing potion essences** and **applying the effect to the te
 | Petrification | Converts blocks to cobblestone (or sandstone for sand). Strong: converts to **bedrock** |
 | Alchemist     | Transmutes coal blocks/ore into gold blocks/ore                                         |
 | Ignition      | Smelts blocks like a furnace                                                            |
-| Giant         | Grows crops to maturity                                                                 |
+| Photosynthesis | Ripens the crops in a 3×3 area under the open sky, or grows the plant you touch. Strong: larger area |
+| Levitation    | Lifts the ground 3 blocks up in a 3×3 area, with everything standing on it. Chests, unbreakable blocks and Horcruxes stay in place |
 | Resurrection  | Grants Resurrection effect and sets teleport anchor point                               |
 | Freezing      | Freezes nearby water sources into ice in a radius. Strong: larger radius                |
 | Senescence    | Oxidizes copper by one stage and crumbles stone (stone → cobblestone → gravel → sand) in a radius |
@@ -592,8 +593,7 @@ You are free to add Potions & Rituals to any modpack, and to use any of the mod 
 </div>
 
 > I know some of you don't like AI at all, but yes I used AI to do 
-> some of the work (translation, debugging, testing), however I did 
-> not used it for textures and I checked the code myself. I did this 
+> some of the work (translation, debugging, testing and 2 textures), and I checked the code myself. I did this 
 > mod because I thought it might be fun to play, I will update it when 
 > someone ask me or when I start my 2 weeks minecraft period. If the mod 
 > is not up to date, it will not be because of AI, I might be focused 

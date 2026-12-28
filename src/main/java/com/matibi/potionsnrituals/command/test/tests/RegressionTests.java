@@ -24,6 +24,8 @@ import com.matibi.potionsnrituals.world.dimension.ModDimensions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -54,6 +56,7 @@ public final class RegressionTests {
 
     static {
         TestRegistry.register("cauldron_refuses_charged_stones", RegressionTests::testChargedStone);
+        TestRegistry.register("saved_stone_stacks_with_a_new_one", RegressionTests::testStoneStacking);
         TestRegistry.register("ghost_walk_survives_removal", RegressionTests::testGhostWalkRemoval);
         TestRegistry.register("quill_price_reads_the_real_command", RegressionTests::testQuillPrice);
         TestRegistry.register("age_bonus_applies_once", RegressionTests::testAgeBonusOnce);
@@ -87,6 +90,17 @@ public final class RegressionTests {
             ctx.helper().assertEquals(1, ctx.player().getMainHandItem().getCount(), "the stone is kept");
             return TestResult.pass();
         }));
+    }
+
+    /** Une pierre relue depuis la sauvegarde doit rester identique à une pierre neuve, sinon elles ne s'empilent plus. */
+    private static TestResult testStoneStacking(TestContext ctx) {
+        var ops = RegistryOps.create(NbtOps.INSTANCE, ctx.level().registryAccess());
+        for (AlchemicalStone stone : ModAlchemicalStone.ALCHEMICAL_STONE_REGISTRY) {
+            ItemStack fresh = AlchemicalStone.getItemStack(stone.effect(), stone.amplifier());
+            ItemStack saved = ItemStack.CODEC.parse(ops, ItemStack.CODEC.encodeStart(ops, fresh).getOrThrow()).getOrThrow();
+            ctx.helper().assertTrue(ItemStack.isSameItemSameComponents(fresh, saved), stone.id() + " still stacks once saved");
+        }
+        return TestResult.pass();
     }
 
     private static TestResult testGhostWalkRemoval(TestContext ctx) {

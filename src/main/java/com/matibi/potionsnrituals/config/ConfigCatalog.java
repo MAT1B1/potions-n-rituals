@@ -169,8 +169,7 @@ public final class ConfigCatalog {
                 // Corps
                 effect("body", ModEffects.GIANT,
                         gain("giant_size", 4), gain("giant_reach", 4), gain("giant_damage", 4), gain("giant_speed", 4), gain("giant_jump", 4),
-                        gain("giant_step", 4), share("giant_attack_speed_loss"),
-                        number("growth_max_tries", 32), number("growth_max_tries_per_level", 32)),
+                        gain("giant_step", 4), share("giant_attack_speed_loss")),
                 effect("body", ModEffects.DWARF,
                         share("dwarf_size_loss"), share("dwarf_reach_loss"), share("dwarf_damage_loss"), share("dwarf_speed_loss"),
                         share("dwarf_jump_loss"), share("dwarf_step_loss"), gain("dwarf_attack_speed", 4)),
@@ -182,7 +181,10 @@ public final class ConfigCatalog {
                 effect("body", ModEffects.LIQUID_WALKER, levels("liquid_walker_lava_level", 5).from(1)),
                 effect("body", ModEffects.SATURATION, number("base_saturation", 0.1), number("saturation_per_level", 0.1)),
                 effect("body", ModEffects.PHOTOSYNTHESIS,
-                        number("photosynthesis_food", 10), number("photosynthesis_base_saturation", 2), number("photosynthesis_saturation_per_level", 1)),
+                        number("photosynthesis_food", 10), number("photosynthesis_base_saturation", 2), number("photosynthesis_saturation_per_level", 1),
+                        blocks("photosynthesis_radius", 8), blocks("photosynthesis_radius_per_level", 4),
+                        number("growth_max_tries", 32), number("growth_max_tries_per_level", 32)),
+                effect("body", MobEffects.LEVITATION, blocks("levitation_lift_radius", 4), blocks("levitation_lift_height", 8).from(1)),
                 effect("body", ModEffects.PREGNANT, time("pregnancy_duration", 7200).from(20), blocks("max_distance_pregnancy", 32)),
                 effect("body", ModEffects.COLD, seconds("min_cough_time", 60), seconds("max_cough_time", 60)),
                 effect("body", ModEffects.ASTHMA,
@@ -261,6 +263,7 @@ public final class ConfigCatalog {
         table("acid_radius", "acid_radius_per_level");
         table("acid_depth", "acid_depth_per_level");
         table("frost_radius", "frost_radius_per_level");
+        table("photosynthesis_radius", "photosynthesis_radius_per_level");
         table("growth_max_tries", "growth_max_tries_per_level");
         table("base_climb", "climb_per_level");
         table("base_saturation", "saturation_per_level");

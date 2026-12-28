@@ -66,31 +66,29 @@ public class GauntletItem extends Item {
 
         MobEffectInstance activeEffect = effectList.get(activeIndex);
 
-        // Gantelets chargés avant que cette pierre ne soit refusée.
-        if (ModConfig.get().gauntlet_blacklist.contains(activeEffect.getEffect())) {
+        TerrainEffect terrainEffect = TerrainEffect.of(activeEffect.getEffect());
+        // Gantelets chargés avant que cette pierre ne soit refusée, ou ne perde son pouvoir (Géant).
+        if (terrainEffect == null || ModConfig.get().gauntlet_blacklist.contains(activeEffect.getEffect())) {
             if (player != null)
                 player.sendOverlayMessage(Component.translatable("message.potions-n-rituals.gauntlet.refused"));
             return InteractionResult.FAIL;
         }
 
-        if (activeEffect.getEffect().value() instanceof TerrainEffect terrainEffect) {
-            if (player != null && (!serverLevel.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), stack)))
-                return InteractionResult.FAIL;
-            if (terrainEffect.isBlockNonApplicable(serverLevel, pos)) {
-                if (player != null)
-                    player.sendOverlayMessage(Component.translatable("item.potions-n-rituals.alchemical_stone.block_not_good"));
-                return InteractionResult.FAIL;
-            }
-
-            terrainEffect.useOnBlock(serverLevel, player, pos, activeEffect.getDuration(), activeEffect.getAmplifier());
-            // Le gantelet ne consomme pas ses pierres : le cooldown et l'usure limitent les transformations.
-            if (player != null && !player.isCreative()) {
-                player.getCooldowns().addCooldown(stack, ModConfig.get().gauntlet_cooldown);
-                int wear = wear(activeEffect.getEffect());
-                stack.hurtAndBreak(wear, player, context.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-            }
+        if (player != null && (!serverLevel.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), stack)))
+            return InteractionResult.FAIL;
+        if (terrainEffect.isBlockNonApplicable(serverLevel, pos)) {
+            if (player != null)
+                player.sendOverlayMessage(Component.translatable("item.potions-n-rituals.alchemical_stone.block_not_good"));
+            return InteractionResult.FAIL;
         }
 
+        terrainEffect.useOnBlock(serverLevel, player, pos, activeEffect.getDuration(), activeEffect.getAmplifier());
+        // Le gantelet ne consomme pas ses pierres : le cooldown et l'usure limitent les transformations.
+        if (player != null && !player.isCreative()) {
+            player.getCooldowns().addCooldown(stack, ModConfig.get().gauntlet_cooldown);
+            int wear = wear(activeEffect.getEffect());
+            stack.hurtAndBreak(wear, player, context.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+        }
         return InteractionResult.SUCCESS;
     }
 

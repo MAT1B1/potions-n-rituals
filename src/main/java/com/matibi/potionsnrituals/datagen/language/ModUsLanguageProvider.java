@@ -114,6 +114,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("effect.potions-n-rituals." + "unstable", "Unstable");
         addItem("syringe.effect.potions-n-rituals.unstable", "Unstable Syringe");
 
+        // La pierre de Géant n'existe plus : son nom sert aux mondes qui en ont encore.
         registerWithAlchemicalStone("giant", "Giant");
         registerWithAlchemicalStone("resurrection", "Resurrection");
         registerWithAlchemicalStone("petrification", "Petrification");
@@ -121,6 +122,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         registerWithAlchemicalStone("ignition", "Ignition");
         registerWithAlchemicalStone("alchemist", "Alchemist");
         addItem("alchemical_stone.effect.freezing", "Freezing Stone");
+        addItem("alchemical_stone.effect.levitation", "Levitation Stone");
         registerWithAlchemicalStone("senescence", "Senescence");
 
         registerElixir("perm_health", "Health");
@@ -272,6 +274,20 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("key.category.potions-n-rituals.main", "Potions & Rituals");
 
         // Mod Text
+        addItem("alchemical_stone.desc.empty", "Charge it in a cauldron of potion");
+        addItem("alchemical_stone.desc.acid", "Dissolves the blocks around, except the hardest");
+        addItem("alchemical_stone.desc.acid.strong", "Dissolves a wide area, even obsidian");
+        addItem("alchemical_stone.desc.petrification", "Turns a block into cobblestone, sand into sandstone");
+        addItem("alchemical_stone.desc.petrification.strong", "Turns a block into bedrock");
+        addItem("alchemical_stone.desc.alchemist", "Turns a coal block or ore into gold");
+        addItem("alchemical_stone.desc.ignition", "Smelts a block, and turns a log into a block of coal");
+        addItem("alchemical_stone.desc.photosynthesis", "Ripens the crops around, under the open sky");
+        addItem("alchemical_stone.desc.photosynthesis.strong", "Ripens a whole field");
+        addItem("alchemical_stone.desc.levitation", "Lifts the ground, and those standing on it");
+        addItem("alchemical_stone.desc.resurrection", "Brings you back to life on the block you touch");
+        addItem("alchemical_stone.desc.freezing", "Turns nearby water into ice");
+        addItem("alchemical_stone.desc.freezing.strong", "Turns the water of a wide area into ice");
+        addItem("alchemical_stone.desc.senescence", "Oxidizes copper and crumbles stone around");
         addItem("alchemical_stone.block_only", "Runes can only be used on blocks");
         addItem("alchemical_stone.block_not_good", "The block is not compatible");
         t.add("itemGroup.potions-n-rituals.alchemy", "Alchemy");

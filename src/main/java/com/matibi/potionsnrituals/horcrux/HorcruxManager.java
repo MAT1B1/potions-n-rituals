@@ -314,6 +314,14 @@ public final class HorcruxManager {
         }
     }
 
+    /** Vrai si ce bloc posé est un Horcruxe : le déplacer le détruirait. */
+    public static boolean isHorcruxBlock(ServerLevel level, BlockPos pos) {
+        if (server == null) return false;
+        GlobalPos where = GlobalPos.of(level.dimension(), pos.immutable());
+        return registry().entries().stream()
+                .anyMatch(entry -> entry.kind() == Kind.BLOCK && entry.location().filter(where::equals).isPresent());
+    }
+
     /** Surveille les Horcruxes blocs : un bloc absent de sa position a été miné, explosé ou déplacé. */
     private static void scanBlocks() {
         if (server == null) return;

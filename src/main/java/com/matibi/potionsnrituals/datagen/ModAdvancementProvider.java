@@ -107,7 +107,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
         AdvancementHolder citrinitas = Advancement.Builder.advancement()
                 .parent(albedo)
                 .display(
-                        Items.QUARTZ, // À remplacer plus tard par ton premier talisman !
+                        ModItems.TALISMAN,
                         Component.translatable("advancements.potions-n-rituals.citrinitas.title"),
                         Component.translatable("advancements.potions-n-rituals.citrinitas.description"),
                         AdvancementType.CHALLENGE,
@@ -123,7 +123,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
         AdvancementHolder rubedo = Advancement.Builder.advancement()
                 .parent(citrinitas)
                 .display(
-                        Items.END_STONE, // À remplacer plus tard par ton item de rituel ultime !
+                        ModItems.PHILOSOPHERS_STONE,
                         Component.translatable("advancements.potions-n-rituals.rubedo.title"),
                         Component.translatable("advancements.potions-n-rituals.rubedo.description"),
                         AdvancementType.GOAL,

@@ -2,8 +2,10 @@ package com.matibi.potionsnrituals.item.custom.alchemicalStone;
 
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import com.matibi.potionsnrituals.item.ModItems;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -12,6 +14,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.Holder;
@@ -20,6 +23,8 @@ import net.minecraft.ChatFormatting;
 import java.util.*;
 
 public record AlchemicalStone(Identifier id, Holder<MobEffect> effect, int amplifier) {
+
+    private static final String DESCRIPTION = "item.potions-n-rituals.alchemical_stone.desc.";
 
     public static ItemStack getItemStack(Holder<AlchemicalStone> entry) {
         AlchemicalStone stone = entry.value();
@@ -48,7 +53,7 @@ public record AlchemicalStone(Identifier id, Holder<MobEffect> effect, int ampli
     public static ItemStack getItemStack(Holder<MobEffect> effect, int amplifier, int number) {
         Identifier effectId = BuiltInRegistries.MOB_EFFECT.getKey(effect.value());
 
-        if (effect.value() instanceof TerrainEffect && effectId != null) {
+        if (TerrainEffect.of(effect) != null && effectId != null) {
 
             ItemStack stack = new ItemStack(ModItems.ALCHEMICAL_STONE, number);
 
@@ -100,9 +105,25 @@ public record AlchemicalStone(Identifier id, Holder<MobEffect> effect, int ampli
         }
 
         stack.set(DataComponents.LORE,
-                new net.minecraft.world.item.component.ItemLore(
-                        List.of(effectName.withStyle(s -> s.withColor(color).withItalic(false))),
-                        List.of()
-                ));
+                new ItemLore(List.of(effectName.withStyle(s -> s.withColor(color).withItalic(false)))));
+    }
+
+    /** Ajoute sous l'effet ce que la pierre fait au terrain. Calculé à l'affichage : les pierres déjà possédées l'ont aussi. */
+    public static void registerTooltip() {
+        ItemTooltipCallback.EVENT.register((stack, _, _, lines) -> {
+            if (!stack.is(ModItems.ALCHEMICAL_STONE)) return;
+            PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+            MobEffectInstance effect = contents == null || !contents.hasEffects() ? null : contents.getAllEffects().iterator().next();
+            String key = effect == null ? DESCRIPTION + "empty" : descriptionKey(effect.getEffect(), effect.getAmplifier());
+            if (Language.getInstance().has(key))
+                lines.add(Math.min(2, lines.size()), Component.translatable(key).withStyle(ChatFormatting.GRAY));
+        });
+    }
+
+    /** Les pierres renforcées dont l'action change ont leur propre texte, « .strong ». À n'appeler que côté client. */
+    public static String descriptionKey(Holder<MobEffect> effect, int amplifier) {
+        Identifier id = BuiltInRegistries.MOB_EFFECT.getKey(effect.value());
+        String key = DESCRIPTION + (id == null ? "empty" : id.getPath());
+        return amplifier > 0 && Language.getInstance().has(key + ".strong") ? key + ".strong" : key;
     }
 }
