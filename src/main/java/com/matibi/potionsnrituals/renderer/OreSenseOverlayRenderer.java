@@ -1,6 +1,7 @@
 package com.matibi.potionsnrituals.renderer;
 
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.helper.OreBlocks;
 import com.matibi.potionsnrituals.network.OreSensePayload;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -30,11 +31,11 @@ public class OreSenseOverlayRenderer {
         ClientPlayNetworking.registerGlobalReceiver(OreSensePayload.TYPE, (payload, _) -> {
             targetInViewIntensity = payload.inViewIntensity();
             if (payload.inViewIntensity() > 0.01f)
-                targetInViewColor = payload.inViewColor();
+                targetInViewColor = OreBlocks.glow(payload.inView());
 
             targetOffViewIntensity = payload.offViewIntensity();
             if (payload.offViewIntensity() > 0.01f) {
-                targetOffViewColor = payload.offViewColor();
+                targetOffViewColor = OreBlocks.glow(payload.offView());
                 targetAngle = payload.offViewAngle();
             }
         });
@@ -55,8 +56,8 @@ public class OreSenseOverlayRenderer {
     }
 
     private static void render(GuiGraphicsExtractor graphics) {
-        currentInViewIntensity  = Mth.lerp(ModConfig.get().lerp_speed, currentInViewIntensity,  targetInViewIntensity);
-        currentOffViewIntensity = Mth.lerp(ModConfig.get().lerp_speed, currentOffViewIntensity, targetOffViewIntensity);
+        currentInViewIntensity  = Mth.lerp(ModConfig.local().lerp_speed, currentInViewIntensity,  targetInViewIntensity);
+        currentOffViewIntensity = Mth.lerp(ModConfig.local().lerp_speed, currentOffViewIntensity, targetOffViewIntensity);
         currentAngle = lerpAngle(currentAngle, targetAngle, 0.1f);
 
         if (currentInViewIntensity < 0.01f && currentOffViewIntensity < 0.01f) return;
@@ -64,12 +65,12 @@ public class OreSenseOverlayRenderer {
         Minecraft mc = Minecraft.getInstance();
         int w = mc.getWindow().getGuiScaledWidth();
         int h = mc.getWindow().getGuiScaledHeight();
-        int thick = (int)(Math.min(w, h) * ModConfig.get().thick);
+        int thick = (int)(Math.min(w, h) * ModConfig.local().thick);
 
         // ── Haut / Bas : ore dans le champ de vision ──────────────────────
         if (currentInViewIntensity > 0.01f) {
             currentInViewColor = lerpColor(currentInViewColor, targetInViewColor, 0.05f);
-            float alpha = Math.clamp(currentInViewIntensity * ModConfig.get().alpha_max, 0.0f, ModConfig.get().alpha_max);
+            float alpha = Math.clamp(currentInViewIntensity * ModConfig.local().alpha_max, 0.0f, ModConfig.local().alpha_max);
             int opaque = (currentInViewColor & 0x00FFFFFF) | ((int)(alpha * 255) << 24);
             int transp = currentInViewColor & 0x00FFFFFF;
 
@@ -80,7 +81,7 @@ public class OreSenseOverlayRenderer {
         // ── Gauche / Droite : ore hors du champ de vision ─────────────────
         if (currentOffViewIntensity > 0.01f) {
             currentOffViewColor = lerpColor(currentOffViewColor, targetOffViewColor, 0.05f);
-            float alpha = Math.clamp(currentOffViewIntensity * ModConfig.get().alpha_max, 0.0f, ModConfig.get().alpha_max);
+            float alpha = Math.clamp(currentOffViewIntensity * ModConfig.local().alpha_max, 0.0f, ModConfig.local().alpha_max);
             int transp = currentOffViewColor & 0x00FFFFFF;
 
             // sin(angle) > 0 → ore à droite, < 0 → ore à gauche

@@ -50,7 +50,7 @@ public class RubedoBookItem extends CustomBookItem {
                                                 "book.potions-n-rituals.rubedo.stone.ritual",
                                                 "philosophers_stone_ritual",
                                                 "book.potions-n-rituals.rubedo.stone.ritual.desc"))
-                                .subChapter("book.potions-n-rituals.rubedo.stone.effect", sub -> sub
+                                .subChapter(ModItems.PHILOSOPHERS_STONE, "book.potions-n-rituals.rubedo.stone.effect", sub -> sub
                                         .page(text("stone_effect",
                                                 "book.potions-n-rituals.rubedo.stone.effect",
                                                 "book.potions-n-rituals.rubedo.stone.effect.body"))
@@ -61,16 +61,16 @@ public class RubedoBookItem extends CustomBookItem {
 
                         // ── Chapitre : Les Horcruxes ────────────────────────────────────
                         .chapter("book.potions-n-rituals.rubedo.chapter.horcrux", c -> c
-                                .subChapter("book.potions-n-rituals.rubedo.horcrux.nail", sub -> sub
+                                .subChapter(ModItems.ALCHEMICAL_NAIL, "book.potions-n-rituals.rubedo.horcrux.nail", sub -> sub
                                         .page(BookUtils.createCraftingPage("alchemical_nail_craft",
                                                 "book.potions-n-rituals.rubedo.horcrux.nail",
                                                 ModItems.ALCHEMICAL_NAIL,
                                                 "book.potions-n-rituals.rubedo.horcrux.nail.desc")))
-                                .subChapter("book.potions-n-rituals.rubedo.horcrux.bind", sub -> sub
+                                .subChapter(ModItems.ALCHEMICAL_NAIL, "book.potions-n-rituals.rubedo.horcrux.bind", sub -> sub
                                         .page(text("horcrux_bind",
                                                 "book.potions-n-rituals.rubedo.horcrux.bind",
                                                 "book.potions-n-rituals.rubedo.horcrux.bind.body")))
-                                .subChapter("book.potions-n-rituals.rubedo.horcrux.protection", sub -> sub
+                                .subChapter(ModItems.ALCHEMICAL_NAIL, "book.potions-n-rituals.rubedo.horcrux.protection", sub -> sub
                                         .page(text("horcrux_protection",
                                                 "book.potions-n-rituals.rubedo.horcrux.protection",
                                                 "book.potions-n-rituals.rubedo.horcrux.protection.body"))

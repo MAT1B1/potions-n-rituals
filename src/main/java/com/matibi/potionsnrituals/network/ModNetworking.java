@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.network;
 
 import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.aging.AgingManager;
+import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.datacomponent.PersonalBookmark;
@@ -68,7 +69,7 @@ public final class ModNetworking {
             ItemStack quillStack = player.getMainHandItem().is(ModItems.PHOENIX_QUILL)
                     ? player.getMainHandItem()
                     : player.getOffhandItem().is(ModItems.PHOENIX_QUILL) ? player.getOffhandItem() : ItemStack.EMPTY;
-            if (quillStack.isEmpty()) return;
+            if (quillStack.isEmpty() || Bans.refuses(quillStack, player)) return;
 
             String command = CommandPricing.normalize(payload.command());
             if (command.isEmpty()) return;

@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.mixin.effect;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -23,11 +24,12 @@ public abstract class XpMixin {
         MobEffectInstance xpBoost = player.getEffect(ModEffects.XP_BOOST);
         MobEffectInstance xpReduction = player.getEffect(ModEffects.XP_REDUCTION);
 
+        ModConfig config = ModConfig.get();
         double exact = i;
         if (xpReduction != null)
-            exact /= 2 + xpReduction.getAmplifier();
+            exact /= Math.max(1.0F, config.xp_reduction_divisor + xpReduction.getAmplifier() * config.xp_reduction_divisor_per_level);
         else if (xpBoost != null)
-            exact *= 2 + xpBoost.getAmplifier();
+            exact *= config.xp_boost_multiplier + xpBoost.getAmplifier() * config.xp_boost_multiplier_per_level;
         exact = exact * AgingManager.xpMultiplier(player) + pnr$xpRemainder;
 
         // La marge absorbe les arrondis : trois tiers de point font bien un point.

@@ -13,10 +13,11 @@ quand on rajoute un item:
     - faire un mixin si necessaire
     - si il y a des constantes modifiables:
         - les mettre dans le ModConfig.java
-        - les ajouter dans le ModConfigScreen.java
+        - les ajouter dans le ConfigCatalog.java
         - rajouter les trad dans ModConfigLanguageHelper.java
     - rajouter l'item dans ModItems.java
     - si c'est un talisman:
+        - ajouter a la liste ARTIFACTS de ConfigChoices.java (pour pouvoir l'interdire)
         - ajouter a AlbedoBookItem.java
         - ajouter trad de AlbedoBookItem.java dans le ModBookLanguageHelper.java
         - rajouter la recettes dans ModRecipeProvider.java
@@ -24,5 +25,5 @@ quand on rajoute un item:
 
 En ajoutant un item, mob, dimension, effet ou autre, s'il y a des constantes modifiables:
     - les mettre dans le ModConfig.java
-    - les ajouter dans le ModConfigScreen.java
+    - les ajouter dans le ConfigCatalog.java
     - rajouter les trad dans ModConfigLanguageHelper.java

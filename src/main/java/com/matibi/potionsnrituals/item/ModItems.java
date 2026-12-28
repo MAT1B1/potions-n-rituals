@@ -86,7 +86,6 @@ public class ModItems {
             ),
             ALCHEMICAL_STONE = register("alchemical_stone",
                 new AlchemicalStoneItem(props("alchemical_stone")
-                    .stacksTo(16)
                     .component(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
                 )
             ),

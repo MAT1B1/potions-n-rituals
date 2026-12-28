@@ -1,5 +1,7 @@
 package com.matibi.potionsnrituals.util;
 
+import com.matibi.potionsnrituals.item.ModItems;
+import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.book.BookPage;
@@ -114,6 +116,12 @@ public class BookUtils {
     }
 
     @Environment(EnvType.CLIENT)
+    public static void createStoneChapter(BookStructure.Chapter sub, Holder<AlchemicalStone> stone) {
+        if (Bans.isItemBanned(ModItems.ALCHEMICAL_STONE) || Bans.isPotionBanned(AlchemicalStone.getPotion(stone))) return;
+        sub.page(createStonePage(stone, ""));
+    }
+
+    @Environment(EnvType.CLIENT)
     public static BookPage createStonePage(Holder<AlchemicalStone> stone, String body) {
         Holder<Potion> potion = AlchemicalStone.getPotion(stone);
         return new BookPage.ImagePage(
@@ -216,6 +224,7 @@ public class BookUtils {
     @Environment(EnvType.CLIENT)
     public static void createPotionChapter(BookStructure.Chapter sub, Holder<Potion> potion,
                                            String resume, String explanation, String brew, Object... values) {
+        if (Bans.isPotionBanned(potion)) return;
         String id = getIdString(potion);
         sub .page(createPotionPage(potion, resume).onLeftSide())
             .page(createStandardPage(id + "_explanation", "book.potions-n-rituals.page.how_it_works", explanation, values))
@@ -228,6 +237,8 @@ public class BookUtils {
 
     @Environment(EnvType.CLIENT)
     public static void createRitualChapter(BookStructure.Chapter sub, String title, String ritualId, String description) {
+        Ritual ritual = RitualManager.getAllRituals().get(ModUtils.id(ritualId));
+        if (ritual != null && Bans.isRitualBanned(ritual)) return;
         // Le motif à gauche, sa fiche en face.
         sub .page(createRitualPage(title, ritualId, "").onLeftSide())
             .page(createRitualSheetPage(runes(Component.translatable(title)), ritualId, description));
@@ -235,6 +246,7 @@ public class BookUtils {
 
     @Environment(EnvType.CLIENT)
     public static void createTalismanChapter(BookStructure.Chapter sub, Item item, String explanation, String recipe) {
+        if (Bans.isItemBanned(item)) return;
         String id = getIdString(item);
         sub .page(new BookPage.ImagePage(id, Component.literal("§l" + getName(item)),
                         List.of(BookPage.Image.fromItem(new ItemStack(item))),
@@ -244,6 +256,7 @@ public class BookUtils {
 
     @Environment(EnvType.CLIENT)
     public static void createTalismanThroughRitualChapter(BookStructure.Chapter sub, Item item, String explanation) {
+        if (Bans.isItemBanned(item)) return;
         String id = getIdString(item);
         String idRitual = id.split(":")[1] + "_ritual";
         sub .page(new BookPage.ImagePage(id, Component.literal("§l" + getName(item)),

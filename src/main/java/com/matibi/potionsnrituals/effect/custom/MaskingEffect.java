@@ -1,7 +1,9 @@
 package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.aging.AgingManager;
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -41,7 +43,7 @@ public class MaskingEffect extends MobEffect {
     private static void applyMasking(LivingEntity mob) {
         List<MobEffectInstance> effects = mob.getActiveEffects().stream()
                 .filter(e -> !e.getEffect().equals(ModEffects.MASKING)
-                        && !e.getEffect().equals(ModEffects.RESURRECTION))
+                        && !ModUtils.isListed(ModConfig.get().masking_exceptions, e.getEffect()))
                 .map(e -> new MobEffectInstance(
                         e.getEffect(),
                         e.getDuration(),

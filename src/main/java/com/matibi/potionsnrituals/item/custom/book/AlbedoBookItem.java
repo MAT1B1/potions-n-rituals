@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.item.custom.book;
 import com.matibi.potionsnrituals.book.BookPage;
 import com.matibi.potionsnrituals.book.BookStructure;
 import com.matibi.potionsnrituals.book.BookValues;
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
@@ -36,12 +37,12 @@ public class AlbedoBookItem extends CustomBookItem {
                                 .page(BookUtils.createRitualSheetPage(Component.translatable("book.potions-n-rituals.sheet.title"), "nether_gate_final", null))
                                 .page(new BookPage.TextPage(null,
                                         Component.translatable("book.potions-n-rituals.page.nether_gate.warning.title"),
-                                        Component.translatable("book.potions-n-rituals.page.nether_gate.warning")))
+                                        Component.translatable("book.potions-n-rituals.page.nether_gate.warning" + (ModConfig.get().nether_open ? ".open" : ""))))
                         )
                         // ── Chapitre : Les artefacts ────────────────────────────────────
                         .chapter("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.artifacts", c -> c
                                 .page(BookUtils.createIllustrationPage("artefact_page").onRightSide())
-                                .subChapter("book.potions-n-rituals.page.alchemy_guide_albedo.chapter.talisman", sub -> sub
+                                .subChapter(ModItems.TALISMAN, "book.potions-n-rituals.page.alchemy_guide_albedo.chapter.talisman", sub -> sub
                                         .page(BookUtils.createCraftingPage("talisman", "book.potions-n-rituals.page.talisman_recipe", ModItems.TALISMAN, "book.potions-n-rituals.page.talisman.desc").onLeftSide())
                                         .page(new BookPage.TextPage(null, null, Component.translatable("book.potions-n-rituals.page.talisman.more")))
                                 )
@@ -61,7 +62,7 @@ public class AlbedoBookItem extends CustomBookItem {
                                         BookUtils.createTalismanChapter(sub, ModItems.DECOY,
                                                 "book.potions-n-rituals.page.artifact.decoy.desc",
                                                 ""))
-                                .subChapter(BookUtils.getName(ModItems.BREAKABLE_POTION), sub -> sub
+                                .subChapter(ModItems.BREAKABLE_POTION, BookUtils.getName(ModItems.BREAKABLE_POTION), sub -> sub
                                         .page(new BookPage.ImagePage("breakable_potion", Component.literal("§l" + BookUtils.getName(ModItems.BREAKABLE_POTION)),
                                                 List.of(BookPage.Image.fromItem(PotionContents.createItemStack(ModItems.BREAKABLE_POTION, Potions.HEALING))),
                                                 Component.translatable("book.potions-n-rituals.page.artifact.breakable_potion.desc")).onLeftSide())
@@ -98,21 +99,21 @@ public class AlbedoBookItem extends CustomBookItem {
                         // ── Chapitre : Les alchemical stones ────────────────────────────
                         .chapter("item.potions-n-rituals.alchemical_stone", c -> c
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ACID)),
-                                        s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.ACID, "")))
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ACID))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.PETRIFICATION)),
-                                        s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.PETRIFICATION, "")))
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.PETRIFICATION))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ALCHEMIST)),
-                                        s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.ALCHEMIST, "")))
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ALCHEMIST))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.IGNITION)),
-                                        s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.IGNITION, "")))
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.IGNITION))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.GIANT)),
-                                        s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.GIANT, "")))
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.GIANT))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.RESURRECTION)),
-                                        s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.RESURRECTION, "")))
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.RESURRECTION))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.FREEZING)),
-                                        s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.FREEZING, "")))
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.FREEZING))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.SENESCENCE)),
-                                        s -> s.page(BookUtils.createStonePage(ModAlchemicalStone.SENESCENCE, "")))
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.SENESCENCE))
                         )
         );
     }

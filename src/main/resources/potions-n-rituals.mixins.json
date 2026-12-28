@@ -61,7 +61,14 @@
     "aging.SpiritAgeMixin",
     "aging.SplashDoseMixin",
     "miasma.BrewingPollutionMixin",
-    "miasma.NaturalRegenMixin"
+    "miasma.NaturalRegenMixin",
+    "CreativeModeTabsAccessor",
+    "PotionAccessor",
+    "brewingNpotion.PotionDurationMixin",
+    "bans.ItemStackMixin",
+    "bans.MerchantOfferMixin",
+    "bans.PotionContentsMixin",
+    "bans.RecipeManagerMixin"
   ],
   "client": [
     "InvisibilityRingMixin",
@@ -72,7 +79,8 @@
     "effect.PregnantNameMixin",
     "effect.XpLife.GuiMixin",
     "aging.InventoryAgeMixin",
-    "aging.ContainerScreenAccessor"
+    "aging.ContainerScreenAccessor",
+    "bans.RecipeCollectionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,5 +1,7 @@
 package com.matibi.potionsnrituals.mixin;
 
+import com.matibi.potionsnrituals.item.ModItems;
+import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.item.custom.talisman.InvisibilityRingItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -19,7 +21,7 @@ public class InvisibilityRingMixin {
         boolean hasRingInRight = state.rightHandItemStack.getItem() instanceof InvisibilityRingItem;
         boolean hasRingInLeft = state.leftHandItemStack.getItem() instanceof InvisibilityRingItem;
 
-        if (hasRingInRight || hasRingInLeft)
+        if ((hasRingInRight || hasRingInLeft) && !Bans.isItemBanned(ModItems.RING))
             ci.cancel();
     }
 }

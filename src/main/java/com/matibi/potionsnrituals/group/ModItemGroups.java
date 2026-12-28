@@ -5,6 +5,7 @@ import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
+import com.matibi.potionsnrituals.mixin.CreativeModeTabsAccessor;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Holder;
@@ -26,7 +27,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-import com.matibi.potionsnrituals.config.ModConfig;
 
 public class ModItemGroups {
     public static final ResourceKey<CreativeModeTab> ALCHEMY =
@@ -45,7 +45,6 @@ public class ModItemGroups {
                         List<Holder<Potion>> all = BuiltInRegistries.POTION.entrySet().stream()
                                 .map(e -> BuiltInRegistries.POTION.wrapAsHolder(e.getValue()))
                                 .filter(e -> !SKIP.contains(e.value()))
-                                .filter(e -> !ModConfig.get().isPotionBlacklisted(e))
                                 .sorted(Comparator
                                         .<Holder<Potion>, String>comparing(e -> {
                                             var effects = e.value().getEffects();
@@ -109,7 +108,7 @@ public class ModItemGroups {
                         entries.accept(ModItems.ALCHEMICAL_STONE);
                         ModAlchemicalStone.ALCHEMICAL_STONE_REGISTRY.asHolderIdMap().forEach( entry -> {
                             ItemStack stack = AlchemicalStone.getItemStack(entry);
-                            if (!stack.isEmpty() && !ModConfig.get().isStoneBlacklisted(entry))
+                            if (!stack.isEmpty())
                                 entries.accept(stack);
                         });
                     })
@@ -118,6 +117,11 @@ public class ModItemGroups {
 
     public static void register() {
         PotionsNRituals.LOGGER.info("Registering mod groups for " + PotionsNRituals.MOD_ID);
+    }
+
+    /** Fait relire la config aux onglets du mode créatif, la prochaine fois qu'on les ouvre. */
+    public static void refresh() {
+        CreativeModeTabsAccessor.pnr$setCachedParameters(null);
     }
 
     public static void addPotionType(Item item, CreativeModeTab.Output entries, List<Holder<Potion>> all) {

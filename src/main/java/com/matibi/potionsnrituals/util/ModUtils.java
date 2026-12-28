@@ -28,6 +28,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import org.jspecify.annotations.Nullable;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -41,6 +42,22 @@ public class ModUtils {
     public static List<String> effectNames(Holder<MobEffect> effect) {
         return effect.unwrapKey().map(ResourceKey::identifier).map(id -> id.getNamespace().equals(PotionsNRituals.MOD_ID)
                 ? List.of(id.toString(), id.getPath()) : List.of(id.toString())).orElse(List.of());
+    }
+
+    /** Vrai si l'effet figure dans une liste de la config. */
+    public static boolean isListed(List<String> names, Holder<MobEffect> effect) {
+        return !names.isEmpty() && effectNames(effect).stream().anyMatch(names::contains);
+    }
+
+    /** Identifiant écrit dans la config : sans espace de noms, il est du mod. {@code null} s'il ne se lit pas. */
+    public static @Nullable Identifier readId(String name) {
+        String clean = name.strip();
+        return Identifier.tryParse(clean.indexOf(':') < 0 ? PotionsNRituals.MOD_ID + ":" + clean : clean);
+    }
+
+    /** L'inverse de {@link #readId}. */
+    public static String writeId(Identifier id) {
+        return id.getNamespace().equals(PotionsNRituals.MOD_ID) ? id.getPath() : id.toString();
     }
 
     public static Ingredient potionIngredient(Holder<Potion> potionHolder) {

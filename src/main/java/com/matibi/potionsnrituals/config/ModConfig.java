@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.config;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.google.gson.ExclusionStrategy;
 import com.google.gson.FieldAttributes;
 import com.google.gson.Gson;
@@ -7,7 +8,6 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.effect.ModEffects;
-import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.util.ModUtils;
 import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
@@ -16,7 +16,6 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.item.alchemy.Potion;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -43,6 +42,12 @@ public class ModConfig {
     /** Mots que la Plume de Phénix refuse, où qu'ils soient dans la commande. */
     public static final List<String> DEFAULT_QUILL_FORBIDDEN_WORDS = List.of("command_block", "phoenix_quill", "philosophers_stone");
 
+    /** Une Résurrection cachée ferait oublier qu'il reste des vies. */
+    public static final List<String> DEFAULT_MASKING_EXCEPTIONS = List.of("resurrection");
+
+    /** États posés par le mod lui-même, que Contre-effet ne doit pas bloquer. */
+    public static final List<String> DEFAULT_COUNTER_EFFECT_EXCEPTIONS = List.of("ageless", "pregnant");
+
     // Doit rester avant HANDLER : YACL crée une instance dès son initialisation.
 
     public static final ConfigClassHandler<ModConfig> HANDLER = ConfigClassHandler.createBuilder(ModConfig.class)
@@ -53,10 +58,6 @@ public class ModConfig {
             .build();
 
     // ── Non-serialized (runtime only) ──────────────────────────────────────────────────
-    public List<Holder<MobEffect>> blacklist_effect = List.of();
-    public List<Holder<Potion>> blacklist_potions = List.of();
-    public List<Holder<AlchemicalStone>> blacklist_stone = List.of();
-
     public Set<Holder<MobEffect>> infinity_blacklist = Set.of(
             ModEffects.RESONANCE, ModEffects.BERSERK, ModEffects.GHOST_WALK, ModEffects.COUNTER_EFFECT
     );
@@ -80,14 +81,17 @@ public class ModConfig {
     /** Effets que le Gantelet refuse : il ne consomme pas ses pierres, une seule Résurrection y vaudrait des dizaines de vies. */
     public Set<Holder<MobEffect>> gauntlet_blacklist = Set.of(ModEffects.RESURRECTION);
 
-    /** États posés par le mod lui-même, que Contre-effet ne doit pas bloquer. */
-    public Set<Holder<MobEffect>> counter_effect_bypass = Set.of(ModEffects.AGELESS, ModEffects.PREGNANT);
-
     public List<Holder<MobEffect>> unstable_pool = List.of(
             MobEffects.POISON, MobEffects.WEAKNESS, MobEffects.BLINDNESS,
             MobEffects.HUNGER, MobEffects.WITHER, MobEffects.BAD_OMEN,
             ModEffects.RESURRECTION
     );
+
+    // ── Interdits ───────────────────────────────────────────────────────────────────────
+    // Des identifiants, sans « potions-n-rituals: » pour ce qui vient du mod. Voir Bans.
+    @SerialEntry public List<String> banned_effects = new ArrayList<>();
+    @SerialEntry public List<String> banned_potions = new ArrayList<>();
+    @SerialEntry public List<String> banned_items = new ArrayList<>();
 
     // ── Potions & Items ─────────────────────────────────────────────────────────────────
 
@@ -121,6 +125,9 @@ public class ModConfig {
 
     // ── Potion Stacks ─────────────────────────────────────────────────────────
     @SerialEntry public int max_potion_stack = 16;
+    @SerialEntry public int max_splash_potion_stack = 16;
+    @SerialEntry public int max_lingering_potion_stack = 16;
+    @SerialEntry public int alchemical_stone_stack = 16;
 
     // ── Potion duration ───────────────────────────────────────────────────────
     @SerialEntry public int dur_instant = 1;
@@ -129,6 +136,8 @@ public class ModConfig {
     @SerialEntry public int dur_basic = 20 * 60 * 3;
     @SerialEntry public int dur_long = 20 * 60 * 8;
     @SerialEntry public int dur_inf = -1;
+    /** Potions qui ne suivent pas leur famille. Voir PotionDurations. */
+    @SerialEntry public List<String> potion_durations = new ArrayList<>();
 
     // ── Imbued Effect Hit ─────────────────────────────────────────────────────
     @SerialEntry public int default_hit = 10;
@@ -147,6 +156,8 @@ public class ModConfig {
     @SerialEntry public int pocket_dimension_width = 3;
     @SerialEntry public int pocket_dimension_length = 3;
     @SerialEntry public int pocket_dimension_height = 3;
+    /** Un monde neuf laisse allumer les portails du Nether. Le rituel du Sceau peut toujours le fermer. */
+    @SerialEntry public boolean nether_open = false;
     @SerialEntry public int xp_command_price = 50;
     @SerialEntry public int gauntlet_cooldown = 5 * 20;
     @SerialEntry public int gauntlet_durability = 64;
@@ -267,7 +278,7 @@ public class ModConfig {
     @SerialEntry public int frost_radius = 1;
     @SerialEntry public int frost_radius_per_level = 1;
 
-    // ── Giant ─────────────────────────────────────────────────────────────────
+    // ── Giant (pierre alchimique) ─────────────────────────────────────────────
     @SerialEntry public int growth_max_tries = 4;
     @SerialEntry public int growth_max_tries_per_level = 4;
 
@@ -294,12 +305,13 @@ public class ModConfig {
 
     // ── Oblivion ──────────────────────────────────────────────────────────────
     @SerialEntry public float inventory_forgotten = 0.25f;
-    @SerialEntry public int tp_max_try = 50;
 
     // ── Ore Sense ─────────────────────────────────────────────────────────────
     @SerialEntry public int ore_scan_range = 5;
     @SerialEntry public int ore_scan_range_per_level = 3;
     @SerialEntry public int ore_scan_interval = 10;
+    /** Voir OreBlocks. */
+    @SerialEntry public List<String> ore_blocks = new ArrayList<>();
     @SerialEntry public int coal_color = 0x2A2A2A;
     @SerialEntry public int iron_color = 0xD8A98A;
     @SerialEntry public int gold_color = 0xF0D020;
@@ -310,10 +322,13 @@ public class ModConfig {
     @SerialEntry public int copper_color = 0xE07040;
     @SerialEntry public int ancient_debris_color = 0x6B3A2A;
     @SerialEntry public int quartz_color = 0xF0EEE8;
-    @SerialEntry public int ore_color = 0xF0C838;
     @SerialEntry public float alpha_max = 0.85f;
     @SerialEntry public float lerp_speed = 0.08f;
     @SerialEntry public float thick = 0.15f;
+
+    // ── Masking, Counter-effect ───────────────────────────────────────────────
+    @SerialEntry public List<String> masking_exceptions = new ArrayList<>(DEFAULT_MASKING_EXCEPTIONS);
+    @SerialEntry public List<String> counter_effect_exceptions = new ArrayList<>(DEFAULT_COUNTER_EFFECT_EXCEPTIONS);
 
     // ── Photosynthesis ────────────────────────────────────────────────────────
     @SerialEntry public int photosynthesis_food = 1;
@@ -402,6 +417,79 @@ public class ModConfig {
     // ── Reality Check ──────────────────────────────────────────────────────────
     @SerialEntry public double reality_check_max_slowdown = 0.7D;
 
+    // ── Asthma : air perdu à chaque tick, sur 300 ─────────────────────────────
+    @SerialEntry public int asthma_air_loss = 3;
+    @SerialEntry public int asthma_running_air_loss = 7;
+    @SerialEntry public float asthma_damage = 1.0f;
+
+    // ── Berserk ───────────────────────────────────────────────────────────────
+    @SerialEntry public double berserk_damage = 1.0D;
+    @SerialEntry public double berserk_attack_speed = 1.0D;
+    @SerialEntry public double berserk_mining = 1.0D;
+    @SerialEntry public double berserk_speed = 0.15D;
+    @SerialEntry public double berserk_jump = 0.15D;
+    @SerialEntry public int berserk_aftermath_duration = 20 * 10;
+
+    // ── Double Health ─────────────────────────────────────────────────────────
+    @SerialEntry public float double_health_bonus = 1.0f;
+
+    // ── Dwarf ─────────────────────────────────────────────────────────────────
+    @SerialEntry public double dwarf_size_loss = 0.5D;
+    @SerialEntry public double dwarf_reach_loss = 0.4D;
+    @SerialEntry public double dwarf_damage_loss = 0.4D;
+    @SerialEntry public double dwarf_speed_loss = 0.4D;
+    @SerialEntry public double dwarf_jump_loss = 0.35D;
+    @SerialEntry public double dwarf_step_loss = 0.4D;
+    @SerialEntry public double dwarf_attack_speed = 1.0D;
+
+    // ── Giant ─────────────────────────────────────────────────────────────────
+    @SerialEntry public double giant_size = 1.0D;
+    @SerialEntry public double giant_reach = 1.0D;
+    @SerialEntry public double giant_damage = 1.0D;
+    @SerialEntry public double giant_speed = 1.0D;
+    @SerialEntry public double giant_jump = 1.0D;
+    @SerialEntry public double giant_step = 1.0D;
+    @SerialEntry public double giant_attack_speed_loss = 0.5D;
+
+    // ── Long Legs ─────────────────────────────────────────────────────────────
+    @SerialEntry public double long_leg_step = 0.4D;
+    @SerialEntry public double long_leg_speed = 0.1D;
+
+    // ── Stun ──────────────────────────────────────────────────────────────────
+    @SerialEntry public double stun_loss = 0.95D;
+
+    // ── Liquid Walker ─────────────────────────────────────────────────────────
+    @SerialEntry public int liquid_walker_lava_level = 2;
+
+    // ── Paranoia ──────────────────────────────────────────────────────────────
+    @SerialEntry public float paranoia_chance = 0.2f;
+    @SerialEntry public double paranoia_distance = 5.0D;
+
+    // ── Teleportation ─────────────────────────────────────────────────────────
+    @SerialEntry public double teleportation_min_distance = 8.0D;
+    @SerialEntry public double teleportation_max_distance = 16.0D;
+    @SerialEntry public int tp_max_try = 50;
+
+    // ── Rejuvenation : guérison d'un zombie villageois, plus rapide qu'avec la pomme dorée ──
+    @SerialEntry public int rejuvenation_cure_duration = 20 * 20;
+
+    // ── XP Boost / XP Reduction / XP Life ─────────────────────────────────────
+    @SerialEntry public float xp_boost_multiplier = 2.0f;
+    @SerialEntry public float xp_boost_multiplier_per_level = 1.0f;
+    @SerialEntry public float xp_reduction_divisor = 2.0f;
+    @SerialEntry public float xp_reduction_divisor_per_level = 1.0f;
+    @SerialEntry public float xp_life_health_per_level = 2.0f;
+
+    // ── Brainwashing ──────────────────────────────────────────────────────────
+    @SerialEntry public double brainwashing_range = 16.0D;
+    @SerialEntry public int brainwashing_price_multiplier = 4;
+
+    // ── Activation ────────────────────────────────────────────────────────────
+    @SerialEntry public int activation_signal = 15;
+
+    // ── Midas ─────────────────────────────────────────────────────────────────
+    @SerialEntry public int midas_interval = 10;
+
     // ── Active Effect ───────────────────────────────────────────────────────────────
     @SerialEntry public double medusa_range = 20.0;
     @SerialEntry public double medusa_range_per_level = 5.0;
@@ -452,6 +540,11 @@ public class ModConfig {
         return fromServer != null ? fromServer : local();
     }
 
+    /** Vrai quand on joue chez un autre : ses réglages remplacent ceux de cette machine. */
+    public static boolean isRemote() {
+        return remote != null;
+    }
+
     /** Config de cette machine, la seule que l'écran d'options modifie et enregistre. */
     public static ModConfig local() {
         return HANDLER.instance();
@@ -474,22 +567,6 @@ public class ModConfig {
         remote = null;
     }
 
-    // ── Helper methods ──────────────────────────────────────────────────────────────────
-    public boolean isPotionBlacklisted(Holder<Potion> potion) {
-        if (blacklist_potions.contains(potion)) return true;
-        return potion.value().getEffects().stream()
-                .anyMatch(instance -> isEffectBlacklisted(instance.getEffect()));
-    }
-
-    public boolean isStoneBlacklisted(Holder<AlchemicalStone> stone) {
-        if (blacklist_stone.contains(stone)) return true;
-        return blacklist_effect.contains(stone.value().effect());
-    }
-
-    public boolean isEffectBlacklisted(Holder<MobEffect> effect) {
-        return blacklist_effect.contains(effect);
-    }
-
     public static void register() {
         // Un fichier illisible n'est pas réécrit : le joueur pourra le réparer.
         if (HANDLER.load() && local().upgrade()) HANDLER.save();
@@ -497,12 +574,14 @@ public class ModConfig {
 
     /** Ajoute une seule fois à une ancienne config ce qu'elle ne peut pas connaître ; le joueur peut ensuite l'enlever. */
     public boolean upgrade() {
-        if (this.config_version >= 1) return false;
-        if (!this.quill_forbidden_commands.contains("aging ageless")) {
+        if (this.config_version >= 2) return false;
+        if (this.config_version < 1 && !this.quill_forbidden_commands.contains("aging ageless")) {
             this.quill_forbidden_commands = new ArrayList<>(this.quill_forbidden_commands);
             this.quill_forbidden_commands.add("aging ageless");
         }
-        this.config_version = 1;
+        // Un seul nombre valait pour les trois fioles.
+        this.max_splash_potion_stack = this.max_lingering_potion_stack = this.max_potion_stack;
+        this.config_version = 2;
         return true;
     }
 }

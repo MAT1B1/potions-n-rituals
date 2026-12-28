@@ -46,7 +46,7 @@ public final class MiasmaBorderRenderer {
         shown = Math.clamp(target, shown - step, shown + step);
 
         int stage = Math.min(STAGES, (int) (shown * STAGES));
-        float opacity = Math.clamp(ModConfig.get().miasma_border_opacity, 0.0f, 1.0f);
+        float opacity = Math.clamp(ModConfig.local().miasma_border_opacity, 0.0f, 1.0f);
         if (stage < 1 || opacity <= 0.0f) return;
 
         int width = graphics.guiWidth();

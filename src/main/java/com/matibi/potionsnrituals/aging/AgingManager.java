@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.aging;
 
+import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.config.ModConfig;
@@ -130,7 +131,12 @@ public final class AgingManager {
     }
 
     public static boolean isAgeless(Player player) {
-        return get(player).ageless();
+        return isFrozen(get(player));
+    }
+
+    /** L'état reste noté même si l'effet est interdit : il reprend dès que l'interdit est levé. */
+    private static boolean isFrozen(AgingData data) {
+        return data.ageless() && !Bans.isEffectBanned(ModEffects.AGELESS);
     }
 
     /** Multiplicateur d'XP lié à la tranche d'âge. */
@@ -179,7 +185,7 @@ public final class AgingManager {
     public static void addAge(ServerPlayer player, long delta) {
         if (!ModConfig.get().aging_enabled || delta == 0) return;
         AgingData data = get(player);
-        if (data.ageless()) return;
+        if (isFrozen(data)) return;
         set(player, data.withAge(data.age() + delta));
     }
 
@@ -205,7 +211,7 @@ public final class AgingManager {
         ModConfig cfg = ModConfig.get();
         if (!cfg.aging_enabled) return;
         AgingData data = get(player);
-        if (data.ageless()) return;
+        if (isFrozen(data)) return;
 
         float doses = data.doses() + 1f;
         if (doses > cfg.aging_potion_dose_threshold) {
@@ -276,13 +282,13 @@ public final class AgingManager {
 
         AgingData data = get(player);
 
-        if (data.ageless() && !player.hasEffect(ModEffects.AGELESS))
+        if (isFrozen(data) && !player.hasEffect(ModEffects.AGELESS))
             player.addEffect(new MobEffectInstance(ModEffects.AGELESS, -1, 0, true, true, true));
-        else if (!data.ageless() && player.hasEffect(ModEffects.AGELESS))
+        else if (!isFrozen(data) && player.hasEffect(ModEffects.AGELESS))
             player.removeEffect(ModEffects.AGELESS);
 
         // Le temps est figé dans la Dimension Spirituelle ; les joueurs en créatif ne vieillissent pas non plus.
-        boolean frozen = data.ageless()
+        boolean frozen = isFrozen(data)
                 || player.isCreative()
                 || player.level().dimension() == ModDimensions.SPIRIT_DIMENSION;
 
@@ -300,7 +306,7 @@ public final class AgingManager {
 
         stage = stageOf(data.age());
         notifyStageChange(player, stage);
-        applyStageEffects(player, stage, data.ageless());
+        applyStageEffects(player, stage, isFrozen(data));
 
         boolean dies = false;
         if (!frozen && data.age() >= lifespan()) {
@@ -440,7 +446,7 @@ public final class AgingManager {
         if (!ModConfig.get().aging_enabled) return;
 
         AgingData data = get(player);
-        if (data.ageless()) {
+        if (isFrozen(data)) {
             if (HorcruxManager.isBacklashing(player.getUUID())) return;
             // Mort par /kill ou par le vide : un Horcruxe ne sauve plus que le statut.
             if (HorcruxManager.sacrificeFor(player)) {

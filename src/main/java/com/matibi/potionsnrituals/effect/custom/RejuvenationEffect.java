@@ -15,9 +15,6 @@ import org.jspecify.annotations.NonNull;
 
 public class RejuvenationEffect extends MobEffect {
 
-    /** Durée de la guérison d'un zombie villageois (ticks) : plus rapide qu'avec la pomme dorée. */
-    private static final int CURE_TICKS = 20 * 20;
-
     public RejuvenationEffect() {
         super(MobEffectCategory.BENEFICIAL, 0xF5E6A8);
     }
@@ -31,7 +28,7 @@ public class RejuvenationEffect extends MobEffect {
             }
             case ZombieVillager zombie -> {
                 if (!zombie.isConverting())
-                    ((ZombieVillagerAccessor) zombie).pnr$startConverting(null, CURE_TICKS);
+                    ((ZombieVillagerAccessor) zombie).pnr$startConverting(null, Math.max(1, ModConfig.get().rejuvenation_cure_duration));
             }
             case AgeableMob mob -> {
                 if (!mob.isBaby())

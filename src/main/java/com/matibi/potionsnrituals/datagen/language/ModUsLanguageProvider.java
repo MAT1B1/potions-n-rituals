@@ -35,7 +35,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         generateMisc();
 
         ModBookLanguageHelper.generateBookEnUsTranslations(t);
-        ModConfigLanguageHelper.generateConfigEnUsTranslations(t);
+        ModConfigLanguageHelper.generate(t, false);
 
         this.additionalTranslations.forEach(t::add);
     }
@@ -318,6 +318,9 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.horcrux.backlash", "A fragment of your soul has been destroyed!");
         t.add("message.potions-n-rituals.transfusion.done", "Young blood courses through your veins...");
         t.add("message.potions-n-rituals.transfusion.too_soon", "Your body still refuses young blood: wait %s min.");
+        t.add("message.potions-n-rituals.banned", "This is banned in this world.");
+        t.add("tooltip.potions-n-rituals.banned", "Banned");
+        t.add("message.potions-n-rituals.ritual.hint.banned", "This ritual is banned in this world...");
         t.add("message.potions-n-rituals.gauntlet.refused", "The gauntlet refuses the power of this stone.");
         t.add("message.potions-n-rituals.ritual.hint.no_match", "This pattern answers to no ritual...");
         t.add("message.potions-n-rituals.ritual.hint.broken", "The pattern was broken!");

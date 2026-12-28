@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -21,7 +22,7 @@ public class CounterEffect extends MobEffect {
             return counter == null
                     || instance.is(ModEffects.COUNTER_EFFECT)
                     || instance.getAmplifier() > counter.getAmplifier()
-                    || ModConfig.get().counter_effect_bypass.contains(instance.getEffect());
+                    || ModUtils.isListed(ModConfig.get().counter_effect_exceptions, instance.getEffect());
         });
     }
 }

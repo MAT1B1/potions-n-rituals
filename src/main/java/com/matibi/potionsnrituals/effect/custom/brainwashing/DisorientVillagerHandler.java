@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom.brainwashing;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -41,7 +42,7 @@ public class DisorientVillagerHandler {
 
                     offers.forEach(offer -> {
                         int base = offer.getCostA().getCount();
-                        int price = random.nextIntBetweenInclusive(1, Math.max(2, base * 4));
+                        int price = random.nextIntBetweenInclusive(1, Math.max(2, base * ModConfig.get().brainwashing_price_multiplier));
                         int currentDiff = offer.getSpecialPriceDiff();
                         offer.addToSpecialPriceDiff((price - base) - currentDiff);
                     });

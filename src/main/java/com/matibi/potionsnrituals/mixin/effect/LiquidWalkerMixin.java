@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.mixin.effect;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -22,12 +23,12 @@ public class LiquidWalkerMixin {
     @Unique
     private static final VoxelShape PNR$SURFACE = Shapes.box(0.0, 0.0, 0.0, 1.0, 8.0 / 9.0, 1.0);
 
-    /** S'accroupir laisse entrer dans le liquide. La lave demande le niveau II. */
+    /** S'accroupir laisse entrer dans le liquide. La lave demande un niveau plus haut. */
     @Unique
     private boolean pnr$walksOn(boolean lava) {
         LivingEntity self = (LivingEntity) (Object) this;
         MobEffectInstance effect = self.getEffect(ModEffects.LIQUID_WALKER);
-        return effect != null && !self.isShiftKeyDown() && (!lava || effect.getAmplifier() >= 1);
+        return effect != null && !self.isShiftKeyDown() && (!lava || effect.getAmplifier() + 1 >= ModConfig.get().liquid_walker_lava_level);
     }
 
     @Inject(method = "canStandOnFluid", at = @At("HEAD"), cancellable = true)

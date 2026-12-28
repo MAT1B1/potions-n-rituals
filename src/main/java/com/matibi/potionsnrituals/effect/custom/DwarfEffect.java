@@ -1,65 +1,20 @@
 package com.matibi.potionsnrituals.effect.custom;
 
-import com.matibi.potionsnrituals.util.ModUtils;
-import net.minecraft.world.effect.MobEffect;
+import com.matibi.potionsnrituals.effect.helper.AttributeEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-public class DwarfEffect extends MobEffect {
+public class DwarfEffect extends AttributeEffect {
     public DwarfEffect() {
         super(MobEffectCategory.NEUTRAL, 0xCC7722);
 
-        this.addAttributeModifier(
-                Attributes.SCALE,
-                ModUtils.id("dwarf_scale"),
-                -0.5D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-        this.addAttributeModifier(
-                Attributes.JUMP_STRENGTH,
-                ModUtils.id("dwarf_jump"),
-                -0.35D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-        this.addAttributeModifier(
-                Attributes.ATTACK_DAMAGE,
-                ModUtils.id("dwarf_dmg"),
-                -0.4D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-        this.addAttributeModifier(
-                Attributes.ATTACK_SPEED,
-                ModUtils.id("dwarf_atk_speed"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-
-        this.addAttributeModifier(
-                Attributes.BLOCK_INTERACTION_RANGE,
-                ModUtils.id("dwarf_block_range"),
-                -0.4D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-        this.addAttributeModifier(
-                Attributes.ENTITY_INTERACTION_RANGE,
-                ModUtils.id("dwarf_entity_range"),
-                -0.4D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-
-        this.addAttributeModifier(
-                Attributes.STEP_HEIGHT,
-                ModUtils.id("dwarf_step_height"),
-                -0.4D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-
-        this.addAttributeModifier(
-                Attributes.MOVEMENT_SPEED,
-                ModUtils.id("dwarf_mvt_speed"),
-                -0.4D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
+        scale(Attributes.SCALE, "dwarf_scale", config -> -config.dwarf_size_loss);
+        scale(Attributes.JUMP_STRENGTH, "dwarf_jump", config -> -config.dwarf_jump_loss);
+        scale(Attributes.ATTACK_DAMAGE, "dwarf_dmg", config -> -config.dwarf_damage_loss);
+        scale(Attributes.ATTACK_SPEED, "dwarf_atk_speed", config -> config.dwarf_attack_speed);
+        scale(Attributes.BLOCK_INTERACTION_RANGE, "dwarf_block_range", config -> -config.dwarf_reach_loss);
+        scale(Attributes.ENTITY_INTERACTION_RANGE, "dwarf_entity_range", config -> -config.dwarf_reach_loss);
+        scale(Attributes.STEP_HEIGHT, "dwarf_step_height", config -> -config.dwarf_step_loss);
+        scale(Attributes.MOVEMENT_SPEED, "dwarf_mvt_speed", config -> -config.dwarf_speed_loss);
     }
 }

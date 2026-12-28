@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
@@ -19,7 +20,7 @@ public class MidasBenedictionEffect extends MobEffect {
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-        return duration % 10 == 0;
+        return duration % Math.max(1, ModConfig.get().midas_interval) == 0;
     }
 
     @Override

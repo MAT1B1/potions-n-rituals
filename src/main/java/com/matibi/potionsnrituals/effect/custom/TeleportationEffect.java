@@ -5,6 +5,7 @@ import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
@@ -58,6 +59,8 @@ public class TeleportationEffect extends MobEffect {
             }
         }
 
-        ModUtils.randomTeleport(world, target, 8.0 + world.getRandom().nextDouble() * 8.0, ModConfig.get().tp_max_try);
+        ModConfig config = ModConfig.get();
+        double distance = Mth.lerp(world.getRandom().nextDouble(), config.teleportation_min_distance, config.teleportation_max_distance);
+        ModUtils.randomTeleport(world, target, distance, config.tp_max_try);
     }
 }

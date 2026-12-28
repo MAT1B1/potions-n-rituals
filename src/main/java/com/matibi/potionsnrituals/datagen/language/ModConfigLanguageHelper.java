@@ -2,556 +2,491 @@ package com.matibi.potionsnrituals.datagen.language;
 
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder;
 
-public class ModConfigLanguageHelper {
-
-    public static void generateConfigFrFrTranslations(TranslationBuilder t) {
-        // Écran ModConfig — Titre & Onglets
-        t.add("title.potions-n-rituals.config", "Configuration de Potions & Rituals");
-        t.add("category.potions-n-rituals.potions_and_items", "Potions & Objets");
-        t.add("category.potions-n-rituals.mob_effects", "Effets de statut");
-        t.add("category.potions-n-rituals.active_effects", "Effets Actifs");
-
-        // Écran ModConfig — Groupes d'options
-        t.add("group.potions-n-rituals.lingering_potion_cooldown", "Cooldown des potions persistantes");
-        t.add("group.potions-n-rituals.splash_potion_cooldown", "Cooldown des potions jetables");
-        t.add("group.potions-n-rituals.breakable_potion", "Potions cassables");
-        t.add("group.potions-n-rituals.breakable_blocked_effects", "Potions cassables : effets bloqués");
-        t.add("option.potions-n-rituals.breakable_potion.cooldown", "Recharge entre deux casses (ticks)");
-        t.add("option.potions-n-rituals.breakable_potion.short_cooldown", "Recharge avec Cooldown réduit (ticks)");
-        t.add("option.potions-n-rituals.breakable_potion.long_cooldown", "Recharge avec Cooldown allongé (ticks)");
-        t.add("option.potions-n-rituals.breakable_potion.stack", "Taille max d'une pile (redémarrage requis)");
-        t.add("option.potions-n-rituals.breakable_potion.duration_scale", "Part de la durée conservée (redémarrage requis)");
-        t.add("option.potions-n-rituals.breakable_potion.min_damage", "Dégâts minimum pour casser (points de vie)");
-        t.add("group.potions-n-rituals.brewing_stand_alternative_fuel", "Carburant alternatif d'alambic");
-        t.add("group.potions-n-rituals.quill_forbidden_commands", "Plume de Phénix : commandes interdites");
-        t.add("group.potions-n-rituals.quill_forbidden_words", "Plume de Phénix : mots interdits");
-        t.add("group.potions-n-rituals.potion_stacks", "Piles de potions");
-        t.add("group.potions-n-rituals.potion_duration", "Durée des potions");
-        t.add("group.potions-n-rituals.imbued_effect_hit", "Nombre de coups imprégnés");
-        t.add("group.potions-n-rituals.effect_combination", "Combinaison d'effets");
-        t.add("group.potions-n-rituals.permanent_potion", "Potions permanentes");
-
-        t.add("group.potions-n-rituals.misc", "Divers");
-        t.add("option.potions-n-rituals.misc.pocket_dimension_width", "Largeur de la dimension de poche");
-        t.add("option.potions-n-rituals.misc.pocket_dimension_length", "Longueur de la dimension de poche");
-        t.add("option.potions-n-rituals.misc.pocket_dimension_height", "Hauteur de la dimension de poche");
-        t.add("option.potions-n-rituals.misc.xp_command_price", "Prix en niveaux de la Plume de Phénix");
-        t.add("option.potions-n-rituals.misc.gauntlet_cooldown", "Cooldown du Gantelet (ticks)");
-        t.add("option.potions-n-rituals.misc.gauntlet_durability", "Durabilité du Gantelet");
-        t.add("group.potions-n-rituals.gauntlet_effect_wear", "Gantelet : usure par effet");
-        t.add("group.potions-n-rituals.gauntlet_effect_wear.desc", "Une ligne par effet, sous la forme effet=usure. Exemple : alchemist=8. Un effet de Minecraft s'écrit en entier : minecraft:freezing=3. Les effets absents de la liste usent le Gantelet de 1, et 0 le rend gratuit.");
-        t.add("option.potions-n-rituals.misc.lightning_attractor_min_threshold", "Seuil min d'attraction de foudre (ticks)");
-        t.add("option.potions-n-rituals.misc.lightning_attractor_max_threshold", "Seuil max d'attraction de foudre (ticks)");
-
-        t.add("group.potions-n-rituals.lightning_attractor", "Attracteur de foudre");
-
-        // Écran ModConfig — Options (ONGLET 1)
-        t.add("option.potions-n-rituals.syringe.damage", "Dégâts");
-        t.add("option.potions-n-rituals.syringe.durability_loss", "Perte de durabilité");
-        t.add("option.potions-n-rituals.syringe.max_transfer_duration", "Durée max de transfert (ticks)");
-        t.add("option.potions-n-rituals.syringe.durability", "Durabilité max");
-
-        t.add("option.potions-n-rituals.lingering_potion_cooldown.cooldown", "Cooldown de base (ticks)");
-        t.add("option.potions-n-rituals.lingering_potion_cooldown.short_cooldown", "Cooldown court (ticks)");
-        t.add("option.potions-n-rituals.lingering_potion_cooldown.long_cooldown", "Cooldown long (ticks)");
-
-        t.add("option.potions-n-rituals.splash_potion_cooldown.cooldown", "Cooldown de base (ticks)");
-        t.add("option.potions-n-rituals.splash_potion_cooldown.short_cooldown", "Cooldown court (ticks)");
-        t.add("option.potions-n-rituals.splash_potion_cooldown.long_cooldown", "Cooldown long (ticks)");
-
-        t.add("option.potions-n-rituals.brewing_stand_alternative_fuel.fuel", "Unités de carburant");
-        t.add("option.potions-n-rituals.potion_stacks.max_stack_size", "Taille max des piles");
-
-        t.add("option.potions-n-rituals.potion_duration.instant", "Instantanée (ticks)");
-        t.add("option.potions-n-rituals.potion_duration.very_short", "Très courte (ticks)");
-        t.add("option.potions-n-rituals.potion_duration.short", "Courte (ticks)");
-        t.add("option.potions-n-rituals.potion_duration.basic", "Normale (ticks)");
-        t.add("option.potions-n-rituals.potion_duration.long", "Longue (ticks)");
-        t.add("option.potions-n-rituals.potion_duration.infinite", "Infinie (-1 = infini)");
-
-        t.add("option.potions-n-rituals.imbued_effect_hit.default_hit", "Coups par défaut");
-        t.add("option.potions-n-rituals.imbued_effect_hit.instant_hit", "Coups pour un effet instantané");
-        t.add("option.potions-n-rituals.effect_combination.max_diff", "Différence max de niveau");
-
-        t.add("option.potions-n-rituals.permanent_potion.perm_heal", "Soin permanent");
-        t.add("option.potions-n-rituals.permanent_potion.perm_speed", "Vitesse permanente");
-        t.add("option.potions-n-rituals.permanent_potion.perm_strength", "Force permanente");
-
-        // Écran ModConfig — Options (ONGLET 2)
-        t.add("option.potions-n-rituals.ghost_walk.y_movement", "Mouvement vertical (Y)");
-        t.add("option.potions-n-rituals.ghost_walk.movement_absorber", "Amortisseur de mouvement");
-        t.add("option.potions-n-rituals.ignition.fireball_speed", "Vitesse des boules de feu");
-        t.add("option.potions-n-rituals.ignition.fireball_short_cooldown", "Cooldown court des boules de feu (ticks)");
-        t.add("option.potions-n-rituals.ignition.fireball_cooldown", "Cooldown des boules de feu (ticks)");
-        t.add("option.potions-n-rituals.ignition.fireball_long_cooldown", "Cooldown long des boules de feu (ticks)");
-
-        t.add("option.potions-n-rituals.vampirism.heal", "Soin de base");
-        t.add("option.potions-n-rituals.vampirism.heal_per_level", "Soin par niveau");
-
-        t.add("option.potions-n-rituals.acid.radius", "Rayon");
-        t.add("option.potions-n-rituals.acid.depth", "Profondeur");
-        t.add("option.potions-n-rituals.acid.radius_per_level", "Rayon par niveau");
-        t.add("option.potions-n-rituals.acid.depth_per_level", "Profondeur par niveau");
-
-        t.add("option.potions-n-rituals.freezing.radius", "Rayon");
-        t.add("option.potions-n-rituals.freezing.radius_per_level", "Rayon par niveau");
-
-        t.add("option.potions-n-rituals.giant.max_tries", "Essais max");
-        t.add("option.potions-n-rituals.giant.max_tries_per_level", "Essais max par niveau");
-        t.add("option.potions-n-rituals.resurrection.max_resurrections", "Nombre max de résurrections");
-
-        t.add("option.potions-n-rituals.adhesion.horizontal_damping", "Amortissement horizontal");
-        t.add("option.potions-n-rituals.adhesion.base_climb", "Vitesse d'escalade de base");
-        t.add("option.potions-n-rituals.adhesion.climb_per_level", "Vitesse d'escalade par niveau");
-
-        t.add("option.potions-n-rituals.aftermath.health_required_after", "Santé requise après coup (0-1)");
-
-        t.add("option.potions-n-rituals.death.boss_death_damage", "Dégâts à la mort d'un boss");
-        t.add("option.potions-n-rituals.death.undead_death_heal", "Soin à la mort d'un mort-vivant");
-        t.add("option.potions-n-rituals.death.boss_death_backlash", "Dégats renvoyés par les boss (%)");
-        t.add("option.potions-n-rituals.death.undead_death_backlash", "Dégats renvoyés par les mort-vivants (%)");
-        t.add("option.potions-n-rituals.death.arrows_per_level", "Flèches trempées par niveau de chaudron");
-        t.add("option.potions-n-rituals.alchemist.max_items", "Objets transformés par potion");
-
-        t.add("option.potions-n-rituals.oblivion.inventory_forgotten_chance", "Chance de perte d'inventaire");
-        t.add("option.potions-n-rituals.oblivion.teleport_max_tries", "Essais max de téléportation");
-
-        t.add("option.potions-n-rituals.ore_sense.scan_range", "Portée du scan");
-        t.add("option.potions-n-rituals.ore_sense.scan_range_per_level", "Portée du scan par niveau");
-        t.add("option.potions-n-rituals.ore_sense.scan_interval", "Intervalle du scan (ticks)");
-        t.add("option.potions-n-rituals.ore_sense.coal_color", "Couleur du charbon");
-        t.add("option.potions-n-rituals.ore_sense.iron_color", "Couleur du fer");
-        t.add("option.potions-n-rituals.ore_sense.gold_color", "Couleur de l'or");
-        t.add("option.potions-n-rituals.ore_sense.diamond_color", "Couleur du diamant");
-        t.add("option.potions-n-rituals.ore_sense.emerald_color", "Couleur de l'émeraude");
-        t.add("option.potions-n-rituals.ore_sense.lapis_color", "Couleur du lapis-lazuli");
-        t.add("option.potions-n-rituals.ore_sense.redstone_color", "Couleur de la redstone");
-        t.add("option.potions-n-rituals.ore_sense.copper_color", "Couleur du cuivre");
-        t.add("option.potions-n-rituals.ore_sense.ancient_debris_color", "Couleur des débris antiques");
-        t.add("option.potions-n-rituals.ore_sense.quartz_color", "Couleur du quartz");
-        t.add("option.potions-n-rituals.ore_sense.generic_ore_color", "Couleur des autres minerais");
-        t.add("option.potions-n-rituals.ore_sense.alpha_max", "Opacité maximale (Alpha)");
-        t.add("option.potions-n-rituals.ore_sense.lerp_speed", "Vitesse de transition (Lerp)");
-        t.add("option.potions-n-rituals.ore_sense.thickness", "Épaisseur du contour");
-
-        t.add("option.potions-n-rituals.photosynthesis.food", "Nourriture fournie");
-        t.add("option.potions-n-rituals.photosynthesis.base_saturation", "Saturation de base");
-        t.add("option.potions-n-rituals.photosynthesis.saturation_per_level", "Saturation par niveau");
-
-        t.add("option.potions-n-rituals.resonance.radius", "Rayon");
-        t.add("option.potions-n-rituals.resonance.radius_per_level", "Rayon par niveau");
-        t.add("option.potions-n-rituals.resonance.orbit_points", "Points d'orbite");
-        t.add("option.potions-n-rituals.resonance.pulse_points", "Points d'impulsion");
-        t.add("option.potions-n-rituals.resonance.scale_orbit", "Échelle de l'orbite");
-        t.add("option.potions-n-rituals.resonance.scale_pulse", "Échelle de l'impulsion");
-        t.add("option.potions-n-rituals.resonance.pulse_period", "Période d'impulsion");
-        t.add("option.potions-n-rituals.resonance.orbit_speed_base", "Vitesse d'orbite de base");
-
-        t.add("option.potions-n-rituals.rust.damage", "Dégâts de rouille");
-        t.add("option.potions-n-rituals.rust.min_damage", "Dégâts minimums");
-
-        t.add("option.potions-n-rituals.saturation.base", "Saturation de base");
-        t.add("option.potions-n-rituals.saturation.per_level", "Saturation par niveau");
-
-        t.add("option.potions-n-rituals.thorns.base", "Dégâts d'épines de base");
-        t.add("option.potions-n-rituals.thorns.per_level", "Dégâts d'épines par niveau");
-
-        t.add("option.potions-n-rituals.unstable.effect_seconds", "Durée de l'effet (secondes)");
-        t.add("option.potions-n-rituals.unstable.effect_seconds_per_level", "Durée de l'effet par niveau");
-        t.add("option.potions-n-rituals.unstable.explosion_power", "Puissance de l'explosion");
-        t.add("option.potions-n-rituals.unstable.explosion_power_per_level", "Puissance de l'explosion par niveau");
-        t.add("option.potions-n-rituals.unstable.explosion_chance", "Chance d'explosion");
-        t.add("option.potions-n-rituals.unstable.explosion_chance_per_level", "Chance d'explosion par niveau");
-
-        t.add("option.potions-n-rituals.reactivation.duration", "Multiplicateur de durée");
-        t.add("option.potions-n-rituals.reactivation.duration_per_level", "Multiplicateur ajouté par niveau");
-        t.add("option.potions-n-rituals.reactivation.max_duration", "Durée maximale atteinte (ticks)");
-        t.add("option.potions-n-rituals.infinity.max_health_lost", "Vie max perdue par effet");
-
-        t.add("option.potions-n-rituals.pregnancy.duration", "Durée de grossesse (ticks)");
-        t.add("option.potions-n-rituals.pregnancy.max_distance", "Distance maximale");
-
-        t.add("option.potions-n-rituals.clumsiness.drop_percentage", "Pourcentage de chance de lâcher");
-
-        t.add("option.potions-n-rituals.cold.min_cough_time", "Temps de toux minimum");
-        t.add("option.potions-n-rituals.cold.max_cough_time", "Temps de toux maximum");
-
-        t.add("option.potions-n-rituals.empathy.damage", "Dégâts");
-        t.add("option.potions-n-rituals.empathy.damage_per_level", "Dégâts par niveau");
-
-        t.add("option.potions-n-rituals.hydrophobia.damage", "Dégâts");
-        t.add("option.potions-n-rituals.hydrophobia.damage_per_level", "Dégâts par niveau");
-        t.add("option.potions-n-rituals.hydrophobia.potion_damage", "Dégâts des potions");
-        t.add("option.potions-n-rituals.hydrophobia.potion_damage_per_level", "Dégâts des potions par niveau");
-
-        t.add("option.potions-n-rituals.magnetism.range", "Portée");
-        t.add("option.potions-n-rituals.magnetism.range_per_level", "Portée par niveau");
-        t.add("option.potions-n-rituals.magnetism.pull_strength", "Force d'attraction");
-
-        t.add("option.potions-n-rituals.bouncing.restitution", "Force du rebond");
-        t.add("option.potions-n-rituals.love.follow_range", "Distance à laquelle un mob vous suit");
-        t.add("option.potions-n-rituals.love.follow_speed", "Vitesse du mob qui vous suit");
-        t.add("option.potions-n-rituals.weight.water_gravity", "Gravité ajoutée dans l'eau");
-        t.add("option.potions-n-rituals.echolocation.range", "Portée");
-        t.add("option.potions-n-rituals.echolocation.range_per_level", "Portée par niveau");
-        t.add("option.potions-n-rituals.echolocation.interval", "Intervalle entre les ondes (ticks)");
-        t.add("option.potions-n-rituals.echolocation.reveal_duration", "Durée de révélation (ticks)");
-
-        t.add("option.potions-n-rituals.zombie_contagion.duration", "Durée (ticks)");
-        t.add("option.potions-n-rituals.reality_check.max_slowdown", "Ralentissement max");
-
-        // Écran ModConfig — Options des effets actifs (ONGLET 3)
-        t.add("option.potions-n-rituals.active_effect.medusa_range", "Portée de Méduse");
-        t.add("option.potions-n-rituals.active_effect.medusa_range_per_level", "Portée de Méduse par niveau");
-        t.add("option.potions-n-rituals.active_effect.medusa_short_cooldown", "Cooldown court de Méduse (ticks)");
-        t.add("option.potions-n-rituals.active_effect.medusa_cooldown", "Cooldown de Méduse (ticks)");
-        t.add("option.potions-n-rituals.active_effect.medusa_long_cooldown", "Cooldown long de Méduse (ticks)");
-        t.add("option.potions-n-rituals.active_effect.teleport_range", "Portée de téléportation");
-        t.add("option.potions-n-rituals.active_effect.teleport_range_per_level", "Portée de téléportation par niveau");
-        t.add("option.potions-n-rituals.active_effect.teleport_short_cooldown", "Cooldown court téléportation (ticks)");
-        t.add("option.potions-n-rituals.active_effect.teleport_cooldown", "Cooldown téléportation (ticks)");
-        t.add("option.potions-n-rituals.active_effect.teleport_long_cooldown", "Cooldown long téléportation (ticks)");
-        t.add("option.potions-n-rituals.active_effect.zeus_range", "Portée de Zeus");
-        t.add("option.potions-n-rituals.active_effect.zeus_range_per_level", "Portée de Zeus par niveau");
-        t.add("option.potions-n-rituals.active_effect.zeus_short_cooldown", "Cooldown court de Zeus (ticks)");
-        t.add("option.potions-n-rituals.active_effect.zeus_cooldown", "Cooldown de Zeus (ticks)");
-        t.add("option.potions-n-rituals.active_effect.zeus_long_cooldown", "Cooldown long de Zeus (ticks)");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_range", "Portée horizontale de l'attaque sonique");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_vertical_range", "Portée verticale de l'attaque sonique");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_damage", "Dégâts de l'attaque sonique");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_short_cooldown", "Cooldown court de l'attaque sonique (ticks)");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_cooldown", "Cooldown de l'attaque sonique (ticks)");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_long_cooldown", "Cooldown long de l'attaque sonique (ticks)");
-        generateAgingConfig(t, true);
-        generateMiasmaConfig(t, true);
-    }
-
-    public static void generateConfigEnUsTranslations(TranslationBuilder t) {
-        // ModConfig Screen — Title & Tabs
-        t.add("title.potions-n-rituals.config", "Potions & Rituals");
-        t.add("category.potions-n-rituals.potions_and_items", "Potions & Items");
-        t.add("category.potions-n-rituals.mob_effects", "Mob Effects");
-        t.add("category.potions-n-rituals.active_effects", "Active Effects");
-
-        // ModConfig Screen — Option Groups
-        t.add("group.potions-n-rituals.lingering_potion_cooldown", "Lingering Potion Cooldown");
-        t.add("group.potions-n-rituals.splash_potion_cooldown", "Splash Potion Cooldown");
-        t.add("group.potions-n-rituals.breakable_potion", "Breakable Potions");
-        t.add("group.potions-n-rituals.breakable_blocked_effects", "Breakable Potions: blocked effects");
-        t.add("option.potions-n-rituals.breakable_potion.cooldown", "Cooldown Between Breaks (ticks)");
-        t.add("option.potions-n-rituals.breakable_potion.short_cooldown", "Cooldown With Short Cooldown (ticks)");
-        t.add("option.potions-n-rituals.breakable_potion.long_cooldown", "Cooldown With Long Cooldown (ticks)");
-        t.add("option.potions-n-rituals.breakable_potion.stack", "Max Stack Size (restart required)");
-        t.add("option.potions-n-rituals.breakable_potion.duration_scale", "Share Of Duration Kept (restart required)");
-        t.add("option.potions-n-rituals.breakable_potion.min_damage", "Minimum Damage To Break (health points)");
-        t.add("group.potions-n-rituals.brewing_stand_alternative_fuel", "Brewing Stand Alternative Fuel");
-        t.add("group.potions-n-rituals.quill_forbidden_commands", "Phoenix Quill: forbidden commands");
-        t.add("group.potions-n-rituals.quill_forbidden_words", "Phoenix Quill: forbidden words");
-        t.add("group.potions-n-rituals.potion_stacks", "Potion Stacks");
-        t.add("group.potions-n-rituals.potion_duration", "Potion duration");
-        t.add("group.potions-n-rituals.imbued_effect_hit", "Imbued Effect Hit");
-        t.add("group.potions-n-rituals.effect_combination", "Effect Combination");
-        t.add("group.potions-n-rituals.permanent_potion", "Permanent Potion");
-
-        t.add("group.potions-n-rituals.misc", "Miscellaneous");
-        t.add("option.potions-n-rituals.misc.pocket_dimension_width", "Pocket Dimension Width");
-        t.add("option.potions-n-rituals.misc.pocket_dimension_length", "Pocket Dimension Length");
-        t.add("option.potions-n-rituals.misc.pocket_dimension_height", "Pocket Dimension Height");
-        t.add("option.potions-n-rituals.misc.xp_command_price", "Phoenix Quill Price (levels)");
-        t.add("option.potions-n-rituals.misc.gauntlet_cooldown", "Gauntlet Cooldown (ticks)");
-        t.add("option.potions-n-rituals.misc.gauntlet_durability", "Gauntlet Durability");
-        t.add("group.potions-n-rituals.gauntlet_effect_wear", "Gauntlet: wear per effect");
-        t.add("group.potions-n-rituals.gauntlet_effect_wear.desc", "One line per effect, written as effect=wear. Example: alchemist=8. Write Minecraft effects in full: minecraft:freezing=3. Effects missing from the list wear the Gauntlet by 1, and 0 makes them free.");
-        t.add("option.potions-n-rituals.misc.lightning_attractor_min_threshold", "Min Lightning Attractor Threshold (ticks)");
-        t.add("option.potions-n-rituals.misc.lightning_attractor_max_threshold", "Max Lightning Attractor Threshold (ticks)");
-
-        t.add("group.potions-n-rituals.lightning_attractor", "Lightning Attractor");
-
-        // ModConfig Screen — Options (TAB 1)
-        t.add("option.potions-n-rituals.syringe.damage", "Damage");
-        t.add("option.potions-n-rituals.syringe.durability_loss", "Durability Loss");
-        t.add("option.potions-n-rituals.syringe.max_transfer_duration", "Max Transfer Duration (ticks)");
-        t.add("option.potions-n-rituals.syringe.durability", "Durability");
-
-        t.add("option.potions-n-rituals.lingering_potion_cooldown.cooldown", "Cooldown (ticks)");
-        t.add("option.potions-n-rituals.lingering_potion_cooldown.short_cooldown", "Short Cooldown (ticks)");
-        t.add("option.potions-n-rituals.lingering_potion_cooldown.long_cooldown", "Long Cooldown (ticks)");
-
-        t.add("option.potions-n-rituals.splash_potion_cooldown.cooldown", "Cooldown (ticks)");
-        t.add("option.potions-n-rituals.splash_potion_cooldown.short_cooldown", "Short Cooldown (ticks)");
-        t.add("option.potions-n-rituals.splash_potion_cooldown.long_cooldown", "Long Cooldown (ticks)");
-
-        t.add("option.potions-n-rituals.brewing_stand_alternative_fuel.fuel", "Fuel");
-        t.add("option.potions-n-rituals.potion_stacks.max_stack_size", "Max Stack Size");
-
-        t.add("option.potions-n-rituals.potion_duration.instant", "Instant (ticks)");
-        t.add("option.potions-n-rituals.potion_duration.very_short", "Very Short (ticks)");
-        t.add("option.potions-n-rituals.potion_duration.short", "Short (ticks)");
-        t.add("option.potions-n-rituals.potion_duration.basic", "Basic (ticks)");
-        t.add("option.potions-n-rituals.potion_duration.long", "Long (ticks)");
-        t.add("option.potions-n-rituals.potion_duration.infinite", "Infinite (-1 = inf)");
-
-        t.add("option.potions-n-rituals.imbued_effect_hit.default_hit", "Default Hit");
-        t.add("option.potions-n-rituals.imbued_effect_hit.instant_hit", "Hits For Instant Effects");
-        t.add("option.potions-n-rituals.effect_combination.max_diff", "Max Diff");
-
-        t.add("option.potions-n-rituals.permanent_potion.perm_heal", "Perm Heal");
-        t.add("option.potions-n-rituals.permanent_potion.perm_speed", "Perm Speed");
-        t.add("option.potions-n-rituals.permanent_potion.perm_strength", "Perm Strength");
-
-        // ModConfig Screen — Options (TAB 2)
-        t.add("option.potions-n-rituals.ghost_walk.y_movement", "Y Movement");
-        t.add("option.potions-n-rituals.ghost_walk.movement_absorber", "Movement Absorber");
-        t.add("option.potions-n-rituals.ignition.fireball_speed", "Fireball Speed");
-        t.add("option.potions-n-rituals.ignition.fireball_short_cooldown", "Fireball Short Cooldown (ticks)");
-        t.add("option.potions-n-rituals.ignition.fireball_cooldown", "Fireball Cooldown (ticks)");
-        t.add("option.potions-n-rituals.ignition.fireball_long_cooldown", "Fireball Long Cooldown (ticks)");
-
-        t.add("option.potions-n-rituals.vampirism.heal", "Heal");
-        t.add("option.potions-n-rituals.vampirism.heal_per_level", "Heal Per Level");
-
-        t.add("option.potions-n-rituals.acid.radius", "Radius");
-        t.add("option.potions-n-rituals.acid.depth", "Depth");
-        t.add("option.potions-n-rituals.acid.radius_per_level", "Radius Per Level");
-        t.add("option.potions-n-rituals.acid.depth_per_level", "Depth Per Level");
-
-        t.add("option.potions-n-rituals.freezing.radius", "Radius");
-        t.add("option.potions-n-rituals.freezing.radius_per_level", "Radius Per Level");
-
-        t.add("option.potions-n-rituals.giant.max_tries", "Max Tries");
-        t.add("option.potions-n-rituals.giant.max_tries_per_level", "Max Tries Per Level");
-        t.add("option.potions-n-rituals.resurrection.max_resurrections", "Max Resurrections");
-
-        t.add("option.potions-n-rituals.adhesion.horizontal_damping", "Horizontal Damping");
-        t.add("option.potions-n-rituals.adhesion.base_climb", "Base Climb");
-        t.add("option.potions-n-rituals.adhesion.climb_per_level", "Climb Per Level");
-
-        t.add("option.potions-n-rituals.aftermath.health_required_after", "Health Required After (0-1)");
-
-        t.add("option.potions-n-rituals.death.boss_death_damage", "Boss Death Damage");
-        t.add("option.potions-n-rituals.death.undead_death_heal", "Undead Death Heal");
-        t.add("option.potions-n-rituals.death.boss_death_backlash", "Boss Death Backlash");
-        t.add("option.potions-n-rituals.death.undead_death_backlash", "Undead Death Backlash");
-        t.add("option.potions-n-rituals.death.arrows_per_level", "Arrows Dipped Per Cauldron Level");
-        t.add("option.potions-n-rituals.alchemist.max_items", "Items Turned Per Potion");
-
-        t.add("option.potions-n-rituals.oblivion.inventory_forgotten_chance", "Inventory Forgotten Chance");
-        t.add("option.potions-n-rituals.oblivion.teleport_max_tries", "Teleport Max Tries");
-
-        t.add("option.potions-n-rituals.ore_sense.scan_range", "Scan Range");
-        t.add("option.potions-n-rituals.ore_sense.scan_range_per_level", "Scan Range Per Level");
-        t.add("option.potions-n-rituals.ore_sense.scan_interval", "Scan Interval (ticks)");
-        t.add("option.potions-n-rituals.ore_sense.coal_color", "Coal Color");
-        t.add("option.potions-n-rituals.ore_sense.iron_color", "Iron Color");
-        t.add("option.potions-n-rituals.ore_sense.gold_color", "Gold Color");
-        t.add("option.potions-n-rituals.ore_sense.diamond_color", "Diamond Color");
-        t.add("option.potions-n-rituals.ore_sense.emerald_color", "Emerald Color");
-        t.add("option.potions-n-rituals.ore_sense.lapis_color", "Lapis Color");
-        t.add("option.potions-n-rituals.ore_sense.redstone_color", "Redstone Color");
-        t.add("option.potions-n-rituals.ore_sense.copper_color", "Copper Color");
-        t.add("option.potions-n-rituals.ore_sense.ancient_debris_color", "Ancient Debris Color");
-        t.add("option.potions-n-rituals.ore_sense.quartz_color", "Quartz Color");
-        t.add("option.potions-n-rituals.ore_sense.generic_ore_color", "Generic Ore Color");
-        t.add("option.potions-n-rituals.ore_sense.alpha_max", "Alpha Max");
-        t.add("option.potions-n-rituals.ore_sense.lerp_speed", "Lerp Speed");
-        t.add("option.potions-n-rituals.ore_sense.thickness", "Thickness");
-
-        t.add("option.potions-n-rituals.photosynthesis.food", "Food");
-        t.add("option.potions-n-rituals.photosynthesis.base_saturation", "Base Saturation");
-        t.add("option.potions-n-rituals.photosynthesis.saturation_per_level", "Saturation Per Level");
-
-        t.add("option.potions-n-rituals.resonance.radius", "Radius");
-        t.add("option.potions-n-rituals.resonance.radius_per_level", "Radius Per Level");
-        t.add("option.potions-n-rituals.resonance.orbit_points", "Orbit Points");
-        t.add("option.potions-n-rituals.resonance.pulse_points", "Pulse Points");
-        t.add("option.potions-n-rituals.resonance.scale_orbit", "Scale Orbit");
-        t.add("option.potions-n-rituals.resonance.scale_pulse", "Scale Pulse");
-        t.add("option.potions-n-rituals.resonance.pulse_period", "Pulse Period");
-        t.add("option.potions-n-rituals.resonance.orbit_speed_base", "Orbit Speed Base");
-
-        t.add("option.potions-n-rituals.rust.damage", "Damage");
-        t.add("option.potions-n-rituals.rust.min_damage", "Min Damage");
-
-        t.add("option.potions-n-rituals.saturation.base", "Base");
-        t.add("option.potions-n-rituals.saturation.per_level", "Per Level");
-
-        t.add("option.potions-n-rituals.thorns.base", "Base");
-        t.add("option.potions-n-rituals.thorns.per_level", "Per Level");
-
-        t.add("option.potions-n-rituals.unstable.effect_seconds", "Effect Seconds");
-        t.add("option.potions-n-rituals.unstable.effect_seconds_per_level", "Effect Seconds Per Level");
-        t.add("option.potions-n-rituals.unstable.explosion_power", "Explosion Power");
-        t.add("option.potions-n-rituals.unstable.explosion_power_per_level", "Explosion Power Per Level");
-        t.add("option.potions-n-rituals.unstable.explosion_chance", "Explosion Chance");
-        t.add("option.potions-n-rituals.unstable.explosion_chance_per_level", "Explosion Chance Per Level");
-
-        t.add("option.potions-n-rituals.reactivation.duration", "Duration Multiplier");
-        t.add("option.potions-n-rituals.reactivation.duration_per_level", "Multiplier Added Per Level");
-        t.add("option.potions-n-rituals.reactivation.max_duration", "Maximum Duration Reached (ticks)");
-        t.add("option.potions-n-rituals.infinity.max_health_lost", "Max Health Lost Per Effect");
-
-        t.add("option.potions-n-rituals.pregnancy.duration", "Duration (ticks)");
-        t.add("option.potions-n-rituals.pregnancy.max_distance", "Max Distance");
-
-        t.add("option.potions-n-rituals.clumsiness.drop_percentage", "Drop Percentage");
-
-        t.add("option.potions-n-rituals.cold.min_cough_time", "Min Cough Time");
-        t.add("option.potions-n-rituals.cold.max_cough_time", "Max Cough Time");
-
-        t.add("option.potions-n-rituals.empathy.damage", "Damage");
-        t.add("option.potions-n-rituals.empathy.damage_per_level", "Damage Per Level");
-
-        t.add("option.potions-n-rituals.hydrophobia.damage", "Damage");
-        t.add("option.potions-n-rituals.hydrophobia.damage_per_level", "Damage Per Level");
-        t.add("option.potions-n-rituals.hydrophobia.potion_damage", "Potion Damage");
-        t.add("option.potions-n-rituals.hydrophobia.potion_damage_per_level", "Potion Damage Per Level");
-
-        t.add("option.potions-n-rituals.magnetism.range", "Range");
-        t.add("option.potions-n-rituals.magnetism.range_per_level", "Range Per Level");
-        t.add("option.potions-n-rituals.magnetism.pull_strength", "Pull Strength");
-
-        t.add("option.potions-n-rituals.bouncing.restitution", "Bounce Strength");
-        t.add("option.potions-n-rituals.love.follow_range", "Mob Follow Range");
-        t.add("option.potions-n-rituals.love.follow_speed", "Mob Follow Speed");
-        t.add("option.potions-n-rituals.weight.water_gravity", "Added Gravity in Water");
-        t.add("option.potions-n-rituals.echolocation.range", "Range");
-        t.add("option.potions-n-rituals.echolocation.range_per_level", "Range Per Level");
-        t.add("option.potions-n-rituals.echolocation.interval", "Pulse Interval (ticks)");
-        t.add("option.potions-n-rituals.echolocation.reveal_duration", "Reveal Duration (ticks)");
-
-        t.add("option.potions-n-rituals.zombie_contagion.duration", "Duration (ticks)");
-        t.add("option.potions-n-rituals.reality_check.max_slowdown", "Max Slowdown");
-
-        // ModConfig Screen — Active Effect Options (TAB 3)
-        t.add("option.potions-n-rituals.active_effect.medusa_range", "Medusa Range");
-        t.add("option.potions-n-rituals.active_effect.medusa_range_per_level", "Medusa Range Per Level");
-        t.add("option.potions-n-rituals.active_effect.medusa_short_cooldown", "Medusa Short Cooldown (ticks)");
-        t.add("option.potions-n-rituals.active_effect.medusa_cooldown", "Medusa Cooldown (ticks)");
-        t.add("option.potions-n-rituals.active_effect.medusa_long_cooldown", "Medusa Long Cooldown (ticks)");
-        t.add("option.potions-n-rituals.active_effect.teleport_range", "Teleport Range");
-        t.add("option.potions-n-rituals.active_effect.teleport_range_per_level", "Teleport Range Per Level");
-        t.add("option.potions-n-rituals.active_effect.teleport_short_cooldown", "Teleport Short Cooldown (ticks)");
-        t.add("option.potions-n-rituals.active_effect.teleport_cooldown", "Teleport Cooldown (ticks)");
-        t.add("option.potions-n-rituals.active_effect.teleport_long_cooldown", "Teleport Long Cooldown (ticks)");
-        t.add("option.potions-n-rituals.active_effect.zeus_range", "Zeus Range");
-        t.add("option.potions-n-rituals.active_effect.zeus_range_per_level", "Zeus Range Per Level");
-        t.add("option.potions-n-rituals.active_effect.zeus_short_cooldown", "Zeus Short Cooldown (ticks)");
-        t.add("option.potions-n-rituals.active_effect.zeus_cooldown", "Zeus Cooldown (ticks)");
-        t.add("option.potions-n-rituals.active_effect.zeus_long_cooldown", "Zeus Long Cooldown (ticks)");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_range", "Sonic Boom Horizontal Range");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_vertical_range", "Sonic Boom Vertical Range");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_damage", "Sonic Boom Damage");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_short_cooldown", "Sonic Boom Short Cooldown (ticks)");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_cooldown", "Sonic Boom Cooldown (ticks)");
-        t.add("option.potions-n-rituals.active_effect.warden_echo_long_cooldown", "Sonic Boom Long Cooldown (ticks)");
-        generateAgingConfig(t, false);
-        generateMiasmaConfig(t, false);
-    }
-
-    /** Textes de l'onglet « Miasme » : {français, anglais} pour chaque clé. */
-    private static void generateMiasmaConfig(TranslationBuilder t, boolean french) {
-        String[][] entries = {
-                {"category.potions-n-rituals.miasma", "Miasme", "Miasma"},
-
-                {"group.potions-n-rituals.miasma.general", "Général", "General"},
-                {"group.potions-n-rituals.miasma.deposit", "Dépôt Miasmatique", "Miasmatic Residue"},
-                {"group.potions-n-rituals.miasma.potions", "Potions & Élixirs", "Potions & Elixirs"},
-                {"group.potions-n-rituals.miasma.stages", "Paliers", "Stages"},
-                {"group.potions-n-rituals.miasma.remedies", "Dissipation & Remèdes", "Decay & Remedies"},
-
-                {"option.potions-n-rituals.miasma.enabled", "Miasme activé", "Miasma enabled"},
-
-                {"option.potions-n-rituals.miasma.border_opacity", "Opacité de la bordure d'écran (0 à 1)", "Screen border opacity (0 to 1)"},
-                {"option.potions-n-rituals.miasma.deposit_chance", "Chance d'apparition par distillation ou mélange", "Spawn chance per brew or mix"},
-                {"option.potions-n-rituals.miasma.deposit_radius", "Rayon d'apparition (blocs)", "Spawn radius (blocks)"},
-                {"option.potions-n-rituals.miasma.deposit_max_layers", "Couches maximum par dépôt (1 à 8)", "Max layers per deposit (1 to 8)"},
-                {"option.potions-n-rituals.miasma.exposure_per_second", "Miasme par seconde à proximité (%)", "Miasma per second nearby (%)"},
-                {"option.potions-n-rituals.miasma.exposure_radius", "Rayon de contamination (blocs)", "Exposure radius (blocks)"},
-                {"option.potions-n-rituals.miasma.burst_min", "Miasme minimum en le cassant (%)", "Minimum miasma when broken (%)"},
-                {"option.potions-n-rituals.miasma.burst_max", "Miasme maximum en le cassant (%)", "Maximum miasma when broken (%)"},
-                {"option.potions-n-rituals.miasma.burst_radius", "Rayon du nuage quand on casse un dépôt (blocs)", "Cloud radius when breaking a deposit (blocks)"},
-                {"option.potions-n-rituals.miasma.wither_delay", "Délai avant flétrissement (ticks)", "Delay before withering (ticks)"},
-                {"option.potions-n-rituals.miasma.wither_interval", "Intervalle entre deux flétrissements (ticks)", "Interval between witherings (ticks)"},
-                {"option.potions-n-rituals.miasma.wither_radius", "Rayon de flétrissement (blocs)", "Withering radius (blocks)"},
-                {"option.potions-n-rituals.miasma.wither_rose_chance", "Chance qu'une fleur devienne une rose du Wither", "Chance for a flower to become a Wither Rose"},
-
-                {"option.potions-n-rituals.miasma.potion_per_tick", "Miasme par tick d'effet (%)", "Miasma per effect tick (%)"},
-                {"option.potions-n-rituals.miasma.potion_per_level", "Miasme par niveau d'amplification (%)", "Miasma per amplifier level (%)"},
-                {"option.potions-n-rituals.miasma.elixir_min", "Miasme minimum d'un élixir permanent (%)", "Minimum miasma of a permanent elixir (%)"},
-                {"option.potions-n-rituals.miasma.elixir_max", "Miasme maximum d'un élixir permanent (%)", "Maximum miasma of a permanent elixir (%)"},
-
-                {"option.potions-n-rituals.miasma.irritation_threshold", "Seuil d'Irritation (%)", "Irritation threshold (%)"},
-                {"option.potions-n-rituals.miasma.intoxication_threshold", "Seuil d'Intoxication (%)", "Intoxication threshold (%)"},
-                {"option.potions-n-rituals.miasma.poisoning_threshold", "Seuil d'Empoisonnement (%)", "Poisoning threshold (%)"},
-                {"option.potions-n-rituals.miasma.overdose_threshold", "Seuil d'Overdose (%)", "Overdose threshold (%)"},
-                {"option.potions-n-rituals.miasma.regen_multiplier", "Régénération naturelle conservée dès l'Irritation", "Natural regeneration kept from Irritation"},
-
-                {"option.potions-n-rituals.miasma.decay_amount", "Miasme dissipé par intervalle (%)", "Miasma lost per interval (%)"},
-                {"option.potions-n-rituals.miasma.decay_interval", "Intervalle de dissipation (ticks)", "Decay interval (ticks)"},
-                {"option.potions-n-rituals.miasma.milk_reduction", "Miasme retiré par un Seau de lait (%)", "Miasma removed by a Milk Bucket (%)"},
-                {"option.potions-n-rituals.miasma.purification_reduction", "Miasme retiré par Purification (%)", "Miasma removed by Purification (%)"},
-                {"option.potions-n-rituals.miasma.purification_threshold", "Purification : taux minimum pour agir (%)", "Purification: minimum level to work (%)"},
-        };
-        for (String[] entry : entries)
-            t.add(entry[0], french ? entry[1] : entry[2]);
-    }
-
-    /** Textes de l'onglet « Vieillissement » : {français, anglais} pour chaque clé. */
-    private static void generateAgingConfig(TranslationBuilder t, boolean french) {
-        String[][] entries = {
-                {"category.potions-n-rituals.aging", "Vieillissement", "Aging"},
-
-                {"group.potions-n-rituals.aging.general", "Général", "General"},
-                {"group.potions-n-rituals.aging.stages", "Effets des tranches d'âge", "Stage effects"},
-                {"group.potions-n-rituals.aging.death", "Mort de vieillesse", "Death of old age"},
-                {"group.potions-n-rituals.aging.accelerators", "Accélérateurs", "Accelerators"},
-                {"group.potions-n-rituals.aging.transfusion", "Transfusion", "Transfusion"},
-                {"group.potions-n-rituals.aging.potions", "Sénescence & Rajeunissement", "Senescence & Rejuvenation"},
-                {"group.potions-n-rituals.aging.horcrux", "Horcruxes", "Horcruxes"},
-
-                {"option.potions-n-rituals.aging.enabled", "Vieillissement activé", "Aging enabled"},
-                {"option.potions-n-rituals.aging.youth_duration", "Durée de la Jeunesse (ticks d'âge)", "Youth duration (age ticks)"},
-                {"option.potions-n-rituals.aging.adult_duration", "Durée de l'Âge adulte (ticks d'âge)", "Adulthood duration (age ticks)"},
-                {"option.potions-n-rituals.aging.mature_duration", "Durée de l'Âge mûr (ticks d'âge)", "Maturity duration (age ticks)"},
-                {"option.potions-n-rituals.aging.senescence_duration", "Durée de la Sénescence (ticks d'âge)", "Senescence duration (age ticks)"},
-                {"option.potions-n-rituals.aging.youth_speed", "Vitesse vieillissement : Jeunesse", "Aging speed: Youth"},
-                {"option.potions-n-rituals.aging.adult_speed", "Vitesse vieillissement : Âge adulte", "Aging speed: Adulthood"},
-                {"option.potions-n-rituals.aging.mature_speed", "Vitesse vieillissement : Âge mûr", "Aging speed: Maturity"},
-                {"option.potions-n-rituals.aging.senescence_speed", "Vitesse vieillissement : Sénescence", "Aging speed: Senescence"},
-
-                {"option.potions-n-rituals.aging.youth_xp_multiplier", "Multiplicateur d'XP : Jeunesse", "XP multiplier: Youth"},
-                {"option.potions-n-rituals.aging.mature_xp_multiplier", "Multiplicateur d'XP : Âge mûr", "XP multiplier: Maturity"},
-                {"option.potions-n-rituals.aging.senescence_xp_multiplier", "Multiplicateur d'XP : Sénescence", "XP multiplier: Senescence"},
-                {"option.potions-n-rituals.aging.mature_potion_multiplier", "Durée des effets bénéfiques : Âge mûr", "Beneficial effect duration: Maturity"},
-                {"option.potions-n-rituals.aging.senescence_potion_multiplier", "Durée des effets bénéfiques : Sénescence", "Beneficial effect duration: Senescence"},
-                {"option.potions-n-rituals.aging.mature_health_penalty", "Vie perdue : Âge mûr (points)", "Health lost: Maturity (points)"},
-                {"option.potions-n-rituals.aging.senescence_health_penalty", "Vie perdue : Sénescence (points)", "Health lost: Senescence (points)"},
-
-                {"option.potions-n-rituals.aging.old_age_death_chance", "Chance de mourir de vieillesse", "Chance of dying of old age"},
-                {"option.potions-n-rituals.aging.old_age_check_interval", "Intervalle entre deux jets (ticks)", "Interval between rolls (ticks)"},
-
-                {"option.potions-n-rituals.aging.potion_dose_threshold", "Potions tolérées avant vieillissement", "Potions tolerated before aging"},
-                {"option.potions-n-rituals.aging.potion_dose_decay_ticks", "Temps pour éliminer une potion (ticks)", "Time to clear one potion (ticks)"},
-                {"option.potions-n-rituals.aging.potion_overdose_penalty", "Vieillissement par potion en trop (ticks d'âge)", "Aging per extra potion (age ticks)"},
-                {"option.potions-n-rituals.aging.combat_death_penalty", "Vieillissement par mort au combat (ticks d'âge)", "Aging per combat death (age ticks)"},
-                {"option.potions-n-rituals.aging.quill_penalty", "Vieillissement par usage de la Plume (ticks d'âge)", "Aging per Quill use (age ticks)"},
-                {"option.potions-n-rituals.aging.ritual_penalty", "Vieillissement par grand rituel (ticks d'âge)", "Aging per great ritual (age ticks)"},
-
-                {"option.potions-n-rituals.aging.transfusion_rejuvenation", "Rajeunissement par transfusion (ticks d'âge)", "Rejuvenation per transfusion (age ticks)"},
-                {"option.potions-n-rituals.aging.transfusion_cooldown", "Délai entre deux transfusions (ticks)", "Delay between two transfusions (ticks)"},
-                {"option.potions-n-rituals.aging.transfusion_paranoia_duration", "Durée de la Paranoïa (ticks)", "Paranoia duration (ticks)"},
-                {"option.potions-n-rituals.aging.transfusion_nausea_chance", "Chance de Nausée", "Nausea chance"},
-
-                {"option.potions-n-rituals.aging.senescence_age_per_second", "Sénescence : vieillissement par seconde", "Senescence: aging per second"},
-                {"option.potions-n-rituals.aging.senescence_age_per_level", "Sénescence : vieillissement par niveau", "Senescence: aging per level"},
-                {"option.potions-n-rituals.aging.rejuvenation_age_per_second", "Rajeunissement : rajeunissement par seconde", "Rejuvenation: rejuvenation per second"},
-                {"option.potions-n-rituals.aging.rejuvenation_age_per_level", "Rajeunissement : rajeunissement par niveau", "Rejuvenation: rejuvenation per level"},
-                {"option.potions-n-rituals.aging.senescence_radius", "Rayon de la pierre de Sénescence", "Senescence stone radius"},
-                {"option.potions-n-rituals.aging.senescence_radius_per_level", "Rayon de la pierre par niveau", "Stone radius per level"},
-
-                {"option.potions-n-rituals.aging.horcrux_backlash_damage", "Dégâts du contrecoup d'un Horcruxe", "Horcrux backlash damage"},
-        };
-        for (String[] entry : entries)
-            t.add(entry[0], french ? entry[1] : entry[2]);
+/** Textes de l'écran de configuration (ConfigCatalog et ConfigBookScreen), en français puis en anglais. */
+public final class ModConfigLanguageHelper {
+
+    private static final String CONFIG = "config.potions-n-rituals.";
+    private static final String OPTION = "option.potions-n-rituals.";
+
+    private ModConfigLanguageHelper() {}
+
+    /** Boutons, chapitres et unités : clé, français, anglais. */
+    private static final String[][] INTERFACE = {
+            {"ui.title", "Configuration de Potions & Rituals", "Potions & Rituals configuration"},
+            {"ui.search", "Chercher...", "Search..."},
+            {"ui.search.nothing", "Rien ne porte ce nom.", "Nothing has this name."},
+            {"ui.fixes", "Corrections", "Corrections"},
+            {"ui.fixes.nothing", "Aucune correction : tous les réglages sont ceux du mod.", "No correction: every setting is the mod's own."},
+            {"ui.fixes.open", "Aller à la page", "Go to the page"},
+            {"ui.fixed.one", "corrigé", "changed"},
+            {"ui.fixed.many", "%s corrigés", "%s changed"},
+            {"ui.close", "Fermer", "Close"},
+            {"ui.save", "Enregistrer (%s)", "Save (%s)"},
+            {"ui.saved", "Tout est enregistré", "Everything is saved"},
+            {"ui.cancel", "Annuler", "Undo"},
+            {"ui.cancel_all", "Tout annuler", "Undo all"},
+            {"ui.reset", "Remettre %s", "Back to %s"},
+            {"ui.reset_all", "Tout remettre", "Reset all"},
+            {"ui.write", "Cliquer pour écrire une valeur", "Click to type a value"},
+            {"ui.color", "Choisir la couleur", "Pick the color"},
+            {"ui.list.add", "+ Ajouter", "+ Add"},
+            {"ui.pick.back", "Retour", "Back"},
+            {"ui.list.remove", "Retirer %s", "Remove %s"},
+            {"ui.list.reset", "Remettre la liste", "Reset the list"},
+            {"ui.level", "Niveau", "Level"},
+            {"ui.restart", "au prochain démarrage", "on next start"},
+            {"ui.no_setting", "Rien à régler pour cet effet.", "Nothing to set for this effect."},
+            {"ui.remote.server", "Réglages du serveur : lecture seule.", "Server settings: read only."},
+            {"ui.remote.display", "Réglages de cet ordinateur.", "Settings of this computer."},
+            {"ui.leave.title", "Avant de fermer", "Before you close"},
+            {"ui.leave.text", "Changements pas encore enregistrés : %s.", "Changes not saved yet: %s."},
+            {"ui.leave.save", "Enregistrer et fermer", "Save and close"},
+            {"ui.leave.forget", "Fermer sans enregistrer", "Close without saving"},
+            {"ui.leave.stay", "Continuer", "Keep editing"},
+            {"theme.combat", "Combat", "Combat"},
+            {"theme.body", "Corps", "Body"},
+            {"theme.magic", "Magie", "Magic"},
+            {"theme.mind", "Esprit", "Mind"},
+            {"theme.power", "Pouvoirs", "Powers"},
+            {"chapter.potions", "Potions", "Potions"},
+            {"chapter.items", "Objets", "Items"},
+            {"chapter.effects", "Effets", "Effects"},
+            {"chapter.aging", "Vieillissement", "Aging"},
+            {"chapter.miasma", "Miasme", "Miasma"},
+            {"chapter.display", "Affichage", "Display"},
+            {"chapter.banned", "Interdits", "Banned"},
+            {"unit.decimal", ",", "."},
+            {"unit.plural_from", "2", "1.001"},
+            {"unit.yes", "Oui", "Yes"},
+            {"unit.no", "Non", "No"},
+            {"unit.entries", "%s entrées", "%s entries"},
+            {"unit.infinite", "infinie", "infinite"},
+            {"unit.seconds", "%s s", "%s s"},
+            {"unit.minutes", "%s min", "%s min"},
+            {"unit.hours", "%s h", "%s h"},
+            {"unit.percent", "%s %%", "%s%%"},
+            {"unit.factor", "x%s", "x%s"},
+            {"unit.day", "%s jour", "%s day"},
+            {"unit.days", "%s jours", "%s days"},
+            {"unit.heart", "%s cœur", "%s heart"},
+            {"unit.hearts", "%s cœurs", "%s hearts"},
+            {"unit.block", "%s bloc", "%s block"},
+            {"unit.blocks", "%s blocs", "%s blocks"},
+            {"unit.level", "%s niveau", "%s level"},
+            {"unit.levels", "%s niveaux", "%s levels"},
+    };
+
+    /** Pages : nom, puis nom et description dans chaque langue. */
+    private static final String[][] PAGES = {
+            {"durations", "Durée des potions", "Potion durations", "Durée de chaque famille de potions du mod, sauf celles réglées une par une.", "Length of each family of potions of the mod, except those set one by one."},
+            {"durations.other", "Potions de Minecraft", "Minecraft potions", "Durée des potions dont l'effet n'a pas de page. Les autres se règlent sur la page de leur effet.", "Length of the potions whose effect has no page. The others are set on the page of their effect."},
+            {"thrown", "Potions lancées", "Thrown potions", "Attente entre deux lancers.", "Wait between two throws."},
+            {"breakable", "Potions cassables", "Breakable potions", "Se cassent quand vous prenez un coup.", "Break when you take a hit."},
+            {"elixirs", "Élixirs permanents", "Permanent elixirs", "Ce que chaque élixir bu apporte pour toujours.", "What each elixir drunk gives forever."},
+            {"brewing", "Brassage et piles", "Brewing and stacks", "Carburant, taille des piles, mélanges et armes imprégnées.", "Fuel, stack sizes, mixes and imbued weapons."},
+            {"syringe", "Seringue", "Syringe", "Prélève un effet et le transfère.", "Takes an effect and transfers it."},
+            {"gauntlet", "Gantelet de l'Absolu", "Absolute Gauntlet", "Porte jusqu'à cinq pierres alchimiques.", "Holds up to five alchemical stones."},
+            {"quill", "Plume de Phénix", "Phoenix Quill", "Écrit et lance une commande, contre de la vie et des niveaux.", "Writes and runs a command, for health and levels."},
+            {"bag", "Sac alchimique", "Alchemical Bag", "Taille de la dimension de poche.", "Size of the pocket dimension."},
+            {"nether", "Portail du Nether", "Nether portal", "Par défaut, il faut un rituel pour aller au Nether. Un monde fermé par le rituel du Sceau le reste.", "By default, going to the Nether takes a ritual. A world closed by the Seal ritual stays closed."},
+            {"lightning", "Attracteur de foudre", "Lightning attractor", "Temps avant que la foudre tombe.", "Time before the lightning strikes."},
+            {"aging.general", "Les quatre âges", "The four ages", "Leur durée, et la vitesse à laquelle le temps y passe.", "How long they last, and how fast time flows in each."},
+            {"aging.stages", "Effets de l'âge", "Effects of age", "Ce que chaque âge change : expérience, potions, vie.", "What each age changes: experience, potions, health."},
+            {"aging.death", "Mort de vieillesse", "Death of old age", "Le risque de mourir une fois trop vieux.", "The risk of dying once too old."},
+            {"aging.accelerators", "Ce qui fait vieillir", "What ages you", "Potions, morts, Plume et grands rituels.", "Potions, deaths, the Quill and great rituals."},
+            {"aging.transfusion", "Transfusion", "Transfusion", "Le sang jeune fait rajeunir.", "Young blood makes you younger."},
+            {"aging.potions", "Potions de l'âge", "Potions of age", "Sénescence et Rajeunissement.", "Senescence and Rejuvenation."},
+            {"aging.horcrux", "Horcruxe", "Horcrux", "Le prix d'un Horcruxe brisé.", "The price of a broken Horcrux."},
+            {"miasma.general", "Général", "General", "Activer ou couper tout le système.", "Turn the whole system on or off."},
+            {"miasma.deposit", "Dépôt Miasmatique", "Miasmatic Residue", "Le dépôt laissé près des alambics et des chaudrons.", "The residue left near brewing stands and cauldrons."},
+            {"miasma.potions", "Potions et élixirs", "Potions and elixirs", "Ce que chaque potion bue ajoute à la jauge.", "What each potion drunk adds to the gauge."},
+            {"miasma.stages", "Paliers", "Stages", "À partir de quand le corps souffre.", "When the body starts to suffer."},
+            {"miasma.remedies", "Remèdes", "Remedies", "Ce qui fait baisser la jauge.", "What lowers the gauge."},
+            {"display.ores", "Lueur des minerais", "Ore glow", "Couleurs et bandes affichées par Détection de minerais.", "Colors and bands shown by Ore Sense."},
+            {"display.miasma", "Bordure du Miasme", "Miasma border", "Les taches sombres au bord de l'écran.", "The dark stains at the edge of the screen."},
+            {"banned.effects", "Effets interdits", "Banned effects", "Ils ne peuvent plus toucher personne.", "They can no longer touch anyone."},
+            {"banned.potions", "Potions interdites", "Banned potions", "Elles ne se brassent plus et ne font plus rien.", "They can no longer be brewed and do nothing."},
+            {"banned.items", "Artefacts interdits", "Banned artifacts", "Ils ne se fabriquent plus et ne servent plus à rien.", "They can no longer be made and do nothing."},
+            {"display.resonance", "Particules de Résonance", "Resonance particles", "Dessinées par le serveur, donc les mêmes pour tous.", "Drawn by the server, so the same for everyone."},
+    };
+
+    /** Effets : leur description. Le nom est celui de l'effet. */
+    private static final String[][] EFFECTS = {
+            {"vampirism", "Vos coups vous soignent. Le soleil vous brûle.", "Your hits heal you. The sun burns you."},
+            {"empathy", "Celui qui frappe reçoit une part de ses propres dégâts.", "Whoever hits receives a share of their own damage."},
+            {"thorns", "Blesse ceux qui vous attaquent.", "Hurts those who attack you."},
+            {"death", "Tue sans recours. Les boss y résistent en partie, les morts-vivants en guérissent.", "Kills for sure. Bosses partly resist it, the undead are healed by it."},
+            {"aftermath", "À la fin de l'effet, tue ceux qui ont trop peu de vie.", "When it ends, kills those with too little health."},
+            {"berserk", "Force, vitesse et impossibilité de mourir. Finit par un Contrecoup.", "Strength, speed, and you cannot die. Ends with an Aftermath."},
+            {"unstable", "Effets néfastes au hasard, et risque d'explosion.", "Random harmful effects, and a risk of explosion."},
+            {"rust", "Ronge l'armure portée.", "Eats away the armor worn."},
+            {"acid", "Blesse sans arrêt et dissout les blocs fragiles.", "Hurts constantly and melts weak blocks."},
+            {"freezing", "Gèle peu à peu. La pierre gèle aussi l'eau alentour.", "Slowly freezes. The stone also freezes nearby water."},
+            {"double_health", "Donne des cœurs d'absorption, qui ne repoussent pas.", "Gives absorption hearts, which do not grow back."},
+            {"stun", "Empêche presque de bouger, de frapper et de miner.", "Almost prevents moving, hitting and mining."},
+            {"no_interaction", "Impossible de casser, de frapper ou d'ouvrir quoi que ce soit.", "No breaking, no hitting, no opening anything."},
+            {"petrification", "Change en statue : immobile, mais invulnérable.", "Turns into a statue: motionless, but invulnerable."},
+            {"giant", "Plus grand, plus fort, plus rapide. La pierre fait mûrir les cultures.", "Bigger, stronger, faster. The stone grows crops."},
+            {"dwarf", "Plus petit et plus faible, mais frappe plus vite.", "Smaller and weaker, but attacks faster."},
+            {"long_leg", "Monte les blocs sans sauter.", "Steps up blocks without jumping."},
+            {"weight", "Trop lourd pour sauter ou nager.", "Too heavy to jump or swim."},
+            {"bouncing", "Rebondit sur les sols et les murs.", "Bounces off floors and walls."},
+            {"adhesion", "Grimpe le long des murs.", "Climbs up walls."},
+            {"liquid_walker", "Marche sur l'eau, et sur la lave à un niveau plus haut.", "Walks on water, and on lava at a higher level."},
+            {"saturation", "Remplit peu à peu la faim et la saturation.", "Slowly fills hunger and saturation."},
+            {"photosynthesis", "Le soleil nourrit.", "The sun feeds you."},
+            {"pregnant", "Une grossesse, puis des petits.", "A pregnancy, then babies."},
+            {"cold", "Fait tousser et se transmet aux voisins.", "Makes you cough and spreads to those nearby."},
+            {"asthma", "Vide la réserve d'air, surtout en courant, même hors de l'eau.", "Empties your air, mostly while running, even out of water."},
+            {"zombie_contagion", "Transforme peu à peu en zombie.", "Slowly turns into a zombie."},
+            {"hydrophobia", "L'eau, la pluie et les potions blessent.", "Water, rain and potions hurt."},
+            {"senescence", "Fait vieillir les joueurs et grandir les petits. La pierre use les blocs.", "Ages players and makes babies grow up. The stone wears blocks."},
+            {"rejuvenation", "Rajeunit les joueurs et les mobs, guérit les zombies villageois.", "Makes players and mobs younger, cures zombie villagers."},
+            {"ageless", "L'âge ne bouge plus. Donné par la Pierre philosophale.", "Age no longer changes. Given by the Philosopher's Stone."},
+            {"perm_health", "De la vie en plus, pour toujours.", "More health, forever."},
+            {"perm_speed", "De la vitesse en plus, pour toujours.", "More speed, forever."},
+            {"perm_strength", "De la force en plus, pour toujours.", "More strength, forever."},
+            {"resurrection", "Sauve de la mort, comme un totem.", "Saves from death, like a totem."},
+            {"infinity", "Rend les effets permanents, contre de la vie max.", "Makes effects permanent, for some max health."},
+            {"reactivation", "Multiplie le temps restant des effets actifs.", "Multiplies the time left on active effects."},
+            {"resonance", "Partage vos effets avec les êtres proches.", "Shares your effects with those nearby."},
+            {"purification", "Retire les effets néfastes et une part du Miasme.", "Removes harmful effects and some Miasma."},
+            {"counter_effect", "Bloque tout nouvel effet, sauf s'il a un niveau plus haut.", "Blocks every new effect, unless its level is higher."},
+            {"masking", "Cache les effets sur les potions et sur ceux qui les portent.", "Hides effects on potions and on those who carry them."},
+            {"recall", "À la fin de l'effet, ramène là où il a commencé, avec la vie d'alors.", "When it ends, brings you back where it started, with the health you had."},
+            {"teleportation", "Téléporte au hasard. Au niveau II, ramène au point d'apparition.", "Teleports at random. At level II, brings you to your spawn point."},
+            {"alchemist", "Change le charbon en or.", "Turns coal into gold."},
+            {"midas", "Change en or les outils, l'armure et une partie de la nourriture portés.", "Turns the tools, armor and some of the food you carry into gold."},
+            {"ghost_walk", "Traverse les blocs, mais la vue baisse.", "Walks through blocks, but sight gets worse."},
+            {"short_cooldown", "Raccourcit toutes ces recharges.", "Shortens all these cooldowns."},
+            {"long_cooldown", "Rallonge toutes ces recharges.", "Lengthens all these cooldowns."},
+            {"ore_sense", "Montre où sont les minerais, à travers la pierre.", "Shows where ores are, through stone."},
+            {"echolocation", "Révèle les créatures à travers les murs.", "Reveals creatures through walls."},
+            {"paranoia", "Fait entendre des monstres qui n'existent pas.", "Makes you hear monsters that do not exist."},
+            {"brainwashing", "Les monstres s'attaquent entre eux, les villageois font n'importe quels prix.", "Monsters attack each other, villagers ask any price."},
+            {"oblivion", "Fait perdre une part de l'inventaire.", "Makes you lose a share of your inventory."},
+            {"reality_check", "Ralentit selon le poids de l'inventaire.", "Slows down with the weight of your inventory."},
+            {"magnetism", "Attire les objets au sol.", "Attracts dropped items."},
+            {"activation", "Alimente la redstone alentour, comme un bloc de redstone.", "Powers redstone around, like a block of redstone."},
+            {"xp_boost", "Plus d'expérience gagnée.", "More experience gained."},
+            {"xp_reduction", "Moins d'expérience gagnée.", "Less experience gained."},
+            {"xp_life", "Les coups se paient en niveaux au lieu de la vie.", "Hits are paid with levels instead of health."},
+            {"clumsiness", "Fait lâcher l'objet tenu.", "Makes you drop the item you hold."},
+            {"ignition", "Lance des boules de feu.", "Throws fireballs."},
+            {"medusa", "Pétrifie ceux qui croisent votre regard.", "Petrifies those who meet your gaze."},
+            {"active_tp", "Téléporte vers le bloc visé.", "Teleports to the targeted block."},
+            {"zeus", "Appelle la foudre sur la cible.", "Calls lightning on the target."},
+            {"warden_echo", "Écholocalisation, et l'attaque sonique du Warden.", "Echolocation, and the Warden's sonic boom."},
+            {"love", "Rend les animaux féconds et calme les monstres.", "Makes animals fertile and calms monsters."},
+    };
+
+    /** Réglages : nom du champ de ModConfig. */
+    private static final String[][] SETTINGS = {
+            {"syringe_damage", "Dégâts de la piqûre", "Sting damage"},
+            {"syringe_durability_loss", "Usure par utilisation", "Wear per use"},
+            {"syringe_max_transfer_duration_ticks", "Durée transférée au maximum", "Longest duration transferred"},
+            {"syringe_durability", "Durabilité", "Durability"},
+            {"lingering_potion_cooldown", "Persistantes : recharge", "Lingering: cooldown"},
+            {"lingering_potion_short_cooldown", "Persistantes : avec Cooldown réduit", "Lingering: with Short Cooldown"},
+            {"lingering_potion_long_cooldown", "Persistantes : avec Cooldown allongé", "Lingering: with Long Cooldown"},
+            {"splash_potion_cooldown", "Jetables : recharge", "Splash: cooldown"},
+            {"splash_potion_short_cooldown", "Jetables : avec Cooldown réduit", "Splash: with Short Cooldown"},
+            {"splash_potion_long_cooldown", "Jetables : avec Cooldown allongé", "Splash: with Long Cooldown"},
+            {"breakable_potion_cooldown", "Recharge", "Cooldown"},
+            {"breakable_potion_short_cooldown", "Cassables : avec Cooldown réduit", "Breakable: with Short Cooldown"},
+            {"breakable_potion_long_cooldown", "Cassables : avec Cooldown allongé", "Breakable: with Long Cooldown"},
+            {"breakable_potion_stack", "Taille d'une pile", "Stack size"},
+            {"breakable_duration_scale", "Part de la durée conservée", "Share of the duration kept"},
+            {"breakable_min_damage", "Dégâts minimum pour casser", "Minimum damage to break"},
+            {"breakable_blocked_effects", "Effets qui ne se cassent pas", "Effects that never break"},
+            {"blaze_replacer_fuel", "Carburant donné par un Seau de lave", "Fuel given by a Lava Bucket"},
+            {"max_potion_stack", "Pile de potions à boire", "Drinkable potion stack"},
+            {"max_splash_potion_stack", "Pile de potions jetables", "Splash potion stack"},
+            {"max_lingering_potion_stack", "Pile de potions persistantes", "Lingering potion stack"},
+            {"alchemical_stone_stack", "Pile de pierres alchimiques", "Alchemical stone stack"},
+            {"potion_duration.normal", "Durée de la potion", "Potion duration"},
+            {"potion_duration.long", "Durée de la version longue", "Duration of the long version"},
+            {"potion_duration.strong", "Durée de la version forte", "Duration of the strong version"},
+            {"potion_duration.normal.other", "%s", "%s"},
+            {"potion_duration.long.other", "%s, longue", "%s, long"},
+            {"potion_duration.strong.other", "%s, forte", "%s, strong"},
+            {"nether_open", "Portails normaux dès le début", "Normal portals from the start"},
+            {"dur_instant", "Instantanée", "Instant"},
+            {"dur_very_short", "Très courte", "Very short"},
+            {"dur_short", "Courte", "Short"},
+            {"dur_basic", "Normale", "Normal"},
+            {"dur_long", "Longue", "Long"},
+            {"dur_inf", "Infinie", "Infinite"},
+            {"default_hit", "Coups d'une arme imprégnée", "Hits of an imbued weapon"},
+            {"instant_hit", "Coups pour un effet instantané", "Hits for an instant effect"},
+            {"max_diff", "Écart permis entre effets bons et mauvais dans un mélange", "Allowed gap between good and bad effects in a mix"},
+            {"perm_heal", "Vie gagnée par élixir", "Health gained per elixir"},
+            {"perm_speed", "Vitesse gagnée par élixir (la marche vaut 0,1)", "Speed gained per elixir (walking is 0.1)"},
+            {"perm_strength", "Force gagnée par élixir", "Strength gained per elixir"},
+            {"pocket_dimension_width", "Largeur", "Width"},
+            {"pocket_dimension_length", "Longueur", "Length"},
+            {"pocket_dimension_height", "Hauteur", "Height"},
+            {"xp_command_price", "Prix d'une commande", "Price of a command"},
+            {"gauntlet_cooldown", "Recharge", "Cooldown"},
+            {"gauntlet_durability", "Durabilité", "Durability"},
+            {"gauntlet_effect_wear", "Usure par effet", "Wear per effect"},
+            {"quill_forbidden_commands", "Commandes interdites", "Forbidden commands"},
+            {"quill_forbidden_words", "Mots interdits", "Forbidden words"},
+            {"lightning_attractor_min_threshold", "Attente minimum", "Shortest wait"},
+            {"lightning_attractor_max_threshold", "Attente maximum", "Longest wait"},
+            {"aging_enabled", "Vieillissement activé", "Aging enabled"},
+            {"aging_youth_duration", "Durée de la Jeunesse", "Youth duration"},
+            {"aging_adult_duration", "Durée de l'Âge adulte", "Adulthood duration"},
+            {"aging_mature_duration", "Durée de l'Âge mûr", "Maturity duration"},
+            {"aging_senescence_duration", "Durée de la Sénescence", "Senescence duration"},
+            {"aging_youth_speed", "Vitesse du temps : Jeunesse", "Speed of time: Youth"},
+            {"aging_adult_speed", "Vitesse du temps : Âge adulte", "Speed of time: Adulthood"},
+            {"aging_mature_speed", "Vitesse du temps : Âge mûr", "Speed of time: Maturity"},
+            {"aging_senescence_speed", "Vitesse du temps : Sénescence", "Speed of time: Senescence"},
+            {"aging_youth_xp_multiplier", "Multiplicateur d'XP : Jeunesse", "XP multiplier: Youth"},
+            {"aging_mature_xp_multiplier", "Multiplicateur d'XP : Âge mûr", "XP multiplier: Maturity"},
+            {"aging_senescence_xp_multiplier", "Multiplicateur d'XP : Sénescence", "XP multiplier: Senescence"},
+            {"aging_mature_potion_multiplier", "Durée des effets bénéfiques : Âge mûr", "Beneficial effect duration: Maturity"},
+            {"aging_senescence_potion_multiplier", "Durée des effets bénéfiques : Sénescence", "Beneficial effect duration: Senescence"},
+            {"aging_mature_health_penalty", "Vie perdue : Âge mûr", "Health lost: Maturity"},
+            {"aging_senescence_health_penalty", "Vie perdue : Sénescence", "Health lost: Senescence"},
+            {"aging_old_age_death_chance", "Chance de mourir de vieillesse", "Chance of dying of old age"},
+            {"aging_old_age_check_interval", "Intervalle entre deux jets", "Interval between rolls"},
+            {"aging_potion_dose_threshold", "Potions tolérées avant vieillissement", "Potions tolerated before aging"},
+            {"aging_potion_dose_decay_ticks", "Temps pour éliminer une potion", "Time to clear one potion"},
+            {"aging_potion_overdose_penalty", "Vieillissement par potion en trop", "Aging per extra potion"},
+            {"aging_combat_death_penalty", "Vieillissement par mort au combat", "Aging per combat death"},
+            {"aging_quill_penalty", "Vieillissement par usage de la Plume", "Aging per Quill use"},
+            {"aging_ritual_penalty", "Vieillissement par grand rituel", "Aging per great ritual"},
+            {"miasma_enabled", "Miasme activé", "Miasma enabled"},
+            {"miasma_border_opacity", "Opacité de la bordure d'écran", "Screen border opacity"},
+            {"miasma_deposit_chance", "Chance d'apparition par distillation ou mélange", "Spawn chance per brew or mix"},
+            {"miasma_deposit_radius", "Rayon d'apparition", "Spawn radius"},
+            {"miasma_deposit_max_layers", "Couches maximum par dépôt", "Max layers per deposit"},
+            {"miasma_exposure_per_second", "Miasme par seconde à proximité", "Miasma per second nearby"},
+            {"miasma_exposure_radius", "Rayon de contamination", "Exposure radius"},
+            {"miasma_burst_min", "Miasme minimum en le cassant", "Minimum miasma when broken"},
+            {"miasma_burst_max", "Miasme maximum en le cassant", "Maximum miasma when broken"},
+            {"miasma_burst_radius", "Rayon du nuage quand on casse un dépôt", "Cloud radius when breaking a deposit"},
+            {"miasma_wither_delay", "Délai avant flétrissement", "Delay before withering"},
+            {"miasma_wither_interval", "Intervalle entre deux flétrissements", "Interval between witherings"},
+            {"miasma_wither_radius", "Rayon de flétrissement", "Withering radius"},
+            {"miasma_wither_rose_chance", "Chance qu'une fleur devienne une rose du Wither", "Chance for a flower to become a Wither Rose"},
+            {"miasma_potion_per_tick", "Miasme par tick de durée de la potion", "Miasma per tick of potion duration"},
+            {"miasma_potion_per_level", "Miasme par niveau de la potion", "Miasma per potion level"},
+            {"miasma_elixir_min", "Miasme minimum d'un élixir permanent", "Minimum miasma of a permanent elixir"},
+            {"miasma_elixir_max", "Miasme maximum d'un élixir permanent", "Maximum miasma of a permanent elixir"},
+            {"miasma_irritation_threshold", "Seuil d'Irritation", "Irritation threshold"},
+            {"miasma_intoxication_threshold", "Seuil d'Intoxication", "Intoxication threshold"},
+            {"miasma_poisoning_threshold", "Seuil d'Empoisonnement", "Poisoning threshold"},
+            {"miasma_overdose_threshold", "Seuil d'Overdose", "Overdose threshold"},
+            {"miasma_regen_multiplier", "Régénération naturelle conservée dès l'Irritation", "Natural regeneration kept from Irritation"},
+            {"miasma_decay_amount", "Miasme dissipé par intervalle", "Miasma lost per interval"},
+            {"miasma_decay_interval", "Intervalle de dissipation", "Decay interval"},
+            {"miasma_milk_reduction", "Miasme retiré par un Seau de lait", "Miasma removed by a Milk Bucket"},
+            {"miasma_purification_reduction", "Miasme retiré par Purification", "Miasma removed by Purification"},
+            {"miasma_purification_threshold", "Miasme minimum pour que Purification agisse", "Minimum miasma for Purification to work"},
+            {"transfusion_rejuvenation", "Rajeunissement par transfusion", "Rejuvenation per transfusion"},
+            {"transfusion_cooldown", "Délai entre deux transfusions", "Delay between two transfusions"},
+            {"transfusion_paranoia_duration", "Durée de la Paranoïa", "Paranoia duration"},
+            {"transfusion_nausea_chance", "Chance de Nausée", "Nausea chance"},
+            {"senescence_age_per_second", "Sénescence : âge gagné par seconde", "Senescence: age gained per second"},
+            {"senescence_age_per_level", "Sénescence : âge ajouté par niveau", "Senescence: age added per level"},
+            {"rejuvenation_age_per_second", "Rajeunissement : âge perdu par seconde", "Rejuvenation: age lost per second"},
+            {"rejuvenation_age_per_level", "Rajeunissement : âge perdu par niveau", "Rejuvenation: age lost per level"},
+            {"senescence_radius", "Rayon usé par la pierre", "Radius worn by the stone"},
+            {"senescence_radius_per_level", "Rayon par niveau", "Radius per level"},
+            {"horcrux_backlash_damage", "Dégâts quand l'Horcruxe se brise", "Damage when the Horcrux breaks"},
+            {"ghost_y_movement", "Vitesse pour monter et descendre", "Speed when going up and down"},
+            {"ghost_movement_absorber", "Part de la vitesse verticale gardée", "Share of vertical speed kept"},
+            {"fireball_speed", "Vitesse des boules de feu", "Fireball speed"},
+            {"fireball_short_cooldown", "Avec Cooldown réduit", "With Short Cooldown"},
+            {"fireball_cooldown", "Recharge", "Cooldown"},
+            {"fireball_long_cooldown", "Avec Cooldown allongé", "With Long Cooldown"},
+            {"vampirism_heal", "Part des dégâts rendue en vie", "Share of damage returned as health"},
+            {"vampirism_heal_per_level", "Part ajoutée par niveau", "Share added per level"},
+            {"empathy_dmg", "Part des dégâts renvoyée", "Share of damage sent back"},
+            {"empathy_dmg_per_level", "Part ajoutée par niveau", "Share added per level"},
+            {"acid_radius", "Rayon", "Radius"},
+            {"acid_depth", "Profondeur", "Depth"},
+            {"acid_radius_per_level", "Rayon par niveau", "Radius per level"},
+            {"acid_depth_per_level", "Profondeur par niveau", "Depth per level"},
+            {"frost_radius", "Rayon gelé par la pierre", "Radius frozen by the stone"},
+            {"frost_radius_per_level", "Rayon par niveau", "Radius per level"},
+            {"growth_max_tries", "Essais de pousse de la pierre", "Growth attempts of the stone"},
+            {"growth_max_tries_per_level", "Essais ajoutés par niveau", "Attempts added per level"},
+            {"max_resurrection", "Niveau maximum", "Highest level"},
+            {"horizontal_damping", "Part de la vitesse gardée contre un mur", "Share of speed kept against a wall"},
+            {"base_climb", "Vitesse d'escalade", "Climbing speed"},
+            {"climb_per_level", "Vitesse par niveau", "Speed per level"},
+            {"health_required_after_aftermath", "Vie à avoir pour survivre", "Health needed to survive"},
+            {"boss_death_damage", "Vie laissée à un boss", "Health left to a boss"},
+            {"undead_death_heal", "Vie rendue à un mort-vivant", "Health given to an undead"},
+            {"boss_death_backlash", "Dégâts renvoyés par un boss", "Damage sent back by a boss"},
+            {"undead_death_backlash", "Dégâts renvoyés par un mort-vivant", "Damage sent back by an undead"},
+            {"death_arrows_per_level", "Flèches trempées par niveau de chaudron", "Arrows dipped per cauldron level"},
+            {"alchemist_max_items", "Objets transformés par potion", "Items turned per potion"},
+            {"inventory_forgotten", "Part de l'inventaire perdue", "Share of the inventory lost"},
+            {"ore_scan_range", "Portée", "Range"},
+            {"ore_scan_range_per_level", "Portée par niveau", "Range per level"},
+            {"ore_scan_interval", "Temps entre deux recherches", "Time between two scans"},
+            {"ore_blocks", "Autres blocs montrés", "Other blocks shown"},
+            {"masking_exceptions", "Effets jamais cachés", "Effects never hidden"},
+            {"counter_effect_exceptions", "Effets jamais bloqués", "Effects never blocked"},
+            {"banned_effects", "Effets interdits", "Banned effects"},
+            {"banned_potions", "Potions interdites", "Banned potions"},
+            {"banned_items", "Artefacts interdits", "Banned artifacts"},
+            {"coal_color", "Charbon", "Coal"},
+            {"iron_color", "Fer", "Iron"},
+            {"gold_color", "Or", "Gold"},
+            {"diamond_color", "Diamant", "Diamond"},
+            {"emerald_color", "Émeraude", "Emerald"},
+            {"lapis_color", "Lapis-lazuli", "Lapis Lazuli"},
+            {"redstone_color", "Redstone", "Redstone"},
+            {"copper_color", "Cuivre", "Copper"},
+            {"ancient_debris_color", "Débris antiques", "Ancient Debris"},
+            {"quartz_color", "Quartz", "Quartz"},
+            {"alpha_max", "Opacité maximum", "Highest opacity"},
+            {"lerp_speed", "Vitesse d'apparition", "Fade speed"},
+            {"thick", "Épaisseur", "Thickness"},
+            {"photosynthesis_food", "Faim rendue", "Hunger restored"},
+            {"photosynthesis_base_saturation", "Saturation", "Saturation"},
+            {"photosynthesis_saturation_per_level", "Saturation par niveau", "Saturation per level"},
+            {"resonance_radius", "Rayon", "Radius"},
+            {"resonance_radius_per_level", "Rayon par niveau", "Radius per level"},
+            {"orbit_points", "Orbite : nombre de particules", "Orbit: number of particles"},
+            {"pulse_points", "Onde : nombre de particules", "Pulse: number of particles"},
+            {"scale_orbit", "Orbite : taille des particules", "Orbit: particle size"},
+            {"scale_pulse", "Onde : taille des particules", "Pulse: particle size"},
+            {"pulse_period", "Onde : temps entre deux ondes", "Pulse: time between two pulses"},
+            {"orbit_speed_base", "Orbite : vitesse", "Orbit: speed"},
+            {"rust_damage", "Usure à chaque fois, en part de la durabilité", "Wear each time, as a share of durability"},
+            {"rust_min_damage", "Usure minimum", "Minimum wear"},
+            {"base_saturation", "Faim et saturation par tick", "Hunger and saturation per tick"},
+            {"saturation_per_level", "Gain par niveau", "Gain per level"},
+            {"base_thorns", "Part des dégâts renvoyée", "Share of damage sent back"},
+            {"thorns_per_level", "Part ajoutée par niveau", "Share added per level"},
+            {"unstable_effect_seconds", "Durée des effets néfastes", "Duration of the harmful effects"},
+            {"unstable_effect_seconds_per_level", "Durée par niveau", "Duration per level"},
+            {"unstable_explosion_power", "Puissance de l'explosion", "Explosion power"},
+            {"unstable_explosion_power_per_level", "Puissance par niveau", "Power per level"},
+            {"unstable_explosion_chance", "Chance d'exploser", "Chance to explode"},
+            {"unstable_explosion_chance_per_level", "Chance par niveau", "Chance per level"},
+            {"reactivation_duration", "Temps restant multiplié par", "Time left multiplied by"},
+            {"reactivation_duration_per_level", "Ajouté par niveau", "Added per level"},
+            {"reactivation_max_duration", "Durée maximum atteinte", "Longest duration reached"},
+            {"max_health_lost_per_effect", "Vie max perdue par effet", "Max health lost per effect"},
+            {"pregnancy_duration", "Durée de la grossesse", "Length of the pregnancy"},
+            {"max_distance_pregnancy", "Portée du pouvoir Amour", "Range of the Love power"},
+            {"drop_percentage", "Chance de lâcher l'objet", "Chance to drop the item"},
+            {"hydrophobia_damage", "Dégâts de l'eau", "Water damage"},
+            {"hydrophobia_damage_per_level", "Dégâts de l'eau par niveau", "Water damage per level"},
+            {"hydrophobia_potion_damage", "Dégâts d'une potion bue", "Damage of a potion drunk"},
+            {"hydrophobia_potion_damage_per_level", "Dégâts d'une potion par niveau", "Potion damage per level"},
+            {"magnetism_range", "Portée", "Range"},
+            {"magnetism_range_per_level", "Portée par niveau", "Range per level"},
+            {"magnetism_pull_strength", "Force d'attraction", "Pull strength"},
+            {"bouncing_restitution", "Force du rebond par niveau", "Bounce strength per level"},
+            {"echolocation_range", "Portée", "Range"},
+            {"echolocation_range_per_level", "Portée par niveau", "Range per level"},
+            {"echolocation_interval", "Temps entre deux ondes", "Time between two pulses"},
+            {"echolocation_reveal_duration", "Durée d'affichage des créatures", "How long creatures stay outlined"},
+            {"love_follow_range", "Distance à laquelle un mob vous suit", "Distance at which a mob follows you"},
+            {"love_follow_speed", "Vitesse du mob qui vous suit", "Speed of the mob following you"},
+            {"weight_water_gravity", "Poids ajouté dans l'eau", "Weight added in water"},
+            {"zombie_contagion_duration", "Durée avant la transformation", "Time before turning"},
+            {"min_cough_time", "Temps minimum entre deux toux", "Shortest time between coughs"},
+            {"max_cough_time", "Temps maximum entre deux toux", "Longest time between coughs"},
+            {"reality_check_max_slowdown", "Ralentissement, inventaire plein", "Slowdown with a full inventory"},
+            {"asthma_air_loss", "Air perdu par tick (réserve : 300)", "Air lost per tick (300 in total)"},
+            {"asthma_running_air_loss", "Air perdu en courant ou en l'air", "Air lost while running or airborne"},
+            {"asthma_damage", "Dégâts par seconde sans air", "Damage per second without air"},
+            {"berserk_damage", "Dégâts ajoutés", "Added damage"},
+            {"berserk_attack_speed", "Vitesse d'attaque ajoutée", "Added attack speed"},
+            {"berserk_mining", "Vitesse de minage ajoutée", "Added mining speed"},
+            {"berserk_speed", "Vitesse ajoutée", "Added speed"},
+            {"berserk_jump", "Saut ajouté", "Added jump"},
+            {"berserk_aftermath_duration", "Durée du Contrecoup ensuite", "Length of the Aftermath that follows"},
+            {"double_health_bonus", "Absorption gagnée par niveau, en part de la vie max", "Absorption gained per level, as a share of max health"},
+            {"dwarf_size_loss", "Taille perdue", "Size lost"},
+            {"dwarf_reach_loss", "Portée perdue", "Reach lost"},
+            {"dwarf_damage_loss", "Dégâts perdus", "Damage lost"},
+            {"dwarf_speed_loss", "Vitesse perdue", "Speed lost"},
+            {"dwarf_jump_loss", "Saut perdu", "Jump lost"},
+            {"dwarf_step_loss", "Hauteur de marche perdue", "Step height lost"},
+            {"dwarf_attack_speed", "Vitesse d'attaque ajoutée", "Added attack speed"},
+            {"giant_size", "Taille ajoutée", "Added size"},
+            {"giant_reach", "Portée ajoutée", "Added reach"},
+            {"giant_damage", "Dégâts ajoutés", "Added damage"},
+            {"giant_speed", "Vitesse ajoutée", "Added speed"},
+            {"giant_jump", "Saut ajouté", "Added jump"},
+            {"giant_step", "Hauteur de marche ajoutée", "Added step height"},
+            {"giant_attack_speed_loss", "Vitesse d'attaque perdue", "Attack speed lost"},
+            {"long_leg_step", "Hauteur de marche ajoutée", "Added step height"},
+            {"long_leg_speed", "Vitesse ajoutée", "Added speed"},
+            {"stun_loss", "Part des mouvements perdue", "Share of movement lost"},
+            {"liquid_walker_lava_level", "Niveau pour marcher sur la lave", "Level needed to walk on lava"},
+            {"paranoia_chance", "Chance d'entendre un bruit, chaque seconde", "Chance to hear a noise, every second"},
+            {"paranoia_distance", "Distance des bruits", "Distance of the noises"},
+            {"teleportation_min_distance", "Distance minimum", "Shortest distance"},
+            {"teleportation_max_distance", "Distance maximum", "Longest distance"},
+            {"tp_max_try", "Essais pour trouver une place", "Attempts to find a spot"},
+            {"rejuvenation_cure_duration", "Temps pour guérir un zombie villageois", "Time to cure a zombie villager"},
+            {"xp_boost_multiplier", "Expérience multipliée par", "Experience multiplied by"},
+            {"xp_boost_multiplier_per_level", "Ajouté par niveau", "Added per level"},
+            {"xp_reduction_divisor", "Expérience divisée par", "Experience divided by"},
+            {"xp_reduction_divisor_per_level", "Ajouté par niveau", "Added per level"},
+            {"xp_life_health_per_level", "Vie payée par un niveau", "Health paid for by one level"},
+            {"brainwashing_range", "Distance où un monstre cherche une cible", "Distance at which a monster looks for a target"},
+            {"brainwashing_price_multiplier", "Prix d'un villageois, au plus", "Villager price, at most"},
+            {"activation_signal", "Force du signal", "Signal strength"},
+            {"midas_interval", "Temps entre deux transformations", "Time between two transformations"},
+            {"medusa_range", "Portée", "Range"},
+            {"medusa_range_per_level", "Portée par niveau", "Range per level"},
+            {"medusa_short_cooldown", "Avec Cooldown réduit", "With Short Cooldown"},
+            {"medusa_cooldown", "Recharge", "Cooldown"},
+            {"medusa_long_cooldown", "Avec Cooldown allongé", "With Long Cooldown"},
+            {"active_teleport_range", "Portée", "Range"},
+            {"active_teleport_range_per_level", "Portée par niveau", "Range per level"},
+            {"active_teleport_short_cooldown", "Avec Cooldown réduit", "With Short Cooldown"},
+            {"active_teleport_cooldown", "Recharge", "Cooldown"},
+            {"active_teleport_long_cooldown", "Avec Cooldown allongé", "With Long Cooldown"},
+            {"zeus_range", "Portée", "Range"},
+            {"zeus_range_per_level", "Portée par niveau", "Range per level"},
+            {"zeus_short_cooldown", "Avec Cooldown réduit", "With Short Cooldown"},
+            {"zeus_cooldown", "Recharge", "Cooldown"},
+            {"zeus_long_cooldown", "Avec Cooldown allongé", "With Long Cooldown"},
+            {"warden_echo_range", "Portée sur les côtés", "Sideways range"},
+            {"warden_echo_vertical_range", "Portée en hauteur", "Vertical range"},
+            {"warden_echo_damage", "Dégâts de l'attaque sonique", "Sonic boom damage"},
+            {"warden_echo_short_cooldown", "Avec Cooldown réduit", "With Short Cooldown"},
+            {"warden_echo_cooldown", "Recharge", "Cooldown"},
+            {"warden_echo_long_cooldown", "Avec Cooldown allongé", "With Long Cooldown"},
+    };
+
+    /** Précisions écrites sous le nom d'un réglage. */
+    private static final String[][] NOTES = {
+            {"ore_blocks", "En plus des minerais. Cliquez sur la couleur d'un bloc pour la changer.", "On top of the ores. Click the color of a block to change it."},
+            {"masking_exceptions", "Voile d'oubli les laisse visibles.", "Masking leaves them visible."},
+            {"counter_effect_exceptions", "Ils passent malgré Contre-effet.", "They get through Counter-effect."},
+            {"banned_effects", "Un effet interdit est refusé dès qu'il est donné, et retiré à ceux qui l'ont. Ses potions, ses flèches, ses pierres et leurs pages dans les livres sont interdites avec lui.", "A banned effect is refused as soon as it is given, and taken from those who have it. Its potions, arrows, stones and their pages in the books are banned with it."},
+            {"banned_potions", "L'interdit vaut pour toutes ses versions : longue, forte, jetable, persistante, cassable, flèche et pierre. Les potions brassées à partir d'elle deviennent introuvables aussi.", "The ban covers all its versions: long, strong, splash, lingering, breakable, arrow and stone. Potions brewed from it can no longer be obtained either."},
+            {"banned_items", "Sa recette, son rituel, ses échanges et ses pages dans les livres disparaissent. Ceux qui existent déjà restent dans les coffres, sans effet.", "Its recipe, ritual, trades and pages in the books are gone. Those that already exist stay in chests, but do nothing."},
+            {"breakable_blocked_effects", "Leur potion cassable existe, mais ne se casse pas.", "Their breakable potion exists, but never breaks."},
+            {"gauntlet_effect_wear", "Une ligne par effet : effet=usure. Exemple : alchemist=8, ou minecraft:freezing=3 pour un effet de Minecraft. Les autres effets usent le Gantelet de 1, et 0 le rend gratuit.", "One line per effect: effect=wear. Example: alchemist=8, or minecraft:freezing=3 for a Minecraft effect. Other effects wear the Gauntlet by 1, and 0 makes them free."},
+            {"quill_forbidden_commands", "Refusées même derrière /execute. Une sous-commande suffit.", "Refused even behind /execute. A subcommand is enough."},
+            {"quill_forbidden_words", "Refusés où qu'ils soient dans la commande.", "Refused anywhere in the command."},
+    };
+
+    public static void generate(TranslationBuilder t, boolean french) {
+        int language = french ? 1 : 2;
+        for (String[] line : INTERFACE) t.add(CONFIG + line[0], line[language]);
+        for (String[] line : PAGES) {
+            t.add(CONFIG + "page." + line[0], line[language]);
+            t.add(CONFIG + "page." + line[0] + ".desc", line[language + 2]);
+        }
+        for (String[] line : EFFECTS) t.add(CONFIG + "page.effect." + line[0] + ".desc", line[language]);
+        for (String[] line : SETTINGS) t.add(OPTION + line[0], line[language]);
+        for (String[] line : NOTES) t.add(OPTION + line[0] + ".desc", line[language]);
     }
 }

@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.potion;
 
 import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.aging.AgingManager;
+import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.ModItems;
@@ -67,7 +68,7 @@ public final class BreakablePotions {
     }
 
     private static boolean tryBreak(ServerPlayer player, ItemStack stack) {
-        if (!stack.is(ModItems.BREAKABLE_POTION) || isBlocked(stack)) return false;
+        if (!stack.is(ModItems.BREAKABLE_POTION) || isBlocked(stack) || Bans.isBanned(stack)) return false;
         PotionContents contents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
         if (!contents.hasEffects() || player.getCooldowns().isOnCooldown(stack)) return false;
 
@@ -99,7 +100,7 @@ public final class BreakablePotions {
     public static boolean isBlocked(ItemStack stack) {
         List<String> blocked = ModConfig.get().breakable_blocked_effects;
         for (MobEffectInstance effect : stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getAllEffects()) {
-            if (ModUtils.effectNames(effect.getEffect()).stream().anyMatch(blocked::contains)) return true;
+            if (ModUtils.isListed(blocked, effect.getEffect())) return true;
         }
         return false;
     }

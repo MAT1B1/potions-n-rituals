@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.mixin.effect;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.helper.RedstoneAura;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,13 +18,13 @@ public interface SignalGetterMixin {
 
     @Inject(method = "getSignal", at = @At("HEAD"), cancellable = true)
     private void pnr$signalFromAura(BlockPos pos, Direction direction, CallbackInfoReturnable<Integer> cir) {
-        if (pnr$isPowered(pos)) cir.setReturnValue(15);
+        if (pnr$isPowered(pos)) cir.setReturnValue(ModConfig.get().activation_signal);
     }
 
     /** Entrée latérale des répéteurs (qui n'acceptent que d'autres diodes) et des comparateurs. */
     @Inject(method = "getControlInputSignal", at = @At("HEAD"), cancellable = true)
     private void pnr$sideSignalFromAura(BlockPos pos, Direction direction, boolean onlyDiodes, CallbackInfoReturnable<Integer> cir) {
-        if (!onlyDiodes && pnr$isPowered(pos)) cir.setReturnValue(15);
+        if (!onlyDiodes && pnr$isPowered(pos)) cir.setReturnValue(ModConfig.get().activation_signal);
     }
 
     // Contrairement à un vrai bloc, le porteur peut se tenir dans un composant : fil, rail, porte ouverte...

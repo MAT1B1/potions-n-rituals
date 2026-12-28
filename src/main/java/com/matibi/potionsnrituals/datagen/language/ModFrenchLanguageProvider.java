@@ -35,7 +35,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         generateMisc();
 
         ModBookLanguageHelper.generateBookFrFrTranslations(t);
-        ModConfigLanguageHelper.generateConfigFrFrTranslations(t);
+        ModConfigLanguageHelper.generate(t, true);
 
         this.additionalTranslations.forEach(t::add);
     }
@@ -315,6 +315,9 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.horcrux.backlash", "Un fragment de votre âme vient d'être détruit !");
         t.add("message.potions-n-rituals.transfusion.done", "Du sang jeune circule dans vos veines...");
         t.add("message.potions-n-rituals.transfusion.too_soon", "Votre corps refuse encore le sang jeune : attendez %s min.");
+        t.add("message.potions-n-rituals.banned", "C'est interdit dans ce monde.");
+        t.add("tooltip.potions-n-rituals.banned", "Interdit");
+        t.add("message.potions-n-rituals.ritual.hint.banned", "Ce rituel est interdit dans ce monde...");
         t.add("message.potions-n-rituals.gauntlet.refused", "Le gantelet refuse le pouvoir de cette pierre.");
         t.add("message.potions-n-rituals.ritual.hint.no_match", "Ce motif ne répond à aucun rituel...");
         t.add("message.potions-n-rituals.ritual.hint.broken", "Le motif a été rompu !");

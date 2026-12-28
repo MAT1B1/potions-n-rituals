@@ -139,6 +139,10 @@ public final class RitualText {
         return message("no_match");
     }
 
+    public static Component banned() {
+        return message("banned");
+    }
+
     public static Component broken() {
         return message("broken");
     }

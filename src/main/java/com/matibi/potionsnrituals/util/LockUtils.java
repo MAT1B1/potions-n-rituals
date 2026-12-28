@@ -1,5 +1,7 @@
 package com.matibi.potionsnrituals.util;
 
+import com.matibi.potionsnrituals.config.Bans;
+import com.matibi.potionsnrituals.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -19,6 +21,8 @@ public final class LockUtils {
 
     /** Cadenas qui protège ce bloc, posé sur lui ou sur l'autre moitié du double coffre. */
     public static @Nullable UUID getPadlock(BlockGetter level, BlockPos pos) {
+        // Cadenas interdits : les coffres déjà fermés s'ouvrent à tous.
+        if (Bans.isItemBanned(ModItems.LOCK)) return null;
         BlockEntity be = level.getBlockEntity(pos);
         if (be == null) return null;
 

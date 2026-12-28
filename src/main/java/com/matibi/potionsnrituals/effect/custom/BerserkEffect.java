@@ -1,55 +1,31 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.helper.AttributeEffect;
 import com.matibi.potionsnrituals.effect.ModEffects;
-import com.matibi.potionsnrituals.util.ModUtils;
 import com.matibi.potionsnrituals.util.TickManager;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.NonNull;
 
-public class BerserkEffect extends MobEffect {
+public class BerserkEffect extends AttributeEffect {
     public BerserkEffect() {
         super(MobEffectCategory.NEUTRAL, 0xba0006);
 
-        this.addAttributeModifier(Attributes.JUMP_STRENGTH,
-                ModUtils.id("berserk_jump"),
-                0.15D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-
-        this.addAttributeModifier(Attributes.MOVEMENT_SPEED,
-                ModUtils.id("berserk_mvt"),
-                0.15D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-
-        this.addAttributeModifier(Attributes.ATTACK_SPEED,
-                ModUtils.id("berserk_atk_speed"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-
-        this.addAttributeModifier(Attributes.ATTACK_DAMAGE,
-                ModUtils.id("berserk_atk_dmg"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-
-        this.addAttributeModifier(Attributes.MINING_EFFICIENCY,
-                ModUtils.id("berserk_mining_efficiency"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-
-        this.addAttributeModifier(Attributes.BLOCK_BREAK_SPEED,
-                ModUtils.id("berserk_mining_speed"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        scale(Attributes.JUMP_STRENGTH, "berserk_jump", config -> config.berserk_jump);
+        scale(Attributes.MOVEMENT_SPEED, "berserk_mvt", config -> config.berserk_speed);
+        scale(Attributes.ATTACK_SPEED, "berserk_atk_speed", config -> config.berserk_attack_speed);
+        scale(Attributes.ATTACK_DAMAGE, "berserk_atk_dmg", config -> config.berserk_damage);
+        scale(Attributes.MINING_EFFICIENCY, "berserk_mining_efficiency", config -> config.berserk_mining);
+        scale(Attributes.BLOCK_BREAK_SPEED, "berserk_mining_speed", config -> config.berserk_mining);
     }
 
     @Override
@@ -63,7 +39,7 @@ public class BerserkEffect extends MobEffect {
         TickManager.runLater(1, _ -> {
             mob.removeEffect(MobEffects.NIGHT_VISION);
             if (!mob.isDeadOrDying())
-                mob.addEffect(new MobEffectInstance(ModEffects.AFTERMATH, 20 * 10));
+                mob.addEffect(new MobEffectInstance(ModEffects.AFTERMATH, ModConfig.get().berserk_aftermath_duration));
         });
     }
 
@@ -75,7 +51,7 @@ public class BerserkEffect extends MobEffect {
         TickManager.runLater(1, _ -> {
             entity.removeEffect(MobEffects.NIGHT_VISION);
             if (!entity.isDeadOrDying())
-                entity.addEffect(new MobEffectInstance(ModEffects.AFTERMATH, 20 * 10));
+                entity.addEffect(new MobEffectInstance(ModEffects.AFTERMATH, ModConfig.get().berserk_aftermath_duration));
         });
     }
 

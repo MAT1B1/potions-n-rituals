@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.item.custom.talisman;
 
+import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.datacomponent.TalismanCharge;
 import com.matibi.potionsnrituals.item.ModItems;
@@ -41,7 +42,8 @@ public class TalismanItem extends Item {
             if (damageSource.getEntity() instanceof Player player) {
                 ItemStack offhandStack = player.getItemBySlot(EquipmentSlot.OFFHAND);
 
-                if (offhandStack.is(ModItems.TALISMAN) && offhandStack.getItem() instanceof TalismanItem talisman) {
+                if (offhandStack.is(ModItems.TALISMAN) && offhandStack.getItem() instanceof TalismanItem talisman
+                        && !Bans.isBanned(offhandStack)) {
                     MinecraftServer server = livingEntity.level().getServer();
                     if (server == null) return;
                     ServerLevel serverLevel = server.getLevel(livingEntity.level().dimension());

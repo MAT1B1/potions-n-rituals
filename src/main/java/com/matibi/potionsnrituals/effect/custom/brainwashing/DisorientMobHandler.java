@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom.brainwashing;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.world.entity.monster.Monster;
@@ -14,7 +15,7 @@ public class DisorientMobHandler {
                 if (!(entity instanceof Monster mob) || !mob.hasEffect(ModEffects.BRAINWASHING)) return;
 
                 world.getEntitiesOfClass(Monster.class,
-                        mob.getBoundingBox().inflate(16),
+                        mob.getBoundingBox().inflate(ModConfig.get().brainwashing_range),
                         m -> m != mob && m.isAlive()
                 ).stream()
                         .min(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(mob)))

@@ -1,5 +1,7 @@
 package com.matibi.potionsnrituals.book;
 
+import net.minecraft.world.item.Item;
+import com.matibi.potionsnrituals.config.Bans;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -38,7 +40,7 @@ public class BookStructure {
         this.rootBuilders.add(elements -> {
             Chapter chapter = new Chapter(title);
             configuration.accept(chapter);
-            elements.add(chapter);
+            if (!chapter.isEmpty()) elements.add(chapter);
         });
         return this;
     }
@@ -127,6 +129,7 @@ public class BookStructure {
         private final String title;
         private final List<BookPage> pages = new ArrayList<>();
         private final List<Chapter> subChapters = new ArrayList<>();
+        private boolean lostSubChapter;
 
         public Chapter(String title) {
             this.title = title;
@@ -140,8 +143,21 @@ public class BookStructure {
         public Chapter subChapter(String title, Consumer<Chapter> configuration) {
             Chapter sub = new Chapter(title);
             configuration.accept(sub);
-            this.subChapters.add(sub);
+            if (sub.isEmpty()) this.lostSubChapter = true;
+            else this.subChapters.add(sub);
             return this;
+        }
+
+        /** Partie qui disparaît avec l'artefact dont elle parle. */
+        public Chapter subChapter(Item artifact, String title, Consumer<Chapter> configuration) {
+            return subChapter(title, sub -> {
+                if (!Bans.isItemBanned(artifact)) configuration.accept(sub);
+            });
+        }
+
+        /** Tout ce qu'il décrivait est interdit : une illustration seule ne fait pas un chapitre. */
+        private boolean isEmpty() {
+            return this.subChapters.isEmpty() && (this.lostSubChapter || this.pages.isEmpty());
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -30,13 +31,14 @@ public class ParanoiaEffect extends MobEffect {
         if (!(mob instanceof Player player)) return super.applyEffectTick(serverLevel, mob, amplification);
 
         RandomSource random = player.getRandom();
-        if (random.nextInt(100) < 20) {
+        if (random.nextFloat() < ModConfig.get().paranoia_chance) {
             SoundEvent sound = PARANOIA_SOUNDS.get(
                     random.nextInt(PARANOIA_SOUNDS.size())
             );
 
-            double offsetX = (random.nextDouble() - 0.5) * 10;
-            double offsetZ = (random.nextDouble() - 0.5) * 10;
+            double distance = ModConfig.get().paranoia_distance;
+            double offsetX = (random.nextDouble() * 2 - 1) * distance;
+            double offsetZ = (random.nextDouble() * 2 - 1) * distance;
 
             serverLevel.playSound(
                     null,

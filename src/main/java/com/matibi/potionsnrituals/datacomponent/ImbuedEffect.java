@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.datacomponent;
 
+import com.matibi.potionsnrituals.config.Bans;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
@@ -40,7 +41,7 @@ public record ImbuedEffect(Holder<MobEffect> effect, int hitsRemaining, int ampl
     /** L'arme vient de blesser une cible, en mêlée ou lancée : l'effet s'applique et une charge est usée. */
     public static void applyOnHit(ItemStack weapon, LivingEntity target) {
         ImbuedEffect imbued = weapon.get(ModDataComponents.IMBUED_EFFECT);
-        if (imbued == null || target.level().isClientSide()) return;
+        if (imbued == null || target.level().isClientSide() || Bans.isEffectBanned(imbued.effect())) return;
 
         int duration = imbued.effect().value().isInstantaneous() ? 1 : 20 * 10;
         target.addEffect(new MobEffectInstance(imbued.effect(), duration, imbued.amplifier()));
@@ -59,7 +60,7 @@ public record ImbuedEffect(Holder<MobEffect> effect, int hitsRemaining, int ampl
             if (!itemStack.is(ItemTags.MELEE_WEAPON_ENCHANTABLE)
                     && !itemStack.is(ItemTags.TRIDENT_ENCHANTABLE)) return;
             ImbuedEffect effect = itemStack.getComponents().get(ModDataComponents.IMBUED_EFFECT);
-            if (effect == null) return;
+            if (effect == null || Bans.isEffectBanned(effect.effect())) return;
 
             ChatFormatting color = switch (effect.effect().value().getCategory()) {
                 case BENEFICIAL, NEUTRAL -> ChatFormatting.BLUE;

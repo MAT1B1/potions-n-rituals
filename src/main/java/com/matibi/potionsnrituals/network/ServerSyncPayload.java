@@ -7,6 +7,7 @@ import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.ritual.RitualManager;
 import com.matibi.potionsnrituals.ritual.staging.StagingManager;
 import com.matibi.potionsnrituals.util.ModUtils;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -52,6 +53,12 @@ public record ServerSyncPayload(String config, Map<Identifier, JsonElement> ritu
                 .flatMap(recipe -> recipe.value().display().stream())
                 .toList();
         return new ServerSyncPayload(ModConfig.get().toJson(), RitualManager.rawRituals(), StagingManager.rawStagings(), recipes);
+    }
+
+    /** Après un changement de config ou de données pendant la partie. */
+    public static void sendToAll(MinecraftServer server) {
+        ServerSyncPayload payload = of(server);
+        server.getPlayerList().getPlayers().forEach(player -> ServerPlayNetworking.send(player, payload));
     }
 
     @Override

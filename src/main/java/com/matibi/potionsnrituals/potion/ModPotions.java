@@ -274,16 +274,15 @@ public class ModPotions {
     public static void register() {
         PotionsNRituals.LOGGER.info("Registering potions for " + PotionsNRituals.MOD_ID);
 
-        DefaultItemComponentEvents.MODIFY.register(context -> context.modify(item ->
-                        item == Items.POTION || item == Items.SPLASH_POTION || item == Items.LINGERING_POTION,
-                (builder, _) -> builder.set(DataComponents.MAX_STACK_SIZE, ModConfig.get().max_potion_stack)
-        ));
+        stackTo(Items.POTION, ModConfig.get().max_potion_stack);
+        stackTo(Items.SPLASH_POTION, ModConfig.get().max_splash_potion_stack);
+        stackTo(Items.LINGERING_POTION, ModConfig.get().max_lingering_potion_stack);
+        stackTo(ModItems.ALCHEMICAL_STONE, ModConfig.get().alchemical_stone_stack);
+        stackTo(ModItems.BREAKABLE_POTION, ModConfig.get().breakable_potion_stack);
 
         DefaultItemComponentEvents.MODIFY.register(context -> context.modify(
                 item -> item == ModItems.BREAKABLE_POTION,
-                (builder, _) -> builder
-                        .set(DataComponents.MAX_STACK_SIZE, ModConfig.get().breakable_potion_stack)
-                        .set(DataComponents.POTION_DURATION_SCALE, ModConfig.get().breakable_duration_scale)
+                (builder, _) -> builder.set(DataComponents.POTION_DURATION_SCALE, ModConfig.get().breakable_duration_scale)
         ));
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(output ->
@@ -297,6 +296,13 @@ public class ModPotions {
                         new ResolvableInt.Constant(ModConfig.get().blaze_replacer_fuel),
                         new ResolvableFloat.Constant(1.0F)))
         ));
+    }
+
+    /** Le jeu refuse une pile de plus de 99. */
+    private static void stackTo(Item target, int size) {
+        DefaultItemComponentEvents.MODIFY.register(context -> context.modify(
+                item -> item == target,
+                (builder, _) -> builder.set(DataComponents.MAX_STACK_SIZE, Math.clamp(size, 1, 99))));
     }
 
     private static void defineVanillaBookMixes() {

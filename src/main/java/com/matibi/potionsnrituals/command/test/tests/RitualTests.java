@@ -1,5 +1,9 @@
 package com.matibi.potionsnrituals.command.test.tests;
 
+import java.util.function.BooleanSupplier;
+import net.minecraft.world.level.portal.PortalShape;
+import com.matibi.potionsnrituals.world.data.ModAttachments;
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.google.gson.JsonParser;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
@@ -54,6 +58,7 @@ import java.util.function.Consumer;
 public final class RitualTests {
 
     static {
+        TestRegistry.register("nether_portals_follow_the_config", RitualTests::testNetherPortals);
         TestRegistry.register("nether_gate_arrival_is_safe", RitualTests::testNetherArrival);
         TestRegistry.register("ritual_random_effect_pool", RitualTests::testRandomPool);
         TestRegistry.register("ritual_random_effect_refuses_water", RitualTests::testRandomEffectPotion);
@@ -385,6 +390,42 @@ public final class RitualTests {
     }
 
     /** Sur douze points du Nether éloignés les uns des autres, le joueur arrive debout, à l'air libre et loin de la lave. */
+    /** La config décide tant que personne n'a scellé ni descellé le Nether ; ensuite, c'est le monde. */
+    private static TestResult testNetherPortals(TestContext ctx) {
+        var h = ctx.helper();
+        ServerLevel overworld = ctx.server().overworld();
+        ModConfig config = ModConfig.get();
+        boolean open = config.nether_open;
+        Boolean sealed = overworld.getAttached(ModAttachments.NETHER_SEALED);
+        BlockPos corner = new BlockPos(ctx.player().getBlockX() + 4, 200, ctx.player().getBlockZ());
+        try {
+            for (int x = 0; x < 4; x++)
+                for (int y = 0; y < 5; y++)
+                    overworld.setBlockAndUpdate(corner.offset(x, y, 0),
+                            (x == 0 || x == 3 || y == 0 || y == 4 ? Blocks.OBSIDIAN : Blocks.AIR).defaultBlockState());
+            BlockPos inside = corner.offset(1, 1, 0);
+            BooleanSupplier lights = () -> PortalShape.findEmptyPortalShape(overworld, inside, Direction.Axis.X).isPresent();
+
+            overworld.removeAttached(ModAttachments.NETHER_SEALED);
+            config.nether_open = false;
+            h.assertFalse(lights.getAsBoolean(), "a new world is sealed by default");
+            config.nether_open = true;
+            h.assertTrue(lights.getAsBoolean(), "the config opens it");
+            overworld.setAttached(ModAttachments.NETHER_SEALED, true);
+            h.assertFalse(lights.getAsBoolean(), "the ritual still seals it");
+            config.nether_open = false;
+            overworld.setAttached(ModAttachments.NETHER_SEALED, false);
+            h.assertTrue(lights.getAsBoolean(), "the seal breaker still opens it");
+        } finally {
+            config.nether_open = open;
+            if (sealed == null) overworld.removeAttached(ModAttachments.NETHER_SEALED);
+            else overworld.setAttached(ModAttachments.NETHER_SEALED, sealed);
+            for (int x = 0; x < 4; x++)
+                for (int y = 0; y < 5; y++) overworld.setBlockAndUpdate(corner.offset(x, y, 0), Blocks.AIR.defaultBlockState());
+        }
+        return TestResult.pass();
+    }
+
     private static TestResult testNetherArrival(TestContext ctx) {
         var h = ctx.helper();
         ServerLevel nether = ctx.level().getServer().getLevel(Level.NETHER);

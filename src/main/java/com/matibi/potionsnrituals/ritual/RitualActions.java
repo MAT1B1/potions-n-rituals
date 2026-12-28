@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.ritual;
 
+import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.entity.RitualControllerEntity;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
@@ -45,15 +46,15 @@ public class RitualActions {
     public static List<Holder.Reference<MobEffect>> randomPool() {
         // Holders du registre (pas Holder.direct, non sérialisable).
         return BuiltInRegistries.MOB_EFFECT.listElements()
-                .filter(effect -> !ModConfig.get().random_ritual_blacklist.contains(effect))
+                .filter(effect -> !ModConfig.get().random_ritual_blacklist.contains(effect) && !Bans.isEffectBanned(effect))
                 .toList();
     }
 
     static {
         register("random_effect", (level, entity, _, _) -> {
             Player player = level.getNearestPlayer(entity, 10.0);
-            if (player != null) {
-                var allEffects = randomPool();
+            var allEffects = randomPool();
+            if (player != null && !allEffects.isEmpty()) {
                 Holder<MobEffect> chosenHolder = allEffects
                         .get(level.getRandom().nextInt(allEffects.size()));
                 int duration = chosenHolder.value().isInstantaneous() ? ModConfig.get().dur_instant : ModConfig.get().dur_short;

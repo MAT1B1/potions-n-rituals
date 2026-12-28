@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.mixin.effect.XpLife;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -23,6 +24,12 @@ public abstract class XpLifeMixin {
     @Unique private float pnr$healthBefore;
     @Unique private float pnr$healthLost;
 
+    /** Points de vie que paie un niveau. */
+    @Unique
+    private static float pnr$healthPerLevel() {
+        return Math.max(0.5F, ModConfig.get().xp_life_health_per_level);
+    }
+
     /**
      * Un coup mortel est payé en XP lui aussi : on garde le joueur en vie le temps que {@code pnr$xpAsLife} prélève le prix.
      * Les coups que ses niveaux ne couvrent pas, /kill et le vide tuent normalement.
@@ -34,7 +41,7 @@ public abstract class XpLifeMixin {
         pnr$healthLost = pnr$healthBefore - health;
         if (health < 1.0F && player.hasEffect(ModEffects.XP_LIFE)
                 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
-                && pnr$healthLost / 2.0F <= player.experienceLevel)
+                && pnr$healthLost / pnr$healthPerLevel() <= player.experienceLevel)
             health = 1.0F;
         original.call(player, health);
     }
@@ -51,10 +58,10 @@ public abstract class XpLifeMixin {
 
         // À 0 niveau, le moindre dégât est mortel.
         boolean broke = player.experienceLevel <= 0;
-        if (!broke && lost % 2 != 0)
+        if (!broke && lost % pnr$healthPerLevel() != 0)
             player.giveExperiencePoints(-(int) (player.getXpNeededForNextLevel() / 2.0F));
 
-        int levelCost = (int) (lost / 2.0F);
+        int levelCost = (int) (lost / pnr$healthPerLevel());
         for (int i = 0; i < levelCost && !broke; i++) {
             if (player.experienceLevel <= 0)
                 broke = true;

@@ -1,73 +1,28 @@
 package com.matibi.potionsnrituals.effect.custom.terrain;
 
+import com.matibi.potionsnrituals.effect.helper.AttributeEffect;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
-import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
-public class GiantEffect extends MobEffect implements TerrainEffect {
+public class GiantEffect extends AttributeEffect implements TerrainEffect {
     public GiantEffect() {
         super(MobEffectCategory.NEUTRAL, 0x228B22);
 
-        this.addAttributeModifier(
-                Attributes.SCALE,
-                ModUtils.id("giant_scale"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-        this.addAttributeModifier(
-                Attributes.JUMP_STRENGTH,
-                ModUtils.id("giant_jump"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-        this.addAttributeModifier(
-                Attributes.ATTACK_DAMAGE,
-                ModUtils.id("giant_dmg"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-        this.addAttributeModifier(
-                Attributes.ATTACK_SPEED,
-                ModUtils.id("giant_atk_speed"),
-                -0.5D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-
-        this.addAttributeModifier(
-                Attributes.BLOCK_INTERACTION_RANGE,
-                ModUtils.id("giant_block_range"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-        this.addAttributeModifier(
-                Attributes.ENTITY_INTERACTION_RANGE,
-                ModUtils.id("giant_entity_range"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-
-        this.addAttributeModifier(
-                Attributes.STEP_HEIGHT,
-                ModUtils.id("giant_step_height"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
-
-        this.addAttributeModifier(
-                Attributes.MOVEMENT_SPEED,
-                ModUtils.id("giant_mvt_speed"),
-                1.0D,
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-        );
+        scale(Attributes.SCALE, "giant_scale", config -> config.giant_size);
+        scale(Attributes.JUMP_STRENGTH, "giant_jump", config -> config.giant_jump);
+        scale(Attributes.ATTACK_DAMAGE, "giant_dmg", config -> config.giant_damage);
+        scale(Attributes.ATTACK_SPEED, "giant_atk_speed", config -> -config.giant_attack_speed_loss);
+        scale(Attributes.BLOCK_INTERACTION_RANGE, "giant_block_range", config -> config.giant_reach);
+        scale(Attributes.ENTITY_INTERACTION_RANGE, "giant_entity_range", config -> config.giant_reach);
+        scale(Attributes.STEP_HEIGHT, "giant_step_height", config -> config.giant_step);
+        scale(Attributes.MOVEMENT_SPEED, "giant_mvt_speed", config -> config.giant_speed);
     }
 
     @Override

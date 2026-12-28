@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.mixin;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.world.data.ModAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,7 +27,8 @@ public class PortalShapeMixin {
             if (overworld != null) {
                 Boolean isSealed = overworld.getAttached(ModAttachments.NETHER_SEALED);
 
-                if (isSealed == null || isSealed)
+                // Jamais scellé ni descellé dans ce monde : c'est la config qui décide.
+                if (isSealed == null ? !ModConfig.get().nether_open : isSealed)
                     cir.setReturnValue(Optional.empty());
             }
         }

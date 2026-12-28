@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.ritual;
 
+import com.matibi.potionsnrituals.config.Bans;
 import com.google.gson.JsonObject;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlockEntity;
@@ -117,7 +118,7 @@ public class RitualTriggerManager {
             BlockPos center = findValidCenter(level, clickedPos, ritual).orElse(null);
             if (center == null) continue;
 
-            Component refusal = rightCatalyst
+            Component refusal = Bans.isRitualBanned(ritual) ? RitualText.banned() : rightCatalyst
                     ? unmetCondition(level, center, ritual).orElse(null)
                     : RitualText.wrongCatalyst(ritual.catalyst().get());
             if (size > bestSize || refusal == null) {

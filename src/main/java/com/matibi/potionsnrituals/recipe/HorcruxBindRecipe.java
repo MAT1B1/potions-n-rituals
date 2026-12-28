@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.recipe;
 
+import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.mojang.serialization.MapCodec;
@@ -45,7 +46,7 @@ public class HorcruxBindRecipe extends CustomRecipe {
             }
         }
 
-        return nails == 1
+        return nails == 1 && !Bans.isItemBanned(ModItems.ALCHEMICAL_NAIL)
                 && !target.isEmpty()
                 && target.get(ModDataComponents.HORCRUX_ID) == null;
     }

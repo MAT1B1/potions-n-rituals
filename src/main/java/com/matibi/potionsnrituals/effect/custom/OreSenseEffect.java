@@ -1,12 +1,13 @@
 package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.helper.Ore;
+import com.matibi.potionsnrituals.effect.helper.OreBlocks;
 import com.matibi.potionsnrituals.network.OreSensePayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -17,6 +18,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
+
+import java.util.Map;
 
 public class OreSenseEffect extends MobEffect {
 
@@ -41,8 +44,8 @@ public class OreSenseEffect extends MobEffect {
         float angle = computeAngle(player, offView.closestPos());
 
         ServerPlayNetworking.send(player, new OreSensePayload(
-                inView.intensity(),  inView.color(),
-                offView.intensity(), offView.color(), angle
+                inView.intensity(),  inView.block(),
+                offView.intensity(), offView.block(), angle
         ));
         return true;
     }
@@ -57,7 +60,8 @@ public class OreSenseEffect extends MobEffect {
         BlockPos playerPos = player.blockPosition();
 
         double[] closestDistSq = {Double.MAX_VALUE, Double.MAX_VALUE};
-        int[] closestColor = {ModConfig.get().ore_color, ModConfig.get().ore_color};
+        Block[] closestBlock = {Blocks.AIR, Blocks.AIR};
+        Map<Block, Integer> added = OreBlocks.of(ModConfig.get());
         BlockPos[] closestPos = {null, null};
 
         for (BlockPos pos : BlockPos.betweenClosed(
@@ -67,8 +71,7 @@ public class OreSenseEffect extends MobEffect {
             if (!world.hasChunkAt(pos)) continue;
 
             BlockState state = world.getBlockState(pos);
-            int color = getOreColor(state);
-            if (color == -1) continue;
+            if (Ore.of(state) == null && !added.containsKey(state.getBlock())) continue;
 
             Vec3 center = Vec3.atCenterOf(pos);
             int index = center.subtract(eyePos).normalize().dot(lookVec) > 0.3 ? 0 : 1;
@@ -76,7 +79,7 @@ public class OreSenseEffect extends MobEffect {
             double distSq = eyePos.distanceToSqr(center);
             if (distSq < closestDistSq[index]) {
                 closestDistSq[index] = distSq;
-                closestColor[index]  = color;
+                closestBlock[index]  = state.getBlock();
                 closestPos[index]    = pos.immutable();
             }
         }
@@ -84,13 +87,13 @@ public class OreSenseEffect extends MobEffect {
         ScanResult[] results = new ScanResult[2];
         for (int i = 0; i < 2; i++) {
             if (closestPos[i] == null) {
-                results[i] = new ScanResult(0.0f, ModConfig.get().ore_color, null);
+                results[i] = new ScanResult(0.0f, closestBlock[i], null);
                 continue;
             }
             double dist = Math.sqrt(closestDistSq[i]);
             float intensity = range <= 1 ? 1.0f
                     : (float) Math.clamp(1.0 - (dist - 1.0) / (range - 1.0), 0.0, 1.0);
-            results[i] = new ScanResult(intensity, closestColor[i], closestPos[i]);
+            results[i] = new ScanResult(intensity, closestBlock[i], closestPos[i]);
         }
         return results;
     }
@@ -106,39 +109,20 @@ public class OreSenseEffect extends MobEffect {
         return angle;
     }
 
-    private static int getOreColor(BlockState state) {
-        Block block = state.getBlock();
-        if (block == Blocks.COAL_ORE || block == Blocks.DEEPSLATE_COAL_ORE)
-            return ModConfig.get().coal_color;
-        if (state.is(BlockTags.IRON_ORES))      return ModConfig.get().iron_color;
-        if (state.is(BlockTags.GOLD_ORES))      return ModConfig.get().gold_color;
-        if (block == Blocks.DIAMOND_ORE || block == Blocks.DEEPSLATE_DIAMOND_ORE)
-            return ModConfig.get().diamond_color;
-        if (block == Blocks.EMERALD_ORE || block == Blocks.DEEPSLATE_EMERALD_ORE)
-            return ModConfig.get().emerald_color;
-        if (block == Blocks.LAPIS_ORE || block == Blocks.DEEPSLATE_LAPIS_ORE)
-            return ModConfig.get().lapis_color;
-        if (block == Blocks.REDSTONE_ORE || block == Blocks.DEEPSLATE_REDSTONE_ORE)
-            return ModConfig.get().redstone_color;
-        if (state.is(BlockTags.COPPER_ORES))    return ModConfig.get().copper_color;
-        if (state.is(Blocks.ANCIENT_DEBRIS))    return ModConfig.get().ancient_debris_color;
-        if (state.is(Blocks.NETHER_QUARTZ_ORE)) return ModConfig.get().quartz_color;
-        return -1;
-    }
 
     @Override
     public void onEffectRemoved(@NonNull MobEffectInstance effectInstance, @NonNull LivingEntity entity) {
         if (!(entity instanceof ServerPlayer player)) return;
-        ServerPlayNetworking.send(player, new OreSensePayload(0.0f, ModConfig.get().ore_color, 0.0f, ModConfig.get().ore_color, 0.0f));
+        ServerPlayNetworking.send(player, OreSensePayload.NOTHING);
     }
 
     @Override
     public void onMobRemoved(@NonNull ServerLevel level, @NonNull LivingEntity mob, int amplifier, Entity.@NonNull RemovalReason reason) {
         if (!(mob instanceof ServerPlayer player)) return;
-        ServerPlayNetworking.send(player, new OreSensePayload(0.0f, ModConfig.get().ore_color, 0.0f, ModConfig.get().ore_color, 0.0f));
+        ServerPlayNetworking.send(player, OreSensePayload.NOTHING);
 
         super.onMobRemoved(level, mob, amplifier, reason);
     }
 
-    private record ScanResult(float intensity, int color, BlockPos closestPos) {}
+    private record ScanResult(float intensity, Block block, BlockPos closestPos) {}
 }

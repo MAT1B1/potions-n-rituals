@@ -42,7 +42,7 @@ This Mod is a rework of **The Alchemist's Touch**
 - 5 **In-game Book** to help you progress through the mod
 - **30+ Advancements** to guide you, some of them hidden
 - **Gameplay changes**:
-  - You can't go to the Nether without a Ritual (You can unseal it it-game to get access to nether portal again)
+  - You can't go to the Nether without a Ritual (You can unseal it in-game to get access to nether portal again, or allow normal portals in the config)
   - When you wear a piece of metal armor during a thunderstorm, you are more likely to be struck by lightning
 - **Fully configurable** via YACL + ModMenu.
 
@@ -562,9 +562,13 @@ Operators can use `/miasma get|set`.
 </div>
 
 - **[ModMenu](https://modrinth.com/mod/modmenu)** + **[YACL](https://modrinth.com/mod/yacl)** integration
-- 5 tabs: Potions & Items, Mob Effects, Active Effects, Aging, Miasma
+- A grimoire with 7 chapters: Potions, Items, Effects, Aging, Miasma, Display, Banned, plus a list of everything you changed
+- A page for every effect of the mod, a search field, and the result at levels I to IV
 - Tweak every number: durations, cooldowns, strengths, ranges, colors
-- Runtime blacklists for effects, potions, and alchemical stones
+- Ban any effect, potion or artifact: it can no longer be made, found or used, and its pages leave the books
+- Choose the blocks Ore Sense shows and their colors, and the effects Masking and Counter-effect spare
+- A duration for every potion, Minecraft's included, set on the page of its effect
+- A stack size for each kind of potion, and one for alchemical stones
 
 <div align="center">
 

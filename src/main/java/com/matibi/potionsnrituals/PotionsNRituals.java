@@ -6,6 +6,7 @@ import com.matibi.potionsnrituals.block.ModBlockEntities;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.command.ModCommands;
 import com.matibi.potionsnrituals.command.test.ModTests;
+import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.effect.ModEffects;
@@ -50,7 +51,6 @@ import org.slf4j.LoggerFactory;
 public class PotionsNRituals implements ModInitializer {
 	public static final String MOD_ID = "potions-n-rituals";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-	public static final String YACL_ID = "yet_another_config_lib_v3";
 
 	@Override
 	public void onInitialize() {
@@ -105,6 +105,7 @@ public class PotionsNRituals implements ModInitializer {
 		PetrificationEffect.registerImmunity();
 		BreakablePotions.register();
 		CounterEffect.register();
+		Bans.register();
 		DisorientMobHandler.register();
 		DisorientVillagerHandler.register();
 

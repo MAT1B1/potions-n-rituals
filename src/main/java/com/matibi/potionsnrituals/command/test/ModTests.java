@@ -2,6 +2,8 @@ package com.matibi.potionsnrituals.command.test;
 
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.command.test.tests.AgingTests;
+import com.matibi.potionsnrituals.command.test.tests.BanTests;
+import com.matibi.potionsnrituals.command.test.tests.ConfigTests;
 import com.matibi.potionsnrituals.command.test.tests.CoreTests;
 import com.matibi.potionsnrituals.command.test.tests.EffectTests;
 import com.matibi.potionsnrituals.command.test.tests.ItemTests;
@@ -19,6 +21,8 @@ public final class ModTests {
 
         Class<?>[] testClasses = {
             AgingTests.class,
+            BanTests.class,
+            ConfigTests.class,
             CoreTests.class,
             EffectTests.class,
             ItemTests.class,

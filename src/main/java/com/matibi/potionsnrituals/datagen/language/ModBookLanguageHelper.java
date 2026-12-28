@@ -486,6 +486,7 @@ public class ModBookLanguageHelper {
         // Textes des pages
         t.add("book.potions-n-rituals.page.nether_gate.text", "Le Nether dort sous un seuil de sang. Tracez-le, puis tuez une créature en son sein.\n\n§4Il prendra presque toute votre vie.§r\n\nPartez en pleine santé.");
         t.add("book.potions-n-rituals.page.nether_gate.warning.title", "Sans Retour");
+        t.add("book.potions-n-rituals.page.nether_gate.warning.open", "Ce seuil ne se franchit que dans un sens. Emportez de quoi bâtir et allumer un portail, ou l'enfer vous gardera longtemps.");
         t.add("book.potions-n-rituals.page.nether_gate.warning", "Ce seuil ne se franchit que dans un sens : le Nether est scellé, et aucun portail ne s'y allumera. Sans talisman, l'enfer vous gardera longtemps.");
         t.add("book.potions-n-rituals.page.how_to_obtain", "Sa Confection");
         t.add("book.potions-n-rituals.page.how_it_works", "Ses Vertus");
@@ -1035,6 +1036,7 @@ public class ModBookLanguageHelper {
         // Textes des pages
         t.add("book.potions-n-rituals.page.nether_gate.text", "The Nether sleeps under a threshold of blood. Trace it, then kill a creature within.\n\n§4It will take almost all your life.§r\n\nLeave in full health.");
         t.add("book.potions-n-rituals.page.nether_gate.warning.title", "No Return");
+        t.add("book.potions-n-rituals.page.nether_gate.warning.open", "This threshold is crossed one way only. Bring what it takes to build and light a portal, or hell will keep you long.");
         t.add("book.potions-n-rituals.page.nether_gate.warning", "This threshold is crossed one way only: the Nether is sealed, and no portal will light there. Without a talisman, hell will keep you long.");
         t.add("book.potions-n-rituals.page.how_to_obtain", "The Making");
         t.add("book.potions-n-rituals.page.how_it_works", "Its Virtues");
