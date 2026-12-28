@@ -25,11 +25,11 @@ final class BookPainter {
     static final int HIGHLIGHT = 0xFFECD9B0;
     static final int HOVER = 0xFFF5E8C9;
 
-    private static final Identifier BOOK = ModUtils.id("textures/gui/book.png");
+    private static final Identifier BOOK = ModUtils.id("textures/gui/config_book.png");
     private static final Identifier BOOKMARK = ModUtils.id("textures/gui/bookmark.png");
     private static final Identifier POTION_LIQUID = Identifier.withDefaultNamespace("textures/item/potion_overlay.png");
     private static final int LIQUID_COLOR = 0xFFAA3CC8;
-    private static final int BOOK_WIDTH = 281, BOOK_HEIGHT = 180;
+    static final int BOOK_WIDTH = 572, BOOK_HEIGHT = 350;
     private static final int BOOKMARK_WIDTH = 24, BOOKMARK_HEIGHT = 73;
     static final int ARROW_WIDTH = 23, ARROW_HEIGHT = 13;
 
@@ -124,19 +124,18 @@ final class BookPainter {
         for (int x = Math.ceilDiv(from, 4) * 4; x < to; x += 4) rect(x, y, 1, 1, 0xFFB0946A);
     }
 
-    /** Le livre à n'importe quelle taille, sans grossir ses pixels : bords et reliure fixes, papier répété. */
+    /** Le livre, au plus à la taille de son image. Plus petit, il garde ses bords et sa reliure entiers : c'est le papier qui est coupé. */
     void book(int x, int y, int width, int height) {
-        int edge = 20, spine = 41;
+        int edge = 20, spine = 41, foot = 30;
         int left = (width - 2 * edge - spine) / 2, right = width - 2 * edge - spine - left;
-        int[][] columns = {{0, edge, 0, edge}, {edge, 100, edge, left}, {120, spine, edge + left, spine},
-                {161, 100, edge + left + spine, right}, {261, edge, width - edge, edge}};
-        int[][] rows = {{0, 24, 0, 24}, {24, 126, 24, height - 54}, {150, 30, height - 30, 30}};
+        int spineU = (BOOK_WIDTH - spine) / 2;
+        // Colonnes et lignes : {position dans l'image, position dans le livre, taille}
+        int[][] columns = {{0, 0, edge + left}, {spineU, edge + left, spine}, {BOOK_WIDTH - edge - right, width - edge - right, edge + right}};
+        int[][] rows = {{0, 0, height - foot}, {BOOK_HEIGHT - foot, height - foot, foot}};
         for (int[] column : columns)
             for (int[] row : rows)
-                for (int dx = 0; dx < column[3]; dx += column[1])
-                    for (int dy = 0; dy < row[3]; dy += row[1])
-                        this.graphics.blit(GuiPipeline.TEXTURED, BOOK, x + column[2] + dx, y + row[2] + dy, column[0], row[0],
-                                Math.min(column[1], column[3] - dx), Math.min(row[1], row[3] - dy), BOOK_WIDTH, BOOK_HEIGHT);
+                this.graphics.blit(GuiPipeline.TEXTURED, BOOK, x + column[1], y + row[1], column[0], row[0],
+                        column[2], row[2], BOOK_WIDTH, BOOK_HEIGHT);
     }
 
     /** Marque-page couché, dont {@code length} pixels dépassent du bord {@code x} du livre. */

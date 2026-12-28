@@ -256,7 +256,7 @@ public class ConfigBookScreen extends Screen {
         super.extractRenderState(graphics);
         BookPainter p = new BookPainter(graphics, this.font);
 
-        int bookWidth = Math.min(this.width - 76, 572), bookHeight = Math.min(this.height - 12, 350);
+        int bookWidth = Math.min(this.width - 76, BOOK_WIDTH), bookHeight = Math.min(this.height - 12, BOOK_HEIGHT);
         int x = (this.width - bookWidth) / 2, y = (this.height - bookHeight) / 2;
         this.left = x + 22;
         this.pageWidth = bookWidth / 2 - 41;
