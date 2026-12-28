@@ -80,7 +80,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         register("ghost_walk", "Marche spectrale");
         register("dwarf", "Nanisme");
         registerWithAlchemicalStone("photosynthesis", "Photosynthèse");
-        register("pregnant", "Enceinte");
+        register("pregnant", "Enceinte", "d'Enceinte");
         t.add("effect.potions-n-rituals.pregnant.childless", "Fausse couche");
         register("oblivion", "Oubli", "d'Oubli");
         register("adhesion", "Adhésion", "d'Adhésion");
@@ -95,7 +95,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         register("cold", "Rhume");
         register("asthma", "Asthme", "d'Asthme");
         register("paranoia", "Paranoïa");
-        register("hydrophobia", "Hydrophobie");
+        register("hydrophobia", "Hydrophobie", "d'Hydrophobie");
         register("zombie_contagion", "Contagion de Zombie");
         register("empathy", "Empathie", "d'Empathie");
         register("magnetism", "Magnétisme");
