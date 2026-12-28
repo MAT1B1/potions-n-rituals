@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.entity;
 
+import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.block.custom.BloodTrailBlock;
 import com.matibi.potionsnrituals.config.ModConfig;
@@ -9,6 +10,10 @@ import com.matibi.potionsnrituals.ritual.RitualTriggerManager;
 import com.matibi.potionsnrituals.ritual.RitualActions;
 import com.matibi.potionsnrituals.ritual.RitualManager;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
+import com.matibi.potionsnrituals.ritual.staging.Stage;
+import com.matibi.potionsnrituals.ritual.staging.StageEffect;
+import com.matibi.potionsnrituals.ritual.staging.Staging;
+import com.matibi.potionsnrituals.ritual.staging.StagingManager;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -39,16 +44,27 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
 public class RitualControllerEntity extends Entity {
 
     private static final EntityDataAccessor<Integer> MAX_DURATION = SynchedEntityData.defineId(RitualControllerEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<String> RECIPE = SynchedEntityData.defineId(RitualControllerEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Integer> PROGRESS = SynchedEntityData.defineId(RitualControllerEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> ACCOMPLISHED = SynchedEntityData.defineId(RitualControllerEntity.class, EntityDataSerializers.BOOLEAN);
+    /** Entre deux rappels du temps écoulé, chaque client compte seul. */
+    private static final int PROGRESS_INTERVAL = 20;
 
     private Identifier recipeId;
     private int currentTicks = 0;
     private BlockPos centerPos;
+    /** Ticks restants pour laisser finir la mise en scène, une fois le rituel accompli. */
+    private int afterglow = 0;
+    private @Nullable Staging staging;
+    /** Côté client seulement. */
+    private @Nullable Stage stage;
 
     public RitualControllerEntity(EntityType<?> entityType, Level level) {
         super(entityType, level);
@@ -58,10 +74,14 @@ public class RitualControllerEntity extends Entity {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(MAX_DURATION, 200);
+        builder.define(RECIPE, "");
+        builder.define(PROGRESS, 0);
+        builder.define(ACCOMPLISHED, false);
     }
 
     public void startRitual(Identifier recipeId, int duration, BlockPos pos) {
         this.recipeId = recipeId;
+        this.entityData.set(RECIPE, recipeId.toString());
         this.entityData.set(MAX_DURATION, duration);
         this.currentTicks = 0;
         this.centerPos = pos;
@@ -72,18 +92,19 @@ public class RitualControllerEntity extends Entity {
     public void tick() {
         super.tick();
 
+        if (this.level().isClientSide()) {
+            this.tickStage();
+            return;
+        }
+
+        if (this.isAccomplished()) {
+            if (--this.afterglow <= 0) this.discard();
+            return;
+        }
+
         int maxDuration = this.entityData.get(MAX_DURATION);
 
         if (this.level() instanceof ServerLevel serverLevel) {
-            double angle = this.currentTicks * 0.2;
-            double radius = 1.5;
-            double xOffset = Math.cos(angle) * radius;
-            double zOffset = Math.sin(angle) * radius;
-
-            serverLevel.sendParticles(ParticleTypes.ENCHANT,
-                    this.getX() + xOffset, this.getY() + 0.5, this.getZ() + zOffset,
-                    2, 0.0, 0.5, 0.0, 0.1);
-
             Ritual ritual = this.recipeId == null ? null : RitualManager.getAllRituals().get(this.recipeId);
             if (ritual == null || this.centerPos == null) {
                 this.discard();
@@ -94,11 +115,12 @@ public class RitualControllerEntity extends Entity {
                 if (action != null)
                     action.execute(serverLevel, this, ritual, this.currentTicks);
             });
+            this.beginEffects(serverLevel, ritual, maxDuration);
         }
 
-        if (this.level().isClientSide()) return;
-
         this.currentTicks++;
+        if (this.currentTicks % PROGRESS_INTERVAL == 0)
+            this.entityData.set(PROGRESS, this.currentTicks);
 
         if (this.currentTicks >= maxDuration)
             this.finishRitual();
@@ -106,6 +128,49 @@ public class RitualControllerEntity extends Entity {
 
     public BlockPos getCenterPos() {
         return this.centerPos;
+    }
+
+    /** Le rituel a donné son résultat : il ne reste que la fin de la mise en scène. */
+    public boolean isAccomplished() {
+        return this.entityData.get(ACCOMPLISHED);
+    }
+
+    public @Nullable Stage getStage() {
+        return this.stage;
+    }
+
+    /** Effets qui touchent au monde : ils ne se jouent que sur le serveur. */
+    private void beginEffects(ServerLevel level, Ritual ritual, int duration) {
+        if (this.staging == null) this.staging = StagingManager.of(ritual);
+        for (StageEffect effect : this.staging.effects())
+            if (effect.timing().start(duration) == this.currentTicks)
+                effect.begin(level, Stage.cells(ritual, this.centerPos));
+    }
+
+    private void tickStage() {
+        int duration = this.entityData.get(MAX_DURATION);
+        int known = this.entityData.get(PROGRESS);
+        if (this.stage == null) {
+            Identifier id = Identifier.tryParse(this.entityData.get(RECIPE));
+            Ritual ritual = id == null ? null : RitualManager.getAllRituals().get(id);
+            if (ritual == null) return;
+            this.stage = new Stage(this.level(), ritual, this.blockPosition(), duration, this.isAccomplished() ? duration : known);
+        }
+        int next = this.stage.tick() + 1;
+        if (this.isAccomplished())
+            next = Math.max(next, duration);
+        else {
+            if (known > next + 3) next = known;
+            // Seul le serveur sait si le rituel aboutit : on attend son verdict au seuil du final.
+            next = Math.min(next, duration - 1);
+        }
+        this.stage.advance(next);
+    }
+
+    @Override
+    public void onClientRemoval() {
+        super.onClientRemoval();
+        if (this.stage != null) this.stage.end();
     }
 
     @Override
@@ -124,6 +189,7 @@ public class RitualControllerEntity extends Entity {
 
             Component failure = RitualTriggerManager.findFailure(serverLevel, this.centerPos, ritual).orElse(null);
             if (failure == null) {
+                reachNearby(serverLevel, MilestoneTrigger.ritual(this.recipeId));
                 consumeIngredients(serverLevel, ritual);
 
                 if (ritual.ages() && serverLevel.getNearestPlayer(this, 10.0) instanceof ServerPlayer performer)
@@ -190,13 +256,22 @@ public class RitualControllerEntity extends Entity {
                     }
                 });
 
-                serverLevel.sendParticles(ParticleTypes.ENCHANT, this.getX(), this.getY(), this.getZ(), 1, 0, 0, 0, 0);
+                this.entityData.set(ACCOMPLISHED, true);
+                this.afterglow = StagingManager.of(ritual).afterglow(this.entityData.get(MAX_DURATION));
+                if (this.afterglow > 0) return;
             } else {
                 RitualTriggerManager.tellNearest(serverLevel, this.centerPos, failure);
+                reachNearby(serverLevel, MilestoneTrigger.RITUAL_FAILED);
                 triggerRitualFailure(serverLevel);
             }
         }
         this.discard();
+    }
+
+    /** Tous ceux qui entourent le rituel y participent. */
+    private void reachNearby(ServerLevel level, String milestone) {
+        for (ServerPlayer player : level.getPlayers(player -> player.closerThan(this, 10.0)))
+            MilestoneTrigger.reach(player, milestone);
     }
 
     private void triggerRitualFailure(ServerLevel level) {
@@ -279,14 +354,20 @@ public class RitualControllerEntity extends Entity {
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         this.currentTicks = input.getIntOr("CurrentTicks", 0);
+        this.entityData.set(PROGRESS, this.currentTicks);
+        this.entityData.set(ACCOMPLISHED, input.getBooleanOr("Accomplished", false));
         this.entityData.set(MAX_DURATION, input.getIntOr("MaxDuration", 200));
-        input.read("RecipeId", Identifier.CODEC).ifPresent(id -> this.recipeId = id);
+        input.read("RecipeId", Identifier.CODEC).ifPresent(id -> {
+            this.recipeId = id;
+            this.entityData.set(RECIPE, id.toString());
+        });
         input.read("CenterPos", BlockPos.CODEC).ifPresent(pos -> this.centerPos = pos);
     }
 
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         output.putInt("CurrentTicks", this.currentTicks);
+        output.putBoolean("Accomplished", this.isAccomplished());
         output.putInt("MaxDuration", this.entityData.get(MAX_DURATION));
         if (this.recipeId != null)
             output.store("RecipeId", Identifier.CODEC, this.recipeId);

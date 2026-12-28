@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals;
 
+import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.block.ModBlockEntities;
 import com.matibi.potionsnrituals.block.ModBlocks;
@@ -31,6 +32,7 @@ import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.recipe.ModRecipeSerializer;
 import com.matibi.potionsnrituals.ritual.RitualManager;
 import com.matibi.potionsnrituals.ritual.RitualTriggerManager;
+import com.matibi.potionsnrituals.ritual.staging.StagingManager;
 import com.matibi.potionsnrituals.util.ModMobDrops;
 import com.matibi.potionsnrituals.util.ModUtils;
 import com.matibi.potionsnrituals.util.TickManager;
@@ -55,6 +57,7 @@ public class PotionsNRituals implements ModInitializer {
 		// La config doit être chargée avant tout enregistrement qui lit ses valeurs (potions, items).
 		ModConfig.register();
 		ModNetworking.register();
+		MilestoneTrigger.register();
 		ModPotions.register();
 		ModEffects.register();
 		ModItems.register();
@@ -81,6 +84,8 @@ public class PotionsNRituals implements ModInitializer {
 						ModUtils.id("rituals_manager"),
 						new RitualManager()
 				);
+		ResourceLoader.get(PackType.SERVER_DATA)
+				.registerReloadListener(ModUtils.id("ritual_stagings"), new StagingManager());
 
 		ServerLifecycleEvents.SERVER_STARTING.register(server ->
 				RitualManager.decodeRituals(server.registryAccess()));

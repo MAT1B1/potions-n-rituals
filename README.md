@@ -40,6 +40,7 @@ This Mod is a rework of **The Alchemist's Touch**
 - **Aging**: your character goes through 4 life stages, and eventually dies of old age... unless you find the **Philosopher's Stone** and bind your soul to **Horcruxes**
 - **Miasma**: alchemy leaves **toxic residue** around your workstations and in your body. Abuse potions and you will pay for it
 - 5 **In-game Book** to help you progress through the mod
+- **30+ Advancements** to guide you, some of them hidden
 - **Gameplay changes**:
   - You can't go to the Nether without a Ritual (You can unseal it it-game to get access to nether portal again)
   - When you wear a piece of metal armor during a thunderstorm, you are more likely to be struck by lightning
@@ -302,6 +303,7 @@ Each ritual defines:
 - A **catalyst** (kill a creature on the pattern, light one of its pedestals with flint and steel, or have lightning strike it)
 - Optional **conditions** (biome, time, weather, moon phase, health, XP, dimension, height, brightness, effects, offhand item)
 - **During-actions** (particles, effects while the ritual runs)
+- A **staging** (what players see and hear, see below)
 - A **result** (spawn items/blocks/entities, run custom actions)
 
 The books show each ritual with its conditions and duration. All ingredients are consumed, whether they lie on a pedestal or are placed as blocks. A ritual that cannot start gives a **hint**; one whose pattern or conditions change before the end **explodes**.
@@ -329,6 +331,40 @@ Great rituals (Thunderstorm, Nether Gate, Phoenix Quill, the permanent elixirs a
 
 
 </div>
+
+### Staging a ritual
+
+What a ritual looks and sounds like is data too, and `/reload` is enough to try a change. A ritual picks a preset (`small`, `medium` or `grand`) and a color, then may add or remove effects:
+
+```json
+"staging": {
+  "preset": "medium",
+  "color": "#FF5A1E",
+  "remove": ["beam"],
+  "add": [{ "type": "lightning", "from": 0.6, "to": 0.9, "every": 20 }]
+}
+```
+
+Without `staging`, a ritual that ages uses `grand` and the others use `small`. Presets live in `data/<namespace>/ritual_staging/`; use `"namespace:name"` to pick one from your own datapack.
+
+Times are fractions of the ritual: `"from": 0.2, "to": 0.8` for a period, `"at": 1` for a moment (1 is when the ritual succeeds).
+
+| Effect       | What it does                                             | Settings                                                                    |
+|--------------|----------------------------------------------------------|-----------------------------------------------------------------------------|
+| `circle`     | Draws a glowing circle around the pattern                | `trace`                                                                     |
+| `blood_glow` | Lights the blood from the edge to the center             | `spread`, `color`                                                           |
+| `snuff`      | Puts out the pedestal flames                             |                                                                             |
+| `lift`       | Raises the items, spinning faster and faster             | `height`, `turns`                                                           |
+| `streams`    | Threads of light from the ingredients to the focus       |                                                                             |
+| `orb`        | A growing ball of light at the focus                     | `size`                                                                      |
+| `converge`   | Pulls the items into the focus                           | `turns`                                                                     |
+| `lightning`  | Harmless lightning around (period) or on the center (moment) | `every`, `margin`                                                       |
+| `burst`      | A flash and a spray of sparks                            | `count`, `speed`                                                            |
+| `beam`       | A column of light                                        | `ticks`, `width`                                                            |
+| `shockwave`  | A ring running along the ground                          | `ticks`, `range`                                                            |
+| `sound`      | Any sound, once or repeated                              | `sound`, `volume`, `pitch`, `pitch_end`, `every`, `every_end`               |
+
+The height of the focus is set by `focus`, in blocks.
 
 > Pattern will be shown in-game with a book
 
@@ -521,6 +557,21 @@ You are free to add Potions & Rituals to any modpack, and to use any of the mod 
 
 *Alchemy isn't just a craft. It's a transformation.*
 
+
+<div align="center">
+
+![Séparateur Principal](asset/separate_simple.png)
+
+## Building
+
+</div>
+
+Texts, models, recipes and rituals are generated and not stored in Git. Generate them before the first build:
+
+```
+./gradlew runDatagen
+./gradlew build
+```
 
 <div align="center">
 

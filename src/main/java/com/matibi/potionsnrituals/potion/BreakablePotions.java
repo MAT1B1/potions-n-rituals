@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.potion;
 
+import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
@@ -82,6 +83,7 @@ public final class BreakablePotions {
         AgingManager.onPotionDrunk(player);
         MiasmaManager.onPotionDrunk(player, contents, scale);
         contents.applyToLivingEntity(player, scale);
+        MilestoneTrigger.reach(player, MilestoneTrigger.BREAKABLE_POTION);
         return true;
     }
 

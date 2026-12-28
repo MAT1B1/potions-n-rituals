@@ -23,6 +23,7 @@ public class PotionsNRitualsDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModBlockLootTableProvider::new);
 		pack.addProvider(ModLootTableProvider::new);
 		pack.addProvider(ModRitualProvider::new);
+		pack.addProvider(ModStagingProvider::new);
 		pack.addProvider(ModWorldgenProvider::new);
 		pack.addProvider(ModRegistryDataProvider::new);
 		pack.addProvider(ModVillagerTradeTags::new);

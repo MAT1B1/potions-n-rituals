@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.entity;
 
+import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.datacomponent.CapturedMob;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.item.ModItems;
@@ -7,6 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -121,6 +123,8 @@ public class CaptureSphereEntity extends ThrowableItemProjectile {
         ItemStack newStack = new ItemStack(ModItems.CAPTURE_SPHERE);
         newStack.set(ModDataComponents.CAPTURED_MOB, new CapturedMob(Optional.of(typeId), Optional.of(CustomData.of(output.buildResult()))));
         spawnAtLocation(level, newStack, 0.5f);
+        if (getOwner() instanceof ServerPlayer player)
+            MilestoneTrigger.reach(player, MilestoneTrigger.CAPTURE);
     }
 
     private void releaseMob(@NonNull ServerLevel level, @NonNull Vec3 pos) {

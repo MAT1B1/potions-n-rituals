@@ -10,8 +10,13 @@ import com.matibi.potionsnrituals.renderer.CooldownOverlayRenderer;
 import com.matibi.potionsnrituals.renderer.EcholocationOutlines;
 import com.matibi.potionsnrituals.renderer.MiasmaBorderRenderer;
 import com.matibi.potionsnrituals.renderer.OreSenseOverlayRenderer;
+import com.matibi.potionsnrituals.renderer.RitualControllerRenderer;
 import com.matibi.potionsnrituals.util.ModItemTintSources;
-import com.matibi.potionsnrituals.network.CommandPricePayload;
+import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.network.ServerSyncPayload;
+import com.matibi.potionsnrituals.ritual.RitualManager;
+import com.matibi.potionsnrituals.ritual.staging.Stage;
+import com.matibi.potionsnrituals.ritual.staging.StagingManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -23,22 +28,36 @@ import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.core.WritableRegistry;
 
+import java.util.List;
+
 public class PotionsNRitualsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		ClientPlayNetworking.registerGlobalReceiver(CommandPricePayload.TYPE, (payload, _) ->
-				CommandPricePayload.clientPrice = payload.price());
-		ClientPlayConnectionEvents.DISCONNECT.register((_, _) -> CommandPricePayload.clientPrice = -1);
+		ClientPlayNetworking.registerGlobalReceiver(ServerSyncPayload.TYPE, (payload, context) -> {
+			ServerSyncPayload.clientRecipes = payload.recipes();
+			// En solo, le client lit déjà la config et les rituels du serveur.
+			if (context.client().hasSingleplayerServer()) return;
+			ModConfig.useRemote(payload.config());
+			StagingManager.useRemote(payload.stagings());
+			RitualManager.useRemote(payload.rituals(), context.player().registryAccess());
+		});
+		ClientPlayConnectionEvents.DISCONNECT.register((_, _) -> {
+			ServerSyncPayload.clientRecipes = List.of();
+			ModConfig.forgetRemote();
+			RitualManager.forgetRemote();
+			StagingManager.forgetRemote();
+		});
 		OreSenseOverlayRenderer.register();
 		EcholocationOutlines.register();
 		CooldownOverlayRenderer.register();
 		MiasmaBorderRenderer.register();
+		Stage.lightning = RitualControllerRenderer::strike;
 		KeyInputHandler.register();
 		ModItemTintSources.register();
 		ModDataComponents.registerTooltips();
 
 		BrewingCauldronBlock.registerTint();
-		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.RITUAL_CONTROLLER, NoopRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.RITUAL_CONTROLLER, RitualControllerRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.PORTAL_BUILDER, NoopRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.CAPTURE_SPHERE, ThrownItemRenderer::new);
 		BlockEntityRenderers.register(

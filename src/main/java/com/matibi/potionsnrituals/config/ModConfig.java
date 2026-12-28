@@ -1,5 +1,11 @@
 package com.matibi.potionsnrituals.config;
 
+import com.google.gson.ExclusionStrategy;
+import com.google.gson.FieldAttributes;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
+import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -11,6 +17,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.alchemy.Potion;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,9 +49,9 @@ public class ModConfig {
             .build();
 
     // ── Non-serialized (runtime only) ──────────────────────────────────────────────────
-    public List<Holder<MobEffect>> blacklist_effect;
-    public List<Holder<Potion>> blacklist_potions;
-    public List<Holder<AlchemicalStone>> blacklist_stone;
+    public List<Holder<MobEffect>> blacklist_effect = List.of();
+    public List<Holder<Potion>> blacklist_potions = List.of();
+    public List<Holder<AlchemicalStone>> blacklist_stone = List.of();
 
     public Set<Holder<MobEffect>> infinity_blacklist = Set.of(
             ModEffects.RESONANCE, ModEffects.BERSERK, ModEffects.GHOST_WALK, ModEffects.COUNTER_EFFECT
@@ -414,9 +421,50 @@ public class ModConfig {
     @SerialEntry public int warden_echo_cooldown = 20 * 5;
     @SerialEntry public int warden_echo_long_cooldown = 20 * 10;
 
-    // ── Static accessor (replaces old static fields) ────────────────────────────────────
+    // ── Accès ───────────────────────────────────────────────────────────────────────────
+
+    /** Seules les options enregistrées dans le fichier voyagent. */
+    private static final Gson GSON = new GsonBuilder().setExclusionStrategies(new ExclusionStrategy() {
+        @Override
+        public boolean shouldSkipField(FieldAttributes field) {
+            return field.getAnnotation(SerialEntry.class) == null;
+        }
+
+        @Override
+        public boolean shouldSkipClass(Class<?> type) {
+            return false;
+        }
+    }).create();
+
+    /** Config du serveur distant, {@code null} en solo ou sur le serveur lui-même. */
+    private static volatile @Nullable ModConfig remote;
+
+    /** Config en vigueur : celle du serveur quand on joue chez un autre, sinon celle de cette machine. */
     public static ModConfig get() {
+        ModConfig fromServer = remote;
+        return fromServer != null ? fromServer : local();
+    }
+
+    /** Config de cette machine, la seule que l'écran d'options modifie et enregistre. */
+    public static ModConfig local() {
         return HANDLER.instance();
+    }
+
+    public String toJson() {
+        return GSON.toJson(this);
+    }
+
+    /** Côté client : adopte la config du serveur distant. */
+    public static void useRemote(String json) {
+        try {
+            remote = GSON.fromJson(json, ModConfig.class);
+        } catch (JsonParseException e) {
+            PotionsNRituals.LOGGER.error("Config du serveur illisible, la config locale est gardée", e);
+        }
+    }
+
+    public static void forgetRemote() {
+        remote = null;
     }
 
     // ── Helper methods ──────────────────────────────────────────────────────────────────
@@ -437,10 +485,5 @@ public class ModConfig {
 
     public static void register() {
         HANDLER.load();
-
-        ModConfig cfg = get();
-        cfg.blacklist_effect = List.of();
-        cfg.blacklist_potions = List.of();
-        cfg.blacklist_stone = List.of();
     }
 }

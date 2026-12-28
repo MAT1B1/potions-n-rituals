@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.entity;
 
+import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.world.data.ModAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -74,8 +75,10 @@ public class PortalBuilderEntity extends Entity {
                 if (overworld != null) {
                     overworld.setAttached(ModAttachments.NETHER_SEALED, false);
 
-                    level.getServer().getPlayerList().getPlayers().forEach(player ->
-                        player.sendSystemMessage(Component.translatable("message.potions-n-rituals.nether_seal.broken")));
+                    level.getServer().getPlayerList().getPlayers().forEach(player -> {
+                        player.sendSystemMessage(Component.translatable("message.potions-n-rituals.nether_seal.broken"));
+                        MilestoneTrigger.reach(player, MilestoneTrigger.SEAL_BROKEN);
+                    });
                 }
 
                 BlockPos firePos = center.above();

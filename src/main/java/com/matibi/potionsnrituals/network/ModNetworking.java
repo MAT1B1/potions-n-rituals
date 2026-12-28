@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.network;
 
+import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
@@ -11,8 +12,8 @@ import com.matibi.potionsnrituals.mixin.ParseBoxResultAccessor;
 import com.matibi.potionsnrituals.util.AttributeUtils;
 import com.matibi.potionsnrituals.util.CommandPricing;
 import com.matibi.potionsnrituals.util.ModUtils;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.ParseContext;
 import net.minecraft.network.chat.Component;
@@ -34,10 +35,11 @@ public final class ModNetworking {
         PayloadTypeRegistry.clientboundPlay().register(EcholocationPayload.TYPE, EcholocationPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(CooldownSyncPayload.TYPE, CooldownSyncPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(UpdateBookmarksPayload.TYPE, UpdateBookmarksPayload.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(CommandPricePayload.TYPE, CommandPricePayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(ServerSyncPayload.TYPE, ServerSyncPayload.CODEC);
 
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, _) ->
-                sender.sendPacket(new CommandPricePayload(Math.max(0, ModConfig.get().xp_command_price))));
+        // À la connexion, puis pour chaque joueur après un /reload.
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, _) ->
+                ServerPlayNetworking.send(player, ServerSyncPayload.of(player.level().getServer())));
 
         ServerPlayNetworking.registerGlobalReceiver(UpdateBookmarksPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
@@ -108,6 +110,7 @@ public final class ModNetworking {
                 copy.shrink(removed);
                 copies -= removed;
             }
+            MilestoneTrigger.reach(player, MilestoneTrigger.QUILL);
             AgingManager.addAge(player, ModConfig.get().aging_quill_penalty);
 
             if (cost >= player.getMaxHealth())

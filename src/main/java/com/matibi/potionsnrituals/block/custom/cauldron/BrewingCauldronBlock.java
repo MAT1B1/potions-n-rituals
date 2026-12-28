@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.block.custom.cauldron;
 
+import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import net.minecraft.util.Prediction;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.config.ModConfig;
@@ -18,6 +19,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SpellParticleOption;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -140,8 +142,12 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
 
             if (combined.getFirst().getEffect() == ModEffects.UNSTABLE) {
                 level.explode(null, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 4.0F, Level.ExplosionInteraction.TNT);
+                if (player instanceof ServerPlayer brewer) MilestoneTrigger.reach(brewer, MilestoneTrigger.CAULDRON_EXPLOSION);
                 return InteractionResult.SUCCESS;
             }
+
+            if (newContents != itemContents && player instanceof ServerPlayer brewer)
+                MilestoneTrigger.reach(brewer, MilestoneTrigger.MIX);
 
             BlockEntity currentBe = level.getBlockEntity(pos);
             if (currentBe instanceof BrewingCauldronBlockEntity updatedBe)

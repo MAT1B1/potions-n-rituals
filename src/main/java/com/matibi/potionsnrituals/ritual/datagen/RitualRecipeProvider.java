@@ -3,6 +3,8 @@ package com.matibi.potionsnrituals.ritual.datagen;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.matibi.potionsnrituals.ritual.staging.StageEffect;
+import com.matibi.potionsnrituals.ritual.staging.Staging;
 import com.matibi.potionsnrituals.util.ModUtils;
 import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -134,6 +136,7 @@ public abstract class RitualRecipeProvider implements DataProvider {
         private Ritual.Catalysts catalyst = null;
         private String duringAction = null;
         private boolean ages = false;
+        private Staging.Choice staging = null;
 
         private String resultItem = null;
         private String resultBlock = null;
@@ -192,6 +195,15 @@ public abstract class RitualRecipeProvider implements DataProvider {
         public RitualBuilder during(String action) { this.duringAction = action; return this; }
         /** Le rituel vieillit celui qui l'accomplit. */
         public RitualBuilder ages() { this.ages = true; return this; }
+        /** Mise en scène : un modèle dans une couleur. */
+        public RitualBuilder staging(Identifier preset, int color) {
+            return staging(preset, color, List.of(), List.of());
+        }
+        /** Le même, avec des effets ajoutés et d'autres retirés (par leur nom). */
+        public RitualBuilder staging(Identifier preset, int color, List<StageEffect> add, List<String> remove) {
+            return staging(new Staging.Choice(preset, Optional.of(color), Optional.empty(), add, remove));
+        }
+        public RitualBuilder staging(Staging.Choice choice) { this.staging = choice; return this; }
 
 
         public enum WEATHER { RAIN, THUNDER, CLEAR }
@@ -328,7 +340,7 @@ public abstract class RitualRecipeProvider implements DataProvider {
                     Optional.ofNullable(this.resultCount)
             );
 
-            return new Ritual(this.duration, this.keys, this.pattern, Optional.ofNullable(this.catalyst), this.conditions, Optional.ofNullable(this.duringAction), ritualResult, this.ages);
+            return new Ritual(this.duration, this.keys, this.pattern, Optional.ofNullable(this.catalyst), this.conditions, Optional.ofNullable(this.duringAction), ritualResult, this.ages, Optional.ofNullable(this.staging));
         }
 
         private JsonElement fixIngredientFormat(JsonElement element) {

@@ -46,7 +46,7 @@ public class RitualTriggerManager {
         boolean alreadyRunning = !level.getEntitiesOfClass(
                 RitualControllerEntity.class,
                 new net.minecraft.world.phys.AABB(match.center()).inflate(16.0),
-                c -> c.getCenterPos() != null && c.getCenterPos().distManhattan(match.center()) <= 8
+                c -> !c.isAccomplished() && c.getCenterPos() != null && c.getCenterPos().distManhattan(match.center()) <= 8
         ).isEmpty();
         if (alreadyRunning) return;
 

@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.horcrux;
 
+import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.CapturedMob;
@@ -109,6 +110,7 @@ public final class HorcruxManager {
 
         save(registry.with(new Entry(mob.getUUID(), owner.getUUID(), Kind.MOB, false, Optional.empty(), "")));
         mob.setPersistenceRequired();
+        reachHorcrux(owner);
         return true;
     }
 
@@ -117,6 +119,13 @@ public final class HorcruxManager {
         HorcruxRegistry registry = registry();
         if (registry.find(itemId).isPresent()) return;
         save(registry.with(new Entry(itemId, owner.getUUID(), Kind.ITEM, false, Optional.empty(), "")));
+        reachHorcrux(owner);
+    }
+
+    private static void reachHorcrux(ServerPlayer owner) {
+        MilestoneTrigger.reach(owner, MilestoneTrigger.HORCRUX);
+        if (registry().entries().stream().filter(e -> e.owner().equals(owner.getUUID()) && !e.sacrificed()).count() >= 7)
+            MilestoneTrigger.reach(owner, MilestoneTrigger.SEVEN_HORCRUXES);
     }
 
     public static void setPendingPlacement(@Nullable UUID itemId) {

@@ -14,6 +14,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.profiling.ProfilerFiller;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,6 +23,8 @@ public class RitualManager extends SimpleJsonResourceReloadListener<JsonElement>
 
     private static final Map<Identifier, Ritual> RITUALS = new HashMap<>();
     private static final Map<Identifier, JsonElement> RAW_RITUALS = new HashMap<>();
+    /** Rituels du serveur distant, {@code null} en solo ou sur le serveur lui-même. */
+    private static volatile @Nullable Map<Identifier, Ritual> remote;
     private static final FileToIdConverter CONVERTER = FileToIdConverter.json("rituals");
 
     public RitualManager() {
@@ -37,16 +40,7 @@ public class RitualManager extends SimpleJsonResourceReloadListener<JsonElement>
 
     public static void decodeRituals(HolderLookup.Provider lookup) {
         RITUALS.clear();
-
-        RegistryOps<JsonElement> ops = RegistryOps.create(JsonOps.INSTANCE, lookup);
-
-        for (Map.Entry<Identifier, JsonElement> entry : RAW_RITUALS.entrySet()) {
-            DataResult<Ritual> result = Ritual.CODEC.parse(ops, entry.getValue());
-            result.error().ifPresentOrElse(
-                    err -> PotionsNRituals.LOGGER.error("Rituel invalide {} : {}", entry.getKey(), err.message()),
-                    () -> RITUALS.put(entry.getKey(), result.result().orElseThrow())
-            );
-        }
+        RITUALS.putAll(decode(RAW_RITUALS, lookup));
 
         if (RITUALS.isEmpty())
             PotionsNRituals.LOGGER.error("Aucun rituel n'a pu être décodé !");
@@ -54,7 +48,35 @@ public class RitualManager extends SimpleJsonResourceReloadListener<JsonElement>
             PotionsNRituals.LOGGER.info("Décodage de {} rituels terminé avec succès !", RITUALS.size());
     }
 
+    private static Map<Identifier, Ritual> decode(Map<Identifier, JsonElement> raw, HolderLookup.Provider lookup) {
+        Map<Identifier, Ritual> rituals = new HashMap<>();
+        RegistryOps<JsonElement> ops = RegistryOps.create(JsonOps.INSTANCE, lookup);
+
+        for (Map.Entry<Identifier, JsonElement> entry : raw.entrySet()) {
+            DataResult<Ritual> result = Ritual.CODEC.parse(ops, entry.getValue());
+            result.error().ifPresentOrElse(
+                    err -> PotionsNRituals.LOGGER.error("Rituel invalide {} : {}", entry.getKey(), err.message()),
+                    () -> rituals.put(entry.getKey(), result.result().orElseThrow())
+            );
+        }
+        return rituals;
+    }
+
+    public static Map<Identifier, JsonElement> rawRituals() {
+        return Map.copyOf(RAW_RITUALS);
+    }
+
+    /** Côté client : adopte les rituels du serveur distant. */
+    public static void useRemote(Map<Identifier, JsonElement> raw, HolderLookup.Provider lookup) {
+        remote = decode(raw, lookup);
+    }
+
+    public static void forgetRemote() {
+        remote = null;
+    }
+
     public static Map<Identifier, Ritual> getAllRituals() {
-        return RITUALS;
+        Map<Identifier, Ritual> fromServer = remote;
+        return fromServer != null ? fromServer : RITUALS;
     }
 }

@@ -5,16 +5,15 @@ import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.book.BookPage;
 import com.matibi.potionsnrituals.book.BookStructure;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
+import com.matibi.potionsnrituals.network.ServerSyncPayload;
 import com.matibi.potionsnrituals.potion.PotionIconHelper;
 import com.matibi.potionsnrituals.ritual.RitualManager;
 import com.matibi.potionsnrituals.ritual.RitualText;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.ClientRecipeBook;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -41,6 +40,7 @@ import org.jspecify.annotations.Nullable;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 public class BookUtils {
     private static final FontDescription RUNES = new FontDescription.Resource(Identifier.withDefaultNamespace("alt"));
@@ -259,25 +259,17 @@ public class BookUtils {
         if (mc.level == null || mc.player == null) return null;
 
         ContextMap contextMap = SlotDisplayContext.fromLevel(mc.level);
-        ClientRecipeBook recipeBook = mc.player.getRecipeBook();
+        // Les recettes du mod viennent du serveur ; le livre de recettes ne connaît que celles déjà débloquées.
+        Stream<RecipeDisplay> unlocked = mc.player.getRecipeBook().getCollections().stream()
+                .flatMap(collection -> collection.getRecipes().stream())
+                .map(RecipeDisplayEntry::display);
 
-        for (RecipeCollection collection : recipeBook.getCollections()) {
-            for (RecipeDisplayEntry entry : collection.getRecipes()) {
-                RecipeDisplay display = entry.display();
-
-                boolean matchesCategory =
-                        (targetType == RecipeType.CRAFTING &&
-                                (display instanceof ShapedCraftingRecipeDisplay || display instanceof ShapelessCraftingRecipeDisplay))
-                                || (targetType == RecipeType.SMELTING && display instanceof FurnaceRecipeDisplay);
-
-                if (!matchesCategory) continue;
-
-                ItemStack outputStack = display.result().resolveForFirstStack(contextMap);
-                if (!outputStack.isEmpty() && outputStack.getItem() == item)
-                    return display;
-            }
-        }
-        return null;
+        return Stream.concat(ServerSyncPayload.clientRecipes.stream(), unlocked)
+                .filter(display -> targetType == RecipeType.CRAFTING
+                        ? display instanceof ShapedCraftingRecipeDisplay || display instanceof ShapelessCraftingRecipeDisplay
+                        : targetType == RecipeType.SMELTING && display instanceof FurnaceRecipeDisplay)
+                .filter(display -> display.result().resolveForFirstStack(contextMap).is(item))
+                .findFirst().orElse(null);
     }
 
     @Environment(EnvType.CLIENT)

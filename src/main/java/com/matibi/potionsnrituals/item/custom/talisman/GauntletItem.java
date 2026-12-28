@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.item.custom.talisman;
 
+import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
@@ -9,6 +10,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
@@ -130,6 +132,14 @@ public class GauntletItem extends Item {
         MobEffectInstance nextEffect = effectList.get(nextIndex);
         player.sendOverlayMessage(Component.translatable("message.potions-n-rituals.gauntlet.effect_changed",
                 nextEffect.getEffect().value().getDisplayName()));
+    }
+
+    @Override
+    public void onCraftedBy(@NonNull ItemStack stack, @NonNull Player player) {
+        super.onCraftedBy(stack, player);
+        List<MobEffectInstance> effects = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).customEffects();
+        if (effects.size() >= MAX_STONES && player instanceof ServerPlayer serverPlayer)
+            MilestoneTrigger.reach(serverPlayer, MilestoneTrigger.FULL_GAUNTLET);
     }
 
     @Override

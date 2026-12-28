@@ -1,6 +1,7 @@
 package com.matibi.potionsnrituals.block.custom.pedestal;
 
 import com.matibi.potionsnrituals.block.ModBlockEntities;
+import com.matibi.potionsnrituals.ritual.staging.Stage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
@@ -18,6 +19,8 @@ import org.jspecify.annotations.Nullable;
 public class PedestalBlockEntity extends BlockEntity {
 
     private ItemStack item = ItemStack.EMPTY;
+    /** Côté client : le rituel qui anime cet objet. */
+    public @Nullable Stage stage;
 
     public PedestalBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.PEDESTAL, pos, state);

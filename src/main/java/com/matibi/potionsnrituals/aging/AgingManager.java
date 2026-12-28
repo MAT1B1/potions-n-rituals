@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.aging;
 
+import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
@@ -172,6 +173,7 @@ public final class AgingManager {
     public static void makeAgeless(ServerPlayer player) {
         set(player, get(player).withAge(youthEnd()).withAgeless(true).withDoses(0f).withOldAgeTimer(0));
         player.addEffect(new MobEffectInstance(ModEffects.AGELESS, -1, 0, true, true, true));
+        MilestoneTrigger.reach(player, MilestoneTrigger.AGELESS);
     }
 
     public static void breakAgeless(ServerPlayer player) {
@@ -213,6 +215,7 @@ public final class AgingManager {
         ModConfig cfg = ModConfig.get();
         addAge(player, -(long) cfg.transfusion_rejuvenation);
         player.setAttached(ModAttachments.LAST_TRANSFUSION, gameTime(player));
+        MilestoneTrigger.reach(player, MilestoneTrigger.TRANSFUSION);
 
         player.addEffect(new MobEffectInstance(ModEffects.PARANOIA, cfg.transfusion_paranoia_duration, 0));
         if (player.getRandom().nextFloat() < cfg.transfusion_nausea_chance)
@@ -300,7 +303,9 @@ public final class AgingManager {
 
     private static void notifyStageChange(ServerPlayer player, AgeStage stage) {
         AgeStage last = LAST_STAGE.put(player.getUUID(), stage);
-        if (last == null || last == stage) return;
+        if (last == stage) return;
+        if (stage == AgeStage.SENESCENCE) MilestoneTrigger.reach(player, MilestoneTrigger.SENESCENCE);
+        if (last == null) return;
 
         String key = stage.ordinal() > last.ordinal()
                 ? "message.potions-n-rituals.aging.older"
@@ -378,6 +383,7 @@ public final class AgingManager {
             protection.applyEffects(totem, player);
             player.level().broadcastEntityEvent(player, EntityEvent.PROTECTED_FROM_DEATH);
             leaveAshes(player, "message.potions-n-rituals.aging.rebirth");
+            MilestoneTrigger.reach(player, MilestoneTrigger.REBIRTH);
             return true;
         }
         return false;
@@ -400,6 +406,7 @@ public final class AgingManager {
         ServerLevel level = player.level();
         level.sendParticles(ParticleTypes.SOUL, player.getX(), player.getY() + 1.0, player.getZ(), 30, 0.4, 0.5, 0.4, 0.05);
         level.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.6F, 0.5F);
+        MilestoneTrigger.reach(player, MilestoneTrigger.HORCRUX_SACRIFICED);
         player.sendSystemMessage(Component.translatable("message.potions-n-rituals.aging.ageless_kept"));
         return false;
     }
@@ -437,6 +444,7 @@ public final class AgingManager {
         player.setRespawnPosition(null, false);
 
         leaveAshes(player, "message.potions-n-rituals.aging.old_age_death");
+        MilestoneTrigger.reach(player, MilestoneTrigger.OLD_AGE_DEATH);
     }
 
     /** Dépose les Cendres d'Alchimiste aux pieds du joueur et l'annonce à tous. */

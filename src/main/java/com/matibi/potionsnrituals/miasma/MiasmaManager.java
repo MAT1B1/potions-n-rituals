@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.miasma;
 
+import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.block.ModBlocks;
@@ -149,6 +150,7 @@ public final class MiasmaManager {
         level.sendParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 80, spread, 0.5, spread, 0.02);
         level.sendParticles(ParticleTypes.WITCH, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 50, spread, 0.6, spread, 0.0);
         level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.8F, 0.6F);
+        MilestoneTrigger.reach(breaker, MilestoneTrigger.MIASMA_CLOUD);
 
         ModConfig cfg = ModConfig.get();
         for (ServerPlayer player : level.players())
@@ -269,7 +271,9 @@ public final class MiasmaManager {
 
     private static void notifyStageChange(ServerPlayer player, MiasmaStage stage) {
         MiasmaStage last = LAST_STAGE.put(player.getUUID(), stage);
-        if (last == null || last == stage) return;
+        if (last == stage) return;
+        if (stage == MiasmaStage.OVERDOSE) MilestoneTrigger.reach(player, MilestoneTrigger.MIASMA_OVERDOSE);
+        if (last == null) return;
 
         String key = stage.compareTo(last) > 0
                 ? "message.potions-n-rituals.miasma.worse"

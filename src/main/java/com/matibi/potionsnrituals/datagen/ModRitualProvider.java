@@ -6,6 +6,9 @@ import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.recipe.EffectPotionIngredient;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import com.matibi.potionsnrituals.ritual.datagen.RitualRecipeProvider;
+import com.matibi.potionsnrituals.ritual.staging.StageEffects;
+import com.matibi.potionsnrituals.ritual.staging.Staging;
+import com.matibi.potionsnrituals.ritual.staging.Timing;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.core.HolderLookup;
@@ -16,6 +19,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRitualProvider extends RitualRecipeProvider {
@@ -36,6 +40,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .define('S', ModBlocks.BLOOD_TRAIL)
                 .define('I', Items.BONE)
                 .catalyst(Ritual.Catalysts.KILL)
+                .staging(Staging.MEDIUM, 0xCFE8D5)
                 .save();
 
         addRitual(Blocks.ANCIENT_DEBRIS, 1)
@@ -48,12 +53,14 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .define('D', Items.DIAMOND_BLOCK)
                 .define('S', ModBlocks.BLOOD_TRAIL)
                 .catalyst(Ritual.Catalysts.IGNITE)
+                .staging(Staging.MEDIUM, 0xA8623C)
                 .save();
 
         addRitual("random_effect")
                 .pattern("P")
                 .define('P', EffectPotionIngredient.INSTANCE.toVanilla())
                 .catalyst(Ritual.Catalysts.IGNITE)
+                .staging(Staging.SMALL, 0xFF4FD8)
                 .save();
 
         addRitual("summon_thunderstorm")
@@ -65,6 +72,9 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .catalyst(Ritual.Catalysts.IGNITE)
                 .height(120, 321)
                 .ages()
+                .staging(Staging.MEDIUM, 0x4F8DFF, List.of(
+                        new StageEffects.Lightning(Timing.between(0.5F, 0.95F), 22, 4)
+                ), List.of())
                 .save();
 
         addRitual(Items.ECHO_SHARD, 1)
@@ -76,6 +86,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .define('S', ModBlocks.BLOOD_TRAIL)
                 .catalyst(Ritual.Catalysts.KILL)
                 .time(13000, 23000)
+                .staging(Staging.SMALL, 0x1FA6A0)
                 .save();
 
         addRitual("summon_dawn")
@@ -85,6 +96,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .define('G', Items.GLOWSTONE_DUST)
                 .define('S', Blocks.SUNFLOWER)
                 .catalyst(Ritual.Catalysts.IGNITE)
+                .staging(Staging.MEDIUM, 0xFFE27A)
                 .save();
 
         addRitual("nether_gate_final")
@@ -98,6 +110,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .catalyst(Ritual.Catalysts.KILL)
                 .dimension(RitualBuilder.DIMENSION.OVERWORLD)
                 .ages()
+                .staging(Staging.MEDIUM, 0xFF5A1E)
                 .save();
 
         addRitual("seal_nether")
@@ -109,6 +122,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .define('S', ModBlocks.BLOOD_TRAIL)
                 .define('N', ModItems.NETHER_SEAL_BREAKER)
                 .catalyst(Ritual.Catalysts.IGNITE)
+                .staging(Staging.MEDIUM, 0xA3123A)
                 .save();
 
         addRitual(ModItems.PHOENIX_QUILL, 1)
@@ -132,6 +146,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .weather(RitualBuilder.WEATHER.THUNDER)
                 .catalyst(Ritual.Catalysts.IGNITE)
                 .ages()
+                .staging(Staging.GRAND, 0xFF7A1E)
                 .save();
 
         addRitual(Items.POTION, 1, "perm_health")
@@ -151,6 +166,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .weather(RitualBuilder.WEATHER.CLEAR)
                 .catalyst(Ritual.Catalysts.KILL)
                 .ages()
+                .staging(Staging.GRAND, 0xFF4F7B)
                 .save();
 
         addRitual(Items.POTION, 1, "perm_strength")
@@ -169,6 +185,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .weather(RitualBuilder.WEATHER.THUNDER)
                 .catalyst(Ritual.Catalysts.IGNITE)
                 .ages()
+                .staging(Staging.GRAND, 0xE0262A)
                 .save();
 
         addRitual(Items.POTION, 1, "perm_speed")
@@ -187,6 +204,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .weather(RitualBuilder.WEATHER.THUNDER)
                 .catalyst(Ritual.Catalysts.THUNDER_STRIKE)
                 .ages()
+                .staging(Staging.GRAND, 0x5FE3FF)
                 .save();
 
         addRitual(Items.POTION, 1, "infinity")
@@ -200,6 +218,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .xp(30, Float.MAX_VALUE)
                 .catalyst(Ritual.Catalysts.IGNITE)
                 .ages()
+                .staging(Staging.GRAND, 0x8F5BFF)
                 .save();
 
         // Rubedo : la Pierre Philosophale. Les trois Principes aux points cardinaux (le Sel à l'est),
@@ -222,6 +241,7 @@ public class ModRitualProvider extends RitualRecipeProvider {
                 .xp(30, Float.MAX_VALUE)
                 .time(13000, 23000)
                 .catalyst(Ritual.Catalysts.IGNITE)
+                .staging(Staging.GRAND, 0xFFD700)
                 .save();
     }
 }
