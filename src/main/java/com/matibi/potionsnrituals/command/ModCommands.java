@@ -15,6 +15,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
@@ -34,7 +35,9 @@ public class ModCommands {
             registerSpiritCommand(dispatcher);
             registerAgingCommand(dispatcher);
             registerMiasmaCommand(dispatcher);
-            TestCommand.register(dispatcher);
+            // Les tests ne servent qu'à développer le mod : les joueurs n'ont pas cette commande.
+            if (FabricLoader.getInstance().isDevelopmentEnvironment())
+                TestCommand.register(dispatcher);
         });
     }
 

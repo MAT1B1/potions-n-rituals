@@ -1,16 +1,20 @@
 package com.matibi.potionsnrituals.util;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.context.CommandContextBuilder;
 import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.RootCommandNode;
 import net.minecraft.world.entity.player.Player;
-import org.jspecify.annotations.Nullable;
 
 public class CommandPricing {
+    private static final Pattern ESCAPE = Pattern.compile("\\\\+(?:(x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})|N\\{([^}]*)})");
 
     private static final Map<String, Float> COMMAND_COSTS = Map.<String, Float>ofEntries(
             // --- COTE MAXIMUM (1.0F) ---
@@ -87,25 +91,62 @@ public class CommandPricing {
 
     /**
      * Vrai si la commande, ou celle qu'elle lance ({@code /execute ... run}, {@code /return run}), est interdite à la Plume.
+     * Une entrée peut nommer une sous-commande (« aging ageless »).
      * On lit l'arbre analysé par Brigadier plutôt que le texte, qu'un sélecteur bien choisi pourrait tromper.
      */
     public static boolean isForbidden(ParseResults<?> parsed, Collection<String> forbidden) {
         for (CommandContextBuilder<?> context = parsed.getContext(); context != null; context = context.getChild()) {
             if (!(context.getRootNode() instanceof RootCommandNode<?>) || context.getNodes().isEmpty()) continue;
 
-            CommandNode<?> command = context.getNodes().getFirst().getNode();
-            if (matches(command, forbidden) || matches(command.getRedirect(), forbidden)) return true;
+            List<String> path = path(context);
+            // Un alias (/tp) renvoie à la vraie commande (/teleport), dont la suite est lue dans le contexte suivant.
+            CommandNode<?> target = context.getNodes().getFirst().getNode().getRedirect();
+            List<String> aliased = new ArrayList<>();
+            if (target != null) {
+                aliased.add(target.getName());
+                if (context.getChild() != null) aliased.addAll(path(context.getChild()));
+            }
+            if (forbidden.stream().anyMatch(entry -> startsWith(path, entry) || startsWith(aliased, entry))) return true;
         }
         return false;
     }
 
-    /** Vrai si la commande parle de la Plume : elle ne peut pas en écrire une autre. */
-    public static boolean mentionsQuill(String command) {
-        return command.toLowerCase(Locale.ROOT).contains("phoenix_quill");
+    private static List<String> path(CommandContextBuilder<?> context) {
+        return context.getNodes().stream().map(node -> node.getNode().getName()).toList();
     }
 
-    private static boolean matches(@Nullable CommandNode<?> node, Collection<String> forbidden) {
-        return node != null && forbidden.stream().anyMatch(name -> normalize(name).equalsIgnoreCase(node.getName()));
+    private static boolean startsWith(List<String> path, String entry) {
+        String[] words = normalize(entry).split(" ");
+        if (words.length > path.size()) return false;
+        for (int i = 0; i < words.length; i++)
+            if (!words[i].equalsIgnoreCase(path.get(i))) return false;
+        return true;
+    }
+
+    /** Vrai si la commande contient un mot interdit, même écrit avec des codes de caractères dans une donnée NBT. */
+    public static boolean hasForbiddenWord(String command, Collection<String> words) {
+        String text = unescape(command).toLowerCase(Locale.ROOT);
+        return words.stream()
+                .map(word -> word.trim().toLowerCase(Locale.ROOT))
+                .anyMatch(word -> !word.isEmpty() && text.contains(word));
+    }
+
+    /** Dans une chaîne NBT, une lettre peut s'écrire par son code (barre oblique inverse suivie de « x5f » ou « N{LOW LINE} » pour « _ »). */
+    private static String unescape(String text) {
+        for (int depth = 0; depth < 4; depth++) {
+            String plain = ESCAPE.matcher(text).replaceAll(match -> {
+                try {
+                    String name = match.group(2);
+                    int code = name != null ? Character.codePointOf(name) : Integer.parseInt(match.group(1).substring(1), 16);
+                    return Matcher.quoteReplacement(Character.toString(code));
+                } catch (IllegalArgumentException _) {
+                    return Matcher.quoteReplacement(match.group());
+                }
+            });
+            if (plain.equals(text)) break;
+            text = plain;
+        }
+        return text;
     }
 
     public static float cost(Player player, String command) {

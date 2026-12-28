@@ -40,6 +40,7 @@ import com.matibi.potionsnrituals.world.LightningAttractor;
 import com.matibi.potionsnrituals.world.data.ModAttachments;
 import com.matibi.potionsnrituals.world.dimension.ModDimensions;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.server.packs.PackType;
@@ -75,7 +76,8 @@ public class PotionsNRituals implements ModInitializer {
 		MiasmaManager.register();
 		HorcruxManager.register();
 		ModCommands.register();
-		ModTests.registerAll();
+		if (FabricLoader.getInstance().isDevelopmentEnvironment())
+			ModTests.registerAll();
 		TickManager.initialize();
 		LightningAttractor.register();
 

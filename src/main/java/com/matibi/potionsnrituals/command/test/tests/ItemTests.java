@@ -11,7 +11,10 @@ import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.talisman.GauntletItem;
 import com.matibi.potionsnrituals.recipe.GauntletLoadRecipe;
+import com.matibi.potionsnrituals.mixin.ParseBoxResultAccessor;
 import com.matibi.potionsnrituals.util.CommandPricing;
+import net.minecraft.commands.ParseContext;
+import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
@@ -91,9 +94,38 @@ public final class ItemTests {
     private static TestResult testQuillPricing(TestContext ctx) {
         ctx.helper().assertEquals(CommandPricing.cost(ctx.player(), "give @s stone"),
                 CommandPricing.cost(ctx.player(), "item replace entity @s hotbar.0 with stone"), "/item costs as much as /give");
-        ctx.helper().assertTrue(CommandPricing.mentionsQuill("give @s potions-n-rituals:phoenix_quill"), "the Quill is refused");
-        ctx.helper().assertFalse(CommandPricing.mentionsQuill("give @s feather"), "a feather is not");
+        for (String word : List.of("give @s potions-n-rituals:phoenix_quill", "give @s potions-n-rituals:PHILOSOPHERS_STONE",
+                "setblock ~ ~ ~ repeating_command_block", "summon item ~ ~ ~ {Item:{id:\"potions-n-rituals:philosophers\\x5fstone\"}}",
+                "summon item ~ ~ ~ {Item:{id:\"potions-n-rituals:phoenix\\N{LOW LINE}quill\"}}"))
+            ctx.helper().assertTrue(CommandPricing.hasForbiddenWord(word, ModConfig.DEFAULT_QUILL_FORBIDDEN_WORDS), "refused: " + word);
+        ctx.helper().assertFalse(CommandPricing.hasForbiddenWord("give @s feather", ModConfig.DEFAULT_QUILL_FORBIDDEN_WORDS), "a feather is not");
+        ctx.helper().assertFalse(CommandPricing.hasForbiddenWord("give @s feather", List.of("", " ")), "an empty entry forbids nothing");
+
+        for (String command : List.of("aging ageless true", "execute as @s run aging ageless true", "reload"))
+            ctx.helper().assertTrue(isForbidden(ctx, command), "refused: " + command);
+        for (String command : List.of("aging get", "aging set 0", "execute as @s run aging get", "tp @s ~ ~ ~", "miasma get"))
+            ctx.helper().assertFalse(isForbidden(ctx, command), "allowed: " + command);
+        ctx.helper().assertTrue(CommandPricing.isForbidden(parse(ctx, "tp @s ~ ~ ~"), List.of("teleport")), "an alias is its command");
+
+        // Une config écrite avant les sous-commandes les reçoit une fois ; enlevées ensuite, elles ne reviennent pas.
+        ModConfig old = new ModConfig();
+        old.quill_forbidden_commands = new java.util.ArrayList<>(List.of("op", "my_command"));
+        ctx.helper().assertTrue(old.upgrade(), "an old config is upgraded");
+        ctx.helper().assertEquals(List.of("op", "my_command", "aging ageless"), old.quill_forbidden_commands, "the rest is kept");
+        old.quill_forbidden_commands.remove("aging ageless");
+        ctx.helper().assertFalse(old.upgrade(), "only once");
+        ctx.helper().assertEquals(List.of("op", "my_command"), old.quill_forbidden_commands, "the player's choice stays");
         return TestResult.pass();
+    }
+
+    private static com.mojang.brigadier.ParseResults<?> parse(TestContext ctx, String command) {
+        var source = ctx.player().createCommandSourceStack().withPermission(PermissionSet.ALL_PERMISSIONS);
+        var result = ctx.level().getServer().getCommands().parseBox().parse(command, ParseContext.of(source));
+        return ((ParseBoxResultAccessor) result).pnr$getParseResults();
+    }
+
+    private static boolean isForbidden(TestContext ctx, String command) {
+        return CommandPricing.isForbidden(parse(ctx, command), ModConfig.DEFAULT_QUILL_FORBIDDEN_COMMANDS);
     }
 
     private static void testSyringeExtract(TestContext ctx, java.util.function.Consumer<TestResult> cb) {

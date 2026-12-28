@@ -81,7 +81,8 @@ public final class ModNetworking {
                 return;
             }
 
-            if (CommandPricing.mentionsQuill(command) || CommandPricing.isForbidden(parsed, ModConfig.get().quill_forbidden_commands)) {
+            if (CommandPricing.hasForbiddenWord(command, ModConfig.get().quill_forbidden_words)
+                    || CommandPricing.isForbidden(parsed, ModConfig.get().quill_forbidden_commands)) {
                 player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.forbidden"));
                 return;
             }

@@ -47,7 +47,7 @@ public class TestCommand {
         }
 
         if (isSurvival(player)) {
-            player.sendSystemMessage(Component.literal("§cYou must be an operator to run tests"));
+            player.sendSystemMessage(Component.literal("§cYou must be in creative mode to run tests"));
             return 0;
         }
 
@@ -67,7 +67,7 @@ public class TestCommand {
         }
 
         if (isSurvival(player)) {
-            player.sendSystemMessage(Component.literal("§cYou must be an operator to run tests"));
+            player.sendSystemMessage(Component.literal("§cYou must be in creative mode to run tests"));
             return 0;
         }
 
@@ -102,7 +102,7 @@ public class TestCommand {
         }
 
         if (isSurvival(player)) {
-            player.sendSystemMessage(Component.literal("§cYou must be an operator to run tests"));
+            player.sendSystemMessage(Component.literal("§cYou must be in creative mode to run tests"));
             return 0;
         }
 
@@ -129,7 +129,7 @@ public class TestCommand {
         }
 
         if (isSurvival(player)) {
-            player.sendSystemMessage(Component.literal("§cYou must be an operator to run tests"));
+            player.sendSystemMessage(Component.literal("§cYou must be in creative mode to run tests"));
             return 0;
         }
 

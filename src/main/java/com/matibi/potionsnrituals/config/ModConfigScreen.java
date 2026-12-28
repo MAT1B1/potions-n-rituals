@@ -158,6 +158,13 @@ public class ModConfigScreen implements ModMenuApi {
                                 .initial("")
                                 .collapsed(true)
                                 .build())
+                        .group(ListOption.<String>createBuilder()
+                                .name(Component.translatable("group.potions-n-rituals.quill_forbidden_words"))
+                                .binding(ModConfig.DEFAULT_QUILL_FORBIDDEN_WORDS, () -> ModConfig.local().quill_forbidden_words, v -> ModConfig.local().quill_forbidden_words = v)
+                                .controller(StringControllerBuilder::create)
+                                .initial("")
+                                .collapsed(true)
+                                .build())
 
                         // ─── Potion Stacks ────────────────────────────────────────────────
                         .group(OptionGroup.createBuilder()

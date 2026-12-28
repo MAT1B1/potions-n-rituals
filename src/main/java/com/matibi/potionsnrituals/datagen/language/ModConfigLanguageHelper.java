@@ -24,6 +24,7 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.breakable_potion.min_damage", "Dégâts minimum pour casser (points de vie)");
         t.add("group.potions-n-rituals.brewing_stand_alternative_fuel", "Carburant alternatif d'alambic");
         t.add("group.potions-n-rituals.quill_forbidden_commands", "Plume de Phénix : commandes interdites");
+        t.add("group.potions-n-rituals.quill_forbidden_words", "Plume de Phénix : mots interdits");
         t.add("group.potions-n-rituals.potion_stacks", "Piles de potions");
         t.add("group.potions-n-rituals.potion_duration", "Durée des potions");
         t.add("group.potions-n-rituals.imbued_effect_hit", "Nombre de coups imprégnés");
@@ -245,6 +246,7 @@ public class ModConfigLanguageHelper {
         t.add("option.potions-n-rituals.breakable_potion.min_damage", "Minimum Damage To Break (health points)");
         t.add("group.potions-n-rituals.brewing_stand_alternative_fuel", "Brewing Stand Alternative Fuel");
         t.add("group.potions-n-rituals.quill_forbidden_commands", "Phoenix Quill: forbidden commands");
+        t.add("group.potions-n-rituals.quill_forbidden_words", "Phoenix Quill: forbidden words");
         t.add("group.potions-n-rituals.potion_stacks", "Potion Stacks");
         t.add("group.potions-n-rituals.potion_duration", "Potion duration");
         t.add("group.potions-n-rituals.imbued_effect_hit", "Imbued Effect Hit");

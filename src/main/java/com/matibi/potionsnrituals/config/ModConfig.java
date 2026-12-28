@@ -33,12 +33,16 @@ public class ModConfig {
     /** Usure du Gantelet pour certains effets, « effet=usure ». Les autres coûtent 1. */
     public static final List<String> DEFAULT_GAUNTLET_EFFECT_WEAR = List.of("alchemist=8");
 
-    /** Commandes d'administration que la Plume de Phénix refuse d'écrire, même derrière {@code /execute ... run}. */
+    /** Commandes d'administration que la Plume de Phénix refuse d'écrire, même derrière {@code /execute ... run}. Une sous-commande suffit : « aging ageless ». */
     public static final List<String> DEFAULT_QUILL_FORBIDDEN_COMMANDS = List.of(
             "op", "deop", "ban", "ban-ip", "banlist", "pardon", "pardon-ip", "kick", "whitelist",
             "stop", "reload", "datapack", "save-all", "save-off", "save-on", "publish", "transfer",
-            "debug", "jfr", "perf"
+            "debug", "jfr", "perf", "aging ageless"
     );
+
+    /** Mots que la Plume de Phénix refuse, où qu'ils soient dans la commande. */
+    public static final List<String> DEFAULT_QUILL_FORBIDDEN_WORDS = List.of("command_block", "phoenix_quill", "philosophers_stone");
+
     // Doit rester avant HANDLER : YACL crée une instance dès son initialisation.
 
     public static final ConfigClassHandler<ModConfig> HANDLER = ConfigClassHandler.createBuilder(ModConfig.class)
@@ -148,6 +152,9 @@ public class ModConfig {
     @SerialEntry public int gauntlet_durability = 64;
     @SerialEntry public List<String> gauntlet_effect_wear = new ArrayList<>(DEFAULT_GAUNTLET_EFFECT_WEAR);
     @SerialEntry public List<String> quill_forbidden_commands = new ArrayList<>(DEFAULT_QUILL_FORBIDDEN_COMMANDS);
+    @SerialEntry public List<String> quill_forbidden_words = new ArrayList<>(DEFAULT_QUILL_FORBIDDEN_WORDS);
+    /** Absent, donc 0, dans un fichier écrit avant que ce nombre existe : voir {@link #upgrade}. */
+    @SerialEntry public int config_version = 0;
 
     // ── Lightning Attractor ─────────────────────────────────────────────────────────────
     @SerialEntry public int lightning_attractor_min_threshold = 20 * 3;
@@ -484,6 +491,18 @@ public class ModConfig {
     }
 
     public static void register() {
-        HANDLER.load();
+        // Un fichier illisible n'est pas réécrit : le joueur pourra le réparer.
+        if (HANDLER.load() && local().upgrade()) HANDLER.save();
+    }
+
+    /** Ajoute une seule fois à une ancienne config ce qu'elle ne peut pas connaître ; le joueur peut ensuite l'enlever. */
+    public boolean upgrade() {
+        if (this.config_version >= 1) return false;
+        if (!this.quill_forbidden_commands.contains("aging ageless")) {
+            this.quill_forbidden_commands = new ArrayList<>(this.quill_forbidden_commands);
+            this.quill_forbidden_commands.add("aging ageless");
+        }
+        this.config_version = 1;
+        return true;
     }
 }
