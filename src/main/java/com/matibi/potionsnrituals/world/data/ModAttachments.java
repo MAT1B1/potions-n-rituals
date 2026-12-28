@@ -5,8 +5,12 @@ import com.matibi.potionsnrituals.aging.AgingData;
 import com.matibi.potionsnrituals.horcrux.HorcruxRegistry;
 import com.matibi.potionsnrituals.util.ModUtils;
 import com.mojang.serialization.Codec;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.entity.EntityType;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -66,6 +70,20 @@ public class ModAttachments {
     public static final AttachmentType<RecallAnchor> RECALL_ANCHOR = AttachmentRegistry.createPersistent(
             ModUtils.id("recall_anchor"),
             RecallAnchor.CODEC
+    );
+
+    /** Bloc où la Résurrection ramène le joueur ; survit à une déconnexion, disparaît avec l'effet. */
+    public static final AttachmentType<GlobalPos> RESURRECTION_ANCHOR = AttachmentRegistry.createPersistent(
+            ModUtils.id("resurrection_anchor"),
+            GlobalPos.CODEC
+    );
+
+    /** Espèce du petit attendu ; absente si l'effet Enceinte vient d'ailleurs que de l'Amour. Synchronisée pour le nom de l'effet. */
+    public static final AttachmentType<EntityType<?>> PREGNANCY_CHILD = AttachmentRegistry.create(
+            ModUtils.id("pregnancy_child"),
+            builder -> builder
+                    .persistent(BuiltInRegistries.ENTITY_TYPE.byNameCodec())
+                    .syncWith(ByteBufCodecs.registry(Registries.ENTITY_TYPE), AttachmentSyncPredicate.targetOnly())
     );
 
     /** Joueur aimé par un mob sous l'effet Amour (celui qui a lancé la potion). */

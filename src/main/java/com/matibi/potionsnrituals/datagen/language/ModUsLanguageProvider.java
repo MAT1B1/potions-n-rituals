@@ -80,6 +80,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         register("dwarf", "Dwarfism");
         registerWithAlchemicalStone("photosynthesis", "Photosynthesis");
         register("pregnant", "Pregnant");
+        t.add("effect.potions-n-rituals.pregnant.childless", "Miscarriage");
         register("oblivion", "Oblivion");
         register("adhesion", "Adhesion");
         register("rust", "Rust");

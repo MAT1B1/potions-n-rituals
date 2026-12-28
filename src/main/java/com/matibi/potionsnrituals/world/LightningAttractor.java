@@ -30,7 +30,8 @@ public class LightningAttractor {
 
             var config = ModConfig.get();
             int targetTime = TARGET_THRESHOLDS.computeIfAbsent(uuid, _ -> serverLevel.getRandom().nextIntBetweenInclusive(
-                    config.lightning_attractor_min_threshold, config.lightning_attractor_max_threshold));
+                    Math.min(config.lightning_attractor_min_threshold, config.lightning_attractor_max_threshold),
+                    Math.max(config.lightning_attractor_min_threshold, config.lightning_attractor_max_threshold)));
 
             int currentCharge = CHARGING_PLAYERS.getOrDefault(uuid, 0) + 1;
             CHARGING_PLAYERS.put(uuid, currentCharge);

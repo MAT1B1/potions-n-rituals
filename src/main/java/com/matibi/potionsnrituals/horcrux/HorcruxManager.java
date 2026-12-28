@@ -19,6 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,9 +31,11 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
@@ -55,6 +58,11 @@ public final class HorcruxManager {
 
     private static final int BLOCK_SCAN_INTERVAL = 20;
     private static final int PURGE_INTERVAL = 40;
+
+    /** Sols qui se changent l'un en l'autre sur place. */
+    private static final List<Set<Block>> SOILS = List.of(
+            Set.of(Blocks.DIRT, Blocks.GRASS_BLOCK, Blocks.MYCELIUM, Blocks.PODZOL, Blocks.DIRT_PATH, Blocks.FARMLAND),
+            Set.of(Blocks.NETHERRACK, Blocks.CRIMSON_NYLIUM, Blocks.WARPED_NYLIUM));
 
     private static @Nullable MinecraftServer server;
 
@@ -318,7 +326,9 @@ public final class HorcruxManager {
 
             BlockState state = level.getBlockState(where.pos());
             if (state.is(Blocks.MOVING_PISTON)) continue;
-            boolean present = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString().equals(entry.block());
+            String found = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+            boolean same = found.equals(entry.block());
+            boolean present = same || isNaturalChange(entry.block(), found);
 
             if (entry.sacrificed()) {
                 if (present)
@@ -326,8 +336,28 @@ public final class HorcruxManager {
                 save(registry().without(entry.id()));
             } else if (!present) {
                 destroyed(entry);
-            }
+            } else if (!same)
+                // Le bloc a seulement changé d'aspect : c'est désormais lui, l'Horcruxe.
+                save(registry().with(entry.placedAt(where, found)));
         }
+    }
+
+    /** Vrai si le bloc a pu devenir l'autre sans qu'on le casse : cuivre oxydé ou ciré, herbe étouffée, béton durci, corail mort. */
+    public static boolean isNaturalChange(String from, String to) {
+        if (to.equals(from.replace("_concrete_powder", "_concrete")) || to.equals(from.replace("minecraft:", "minecraft:dead_"))) return true;
+
+        Block before = block(from), after = block(to);
+        return SOILS.stream().anyMatch(soil -> soil.contains(before) && soil.contains(after))
+                || freshCopper(before) == freshCopper(after);
+    }
+
+    private static Block block(String id) {
+        return BuiltInRegistries.BLOCK.getValue(Identifier.parse(id));
+    }
+
+    /** Un bloc sans oxydation est renvoyé tel quel. */
+    private static Block freshCopper(Block block) {
+        return WeatheringCopper.getFirst(HoneycombItem.WAX_OFF_BY_BLOCK.get().getOrDefault(block, block));
     }
 
     /** Retire des inventaires les objets dont l'Horcruxe a été sacrifié. */

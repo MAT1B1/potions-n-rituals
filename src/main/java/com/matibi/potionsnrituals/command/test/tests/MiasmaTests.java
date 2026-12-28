@@ -53,7 +53,7 @@ public final class MiasmaTests {
     }
 
     /** Le Miasme ignore les joueurs en créatif : le test se joue en survie, puis tout est remis comme avant. */
-    private static TestResult inSurvival(TestContext ctx, Supplier<TestResult> body) {
+    static TestResult inSurvival(TestContext ctx, Supplier<TestResult> body) {
         ServerPlayer player = ctx.player();
         GameType mode = player.gameMode();
         float before = MiasmaManager.get(player);
@@ -73,7 +73,7 @@ public final class MiasmaTests {
     }
 
     /** Pose une plateforme d'herbe vide de 5x5 loin au-dessus du joueur, puis restaure les blocs. */
-    private static TestResult onPlatform(TestContext ctx, java.util.function.Function<BlockPos, TestResult> body) {
+    static TestResult onPlatform(TestContext ctx, java.util.function.Function<BlockPos, TestResult> body) {
         BlockPos center = ctx.player().blockPosition().above(20);
         Map<BlockPos, BlockState> saved = new HashMap<>();
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-3, -4, -3), center.offset(3, 3, 3))) {

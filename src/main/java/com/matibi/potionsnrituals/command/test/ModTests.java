@@ -6,6 +6,7 @@ import com.matibi.potionsnrituals.command.test.tests.CoreTests;
 import com.matibi.potionsnrituals.command.test.tests.EffectTests;
 import com.matibi.potionsnrituals.command.test.tests.ItemTests;
 import com.matibi.potionsnrituals.command.test.tests.MiasmaTests;
+import com.matibi.potionsnrituals.command.test.tests.RegressionTests;
 import com.matibi.potionsnrituals.command.test.tests.SyncTests;
 import com.matibi.potionsnrituals.command.test.tests.RitualTests;
 
@@ -22,6 +23,7 @@ public final class ModTests {
             EffectTests.class,
             ItemTests.class,
             MiasmaTests.class,
+            RegressionTests.class,
             SyncTests.class,
             RitualTests.class
         };

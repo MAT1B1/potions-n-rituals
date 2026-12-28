@@ -217,7 +217,7 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 | Zeus Benediction     | Active     | Summons lightning strikes on melee targets or manually via keybind.                                                                                                            |
 | Medusa Benediction   | Active     | Petrifies any entity that looks directly at you.                                                                                                                               |
 | Active Teleportation | Active     | Instantly teleports the player to the exact block in their crosshair on command. <br/>                                                                                         |
-| Pregnant             | Neutral    | Triggers a gestation period that eventually spawns baby mobs.                                                                                                                  |
+| Pregnant             | Neutral    | Triggers a gestation period that eventually spawns baby mobs. Milk or a totem ends it without a birth. Without a child to come (effect injected with a syringe), it is shown as Miscarriage. |
 | Love                 | Active     | Allows the player to breed any compatible species of animals instantly giving the affected entity the status effect Pregnant (Ear me out... not as weird as it seems... ok ?). Thrown at mobs: hostile ones stop attacking the thrower, passive and neutral ones follow them. |
 | Midas Benediction    | Neutral    | Transforms the affected entity's equipped armors and weapons into their golden versions.                                                                                       |
 | Cold                 | Harmful    | Causes random coughing and transmits the disease to nearby entities.                                                                                                           |
@@ -285,7 +285,7 @@ Items capable of **storing potion essences** and **applying the effect to the te
 </div>
 
 - **Breakable Potions**: Brew a splash potion with an Amethyst Shard. Exists for every potion. The first hit worth at least one heart breaks one bottle (hotbar first) and applies its effect for a third of its duration, then nothing breaks for 30 s (15 s with Short Cooldown, 60 s with Long Cooldown). They do not stack, do not save you from a deadly hit, ignore fire, drowning, poison and self-inflicted damage, and count as a drunk potion for aging. Double Health and Petrification bottles do not break by default: the list of blocked effects can be changed in the config.
-- **Weapon Imbuing**: Combine a weapon with a potion in a Crafting Table. Each hit delivers the effect for a number of hits based on the potion's duration (minimum 10 hits, a single hit for instant effects).
+- **Weapon Imbuing**: Combine a weapon with a potion in a Crafting Table. Each hit, or each hit of a thrown trident, delivers the effect for a number of hits based on the potion's duration (minimum 10 hits, a single hit for instant effects).
 - **Food Imbuing**: Combine any food item with one or more potions in a Crafting Table. Eating applies all imbued effects.
 
 <div align="center">
@@ -313,7 +313,7 @@ The books show each ritual with its conditions and duration. All ingredients are
 | Ritual                       | Catalyst       | Conditions                                                          | Result                                     |
 |------------------------------|----------------|---------------------------------------------------------------------|--------------------------------------------|
 | Skeleton Horse               | Kill           | —                                                                   | Spawns a skeletal steed                    |
-| Ancient Debris               | Ignite         | —                                                                   | Spawns ancient debris                      |
+| Ancient Debris               | Ignite         | —                                                                   | Spawns ancient debris (drops it if the center is occupied) |
 | Random Effect                | Ignite         | —                                                                   | Turns a potion that has an effect into a random effect, never a permanent bonus, Infinity or Resurrection |
 | Thunderstorm                 | Ignite         | Height: 120–321                                                     | Summons a thunderstorm                     |
 | Echo Shard                   | Kill           | Time: night                                                         | Spawns echo shards                         |
@@ -477,7 +477,7 @@ Your character ages, and age catches up with everyone... almost.
 * **Craft**: Iron Ingot + Philosopher's Stone = 3 Alchemical Nails.
 * **Binding**: right-click a **mob** with the nail; for an **item** or a **block**, combine it with the nail in a crafting table (a block becomes a Horcrux once placed).
 * **Protection**: when you should die, a Horcrux is sacrificed instead (the mob dies, the item vanishes, the placed block shatters). It works like a much weaker Totem: you keep your effects and your Ageless status, but you are left at half a heart with no bonus. A Totem in hand is used first. Against `/kill` and the void, a Horcrux only saves the Ageless status.
-* **Backlash**: if a Horcrux is destroyed first (mob killed, item burned, broken or used up in a craft, capture sphere holding the mob lost, placed block mined/exploded/moved), the link snaps and you take huge damage from afar.
+* **Backlash**: if a Horcrux is destroyed first (mob killed, item burned, broken or used up in a craft, capture sphere holding the mob lost, placed block mined/exploded/moved), the link snaps and you take huge damage from afar. A block that only changes with time (copper oxidizing, grass turning to dirt, concrete setting) stays a Horcrux.
 
 Operators can inspect and change ages with `/aging get|set|add|stage|ageless`.
 
@@ -528,7 +528,7 @@ Operators can use `/miasma get|set`.
 |--------------------------|------------------------------------------------------------------------------------------------------------------------|
 | Empty Talisman           | Hold it in your **offhand** and kill 10 mobs to charge it                                                              |
 | Charged Talisman         | Overflowing with soul energy. Main ingredient of most artifacts (Bag, Spirit Mirror, Seal Breaker, Decoy, Gauntlet...) |
-| Alchemical Bag           | Give you access to a pocket dimension where you can store anything                                                     |
+| Alchemical Bag           | Give you access to a pocket dimension where you can store anything. If you die inside, the bag drops where you entered |
 | Portal Seal Breaker      | Break the nether portal seal and builds a Nether portal                                                                |
 | Spirit Mirror            | Teleports to the Spirit Dimension, use it again there to come back to the Overworld (6 uses)                           |
 | Decoy                    | Distracts hostile mobs                                                                                                 |

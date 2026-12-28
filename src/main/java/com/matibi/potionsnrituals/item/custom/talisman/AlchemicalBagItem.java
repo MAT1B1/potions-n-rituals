@@ -10,12 +10,16 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -80,6 +84,36 @@ public class AlchemicalBagItem extends Item {
         }
 
         return InteractionResult.PASS;
+    }
+
+    /** La pièce du sac N commence en x = N * 1000. */
+    public static int roomAt(double x) {
+        return Math.round((float) x / 1000.0F);
+    }
+
+    /** Mort dans la pièce : son sac tombe là où le joueur était entré, sinon il s'y enfermerait lui-même. */
+    public static void sendBagOut(ServerLevel level, Player player) {
+        if (level.dimension() != ModDimensions.POCKET_DIMENSION) return;
+
+        int room = roomAt(player.getX());
+        Inventory inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            ItemStack bag = inventory.getItem(slot);
+            Integer id = bag.get(ModDataComponents.BAG_ID);
+            ReturnLocation out = bag.get(ModDataComponents.RETURN_LOCATION);
+            if (!(bag.getItem() instanceof AlchemicalBagItem) || id == null || id != room || out == null) continue;
+
+            ServerLevel target = level.getServer().getLevel(out.dimension());
+            if (target == null) continue;
+
+            // L'endroit est peut-être déchargé : comme pour un portail, il est chargé le temps que l'objet s'y pose.
+            target.getChunkSource().addTicketWithRadius(TicketType.PORTAL,
+                    ChunkPos.containing(BlockPos.containing(out.x(), out.y(), out.z())), 3);
+            inventory.setItem(slot, ItemStack.EMPTY);
+            ItemEntity dropped = new ItemEntity(target, out.x(), out.y() + 0.5, out.z(), bag);
+            dropped.setDefaultPickUpDelay();
+            target.addFreshEntity(dropped);
+        }
     }
 
     /** Les pièces sont espacées de 1000 blocs : on borne les dimensions pour qu'elles ne se chevauchent jamais. */

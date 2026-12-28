@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.config.ModConfig;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
@@ -37,7 +38,7 @@ public class ReactivationEffect extends MobEffect {
             int duration = (int) Math.min(ModConfig.get().reactivation_max_duration, (long) instance.getDuration() * multiplier);
             if (duration <= instance.getDuration()) continue;
 
-            mob.addEffect(new MobEffectInstance(
+            AgingManager.addEffectUnscaled(mob, new MobEffectInstance(
                     instance.getEffect(),
                     duration,
                     instance.getAmplifier(),

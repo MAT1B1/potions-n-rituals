@@ -5,11 +5,16 @@ import com.matibi.potionsnrituals.effect.ModEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(Player.class)
 public abstract class XpMixin {
+    /** Fraction de point pas encore versée : sans elle, les orbes d'un point ne rapporteraient rien en Jeunesse. */
+    @Unique
+    private double pnr$xpRemainder;
+
     @ModifyVariable(method = "giveExperiencePoints", at = @At("HEAD"), argsOnly = true, name = "i")
     private int pnr$boostXpGain(int i) {
         if (i <= 0) return i;
@@ -18,16 +23,16 @@ public abstract class XpMixin {
         MobEffectInstance xpBoost = player.getEffect(ModEffects.XP_BOOST);
         MobEffectInstance xpReduction = player.getEffect(ModEffects.XP_REDUCTION);
 
-        long result = i;
+        double exact = i;
         if (xpReduction != null)
-            result = result / (2 + xpReduction.getAmplifier());
+            exact /= 2 + xpReduction.getAmplifier();
         else if (xpBoost != null)
-            result = result * (2 + xpBoost.getAmplifier());
+            exact *= 2 + xpBoost.getAmplifier();
+        exact = exact * AgingManager.xpMultiplier(player) + pnr$xpRemainder;
 
-        float aging = AgingManager.xpMultiplier(player);
-        if (aging != 1.0f)
-            result = (long) (result * (double) aging);
-
-        return (int) Math.clamp(result, 0L, Integer.MAX_VALUE);
+        // La marge absorbe les arrondis : trois tiers de point font bien un point.
+        int whole = (int) Math.clamp((long) Math.floor(exact + 1.0E-6), 0L, Integer.MAX_VALUE);
+        pnr$xpRemainder = Math.clamp(exact - whole, 0.0, 1.0);
+        return whole;
     }
 }

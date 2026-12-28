@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.mixin.effect.ghost_walker;
 
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -32,5 +33,9 @@ public abstract class PlayerGhostWalkMixin {
 
         self.setDeltaMovement(mov.x, vy, mov.z);
         self.fallDistance = 0.0f;
+
+        // Sans gravité, le serveur croirait à une triche et expulserait le joueur (allow-flight=false).
+        if (self instanceof ServerPlayer player && player.connection != null)
+            player.connection.resetFlyingTicks();
     }
 }

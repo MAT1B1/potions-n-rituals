@@ -4,9 +4,11 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "ActiveEffectMixin",
+    "AlchemicalBagDeathMixin",
     "GauntletRepairMixin",
     "OxydationMixin",
     "ItemPostHitMixin",
+    "ThrownTridentMixin",
     "PortalShapeMixin",
     "brewingNpotion.CauldronBlockMixin",
     "brewingNpotion.FurnaceLeaveBucketMixin",
@@ -67,6 +69,7 @@
     "PotionModelMixin",
     "effect.BrainwashingMixin",
     "effect.EcholocationOutlineMixin",
+    "effect.PregnantNameMixin",
     "effect.XpLife.GuiMixin",
     "aging.InventoryAgeMixin",
     "aging.ContainerScreenAccessor"

@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
@@ -52,6 +53,6 @@ public class MaskingEffect extends MobEffect {
                 .toList();
 
         // Pas de removeEffect : cela déclencherait onEffectRemoved (grossesse, berserk...). addEffect fusionne et met à jour la visibilité.
-        effects.forEach(mob::addEffect);
+        effects.forEach(effect -> AgingManager.addEffectUnscaled(mob, effect));
     }
 }

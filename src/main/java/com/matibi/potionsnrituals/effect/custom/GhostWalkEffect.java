@@ -7,7 +7,6 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import org.jspecify.annotations.NonNull;
 
@@ -32,12 +31,6 @@ public class GhostWalkEffect extends MobEffect {
     public void onEffectAdded(@NonNull LivingEntity entity, int amplifier) {
         // Désactive la gravité et les collisions via le flag noPhysics
         // (géré par MixinEntity qui lit cet effet)
-    }
-
-    @Override
-    public void onMobRemoved(@NonNull ServerLevel level, LivingEntity mob, int amplifier, Entity.@NonNull RemovalReason reason) {
-        mob.removeEffect(MobEffects.DARKNESS);
-        super.onMobRemoved(level, mob, amplifier, reason);
     }
 
     @Override

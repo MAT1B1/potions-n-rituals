@@ -1,7 +1,9 @@
 package com.matibi.potionsnrituals.effect.custom;
 
-import com.matibi.potionsnrituals.effect.helper.IPregnantPlayer;
+import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.world.data.ModAttachments;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -14,11 +16,16 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.NonNull;
 
-import java.util.Optional;
-
 public class PregnantEffect extends MobEffect {
     public PregnantEffect() {
         super(MobEffectCategory.BENEFICIAL, 0xF7A8C8);
+    }
+
+    /** Nom affiché au joueur : sans petit attendu (effet injecté, commande), rien ne naîtra. */
+    public static Component nameFor(Player player) {
+        return player.hasAttached(ModAttachments.PREGNANCY_CHILD)
+                ? ModEffects.PREGNANT.value().getDisplayName()
+                : Component.translatable("effect.potions-n-rituals.pregnant.childless");
     }
 
     @Override
@@ -43,13 +50,14 @@ public class PregnantEffect extends MobEffect {
         }
     }
 
+    /** La naissance n'a lieu qu'au terme : le lait, la purification ou un totem interrompent la grossesse. */
     @Override
     public void onEffectRemoved(@NonNull MobEffectInstance effectInstance, LivingEntity entity) {
         if (entity.level() instanceof ServerLevel level && entity instanceof Player player) {
-            Optional<EntityType<?>> mobTypeOpt = ((IPregnantPlayer) player).pnr$getPregnancyMob();
+            EntityType<?> type = player.removeAttached(ModAttachments.PREGNANCY_CHILD);
 
-            if (mobTypeOpt.isPresent()) {
-                Entity child = mobTypeOpt.get().create(level, EntitySpawnReason.BREEDING);
+            if (type != null && effectInstance.getDuration() == 0) {
+                Entity child = type.create(level, EntitySpawnReason.BREEDING);
 
                 if (child != null) {
                     if (child instanceof AgeableMob baby)
@@ -63,8 +71,6 @@ public class PregnantEffect extends MobEffect {
                             10, 0.5, 0.5, 0.5, 0.1);
                 }
             }
-
-            ((IPregnantPlayer) player).pnr$clearPregnancy();
         }
 
         super.onEffectRemoved(effectInstance, entity);

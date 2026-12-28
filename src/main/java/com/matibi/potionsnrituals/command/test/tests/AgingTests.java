@@ -43,7 +43,7 @@ public final class AgingTests {
     }
 
     /** Exécute {@code body} puis remet l'état de vieillissement du joueur comme avant le test. */
-    private static TestResult withRestoredAging(ServerPlayer player, java.util.function.Supplier<TestResult> body) {
+    static TestResult withRestoredAging(ServerPlayer player, java.util.function.Supplier<TestResult> body) {
         AgingData before = player.getAttachedOrCreate(ModAttachments.AGING);
         try {
             return body.get();
@@ -189,7 +189,7 @@ public final class AgingTests {
     }
 
     /** Le joueur des tests est en créatif : on le rend vulnérable le temps d'un coup mortel. */
-    private static void lethalHit(TestContext ctx) {
+    static void lethalHit(TestContext ctx) {
         ServerPlayer player = ctx.player();
         boolean invulnerable = player.getAbilities().invulnerable;
         try {

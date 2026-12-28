@@ -84,8 +84,7 @@ public class CommandPricing {
         return clean.replaceAll("\\s+", " ");
     }
 
-    private static String baseOf(String command) {
-        String base = command.split(" ")[0];
+    private static String withoutNamespace(String base) {
         return base.startsWith("minecraft:") ? base.substring("minecraft:".length()) : base;
     }
 
@@ -149,51 +148,89 @@ public class CommandPricing {
         return text;
     }
 
+    /** Prix affiché pendant la saisie : le client ne connaît que le texte. */
     public static float cost(Player player, String command) {
-        String clean = normalize(command);
-        float multiplier = getCommandMultiplier(baseOf(clean), clean);
-        return player.getMaxHealth() * multiplier;
+        return player.getMaxHealth() * multiplier(command, split(normalize(command)));
     }
 
-    private static float getCommandMultiplier(String base, String fullCommand) {
-        if (fullCommand.toLowerCase().contains("command_block"))
+    /** Prix payé : le serveur lit la commande telle que Brigadier l'a comprise, un texte bien choisi ne le trompe pas. */
+    public static float cost(Player player, String command, ParseResults<?> parsed) {
+        List<Step> steps = new ArrayList<>();
+        for (CommandContextBuilder<?> context = parsed.getContext(); context != null; context = context.getChild()) {
+            if (context.getNodes().isEmpty()) continue;
+            if (context.getRootNode() instanceof RootCommandNode<?>)
+                steps.add(new Step(withoutNamespace(context.getNodes().getFirst().getNode().getName()), 1));
+            var count = context.getArguments().get("count");
+            if (count != null && count.getResult() instanceof Integer value && !steps.isEmpty())
+                steps.set(steps.size() - 1, new Step(steps.getLast().base(), value));
+        }
+        return player.getMaxHealth() * multiplier(command, steps);
+    }
+
+    /** Une commande de la chaîne ({@code execute ... run give ...} en compte deux) et la quantité demandée. */
+    private record Step(String base, int count) {}
+
+    private static float multiplier(String command, List<Step> steps) {
+        if (command.toLowerCase(Locale.ROOT).contains("command_block") || steps.isEmpty())
             return 1.0F;
 
-        if (base.equals("function") || base.equals("schedule"))
-            return 1.0F;
+        float cost = baseCost(steps.getLast());
+        for (int i = steps.size() - 2; i >= 0; i--)
+            // Passer par /execute ajoute un dixième, sans jamais coûter moins que la commande lancée.
+            cost = Math.max(cost, Math.min(1.0F, cost + 0.1F));
+        return cost;
+    }
 
-        if (base.equals("execute") || base.equals("return")) {
-            int runIndex = fullCommand.indexOf(" run ");
-            if (runIndex != -1) {
-                String subCommand = fullCommand.substring(runIndex + 5).trim();
-                if (!subCommand.isEmpty()) {
-                    String subBase = baseOf(subCommand);
-                    float calculatedCost = getCommandMultiplier(subBase, subCommand) + 0.1F;
-                    return Math.min(1.0F, calculatedCost);
-                }
+    private static float baseCost(Step step) {
+        return switch (step.base()) {
+            case "function", "schedule", "execute", "return" -> 1.0F;
+            case "give" -> COMMAND_COSTS.get("give") + 0.1F * (step.count() / 64);
+            default -> COMMAND_COSTS.getOrDefault(step.base(), 0.5F);
+        };
+    }
+
+    private static List<Step> split(String command) {
+        List<Step> steps = new ArrayList<>();
+        List<String> words = words(command);
+        while (!words.isEmpty()) {
+            String base = withoutNamespace(words.getFirst());
+            int run = base.equals("execute") || base.equals("return") ? words.indexOf("run") : -1;
+            steps.add(new Step(base, base.equals("give") && words.size() > 3 ? parseCount(words.get(3)) : 1));
+            words = run < 0 ? List.of() : words.subList(run + 1, words.size());
+        }
+        return steps;
+    }
+
+    private static int parseCount(String word) {
+        try {
+            return Integer.parseInt(word);
+        } catch (NumberFormatException _) {
+            return 1;
+        }
+    }
+
+    /** Découpe sur les espaces, sauf entre guillemets, crochets ou accolades (sélecteurs, données NBT, noms). */
+    private static List<String> words(String command) {
+        List<String> words = new ArrayList<>();
+        StringBuilder word = new StringBuilder();
+        char quote = 0;
+        int depth = 0;
+        for (int i = 0; i < command.length(); i++) {
+            char c = command.charAt(i);
+            if (c == ' ' && quote == 0 && depth == 0) {
+                if (!word.isEmpty()) words.add(word.toString());
+                word.setLength(0);
+                continue;
             }
-            return 1.0F;
+            word.append(c);
+            if (quote != 0) {
+                if (c == '\\' && i + 1 < command.length()) word.append(command.charAt(++i));
+                else if (c == quote) quote = 0;
+            } else if ((c == '"' || c == '\'') && (depth > 0 || word.length() == 1)) quote = c;
+            else if (c == '[' || c == '{') depth++;
+            else if ((c == ']' || c == '}') && depth > 0) depth--;
         }
-        float baseCost = COMMAND_COSTS.getOrDefault(base, 0.5F);
-        float generationTax = calculateGenerationTax(base, fullCommand);
-        return baseCost + generationTax;
-    }
-
-    private static float calculateGenerationTax(String base, String fullCommand) {
-        String[] parts = fullCommand.trim().split("\\s+");
-
-        if (base.equals("give")) {
-
-            int count = 1;
-
-            if (parts.length >= 4)
-                try {
-                    count = Integer.parseInt(parts[3]);
-                } catch (NumberFormatException _) {}
-
-            int stacks = (int) Math.floor(count / 64.0);
-            return 0.1F * stacks;
-        }
-        return 0.0F;
+        if (!word.isEmpty()) words.add(word.toString());
+        return words;
     }
 }

@@ -26,8 +26,7 @@ public class BagExitBlock extends Block {
     protected @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hitResult) {
         if (!level.isClientSide()) {
             ServerLevel serverLevel = (ServerLevel) level;
-            // La pièce du sac N commence en x = N * 1000 (voir AlchemicalBagItem).
-            int roomBagId = Math.round(pos.getX() / 1000.0F);
+            int roomBagId = AlchemicalBagItem.roomAt(pos.getX());
             ItemStack bag = findBag(player, roomBagId);
 
             if (bag.isEmpty())

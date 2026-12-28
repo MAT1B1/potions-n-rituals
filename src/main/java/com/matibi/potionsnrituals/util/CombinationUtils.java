@@ -83,7 +83,7 @@ public class CombinationUtils {
         AtomicInteger countBenef = new AtomicInteger();
         AtomicInteger countHarm = new AtomicInteger();
 
-        Map<Holder<MobEffect>, MobEffectInstance> unique = new HashMap<>();
+        Map<Holder<MobEffect>, MobEffectInstance> unique = new LinkedHashMap<>();
 
         for (MobEffectInstance e : effects) {
             Holder<MobEffect> type = e.getEffect();

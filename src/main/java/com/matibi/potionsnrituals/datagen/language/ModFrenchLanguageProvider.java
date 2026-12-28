@@ -81,6 +81,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         register("dwarf", "Nanisme");
         registerWithAlchemicalStone("photosynthesis", "Photosynthèse");
         register("pregnant", "Enceinte");
+        t.add("effect.potions-n-rituals.pregnant.childless", "Fausse couche");
         register("oblivion", "Oubli", "d'Oubli");
         register("adhesion", "Adhésion", "d'Adhésion");
         register("rust", "Rouille");

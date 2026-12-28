@@ -41,6 +41,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DeathProtection;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -152,6 +154,23 @@ public final class AgingManager {
             case SENESCENCE -> cfg.aging_senescence_potion_multiplier;
             default -> 1.0f;
         };
+    }
+
+    /** Effet reposé tel quel par {@link #addEffectUnscaled}, comparé par référence dans {@code AgingDurationMixin}. */
+    private static @Nullable MobEffectInstance unscaled;
+
+    /** Repose un effet déjà en cours (Masquage, Réactivation, Seringue) : sa durée a déjà reçu le bonus d'âge. */
+    public static void addEffectUnscaled(LivingEntity entity, MobEffectInstance instance) {
+        unscaled = instance;
+        try {
+            entity.addEffect(instance);
+        } finally {
+            unscaled = null;
+        }
+    }
+
+    public static boolean isUnscaled(MobEffectInstance instance) {
+        return instance == unscaled;
     }
 
     // ── Modifications ─────────────────────────────────────────────────────────────────────

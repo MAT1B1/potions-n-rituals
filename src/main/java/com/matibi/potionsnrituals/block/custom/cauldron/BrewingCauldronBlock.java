@@ -138,13 +138,14 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
             PotionContents newContents = CombinationUtils.areIdentical(portions)
                     ? itemContents
                     : new PotionContents(Optional.empty(), Optional.empty(), combined, Optional.of("mixed"));
-            level.setBlock(pos, state.setValue(LEVEL, mixture.doses()), 3);
-
-            if (combined.getFirst().getEffect() == ModEffects.UNSTABLE) {
-                level.explode(null, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 4.0F, Level.ExplosionInteraction.TNT);
-                if (player instanceof ServerPlayer brewer) MilestoneTrigger.reach(brewer, MilestoneTrigger.CAULDRON_EXPLOSION);
+            if (isUnstable(combined)) {
+                explode(level, pos, player);
+                if (!player.isCreative())
+                    stack.shrink(1);
                 return InteractionResult.SUCCESS;
             }
+
+            level.setBlock(pos, state.setValue(LEVEL, mixture.doses()), 3);
 
             if (newContents != itemContents && player instanceof ServerPlayer brewer)
                 MilestoneTrigger.reach(brewer, MilestoneTrigger.MIX);
@@ -164,6 +165,19 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
         }
 
         return InteractionResult.SUCCESS;
+    }
+
+    public static boolean isUnstable(Iterable<MobEffectInstance> effects) {
+        for (MobEffectInstance effect : effects)
+            if (effect.is(ModEffects.UNSTABLE)) return true;
+        return false;
+    }
+
+    /** Un mélange instable fait sauter le chaudron ; s'il résiste (zone protégée), il est vidé. */
+    public static void explode(Level level, BlockPos pos, Player player) {
+        level.setBlock(pos, Blocks.CAULDRON.defaultBlockState(), 3);
+        level.explode(null, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 4.0F, Level.ExplosionInteraction.TNT);
+        if (player instanceof ServerPlayer brewer) MilestoneTrigger.reach(brewer, MilestoneTrigger.CAULDRON_EXPLOSION);
     }
 
     private InteractionResult tryExtractPotion(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, BrewingCauldronBlockEntity be) {

@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.util;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import org.slf4j.Logger;
@@ -57,6 +58,8 @@ public class TickManager {
 
     public static void initialize() {
         ServerTickEvents.END_SERVER_TICK.register(TickManager::tick);
+        // En solo, une tâche oubliée se rejouerait dans le monde suivant.
+        ServerLifecycleEvents.SERVER_STOPPED.register(_ -> TASKS.clear());
     }
 
     public static void flush(MinecraftServer server) {
@@ -72,7 +75,7 @@ public class TickManager {
                     TASKS.add(task);
                 }
             } catch (Exception e) {
-                LOGGER.error("TickManager task threw exception: {}", e.getMessage());
+                LOGGER.error("TickManager task threw an exception", e);
             }
         }
     }

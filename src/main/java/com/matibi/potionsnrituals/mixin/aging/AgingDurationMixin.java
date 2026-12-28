@@ -19,6 +19,7 @@ public abstract class AgingDurationMixin {
             argsOnly = true)
     private MobEffectInstance pnr$scaleDuration(MobEffectInstance instance) {
         if (!((Object) this instanceof ServerPlayer player)) return instance;
+        if (AgingManager.isUnscaled(instance)) return instance;
         if (instance.isInfiniteDuration() || instance.getDuration() <= 20) return instance;
         if (instance.getEffect().value().getCategory() == MobEffectCategory.HARMFUL) return instance;
 

@@ -118,7 +118,7 @@ public final class ItemTests {
         return TestResult.pass();
     }
 
-    private static com.mojang.brigadier.ParseResults<?> parse(TestContext ctx, String command) {
+    static com.mojang.brigadier.ParseResults<?> parse(TestContext ctx, String command) {
         var source = ctx.player().createCommandSourceStack().withPermission(PermissionSet.ALL_PERMISSIONS);
         var result = ctx.level().getServer().getCommands().parseBox().parse(command, ParseContext.of(source));
         return ((ParseBoxResultAccessor) result).pnr$getParseResults();

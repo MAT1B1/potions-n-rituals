@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.mixin.effect;
 
 import com.matibi.potionsnrituals.effect.ModEffects;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,9 +19,11 @@ public class AsthmaMixin {
 
         if (player.hasEffect(ModEffects.ASTHMA)) {
             int currentAir = player.getAirSupply();
-            player.setAirSupply(currentAir - 3);
+            // Sous l'eau, le jeu ne noie qu'à -20 : on le laisse y arriver. À l'air libre, on s'arrête à 0 pour ne pas suffoquer longtemps après.
+            int floor = player.isEyeInFluid(FluidTags.WATER) ? -20 : 0;
+            player.setAirSupply(Math.max(floor, currentAir - 3));
             if (player.isSprinting() || !player.onGround()) {
-                player.setAirSupply(currentAir - 7);
+                player.setAirSupply(Math.max(floor, currentAir - 7));
                 if (currentAir <= 5 && player.tickCount % 20 == 0) {
                         ServerLevel level = (ServerLevel) player.level();
                         player.hurtServer(level, level.damageSources().inWall(), 1.0f);

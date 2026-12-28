@@ -87,7 +87,7 @@ public final class ModNetworking {
                 return;
             }
 
-            float cost = CommandPricing.cost(player, command);
+            float cost = CommandPricing.cost(player, command, parsed);
             int xpPrice = Math.max(0, ModConfig.get().xp_command_price);
 
             if (cost > 0) {

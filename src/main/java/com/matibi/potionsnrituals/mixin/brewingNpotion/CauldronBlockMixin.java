@@ -29,11 +29,19 @@ public class CauldronBlockMixin {
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
     private void onUsePotionOnVanillaCauldron(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
         if (!state.is(net.minecraft.world.level.block.Blocks.CAULDRON)) return;
-        if (itemStack.is(Items.POTION) || itemStack.is(Items.SPLASH_POTION) || itemStack.is(Items.LINGERING_POTION) || itemStack.is(com.matibi.potionsnrituals.item.ModItems.BREAKABLE_POTION) || itemStack.is(com.matibi.potionsnrituals.item.ModItems.ALCHEMICAL_STONE)) {
+        if (itemStack.is(Items.POTION) || itemStack.is(Items.SPLASH_POTION) || itemStack.is(Items.LINGERING_POTION) || itemStack.is(com.matibi.potionsnrituals.item.ModItems.BREAKABLE_POTION)) {
             PotionContents itemContents = itemStack.get(DataComponents.POTION_CONTENTS);
 
             if (itemContents != null && itemContents.hasEffects()) {
                 if (!level.isClientSide()) {
+                    if (BrewingCauldronBlock.isUnstable(itemContents.getAllEffects())) {
+                        BrewingCauldronBlock.explode(level, pos, player);
+                        if (!player.isCreative())
+                            itemStack.shrink(1);
+                        cir.setReturnValue(InteractionResult.SUCCESS);
+                        return;
+                    }
+
                     BlockState newState = ModBlocks.BREWING_CAULDRON.defaultBlockState().setValue(BrewingCauldronBlock.LEVEL, 1);
                     level.setBlock(pos, newState, 3);
 

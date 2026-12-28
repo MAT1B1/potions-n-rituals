@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.renderer;
 
 import com.matibi.potionsnrituals.network.CooldownSyncPayload;
 import com.matibi.potionsnrituals.util.ModUtils;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -27,6 +28,9 @@ public class CooldownOverlayRenderer {
                 COOLDOWNS.put(effectId, new CooldownInfo(endTick, ticks, effectId));
             }
         });
+
+        // Le temps de jeu change d'un monde à l'autre : une barre gardée pourrait ne jamais finir.
+        ClientPlayConnectionEvents.DISCONNECT.register((_, client) -> client.execute(COOLDOWNS::clear));
 
         HudElementRegistry.attachElementBefore(
                 VanillaHudElements.MISC_OVERLAYS,

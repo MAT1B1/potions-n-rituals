@@ -15,14 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Mixin CLIENT uniquement.
- * Rend le joueur semi-transparent (comme une entité invisible) quand il a GhostWalk.
- * <p>
- * isInvisible() = true → le renderer utilise un alpha réduit (~26/255 ≈ 10%)
- * C'est exactement le comportement vanilla pour les joueurs en équipe qui voient
- * leurs coéquipiers invisibles.
- * <p>
- * À déclarer dans le fichier mixin client (ex. potionsnrituals.client.mixins.json)
+ * Marche fantôme, des deux côtés : l'entité est invisible (le client rend un allié invisible en transparence)
+ * et ne subit plus la gravité.
  */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends Entity {

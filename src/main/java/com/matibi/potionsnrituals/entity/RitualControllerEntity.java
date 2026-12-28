@@ -302,6 +302,13 @@ public class RitualControllerEntity extends Entity {
                     Optional<Holder.Reference<Block>> optBlock = BuiltInRegistries.BLOCK.get(Identifier.parse(id));
                     if (optBlock.isEmpty()) return;
                     Block block = optBlock.get().value();
+                    // Un bloc posé au centre pendant le rituel (un coffre, par exemple) n'est pas écrasé : le résultat tombe à côté.
+                    if (!serverLevel.getBlockState(this.centerPos).canBeReplaced()) {
+                        Block.popResource(serverLevel, this.centerPos.above(), new ItemStack(block, count));
+                        result.containerItems().ifPresent(items -> items.forEach(stack ->
+                                Block.popResource(serverLevel, this.centerPos.above(), stack.copy())));
+                        return;
+                    }
                     serverLevel.setBlockAndUpdate(this.centerPos, block.defaultBlockState());
 
                     result.containerItems().ifPresent(items -> {

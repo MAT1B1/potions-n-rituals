@@ -3,7 +3,6 @@ package com.matibi.potionsnrituals.effect.custom.active;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ActiveEffect;
 import com.matibi.potionsnrituals.effect.ModEffects;
-import com.matibi.potionsnrituals.effect.helper.IPregnantPlayer;
 import com.matibi.potionsnrituals.effect.helper.LoveFollowGoal;
 import com.matibi.potionsnrituals.mixin.effect.MobGoalAccessor;
 import com.matibi.potionsnrituals.util.ActiveEffectUtils;
@@ -49,9 +48,13 @@ public class LoveEffect extends MobEffect implements ActiveEffect {
         if (!ageable.isAlive() || ageable.isBaby()) return false;
         if (!user.hasLineOfSight(target)) return false;
 
-        ((IPregnantPlayer) user).pnr$setPregnancyMob(ageable.getType());
+        user.setAttached(ModAttachments.PREGNANCY_CHILD, ageable.getType());
 
-        user.addEffect(new MobEffectInstance(ModEffects.PREGNANT, ModConfig.get().pregnancy_duration, 0));
+        // Refusée par le Contre-effet : l'Amour n'est pas dépensé.
+        if (!user.addEffect(new MobEffectInstance(ModEffects.PREGNANT, ModConfig.get().pregnancy_duration, 0))) {
+            user.removeAttached(ModAttachments.PREGNANCY_CHILD);
+            return false;
+        }
         user.removeEffect(ModEffects.LOVE);
         return true;
     }

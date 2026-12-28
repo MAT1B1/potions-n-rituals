@@ -3,8 +3,11 @@ package com.matibi.potionsnrituals.effect.custom.terrain;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
+import com.matibi.potionsnrituals.world.data.ModAttachments;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
 import net.minecraft.server.MinecraftServer;
@@ -21,8 +24,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -30,18 +31,14 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
 
     private static boolean applying = false;
     private static final Set<UUID> FIRST_APPLICATION = new java.util.HashSet<>();
-    private record Anchor(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension, Vec3 pos) {}
-    private static final Map<UUID, Anchor> ANCHOR_POSITIONS = new HashMap<>();
 
     public ResurrectionEffect() {
         super(MobEffectCategory.BENEFICIAL, 0xffcc66);
     }
 
     public static void registerDeathHandler() {
-        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, _) -> {
-            ANCHOR_POSITIONS.remove(handler.getPlayer().getUUID());
-            FIRST_APPLICATION.remove(handler.getPlayer().getUUID());
-        });
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, _) ->
+                FIRST_APPLICATION.remove(handler.getPlayer().getUUID()));
 
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, _) -> {
             if (!(entity instanceof Player player)) return true;
@@ -50,7 +47,7 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
             // /kill et la mort de vieillesse passent à travers la Résurrection ; seul un vrai Totem répond à la vieillesse (AgingManager).
             if (source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)) return true;
 
-            Anchor anchor = ANCHOR_POSITIONS.remove(player.getUUID());
+            GlobalPos anchor = player.removeAttached(ModAttachments.RESURRECTION_ANCHOR);
             ServerLevel world = (ServerLevel) player.level();
 
             // Sans ancre, impossible de ressusciter dans le vide : le joueur retomberait indéfiniment.
@@ -63,9 +60,7 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
 
             totemLogic(world, player);
 
-            if (currentAmplifier <= 0)
-                ANCHOR_POSITIONS.remove(player.getUUID());
-            else
+            if (currentAmplifier > 0)
                 player.addEffect(new MobEffectInstance(
                         ModEffects.RESURRECTION,
                         -1,
@@ -77,7 +72,7 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
                 server.execute(() -> {
                     ServerLevel targetWorld = server.getLevel(anchor.dimension());
                     if (targetWorld != null && player instanceof ServerPlayer serverPlayer && !serverPlayer.isDeadOrDying()) {
-                        Vec3 pos = anchor.pos();
+                        Vec3 pos = Vec3.atCenterOf(anchor.pos());
                         serverPlayer.teleportTo(targetWorld, pos.x, pos.y + 1, pos.z,
                                 Set.of(), player.getYRot(), player.getXRot(), false);
 
@@ -100,6 +95,14 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
     public void onEffectAdded(@NonNull LivingEntity mob, int amplifier) {
         FIRST_APPLICATION.add(mob.getUUID());
         super.onEffectAdded(mob, amplifier);
+    }
+
+    /** L'ancre ne survit pas à l'effet : sans cela, le lait la laisserait en attente de la prochaine Résurrection. */
+    @Override
+    public void onEffectRemoved(@NonNull MobEffectInstance instance, @NonNull LivingEntity entity) {
+        if (!entity.level().isClientSide())
+            entity.removeAttached(ModAttachments.RESURRECTION_ANCHOR);
+        super.onEffectRemoved(instance, entity);
     }
 
     @Override
@@ -140,7 +143,9 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
     @Override
     public void useOnBlock(ServerLevel world, Player player, BlockPos block, int duration, int amplifier) {
         player.addEffect(new MobEffectInstance(ModEffects.RESURRECTION, -1, amplifier));
-        ANCHOR_POSITIONS.put(player.getUUID(), new Anchor(world.dimension(), Vec3.atCenterOf(block)));
+        // Effet refusé (Contre-effet) : pas d'ancre. Sinon la dernière pierre utilisée fixe le point de retour.
+        if (player.hasEffect(ModEffects.RESURRECTION))
+            player.setAttached(ModAttachments.RESURRECTION_ANCHOR, GlobalPos.of(world.dimension(), block.immutable()));
 
         world.playSound(null, block, SoundEvents.TRIDENT_RETURN,
                 SoundSource.PLAYERS, 1.0f, 1.2f);

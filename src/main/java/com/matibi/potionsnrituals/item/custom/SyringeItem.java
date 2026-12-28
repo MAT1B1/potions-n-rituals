@@ -3,6 +3,8 @@ package com.matibi.potionsnrituals.item.custom;
 import net.minecraft.util.Prediction;
 import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.world.data.ModAttachments;
 import com.matibi.potionsnrituals.item.ModItems;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -13,6 +15,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -52,7 +55,7 @@ public class SyringeItem extends Item {
                 // Un effet infini déjà actif ne doit pas être écrasé par une durée finie.
                 if (existing != null && existing.getDuration() < 0) return;
                 int dur = existing == null ? 0 : existing.getDuration();
-                player.addEffect(new MobEffectInstance(
+                AgingManager.addEffectUnscaled(player, new MobEffectInstance(
                         instance.getEffect(),
                         instance.getDuration() + dur,
                         instance.getAmplifier(),
@@ -80,7 +83,7 @@ public class SyringeItem extends Item {
         stack.hurtAndBreak(ModConfig.get().syringe_durability_loss, attacker, EquipmentSlot.MAINHAND);
 
         if (contents.hasEffects()) {
-            contents.getAllEffects().forEach(target::addEffect);
+            contents.getAllEffects().forEach(effect -> AgingManager.addEffectUnscaled(target, effect));
             resetSyringe(stack);
         } else if (!target.getActiveEffects().isEmpty())
             fillSyringe(stack, target);
@@ -115,10 +118,14 @@ public class SyringeItem extends Item {
             int transfer = Math.min(oldDur, ModConfig.get().syringe_max_transfer_duration_ticks);
             int remaining = Math.max(0, oldDur - transfer);
 
+            // Retirer l'effet interrompt la grossesse : s'il en reste, elle continue avec le même petit.
+            EntityType<?> child = entity.getAttached(ModAttachments.PREGNANCY_CHILD);
             entity.removeEffect(instance.getEffect());
 
             if (remaining > 0) {
-                entity.addEffect(new MobEffectInstance(
+                if (instance.is(ModEffects.PREGNANT) && child != null)
+                    entity.setAttached(ModAttachments.PREGNANCY_CHILD, child);
+                AgingManager.addEffectUnscaled(entity, new MobEffectInstance(
                         instance.getEffect(), remaining,
                         instance.getAmplifier(), instance.isAmbient(),
                         instance.isVisible(), instance.showIcon()

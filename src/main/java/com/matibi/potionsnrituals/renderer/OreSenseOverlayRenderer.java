@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.renderer;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.network.OreSensePayload;
 import com.matibi.potionsnrituals.util.ModUtils;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -38,11 +39,19 @@ public class OreSenseOverlayRenderer {
             }
         });
 
+        ClientPlayConnectionEvents.DISCONNECT.register((_, client) -> client.execute(OreSenseOverlayRenderer::reset));
+
         HudElementRegistry.attachElementBefore(
                 VanillaHudElements.MISC_OVERLAYS,
                 ModUtils.id("ore_sense_overlay"),
                 OreSenseOverlayRenderer::render
         );
+    }
+
+    /** Le serveur quitté n'enverra plus l'extinction de la lueur. */
+    private static void reset() {
+        targetInViewIntensity = currentInViewIntensity = 0.0f;
+        targetOffViewIntensity = currentOffViewIntensity = 0.0f;
     }
 
     private static void render(GuiGraphicsExtractor graphics) {

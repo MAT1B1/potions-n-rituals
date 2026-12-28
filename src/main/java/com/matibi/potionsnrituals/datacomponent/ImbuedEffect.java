@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -13,6 +14,9 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 
 public record ImbuedEffect(Holder<MobEffect> effect, int hitsRemaining, int amplifier) {
 
@@ -32,6 +36,23 @@ public record ImbuedEffect(Holder<MobEffect> effect, int hitsRemaining, int ampl
                     ImbuedEffect::amplifier,
                     ImbuedEffect::new
             );
+
+    /** L'arme vient de blesser une cible, en mêlée ou lancée : l'effet s'applique et une charge est usée. */
+    public static void applyOnHit(ItemStack weapon, LivingEntity target) {
+        ImbuedEffect imbued = weapon.get(ModDataComponents.IMBUED_EFFECT);
+        if (imbued == null || target.level().isClientSide()) return;
+
+        int duration = imbued.effect().value().isInstantaneous() ? 1 : 20 * 10;
+        target.addEffect(new MobEffectInstance(imbued.effect(), duration, imbued.amplifier()));
+
+        int remaining = imbued.hitsRemaining() - 1;
+        if (remaining > 0)
+            weapon.set(ModDataComponents.IMBUED_EFFECT, new ImbuedEffect(imbued.effect(), remaining, imbued.amplifier()));
+        else {
+            weapon.remove(ModDataComponents.IMBUED_EFFECT);
+            weapon.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+        }
+    }
 
     public static void registerTooltip() {
         ItemTooltipCallback.EVENT.register((itemStack, _, _, list) -> {
