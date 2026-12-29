@@ -85,7 +85,8 @@
     "effect.XpLife.GuiMixin",
     "aging.InventoryAgeMixin",
     "aging.ContainerScreenAccessor",
-    "bans.RecipeCollectionMixin"
+    "bans.RecipeCollectionMixin",
+    "world.DisguiseCracksMixin"
   ],
   "injectors": {
     "defaultRequire": 1

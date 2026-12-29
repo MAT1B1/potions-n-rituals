@@ -5,26 +5,27 @@ import com.matibi.potionsnrituals.command.test.TestRegistry;
 import com.matibi.potionsnrituals.command.test.TestResult;
 import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.config.ModConfig;
-import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.helper.OreBlocks;
+import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.ritual.RitualManager;
 import com.matibi.potionsnrituals.util.ModUtils;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.BrewingInput;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.block.Blocks;
@@ -43,6 +44,7 @@ public final class BanTests {
         TestRegistry.register("banned_potion_covers_every_version", BanTests::testPotion);
         TestRegistry.register("banned_artifact_does_nothing", BanTests::testArtifact);
         TestRegistry.register("banned_reward_stops_the_ritual", BanTests::testRitual);
+        TestRegistry.register("blocked_breakable_potions_cannot_be_obtained", BanTests::testBlockedBreakables);
         TestRegistry.register("each_potion_can_have_its_duration", BanTests::testDurations);
         TestRegistry.register("masking_and_counter_effect_exceptions", BanTests::testExceptions);
         TestRegistry.register("ore_blocks_are_read", BanTests::testOreBlocks);
@@ -159,6 +161,40 @@ public final class BanTests {
             ModConfig.get().banned_items = List.of();
             h.assertFalse(offer.isOutOfStock(), "and sells them again once allowed");
         });
+    }
+
+    /** Une potion cassable bloquée ne sort ni de l'alambic, ni d'un mélange, ni du mode créatif. */
+    private static TestResult testBlockedBreakables(TestContext ctx) {
+        ModConfig config = ModConfig.get();
+        List<String> before = config.breakable_blocked_effects;
+        try {
+            return with(ctx, () -> {
+                var h = ctx.helper();
+                Item breakable = ModItems.BREAKABLE_POTION;
+                ItemStack shard = new ItemStack(Items.AMETHYST_SHARD), apple = new ItemStack(Items.GOLDEN_APPLE);
+                h.assertTrue(brews(ctx, stack(Items.SPLASH_POTION, Potions.SWIFTNESS), shard), "swiftness has a breakable version");
+                for (Holder<Potion> potion : List.of(ModPotions.DOUBLE_HEALTH, ModPotions.STRONG_DOUBLE_HEALTH, ModPotions.PETRIFICATION, ModPotions.LONG_PETRIFICATION)) {
+                    h.assertFalse(brews(ctx, stack(Items.SPLASH_POTION, potion), shard), potion.getRegisteredName() + " has none");
+                    h.assertTrue(Bans.isUnobtainable(stack(breakable, potion)), potion.getRegisteredName() + " is hidden");
+                    h.assertFalse(Bans.isUnobtainable(stack(Items.SPLASH_POTION, potion)), "its splash version is not");
+                }
+                h.assertFalse(brews(ctx, stack(breakable, Potions.STRONG_HEALING), apple), "not from another breakable potion");
+                h.assertTrue(brews(ctx, stack(Items.POTION, Potions.STRONG_HEALING), apple), "but it can still be drunk");
+
+                h.assertTrue(crafts(ctx, CraftingInput.of(2, 1, List.of(stack(breakable, Potions.SWIFTNESS), stack(breakable, Potions.STRENGTH)))), "breakable potions mix");
+                h.assertFalse(crafts(ctx, CraftingInput.of(2, 1, List.of(stack(breakable, Potions.SWIFTNESS), stack(breakable, ModPotions.PETRIFICATION)))), "not with a blocked one");
+
+                config.breakable_blocked_effects = List.of();
+                h.assertTrue(brews(ctx, stack(Items.SPLASH_POTION, ModPotions.PETRIFICATION), shard), "allowed again by the config");
+                config.breakable_blocked_effects = before;
+            });
+        } finally {
+            config.breakable_blocked_effects = before;
+        }
+    }
+
+    private static boolean brews(TestContext ctx, ItemStack potion, ItemStack reagent) {
+        return ctx.server().getRecipeManager().getRecipeFor(RecipeType.BREWING, new BrewingInput(potion, reagent), ctx.helper().level()).isPresent();
     }
 
     private static TestResult testRitual(TestContext ctx) {

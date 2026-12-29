@@ -6,6 +6,8 @@ import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -81,6 +83,7 @@ public class IgnitionEffect extends MobEffect implements TerrainEffect, ActiveEf
         int radius = ModConfig.get().ignition_stone_reach + amplifier * ModConfig.get().ignition_stone_reach_per_level;
         for (BlockPos pos : TerrainEffect.cube(block, radius))
             if (!isBlockNonApplicable(world, pos)) smelt(world, pos);
+        world.playSound(null, block, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.8F, 0.9F);
     }
 
     private static void smelt(ServerLevel world, BlockPos blockPos) {

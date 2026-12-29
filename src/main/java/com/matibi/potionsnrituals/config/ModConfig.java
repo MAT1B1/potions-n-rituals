@@ -31,7 +31,7 @@ import java.util.Set;
 
 public class ModConfig {
 
-    /** Effets dont la potion cassable existe mais ne se casse pas : ils rendraient son porteur intouchable. */
+    /** Effets sans potion cassable : ils rendraient son porteur intouchable. */
     public static final List<Holder<MobEffect>> DEFAULT_BREAKABLE_BLOCKED_EFFECTS = List.of(ModEffects.DOUBLE_HEALTH, ModEffects.PETRIFICATION);
 
     /** Usure du Gantelet pour certains effets. Les autres coûtent 1. */

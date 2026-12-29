@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.config;
 
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.ModItems;
+import com.matibi.potionsnrituals.potion.BreakablePotions;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import com.matibi.potionsnrituals.util.ModUtils;
 import com.matibi.potionsnrituals.world.dimension.ModDimensions;
@@ -9,27 +10,27 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.TippedArrowItem;
-import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionContents;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -160,12 +161,22 @@ public final class Bans {
         return !effects.isEmpty() && effects.stream().allMatch(effect -> rules.effects.contains(effect.getEffect().value()));
     }
 
+    /** Ne se fabrique plus et ne se trouve plus : un objet interdit, ou une potion cassable qui ne se casserait jamais. */
+    public static boolean isUnobtainable(ItemStack stack) {
+        return isBanned(stack) || stack.is(ModItems.BREAKABLE_POTION) && BreakablePotions.isBlocked(stack);
+    }
+
+    /** Vrai si toute recette est permise, sans avoir à regarder ce qu'elle donne. */
+    public static boolean allowsEverything() {
+        return isEmpty() && ModConfig.get().breakable_blocked_effects.isEmpty();
+    }
+
     /** Un rituel dont la récompense est interdite. */
     public static boolean isRitualBanned(Ritual ritual) {
         Ritual.Result result = ritual.result();
         return result.item().map(Identifier::tryParse).flatMap(BuiltInRegistries.ITEM::getOptional).filter(Bans::isItemBanned).isPresent()
-                || result.itemStack().filter(Bans::isBanned).isPresent()
-                || result.containerItems().filter(items -> items.stream().anyMatch(Bans::isBanned)).isPresent();
+                || result.itemStack().filter(Bans::isUnobtainable).isPresent()
+                || result.containerItems().filter(items -> items.stream().anyMatch(Bans::isUnobtainable)).isPresent();
     }
 
     /** Vrai si le joueur ne peut pas se servir de cet objet ; il en est averti. */
@@ -200,10 +211,10 @@ public final class Bans {
     public static void register() {
         ServerMobEffectEvents.ALLOW_ADD.register((instance, _, _) -> !isEffectBanned(instance.getEffect()));
         ServerEntityEvents.ENTITY_LOAD.register((entity, _) -> cleanse(entity));
-        LootTableEvents.MODIFY_DROPS.register((_, _, drops) -> drops.removeIf(Bans::isBanned));
+        LootTableEvents.MODIFY_DROPS.register((_, _, drops) -> drops.removeIf(Bans::isUnobtainable));
         CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((_, output) -> {
-            output.getDisplayStacks().removeIf(Bans::isBanned);
-            output.getSearchTabStacks().removeIf(Bans::isBanned);
+            output.getDisplayStacks().removeIf(Bans::isUnobtainable);
+            output.getSearchTabStacks().removeIf(Bans::isUnobtainable);
         });
     }
 

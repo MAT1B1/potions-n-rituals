@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.effect.custom;
 import com.matibi.potionsnrituals.block.custom.StalagmiteBlock;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.helper.StoneParticles;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,7 +44,9 @@ public class ThornsEffect extends MobEffect implements TerrainEffect {
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
         BlockState spike = ModBlocks.STALAGMITE.defaultBlockState().setValue(StalagmiteBlock.STRONG, amplifier > 0);
-        for (BlockPos foot : feet(world, block, amplifier)) {
+        List<BlockPos> feet = feet(world, block, amplifier);
+        for (BlockPos foot : feet) {
+            StoneParticles.around(world, StoneParticles.shards(world.getBlockState(foot.below())), foot, 20, 0.15, feet.size());
             boolean center = foot.getX() == block.getX() && foot.getZ() == block.getZ();
             boolean tall = (center || world.getRandom().nextInt(3) == 0) && canGrowIn(world, foot.above());
             grow(world, foot, spike.setValue(StalagmiteBlock.TIP, !tall));

@@ -2,9 +2,13 @@ package com.matibi.potionsnrituals.mixin.effect;
 
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.helper.IceLayers;
+import com.matibi.potionsnrituals.effect.helper.StoneParticles;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.FreezingMobEffect;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
@@ -29,8 +33,12 @@ public abstract class FreezingEffectMixin implements TerrainEffect {
         int radius = pnr$radius(amplifier);
         // Relevées avant de geler : l'eau qui touche de la glace compactée ou bleue devient aussitôt cassante.
         List<BlockPos> sources = TerrainEffect.cube(block, radius).stream().filter(pos -> pnr$isSource(world, pos)).toList();
-        for (BlockPos pos : sources)
-            world.setBlock(pos, IceLayers.at(radius, pos.distChessboard(block)).defaultBlockState(), 3);
+        for (BlockPos pos : sources) {
+            int distance = pos.distChessboard(block);
+            world.setBlock(pos, IceLayers.at(radius, distance).defaultBlockState(), 3);
+            StoneParticles.around(world, ParticleTypes.SNOWFLAKE, pos, 3 + 9 * (radius - distance) / Math.max(1, radius), 0.02, sources.size());
+        }
+        world.playSound(null, block, SoundEvents.BRITTLE_ICE_CRACK, SoundSource.BLOCKS, 1.0F, 0.8F);
     }
 
     @Override

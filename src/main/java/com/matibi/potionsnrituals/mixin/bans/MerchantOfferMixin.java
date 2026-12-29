@@ -16,6 +16,6 @@ public abstract class MerchantOfferMixin {
 
     @ModifyReturnValue(method = "isOutOfStock", at = @At("RETURN"))
     private boolean soldOutIfBanned(boolean soldOut) {
-        return soldOut || Bans.isBanned(this.result);
+        return soldOut || Bans.isUnobtainable(this.result);
     }
 }

@@ -22,8 +22,8 @@ public abstract class RecipeManagerMixin {
     }, at = @At("RETURN"))
     private <I extends RecipeInput, T extends Recipe<I>> Optional<RecipeHolder<T>> withoutBanned(
             Optional<RecipeHolder<T>> found, @Local(argsOnly = true) RecipeInput input) {
-        if (found.isEmpty() || Bans.isEmpty()) return found;
+        if (found.isEmpty() || Bans.allowsEverything()) return found;
         @SuppressWarnings("unchecked") I typed = (I) input;
-        return Bans.isBanned(found.get().value().assemble(typed)) ? Optional.empty() : found;
+        return Bans.isUnobtainable(found.get().value().assemble(typed)) ? Optional.empty() : found;
     }
 }

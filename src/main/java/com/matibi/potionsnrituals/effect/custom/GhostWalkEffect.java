@@ -3,10 +3,12 @@ package com.matibi.potionsnrituals.effect.custom;
 import com.matibi.potionsnrituals.block.custom.spectral.SpectralBlock;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.helper.StoneParticles;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import com.matibi.potionsnrituals.util.TickManager;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -16,6 +18,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import org.jspecify.annotations.NonNull;
+
+import java.util.List;
 
 public class GhostWalkEffect extends MobEffect implements TerrainEffect {
 
@@ -70,8 +74,12 @@ public class GhostWalkEffect extends MobEffect implements TerrainEffect {
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
         int radius = ModConfig.get().ghost_walk_stone_reach + amplifier * ModConfig.get().ghost_walk_stone_reach_per_level;
-        for (BlockPos pos : TerrainEffect.cube(block, radius))
-            if (SpectralBlock.canFade(world, pos)) ModBlocks.SPECTRAL.fade(world, pos);
+        List<BlockPos> zone = TerrainEffect.cube(block, radius);
+        for (BlockPos pos : zone) {
+            if (!SpectralBlock.canFade(world, pos)) continue;
+            ModBlocks.SPECTRAL.fade(world, pos);
+            StoneParticles.around(world, ParticleTypes.SOUL, pos, 8, 0.03, zone.size());
+        }
         world.playSound(null, block, SoundEvents.SOUL_ESCAPE.value(), SoundSource.BLOCKS, 3.0F, 0.8F);
     }
 

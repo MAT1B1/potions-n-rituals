@@ -1,13 +1,17 @@
 package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.helper.StoneParticles;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import com.matibi.potionsnrituals.horcrux.HorcruxManager;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -18,6 +22,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 public class PetrificationEffect extends MobEffect implements TerrainEffect {
     public PetrificationEffect() {
@@ -88,8 +94,15 @@ public class PetrificationEffect extends MobEffect implements TerrainEffect {
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
         int radius = ModConfig.get().petrification_stone_reach + amplifier * ModConfig.get().petrification_stone_reach_per_level;
-        for (BlockPos pos : TerrainEffect.cube(block, radius))
-            if (petrifies(world, pos, amplifier)) world.setBlock(pos, petrified(world.getBlockState(pos), amplifier), 3);
+        List<BlockPos> zone = TerrainEffect.cube(block, radius);
+        for (BlockPos pos : zone) {
+            if (!petrifies(world, pos, amplifier)) continue;
+            BlockState stone = petrified(world.getBlockState(pos), amplifier);
+            world.setBlock(pos, stone, 3);
+            StoneParticles.around(world, StoneParticles.shards(stone), pos, 25, 0.1, zone.size());
+            StoneParticles.around(world, ParticleTypes.DUST_PLUME, pos, 8, 0.02, zone.size());
+        }
+        world.playSound(null, block, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 1.0F, 0.6F);
     }
 
     @Override

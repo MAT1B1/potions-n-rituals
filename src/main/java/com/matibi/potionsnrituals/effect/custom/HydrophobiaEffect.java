@@ -1,8 +1,10 @@
 package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.helper.StoneParticles;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -48,7 +50,14 @@ public class HydrophobiaEffect extends MobEffect implements TerrainEffect {
     /** Absorbe l'eau autour. Un bloc immergé reste, sans son eau. */
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
-        for (BlockPos pos : zone(block, amplifier)) absorb(world, pos);
+        List<BlockPos> zone = zone(block, amplifier);
+        for (BlockPos pos : zone) {
+            if (!isWater(world, pos)) continue;
+            absorb(world, pos);
+            if (isWater(world, pos)) continue;
+            StoneParticles.around(world, ParticleTypes.SPLASH, pos, 8, 0.0, zone.size());
+            StoneParticles.around(world, ParticleTypes.CLOUD, pos, 2, 0.02, zone.size());
+        }
         world.playSound(null, block, SoundEvents.SPONGE_ABSORB, SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
