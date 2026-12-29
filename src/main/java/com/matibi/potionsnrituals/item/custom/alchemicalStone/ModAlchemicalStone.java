@@ -36,7 +36,17 @@ public class ModAlchemicalStone {
             RESURRECTION = register("resurrection", ModEffects.RESURRECTION, 0),
             FREEZING = register("freezing", MobEffects.FREEZING, 0),
             STRONG_FREEZING = register("strong_freezing", MobEffects.FREEZING, 1),
-            SENESCENCE = register("senescence", ModEffects.SENESCENCE, 0);
+            SENESCENCE = register("senescence", ModEffects.SENESCENCE, 0),
+            REJUVENATION = register("rejuvenation", ModEffects.REJUVENATION, 0),
+            PURIFICATION = register("purification", ModEffects.PURIFICATION, 0),
+            GLOWING = register("glowing", MobEffects.GLOWING, 0),
+            GHOST_WALK = register("ghost_walk", ModEffects.GHOST_WALK, 0),
+            ACTIVATION = register("activation", ModEffects.ACTIVATION, 0),
+            ZEUS = register("zeus", ModEffects.ZEUS_BENEDICTION, 0),
+            THORNS = register("thorns", ModEffects.THORNS, 0),
+            STRONG_THORNS = register("strong_thorns", ModEffects.THORNS, 1),
+            UNSTABLE = register("unstable", ModEffects.UNSTABLE, 0),
+            STRONG_UNSTABLE = register("strong_unstable", ModEffects.UNSTABLE, 1);
 
     public static Holder<AlchemicalStone> register(String name, Holder<MobEffect> effect, int amplifier) {
         Identifier id = ModUtils.id(name + "_alchemical_stone");

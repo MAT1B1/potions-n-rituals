@@ -4,6 +4,7 @@ import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStoneItem;
+import com.matibi.potionsnrituals.item.custom.alchemicalStone.UseStoneDispenseBehavior;
 import com.matibi.potionsnrituals.item.custom.book.*;
 import com.matibi.potionsnrituals.item.custom.AlchemicalNailItem;
 import com.matibi.potionsnrituals.item.custom.BreakablePotionItem;
@@ -85,7 +86,7 @@ public class ModItems {
                     }
             ),
             ALCHEMICAL_STONE = register("alchemical_stone",
-                new AlchemicalStoneItem(props("alchemical_stone")
+                new AlchemicalStoneItem(props("alchemical_stone").dispensed(UseStoneDispenseBehavior.KEY)
                     .component(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
                 )
             ),

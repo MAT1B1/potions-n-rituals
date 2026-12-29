@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.block.custom.cauldron;
 
 import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import net.minecraft.util.Prediction;
+import com.matibi.potionsnrituals.block.ModBlockEntities;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
@@ -9,6 +10,7 @@ import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
 import com.matibi.potionsnrituals.miasma.MiasmaManager;
+import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.util.CombinationUtils;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.renderer.BiomeColors;
@@ -38,6 +40,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -77,6 +81,11 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
     @Override
     public @Nullable BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
         return new BrewingCauldronBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(@NonNull Level level, @NonNull BlockState state, @NonNull BlockEntityType<T> type) {
+        return level.isClientSide() ? null : createTickerHelper(type, ModBlockEntities.BREWING_CAULDRON, BrewingCauldronBlockEntity::serverTick);
     }
 
     @Override
@@ -134,28 +143,25 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
 
             CombinationUtils.Portion mixture = CombinationUtils.mix(portions);
             List<MobEffectInstance> combined = mixture.effects();
+            boolean unstable = isUnstable(combined);
             // Des potions identiques gardent leur identité.
             PotionContents newContents = CombinationUtils.areIdentical(portions)
                     ? itemContents
+                    : unstable ? new PotionContents(ModPotions.UNSTABLE)
                     : new PotionContents(Optional.empty(), Optional.empty(), combined, Optional.of("mixed"));
-            if (isUnstable(combined)) {
-                explode(level, pos, player);
-                if (!player.isCreative())
-                    stack.shrink(1);
-                return InteractionResult.SUCCESS;
-            }
-
             level.setBlock(pos, state.setValue(LEVEL, mixture.doses()), 3);
 
-            if (newContents != itemContents && player instanceof ServerPlayer brewer)
+            if (!unstable && newContents != itemContents && player instanceof ServerPlayer brewer)
                 MilestoneTrigger.reach(brewer, MilestoneTrigger.MIX);
 
             BlockEntity currentBe = level.getBlockEntity(pos);
-            if (currentBe instanceof BrewingCauldronBlockEntity updatedBe)
+            if (currentBe instanceof BrewingCauldronBlockEntity updatedBe) {
                 updatedBe.setPotionContents(newContents);
+                if (unstable) updatedBe.startFuse(player);
+            }
 
             // Compléter le chaudron avec la même potion n'est pas un mélange.
-            if (level instanceof ServerLevel serverLevel && !CombinationUtils.areIdentical(portions))
+            if (!unstable && level instanceof ServerLevel serverLevel && !CombinationUtils.areIdentical(portions))
                 MiasmaManager.tryPollute(serverLevel, pos);
 
             level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -174,7 +180,7 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
     }
 
     /** Un mélange instable fait sauter le chaudron ; s'il résiste (zone protégée), il est vidé. */
-    public static void explode(Level level, BlockPos pos, Player player) {
+    public static void explode(Level level, BlockPos pos, @Nullable Player player) {
         level.setBlock(pos, Blocks.CAULDRON.defaultBlockState(), 3);
         level.explode(null, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 4.0F, Level.ExplosionInteraction.TNT);
         if (player instanceof ServerPlayer brewer) MilestoneTrigger.reach(brewer, MilestoneTrigger.CAULDRON_EXPLOSION);

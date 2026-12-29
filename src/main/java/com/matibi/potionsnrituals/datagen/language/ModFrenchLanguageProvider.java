@@ -120,6 +120,14 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         registerWithAlchemicalStone("alchemist", "Alchimiste", "de l'Alchimiste");
         addItem("alchemical_stone.effect.freezing", "Pierre de Gel");
         addItem("alchemical_stone.effect.levitation", "Pierre de Lévitation");
+        addItem("alchemical_stone.effect.glowing", "Pierre de Surbrillance");
+        addItem("alchemical_stone.effect.purification", "Pierre de Purification");
+        addItem("alchemical_stone.effect.rejuvenation", "Pierre de Rajeunissement");
+        addItem("alchemical_stone.effect.ghost_walk", "Pierre de Marche spectrale");
+        addItem("alchemical_stone.effect.activation", "Pierre d'Activation");
+        addItem("alchemical_stone.effect.zeus", "Pierre de Zeus");
+        addItem("alchemical_stone.effect.thorns", "Pierre d'Épines");
+        addItem("alchemical_stone.effect.unstable", "Pierre Instable");
         registerWithAlchemicalStone("senescence", "Sénescence", "de Sénescence");
 
         registerElixir("perm_health", "Vie");
@@ -195,6 +203,9 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("block.potions-n-rituals.pedestal", "Piédestal");
         t.add("block.potions-n-rituals.brewing_cauldron", "Chaudron alchimique");
         t.add("block.potions-n-rituals.miasmatic_residue", "Dépôt Miasmatique");
+        t.add("block.potions-n-rituals.stalagmite", "Stalagmite");
+        t.add("block.potions-n-rituals.stone_glow", "Lueur");
+        t.add("block.potions-n-rituals.spectral_block", "Bloc spectral");
     }
 
     private void generateAdvancements() {
@@ -285,6 +296,16 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.freezing", "Change l'eau proche en glace");
         addItem("alchemical_stone.desc.freezing.strong", "Change en glace l'eau d'une large zone");
         addItem("alchemical_stone.desc.senescence", "Oxyde le cuivre et effrite la pierre autour");
+        addItem("alchemical_stone.desc.rejuvenation", "Répare la pierre et désoxyde le cuivre autour");
+        addItem("alchemical_stone.desc.purification", "Efface le Miasme au sol et fait reverdir la terre stérile");
+        addItem("alchemical_stone.desc.glowing", "Un bloc éclaire jusqu'à ce qu'on le casse");
+        addItem("alchemical_stone.desc.ghost_walk", "Ouvre un passage dans un mur, qui se referme ensuite");
+        addItem("alchemical_stone.desc.activation", "Un bloc alimente la redstone un moment");
+        addItem("alchemical_stone.desc.zeus", "Appelle la foudre sur un bloc. Reculez vite");
+        addItem("alchemical_stone.desc.thorns", "Fait surgir des stalagmites, un court instant");
+        addItem("alchemical_stone.desc.thorns.strong", "Plus nombreuses, plus blessantes");
+        addItem("alchemical_stone.desc.unstable", "Change un bloc en TNT allumée, sans changer son aspect");
+        addItem("alchemical_stone.desc.unstable.strong", "L'explosion est bien plus forte");
         addItem("alchemical_stone.block_only", "Les pierres alchimiques ne peuvent être utilisées que sur des blocs");
         addItem("alchemical_stone.block_not_good", "Le bloc n'est pas compatible");
         t.add("itemGroup.potions-n-rituals.alchemy", "Alchimie");

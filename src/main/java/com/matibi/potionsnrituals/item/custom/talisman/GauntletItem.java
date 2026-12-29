@@ -82,7 +82,7 @@ public class GauntletItem extends Item {
             return InteractionResult.FAIL;
         }
 
-        terrainEffect.useOnBlock(serverLevel, player, pos, activeEffect.getDuration(), activeEffect.getAmplifier());
+        terrainEffect.useOnBlock(serverLevel, player, pos, context.getClickedFace(), activeEffect.getDuration(), activeEffect.getAmplifier());
         // Le gantelet ne consomme pas ses pierres : le cooldown et l'usure limitent les transformations.
         if (player != null && !player.isCreative()) {
             player.getCooldowns().addCooldown(stack, ModConfig.get().gauntlet_cooldown);

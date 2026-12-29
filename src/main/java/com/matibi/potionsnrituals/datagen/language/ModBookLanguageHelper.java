@@ -33,7 +33,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.basic.aging.slow.body", "Trop de potions d'affilée, une mort au combat, et le sable fuit d'un coup.\n\nLe §4sang jeune§r d'un bébé mob rend quelques grains, %s. Les vrais remèdes viennent plus tard.");
         t.add("book.potions-n-rituals.nigredo.craft.chapter", "Le Savoir-Faire");
         t.add("book.potions-n-rituals.nigredo.craft.mixing.title", "Les Mélanges");
-        t.add("book.potions-n-rituals.nigredo.craft.mixing.body", "Un §2chaudron§r vide accueille jusqu'à trois potions. Leurs âmes s'y mêlent et partagent leur durée.\n\n§4Au-delà de deux effets, équilibrez bien et mal, ou tout explose.§r");
+        t.add("book.potions-n-rituals.nigredo.craft.mixing.body", "Un §2chaudron§r vide accueille jusqu'à trois potions. Leurs âmes s'y mêlent et partagent leur durée.\n\n§4Au-delà de deux effets, équilibrez bien et mal. S'il fume, videz-le vite !§r");
         t.add("book.potions-n-rituals.nigredo.craft.dipping.title", "Tremper");
         t.add("book.potions-n-rituals.nigredo.craft.dipping.body", "Une dose du chaudron imprègne :\n\n• une §2fiole§r vide\n\n• une pile de §2flèches§r\n\n• huit §2Pierres§r Alchimiques, si leur pouvoir existe");
         t.add("book.potions-n-rituals.nigredo.craft.imbuing.title", "Armes et Repas");
@@ -503,7 +503,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.desc", "Brise le sceau du Nether et ouvre un portail. Rien n'est éternel.");
         t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.craft", "Chaque contrée du Nether garde un bloc de cette clé.");
         t.add("book.potions-n-rituals.page.artifact.decoy.desc", "Un double sans âme. Les monstres s'y acharnent, et vous oublient.");
-        t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "Elle boit une potion, puis la rend à la terre : posez son effet sur le sol.");
+        t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "Infusée d'une potion, elle en offre l'effet au sol. Main ou distributeur, peu lui importe.");
         t.add("book.potions-n-rituals.page.artifact.breakable_potion.desc", "Elle guette votre douleur : gardée sur vous, un §4coup§r la brise.");
         t.add("book.potions-n-rituals.page.artifact.breakable_potion.more", "Éclat d'améthyste et potion jetable, à l'alambic.\n\nUne seule fiole par coup, puis %s d'attente.\n\n%s de la durée, et aucun secours contre un coup mortel.");
         t.add("book.potions-n-rituals.page.artifact.gauntlet.desc", "Cinq pierres, un poing. Il ne les use pas, mais certaines le rongent.");
@@ -582,7 +582,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.basic.aging.slow.body", "Too many potions in a row, a death in combat, and the sand rushes out.\n\nThe §4young blood§r of a baby mob returns a few grains, %s. The true remedies come later.");
         t.add("book.potions-n-rituals.nigredo.craft.chapter", "Know-How");
         t.add("book.potions-n-rituals.nigredo.craft.mixing.title", "Mixing");
-        t.add("book.potions-n-rituals.nigredo.craft.mixing.body", "An empty §2cauldron§r welcomes up to three potions. Their souls blend and share their duration.\n\n§4Beyond two effects, balance good and evil, or it all explodes.§r");
+        t.add("book.potions-n-rituals.nigredo.craft.mixing.body", "An empty §2cauldron§r welcomes up to three potions. Their souls blend and share their duration.\n\n§4Beyond two effects, balance good and evil. If it smokes, empty it fast!§r");
         t.add("book.potions-n-rituals.nigredo.craft.dipping.title", "Dipping");
         t.add("book.potions-n-rituals.nigredo.craft.dipping.body", "One dose from the cauldron seeps into:\n\n• an empty §2bottle§r\n\n• a stack of §2arrows§r\n\n• eight Alchemical §2Stones§r, if their power exists");
         t.add("book.potions-n-rituals.nigredo.craft.imbuing.title", "Weapons and Meals");
@@ -1053,7 +1053,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.desc", "Breaks the Nether's seal and opens a portal. Nothing is eternal.");
         t.add("book.potions-n-rituals.page.artifact.nether_seal_breaker.craft", "Each region of the Nether guards one block of this key.");
         t.add("book.potions-n-rituals.page.artifact.decoy.desc", "A soulless double. Monsters hound it, and forget you.");
-        t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "It drinks a potion, then returns it to the earth: lay its effect on the ground.");
+        t.add("book.potions-n-rituals.page.artifact.alchemical_stone.desc", "Potion-infused, it offers its effect to the ground. Hand or dispenser, it cares not.");
         t.add("book.potions-n-rituals.page.artifact.breakable_potion.desc", "It waits for your pain: kept on you, a §4hit§r breaks it.");
         t.add("book.potions-n-rituals.page.artifact.breakable_potion.more", "Amethyst Shard and splash potion, in the brewing stand.\n\nOne vial per hit, then a wait of %s.\n\n%s of the duration, and no help against a deadly hit.");
         t.add("book.potions-n-rituals.page.artifact.gauntlet.desc", "Five stones, one fist. It never drains them, but some gnaw at it.");

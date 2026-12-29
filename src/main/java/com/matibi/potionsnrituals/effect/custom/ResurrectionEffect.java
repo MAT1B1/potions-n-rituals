@@ -7,6 +7,7 @@ import com.matibi.potionsnrituals.world.data.ModAttachments;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
@@ -141,7 +142,12 @@ public class ResurrectionEffect extends MobEffect implements TerrainEffect {
     }
 
     @Override
-    public void useOnBlock(ServerLevel world, Player player, BlockPos block, int duration, int amplifier) {
+    public boolean needsPlayer() {
+        return true;
+    }
+
+    @Override
+    public void useOnBlock(ServerLevel world, Player player, BlockPos block, Direction face, int duration, int amplifier) {
         player.addEffect(new MobEffectInstance(ModEffects.RESURRECTION, -1, amplifier));
         // Effet refusé (Contre-effet) : pas d'ancre. Sinon la dernière pierre utilisée fixe le point de retour.
         if (player.hasEffect(ModEffects.RESURRECTION))

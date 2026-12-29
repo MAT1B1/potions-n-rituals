@@ -26,7 +26,7 @@ This Mod is a rework of **The Alchemist's Touch**
 
 ### Main Features
 - **60+ new potions** with new unique effects.
-- **Alchemical Stones**: apply some effects to the **terrain**.
+- **17 Alchemical Stones**: apply some effects to the **terrain**, by hand or with a dispenser.
 - New potions uses:
   - Mix up to 3 potions into a cauldron to get a multi-effect brew (durations are shared between the bottles).
   - **Breakable potions**: keep them in your inventory, they break and apply their effect when you get hurt.
@@ -142,7 +142,7 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 | Zombie Contagion     | Awkward                   | Rotten Flesh           | —            |
 | Rejuvenation         | Awkward                   | Golden Dandelion       | Long         |
 | Senescence           | Rejuvenation              | Fermented Spider Eye   | Long         |
-| Unstable             | *(not directly brewable)* | *(ritual / creative)*  | Strong       |
+| Unstable             | *(not directly brewable)* | *(failed cauldron mixture, ritual / creative)* | Strong       |
 | Reality Check        | Awkward                   | Anvil                  | Long         |
 | Clumsiness           | Alcohol                   | Fermented Spider Eye   | Long         |
 | Asthma               | Awkward                   | Zombie Lung            | Long         |
@@ -174,71 +174,70 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 
 ![All effect image](asset/all_effect.png)
 
-| Effect               | Type       | Description                                                                                                                                                                    |
-|----------------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Long Legs            | Beneficial | Allows stepping up full blocks without jumping.                                                                                                                                |
-| Liquid Walker        | Neutral    | Walk on water. A stronger version is required to walk on lava.                                                                                                                 |
-| Ore Sense            | Beneficial | Grants an X-ray overlay highlighting nearby ores.                                                                                                                              |
-| Resonance            | Neutral    | Transmits your active effects to nearby entities within a certain radius.                                                                                                      |
-| Reactivation         | Beneficial | Multiplies the time left on active effects, up to 16 minutes (not Berserk).                                                                   |
-| Purification         | Beneficial | Instantly cleanses all negative effects without removing active bonuses.                                                                                                       |
-| Petrification        | Harmful    | Completely immobilizes the entity but makes it immune to damage.                                                                                                             |
-| Acidity              | Harmful    | Deals continuous damage to entities and melts weak blocks in the terrain.                                                                                                      |
-| Ignition             | Active     | Sets the entity on fire. Throws fireballs via keybind. Protects from freezing. Smelts blocks when used on terrain.                                       |
-| Teleportation        | Neutral    | Teleports the entity randomly. The Strong version guarantees teleportation to the player's home/spawn point.                                                                   |
-| Thorns               | Beneficial | Same as the enchantement, damage whoever attacked you.                                                                                                                         |
-| Brain Washing        | Harmful    | Rallies undead mobs to attack your enemies, scrambles villager prices, and disorients the player.                                                                              |
-| Freezing             | Harmful    | Vanilla effect: gradually freezes the entity, slowing then damaging it. Ignition protects from it. Freezes nearby water when used on terrain.                                  |
-| Alchemist            | Beneficial | Turns up to 8 coal/charcoal items into their gold variants.                                                                                                                    |
-| Death                | Harmful    | Inflicts massive, unavoidable damage that rapidly consumes health until death. Don't work to full efficiency on bosses.                                                        |
-| Saturation           | Beneficial | Progressively restores the hunger and saturation bars over time.                                                                                                               |
-| Double Health        | Beneficial | Instantly doubles max health with absorption hearts (these do not regenerate).                                                                                                 |
-| Resurrection         | Beneficial | Acts as a Totem of Undying, cheating death and teleporting the player to an anchor point when used on terrain.                                                                 |
-| Infinity             | Beneficial | Makes active effects permanent, but permanently reduces max health by 2 hearts per effect. No effect on Berserk, Ghost Walk and Counter-effect.                                              |
-| Short Cooldown       | Beneficial | Drastically reduces the cooldown times for potions and active abilities.                                                                                                       |
-| Long Cooldown        | Harmful    | Drastically increases the cooldown times for potions and active abilities.                                                                                                     |
-| Masking              | Neutral    | Hides visible potion effects on items and entities.                                                                                                                            |
-| Unstable             | Harmful    | Grants random negative effects andd the entity have a high chance to explode.                                                                                                  |
-| Vampirism            | Beneficial | Grants lifesteal on melee attacks, but causes the entity to burn in direct sunlight.                                                                                           |
-| Stun                 | Harmful    | Briefly paralyzes the entity, preventing all actions.                                                                                                                          |
-| Hands Bound          | Harmful    | Completely prevents breaking blocks, attacking entities, and interacting with blocks (e.g., chests).                                                                           |
-| Aftermath            | Harmful    | Instantly kills the entity if their health is below 50% when the effect ends.                                                                                                  |
-| Berserk              | Neutral    | Grants extreme speed, strength, and invulnerability. Applies the *Aftermath* effect when it ends.                                                                              |
-| Ghost Walk           | Beneficial | Allows phasing through solid blocks, but drastically reduces the player's vision.                                                                                              |
-| Giant                | Beneficial | Massively increases player size, reach, jump height, and speed, but makes you an easier target.                                                                                |
-| Dwarfism             | Neutral    | Drastically reduces player size and reach, allowing you to sneak into tiny spaces.                                                                                             |
-| Photosynthesis       | Beneficial | Gradually restores the hunger bar as long as the entity is in direct sunlight.                                                                                                 |
-| Oblivion             | Harmful    | Randomly drop a portion (25%) of the entity's inventory.                                                                                                                       |
-| Adhesion             | Beneficial | Allows the entity to stick to surfaces and climb vertical walls.                                                                                                               |
-| Rust                 | Harmful    | Rapidly damages the durability of the affected entity's equipped armor.                                                                                                        |
-| XP Boost             | Beneficial | Drastically increases the amount of experience gained from all sources.                                                                                                        |
-| XP Reduction         | Harmful    | Drastically decreases the amount of experience gained from all sources.                                                                                                        |
-| XP Life              | Neutral    | Replaces the standard health bar with the player's experience bar.                                                                                                             |
-| Zeus Benediction     | Active     | Summons lightning strikes on melee targets or manually via keybind.                                                                                                            |
-| Medusa Benediction   | Active     | Petrifies any entity that looks directly at you.                                                                                                                               |
-| Active Teleportation | Active     | Instantly teleports the player to the exact block in their crosshair on command. <br/>                                                                                         |
-| Pregnant             | Neutral    | Triggers a gestation period that eventually spawns baby mobs. Milk or a totem ends it without a birth. Without a child to come (effect injected with a syringe), it is shown as Miscarriage. |
-| Love                 | Active     | Allows the player to breed any compatible species of animals instantly giving the affected entity the status effect Pregnant (Ear me out... not as weird as it seems... ok ?). Thrown at mobs: hostile ones stop attacking the thrower, passive and neutral ones follow them. |
-| Midas Benediction    | Neutral    | Transforms the affected entity's equipped armors and weapons into their golden versions.                                                                                       |
-| Cold                 | Harmful    | Causes random coughing and transmits the disease to nearby entities.                                                                                                           |
-| Asthma               | Harmful    | Depletes the oxygen bar when running (even on land) and inflicts suffocation damage.                                                                                           |
-| Clumsiness           | Harmful    | Forces the target to randomly drop the items they are holding.                                                                                                                 |
-| Paranoia             | Harmful    | Causes the player to hear terrifying, fake monster sounds.                                                                                                                     |
-| Hydrophobia          | Harmful    | Inflicts heavy, continuous damage when in contact with water or rain.                                                                                                          |
-| Zombie Contagion     | Harmful    | Infects the entity, eventually transforming them into a zombie.                                                                                                                |
-| Empathy              | Neutral    | Links the affected entity to its target, therefore, it receives a portion of the damage dealt.                                                                                 |
-| Magnetism            | Neutral    | Attracts and sucks up all dropped items in a wide radius around the player.                                                                                                    |
-| Reality Check        | Harmful    | Applies a movement slowdown based on how full/heavy the player's inventory is.                                                                                                 |
-| Senescence           | Harmful    | Ages players, makes baby mobs grow up instantly, makes adult animals sterile and wears everything else down. Oxidizes copper and crumbles stone when used on terrain.          |
-| Rejuvenation         | Beneficial | Gradually rejuvenates players, turns mobs back into babies and cures zombie villagers.                                                                                         |
-| Bouncing             | Neutral    | Bounce off floors and walls without fall damage. Sneaking cancels both, like on a slime block.                                                                                 |
-| Recall               | Neutral    | When the effect runs out, returns the entity to where it received it, with the health it had. Milk or death cancels it.                                                        |
-| Activation           | Neutral    | The entity powers redstone components around it like a block of redstone.                                                                                                      |
-| Echolocation         | Beneficial | Regular pulses outline nearby creatures through walls, for the player only.                                                                                                    |
-| Warden's Echo        | Active     | Echolocation with a shorter range, plus the Warden's sonic boom via keybind: it fires straight ahead, through walls, and hits everything in line.                                                                                                 |
-| Weight               | Neutral    | Too heavy to jump on land or swim: the entity sinks and walks on the bottom, but can jump from there. Jump Boost restores a normal jump on land. |
-| Counter-effect       | Neutral    | Blocks every new effect, good or bad, unless its level is higher than its own.                                                                                                 |
-| Ageless              | Beneficial | Aging is frozen. Granted by the Philosopher's Stone (not brewable).                                                                                                            |
+| &nbsp;&nbsp;Icon&nbsp;&nbsp;                                                                                       | Effect               | Type       | Description                                                                                                                                                                    |
+|--------------------------------------------------------------------------------------------------------------------|----------------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/long_leg.png" width="36" alt="">         | Long Legs            | Beneficial | Allows stepping up full blocks without jumping.                                                                                                                                |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/liquid_walker.png" width="36" alt="">    | Liquid Walker        | Neutral    | Walk on water. A stronger version is required to walk on lava.                                                                                                                 |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/ore_sense.png" width="36" alt="">        | Ore Sense            | Beneficial | Grants an X-ray overlay highlighting nearby ores.                                                                                                                              |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/resonance.png" width="36" alt="">        | Resonance            | Neutral    | Transmits your active effects to nearby entities within a certain radius.                                                                                                      |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/reactivation.png" width="36" alt="">     | Reactivation         | Beneficial | Multiplies the time left on active effects, up to 16 minutes (not Berserk).                                                                   |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/purification.png" width="36" alt="">     | Purification         | Beneficial | Instantly cleanses all negative effects without removing active bonuses.                                                                                                       |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/petrification.png" width="36" alt="">    | Petrification        | Harmful    | Completely immobilizes the entity but makes it immune to damage.                                                                                                             |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/acid.png" width="36" alt="">             | Acidity              | Harmful    | Deals continuous damage to entities and melts weak blocks in the terrain.                                                                                                      |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/ignition.png" width="36" alt="">         | Ignition             | Active     | Sets the entity on fire. Throws fireballs via keybind. Protects from freezing. Smelts blocks when used on terrain.                                       |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/teleportation.png" width="36" alt="">    | Teleportation        | Neutral    | Teleports the entity randomly. The Strong version guarantees teleportation to the player's home/spawn point.                                                                   |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/thorns.png" width="36" alt="">           | Thorns               | Beneficial | Same as the enchantement, damage whoever attacked you.                                                                                                                         |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/brainwashing.png" width="36" alt="">     | Brain Washing        | Harmful    | Rallies undead mobs to attack your enemies, scrambles villager prices, and disorients the player.                                                                              |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/alchemist.png" width="36" alt="">        | Alchemist            | Beneficial | Turns up to 8 coal/charcoal items into their gold variants.                                                                                                                    |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/death.png" width="36" alt="">            | Death                | Harmful    | Inflicts massive, unavoidable damage that rapidly consumes health until death. Don't work to full efficiency on bosses.                                                        |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/saturation.png" width="36" alt="">       | Saturation           | Beneficial | Progressively restores the hunger and saturation bars over time.                                                                                                               |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/double_health.png" width="36" alt="">    | Double Health        | Beneficial | Instantly doubles max health with absorption hearts (these do not regenerate).                                                                                                 |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/resurrection.png" width="36" alt="">     | Resurrection         | Beneficial | Acts as a Totem of Undying, cheating death and teleporting the player to an anchor point when used on terrain.                                                                 |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/infinity.png" width="36" alt="">         | Infinity             | Beneficial | Makes active effects permanent, but permanently reduces max health by 2 hearts per effect. No effect on Berserk, Ghost Walk and Counter-effect.                                              |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/short_cooldown.png" width="36" alt="">   | Short Cooldown       | Beneficial | Drastically reduces the cooldown times for potions and active abilities.                                                                                                       |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/long_cooldown.png" width="36" alt="">    | Long Cooldown        | Harmful    | Drastically increases the cooldown times for potions and active abilities.                                                                                                     |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/masking.png" width="36" alt="">          | Masking              | Neutral    | Hides visible potion effects on items and entities.                                                                                                                            |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/unstable.png" width="36" alt="">         | Unstable             | Harmful    | Grants random negative effects, and the entity has a high chance to explode.                                                                                                  |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/vampirism.png" width="36" alt="">        | Vampirism            | Beneficial | Grants lifesteal on melee attacks, but causes the entity to burn in direct sunlight.                                                                                           |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/stun.png" width="36" alt="">             | Stun                 | Harmful    | Briefly paralyzes the entity, preventing all actions.                                                                                                                          |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/no_interaction.png" width="36" alt="">   | Hands Bound          | Harmful    | Completely prevents breaking blocks, attacking entities, and interacting with blocks (e.g., chests).                                                                           |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/aftermath.png" width="36" alt="">        | Aftermath            | Harmful    | Instantly kills the entity if their health is below 50% when the effect ends.                                                                                                  |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/berserk.png" width="36" alt="">          | Berserk              | Neutral    | Grants extreme speed, strength, and invulnerability. Applies the *Aftermath* effect when it ends.                                                                              |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/ghost_walk.png" width="36" alt="">       | Ghost Walk           | Beneficial | Allows phasing through solid blocks, but drastically reduces the player's vision.                                                                                              |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/giant.png" width="36" alt="">            | Giant                | Beneficial | Massively increases player size, reach, jump height, and speed, but makes you an easier target.                                                                                |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/dwarf.png" width="36" alt="">            | Dwarfism             | Neutral    | Drastically reduces player size and reach, allowing you to sneak into tiny spaces.                                                                                             |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/photosynthesis.png" width="36" alt="">   | Photosynthesis       | Beneficial | Gradually restores the hunger bar as long as the entity is in direct sunlight.                                                                                                 |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/oblivion.png" width="36" alt="">         | Oblivion             | Harmful    | Randomly drop a portion (25%) of the entity's inventory.                                                                                                                       |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/adhesion.png" width="36" alt="">         | Adhesion             | Beneficial | Allows the entity to stick to surfaces and climb vertical walls.                                                                                                               |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/rust.png" width="36" alt="">             | Rust                 | Harmful    | Rapidly damages the durability of the affected entity's equipped armor.                                                                                                        |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/xp_boost.png" width="36" alt="">         | XP Boost             | Beneficial | Drastically increases the amount of experience gained from all sources.                                                                                                        |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/xp_reduction.png" width="36" alt="">     | XP Reduction         | Harmful    | Drastically decreases the amount of experience gained from all sources.                                                                                                        |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/xp_life.png" width="36" alt="">          | XP Life              | Neutral    | Replaces the standard health bar with the player's experience bar.                                                                                                             |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/zeus.png" width="36" alt="">             | Zeus Benediction     | Active     | Summons lightning strikes on melee targets or manually via keybind.                                                                                                            |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/medusa.png" width="36" alt="">           | Medusa Benediction   | Active     | Petrifies any entity that looks directly at you.                                                                                                                               |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/active_tp.png" width="36" alt="">        | Active Teleportation | Active     | Instantly teleports the player to the exact block in their crosshair on command. <br/>                                                                                         |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/pregnant.png" width="36" alt="">         | Pregnant             | Neutral    | Triggers a gestation period that eventually spawns baby mobs. Milk or a totem ends it without a birth. Without a child to come (effect injected with a syringe), it is shown as Miscarriage. |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/love.png" width="36" alt="">             | Love                 | Active     | Allows the player to breed any compatible species of animals instantly giving the affected entity the status effect Pregnant (Ear me out... not as weird as it seems... ok ?). Thrown at mobs: hostile ones stop attacking the thrower, passive and neutral ones follow them. |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/midas.png" width="36" alt="">            | Midas Benediction    | Neutral    | Transforms the affected entity's equipped armors and weapons into their golden versions.                                                                                       |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/cold.png" width="36" alt="">             | Cold                 | Harmful    | Causes random coughing and transmits the disease to nearby entities.                                                                                                           |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/asthma.png" width="36" alt="">           | Asthma               | Harmful    | Depletes the oxygen bar when running (even on land) and inflicts suffocation damage.                                                                                           |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/clumsiness.png" width="36" alt="">       | Clumsiness           | Harmful    | Forces the target to randomly drop the items they are holding.                                                                                                                 |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/paranoia.png" width="36" alt="">         | Paranoia             | Harmful    | Causes the player to hear terrifying, fake monster sounds.                                                                                                                     |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/hydrophobia.png" width="36" alt="">      | Hydrophobia          | Harmful    | Inflicts heavy, continuous damage when in contact with water or rain.                                                                                                          |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/zombie_contagion.png" width="36" alt=""> | Zombie Contagion     | Harmful    | Infects the entity, eventually transforming them into a zombie.                                                                                                                |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/empathy.png" width="36" alt="">          | Empathy              | Neutral    | Links the affected entity to its target, therefore, it receives a portion of the damage dealt.                                                                                 |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/magnetism.png" width="36" alt="">        | Magnetism            | Neutral    | Attracts and sucks up all dropped items in a wide radius around the player.                                                                                                    |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/reality_check.png" width="36" alt="">    | Reality Check        | Harmful    | Applies a movement slowdown based on how full/heavy the player's inventory is.                                                                                                 |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/senescence.png" width="36" alt="">       | Senescence           | Harmful    | Ages players, makes baby mobs grow up instantly, makes adult animals sterile and wears everything else down. Oxidizes copper and crumbles stone when used on terrain.          |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/rejuvenation.png" width="36" alt="">     | Rejuvenation         | Beneficial | Gradually rejuvenates players, turns mobs back into babies and cures zombie villagers.                                                                                         |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/bouncing.png" width="36" alt="">         | Bouncing             | Neutral    | Bounce off floors and walls without fall damage. Sneaking cancels both, like on a slime block.                                                                                 |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/recall.png" width="36" alt="">           | Recall               | Neutral    | When the effect runs out, returns the entity to where it received it, with the health it had. Milk or death cancels it.                                                        |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/activation.png" width="36" alt="">       | Activation           | Neutral    | The entity powers redstone components around it like a block of redstone.                                                                                                      |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/echolocation.png" width="36" alt="">     | Echolocation         | Beneficial | Regular pulses outline nearby creatures through walls, for the player only.                                                                                                    |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/warden_echo.png" width="36" alt="">      | Warden's Echo        | Active     | Echolocation with a shorter range, plus the Warden's sonic boom via keybind: it fires straight ahead, through walls, and hits everything in line.                                                                                                 |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/weight.png" width="36" alt="">           | Weight               | Neutral    | Too heavy to jump on land or swim: the entity sinks and walks on the bottom, but can jump from there. Jump Boost restores a normal jump on land. |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/counter_effect.png" width="36" alt="">   | Counter-effect       | Neutral    | Blocks every new effect, good or bad, unless its level is higher than its own.                                                                                                 |
+| <img src="src/main/resources/assets/potions-n-rituals/textures/mob_effect/ageless.png" width="36" alt="">          | Ageless              | Beneficial | Aging is frozen. Granted by the Philosopher's Stone (not brewable).                                                                                                            |
 
 ![Séparateur Simple](asset/separate_simple.png)
 
@@ -252,8 +251,9 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 - **Extract**: 
   - right-click with a glass bottle to bottle the mixture back out.
   - right-click with arrows to create tipped arrows imbued with the cauldron's effects (8 arrows per level for Death).
-  - right-click with an Alchemical Stone to charge it from the cauldron's contents (must be a available alchemical stone).
-- Be careful, if you make an unstable mixture or add an unstable potion to the cauldron, it will explode.
+  - right-click with empty Alchemical Stones to charge up to 8 of them per level (if a stone exists for that effect).
+- **Balance your mixtures**: with more than two effects, the good and the bad ones may only differ by one (configurable), or the mixture is unstable. Neutral effects do not count.
+- Be careful: an unstable mixture, or an unstable potion added to the cauldron, turns the whole content into an **Unstable potion**. The cauldron smokes for 4 seconds (configurable), then explodes. Empty it in time (bottles, arrows, stones) and nothing happens.
 
 <div align="center">
 
@@ -264,6 +264,10 @@ Every potion starts with an **Awkward Potion** unless stated otherwise.
 </div>
 
 Items capable of **storing potion essences** and **applying the effect to the terrain**.
+
+Charge them in a cauldron of potion, or in a Crafting Table: one potion surrounded by 8 empty stones. Right-click a block to use one.
+
+A **dispenser** uses a charged stone on the block in front of it. If the block is not suitable, or if there is none, it keeps the stone. A dropper just drops it. The Resurrection Stone only works in a player's hand.
 
 <div align="center">
 
@@ -278,6 +282,14 @@ Items capable of **storing potion essences** and **applying the effect to the te
 | Resurrection  | Grants Resurrection effect and sets teleport anchor point                               |
 | Freezing      | Freezes nearby water sources into ice in a radius. Strong: larger radius                |
 | Senescence    | Oxidizes copper by one stage and crumbles stone (stone → cobblestone → gravel → sand) in a radius |
+| Rejuvenation  | The reverse of Senescence, in a radius: copper loses one stage of oxidation, cracked bricks are repaired, gravel → cobblestone → stone |
+| Purification  | Clears Miasmatic Residue in a radius without releasing its cloud, and turns coarse dirt back into grass |
+| Glowing       | The block gives light on all its free sides, underwater too, until it is broken or moved |
+| Ghost Walk    | Opens a 3×3 passage, 3 blocks deep, for 10 s. Chests, unbreakable blocks and Horcruxes stay in place, and the wall waits for you to leave before closing |
+| Activation    | The block acts as a block of redstone for 10 s |
+| Zeus          | Lightning strikes the block after 2 s. On a lightning rod, it gives Charged Copper |
+| Thorns        | Raises stalagmites in a 3×3 area. They hurt and slow whoever touches them, then crumble after 3 s. Strong: larger area, more damage |
+| Unstable      | Turns the block into lit TNT that keeps its look and explodes after 2 s. Chests and blocks as hard as obsidian are refused. Strong: bigger explosion. To charge it in a cauldron, be quick: it smokes, then explodes. The Crafting Table is safe |
 
 ![Séparateur Simple](asset/separate_simple.png)
 
@@ -332,6 +344,10 @@ Great rituals (Thunderstorm, Nether Gate, Phoenix Quill, the permanent elixirs a
 
 
 </div>
+
+<details>
+
+<summary><strong>Want to create a ritual ?</strong></summary>
 
 ### Staging a ritual
 
@@ -388,6 +404,8 @@ A ritual may also put its performers to the test. Failing a trial breaks the rit
 
 The creatures vanish when the ritual ends. While a ritual runs, the items on its pedestals cannot be swapped or taken. In datagen, use `.trial(new Trials.Stay(60))`, once per trial.
 
+</details>
+
 > Pattern will be shown in-game with a book
 
 <div align="center">
@@ -433,6 +451,8 @@ Five in-game books with custom GUI, recipes, lore, and illustrations - no wiki r
 
 
 ## Spirit Dimension
+
+</div>
 
 A separate dimension reached with the **Spirit Mirror**. Using the mirror there brings you back to the Overworld. Operators can also use `/spirit`.
 Time stands still there: you don't age and baby mobs don't grow up.
@@ -523,6 +543,8 @@ Your Miasma level is shown above your inventory, and dark stains spread from the
 
 Operators can use `/miasma get|set`.
 
+<div align="center">
+
 ## Artifacts
 
 | Artifacts                | Description                                                                                                            |
@@ -533,7 +555,7 @@ Operators can use `/miasma get|set`.
 | Portal Seal Breaker      | Break the nether portal seal and builds a Nether portal                                                                |
 | Spirit Mirror            | Teleports to the Spirit Dimension, use it again there to come back to the Overworld (6 uses)                           |
 | Decoy                    | Distracts hostile mobs                                                                                                 |
-| Gauntlet of the Absolute | Stores up to 5 alchemical stone effects; cycle & apply on terrain (64 uses, 5 s cooldown, both configurable). Refuses Resurrection stones, and some effects cost more uses (8 for Alchemist by default, set per effect in the config) |
+| Gauntlet of the Absolute | Stores up to 5 alchemical stone effects; cycle & apply on terrain (64 uses, 5 s cooldown, both configurable). Refuses Resurrection stones, and some effects cost more uses (8 for Alchemist and Zeus by default, set per effect in the config) |
 | Invisibility Ring        | Grants invisibility while held                                                                                         |
 | Invisibility Cloak       | Wearable chestplate granting invisibility +2 armor                                                                     |
 | Phoenix Quill            | Write and execute any command at the cost of your health and xp. The price depends on the command (`/gamemode`, `/kill` cost the most, `/give`, `/item`, `/tp` about half, `/effect` less, chat commands are free) and is shown while writing (still pretty op if you know what you are doing). Server administration commands (`/op`, `/ban`, `/stop`, `/datapack`...) are refused, and so is `/aging ageless`. Some words are refused anywhere in a command: `command_block`, `phoenix_quill` and `philosophers_stone`. Both lists are in the config, and an entry may name a sub-command (`aging ageless`) |

@@ -1,6 +1,11 @@
 package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.TerrainEffect;
+import com.matibi.potionsnrituals.horcrux.HorcruxManager;
+import com.matibi.potionsnrituals.mixin.PrimedTntAccessor;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -13,11 +18,14 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.PrimedTnt;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level.ExplosionInteraction;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-public class UnstableEffect extends MobEffect {
+public class UnstableEffect extends MobEffect implements TerrainEffect {
     public UnstableEffect() {
         super(MobEffectCategory.HARMFUL, 0x000000);
     }
@@ -74,5 +82,27 @@ public class UnstableEffect extends MobEffect {
             world.playSound(null, target.blockPosition(), SoundEvents.BREWING_STAND_BREW,
                     SoundSource.PLAYERS, 0.7f, 0.9f + r.nextFloat() * 0.2f);
         }
+    }
+
+    /** Le bloc devient une TNT allumée qui garde son apparence. */
+    @Override
+    public void useOnBlock(ServerLevel world, @Nullable Player player, BlockPos block, Direction face, int duration, int amplifier) {
+        ModConfig cfg = ModConfig.get();
+        PrimedTnt tnt = new PrimedTnt(world, block.getX() + 0.5, block.getY(), block.getZ() + 0.5, player);
+        tnt.setBlockState(world.getBlockState(block));
+        tnt.setFuse(Math.max(1, cfg.unstable_stone_fuse));
+        ((PrimedTntAccessor) tnt).pnr$setExplosionPower(cfg.unstable_stone_power + amplifier * cfg.unstable_stone_power_per_level);
+
+        world.removeBlock(block, false);
+        world.addFreshEntity(tnt);
+        world.playSound(null, block, SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1.0F, 1.0F);
+    }
+
+    /** Ni coffre, ni bloc très dur (obsidienne, bedrock...), ni Horcruxe, qui serait détruit d'un clic. */
+    @Override
+    public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
+        BlockState state = world.getBlockState(block);
+        float hardness = state.getDestroySpeed(world, block);
+        return state.isAir() || state.hasBlockEntity() || hardness < 0 || hardness >= 50 || HorcruxManager.isHorcruxBlock(world, block);
     }
 }

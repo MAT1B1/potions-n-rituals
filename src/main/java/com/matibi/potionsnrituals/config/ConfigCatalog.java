@@ -115,7 +115,7 @@ public final class ConfigCatalog {
                 page("brewing", ModItems.MATERIA_PRIMA,
                         stack("max_potion_stack"), stack("max_splash_potion_stack"), stack("max_lingering_potion_stack"), stack("alchemical_stone_stack"),
                         number("blaze_replacer_fuel", 40).from(1).restart(),
-                        number("max_diff", 5), number("default_hit", 64).from(1), number("instant_hit", 64).from(1))
+                        number("max_diff", 5), time("unstable_cauldron_fuse", 30), number("default_hit", 64).from(1), number("instant_hit", 64).from(1))
         ));
     }
 
@@ -146,7 +146,9 @@ public final class ConfigCatalog {
                 // Combat
                 effect("combat", ModEffects.VAMPIRISM, gain("vampirism_heal", 1), gain("vampirism_heal_per_level", 1)),
                 effect("combat", ModEffects.EMPATHY, gain("empathy_dmg", 1), gain("empathy_dmg_per_level", 1)),
-                effect("combat", ModEffects.THORNS, gain("base_thorns", 1), gain("thorns_per_level", 1)),
+                effect("combat", ModEffects.THORNS, gain("base_thorns", 1), gain("thorns_per_level", 1),
+                        blocks("thorns_stone_radius", 4), blocks("thorns_stone_radius_per_level", 2),
+                        hearts("thorns_stone_damage", 20), hearts("thorns_stone_damage_per_level", 20), time("thorns_stone_duration", 60).from(1)),
                 effect("combat", ModEffects.DEATH,
                         share("boss_death_damage"), share("boss_death_backlash"), share("undead_death_heal"), share("undead_death_backlash"),
                         number("death_arrows_per_level", 64)),
@@ -157,7 +159,8 @@ public final class ConfigCatalog {
                 effect("combat", ModEffects.UNSTABLE,
                         share("unstable_explosion_chance"), share("unstable_explosion_chance_per_level"),
                         number("unstable_explosion_power", 10), number("unstable_explosion_power_per_level", 5),
-                        seconds("unstable_effect_seconds", 60), seconds("unstable_effect_seconds_per_level", 60)),
+                        seconds("unstable_effect_seconds", 60), seconds("unstable_effect_seconds_per_level", 60),
+                        number("unstable_stone_power", 10), number("unstable_stone_power_per_level", 5), time("unstable_stone_fuse", 30).from(1)),
                 effect("combat", ModEffects.RUST, gain("rust_damage", 0.05), number("rust_min_damage", 20)),
                 effect("combat", ModEffects.ACID,
                         blocks("acid_radius", 8), blocks("acid_radius_per_level", 4), blocks("acid_depth", 8), blocks("acid_depth_per_level", 4)),
@@ -197,7 +200,8 @@ public final class ConfigCatalog {
                         age("senescence_age_per_second", 5000), age("senescence_age_per_level", 5000),
                         blocks("senescence_radius", 8), blocks("senescence_radius_per_level", 4)),
                 effect("body", ModEffects.REJUVENATION,
-                        age("rejuvenation_age_per_second", 5000), age("rejuvenation_age_per_level", 5000), time("rejuvenation_cure_duration", 300).from(1)),
+                        age("rejuvenation_age_per_second", 5000), age("rejuvenation_age_per_level", 5000), time("rejuvenation_cure_duration", 300).from(1),
+                        blocks("rejuvenation_radius", 8)),
                 effect("body", ModEffects.AGELESS),
                 effect("body", ModEffects.PERM_HEALTH, known("perm_heal")),
                 effect("body", ModEffects.PERM_SPEED, known("perm_speed")),
@@ -209,7 +213,8 @@ public final class ConfigCatalog {
                         factor("reactivation_duration", 10).from(1), factor("reactivation_duration_per_level", 10),
                         time("reactivation_max_duration", 7200)),
                 effect("magic", ModEffects.RESONANCE, blocks("resonance_radius", 32), blocks("resonance_radius_per_level", 16)),
-                effect("magic", ModEffects.PURIFICATION, percent("miasma_purification_reduction"), percent("miasma_purification_threshold")),
+                effect("magic", ModEffects.PURIFICATION, percent("miasma_purification_reduction"), percent("miasma_purification_threshold"),
+                        blocks("purification_radius", 8)),
                 effect("magic", ModEffects.COUNTER_EFFECT, list("counter_effect_exceptions").of(Choice.EFFECT)),
                 effect("magic", ModEffects.MASKING, list("masking_exceptions").of(Choice.EFFECT)),
                 effect("magic", ModEffects.RECALL),
@@ -217,7 +222,8 @@ public final class ConfigCatalog {
                         blocks("teleportation_min_distance", 64), blocks("teleportation_max_distance", 64), number("tp_max_try", 200).from(1)),
                 effect("magic", ModEffects.ALCHEMIST, number("alchemist_max_items", 64)),
                 effect("magic", ModEffects.MIDAS_BENEDICTION, time("midas_interval", 30).from(1)),
-                effect("magic", ModEffects.GHOST_WALK, number("ghost_y_movement", 1), share("ghost_movement_absorber")),
+                effect("magic", ModEffects.GHOST_WALK, number("ghost_y_movement", 1), share("ghost_movement_absorber"),
+                        blocks("ghost_passage_radius", 4), blocks("ghost_passage_depth", 16).from(1), time("ghost_passage_duration", 60).from(1)),
                 // Esprit
                 effect("mind", ModEffects.ORE_SENSE,
                         blocks("ore_scan_range", 24), blocks("ore_scan_range_per_level", 12), time("ore_scan_interval", 5).from(1),
@@ -231,7 +237,7 @@ public final class ConfigCatalog {
                 effect("mind", ModEffects.REALITY_CHECK, share("reality_check_max_slowdown")),
                 effect("mind", ModEffects.MAGNETISM,
                         blocks("magnetism_range", 32), blocks("magnetism_range_per_level", 16), number("magnetism_pull_strength", 1)),
-                effect("mind", ModEffects.ACTIVATION, number("activation_signal", 15).from(1).strict()),
+                effect("mind", ModEffects.ACTIVATION, number("activation_signal", 15).from(1).strict(), time("activation_stone_duration", 300).from(1)),
                 effect("mind", ModEffects.XP_BOOST, factor("xp_boost_multiplier", 10), factor("xp_boost_multiplier_per_level", 10)),
                 effect("mind", ModEffects.XP_REDUCTION, factor("xp_reduction_divisor", 10).from(1), factor("xp_reduction_divisor_per_level", 10)),
                 effect("mind", ModEffects.XP_LIFE, hearts("xp_life_health_per_level", 20).from(0.5)),
@@ -244,7 +250,7 @@ public final class ConfigCatalog {
                 effect("power", ModEffects.ACTIVE_TP, blocks("active_teleport_range", 256), blocks("active_teleport_range_per_level", 64),
                         time("active_teleport_cooldown", 60), time("active_teleport_short_cooldown", 60), time("active_teleport_long_cooldown", 60)),
                 effect("power", ModEffects.ZEUS_BENEDICTION, blocks("zeus_range", 256), blocks("zeus_range_per_level", 64),
-                        time("zeus_cooldown", 60), time("zeus_short_cooldown", 60), time("zeus_long_cooldown", 60)),
+                        time("zeus_cooldown", 60), time("zeus_short_cooldown", 60), time("zeus_long_cooldown", 60), time("zeus_stone_delay", 30).from(1)),
                 effect("power", ModEffects.WARDEN_ECHO,
                         blocks("warden_echo_detection_range", 96), blocks("warden_echo_detection_range_per_level", 32),
                         hearts("warden_echo_damage", 60), blocks("warden_echo_attack_range", 96), blocks("warden_echo_attack_range_per_level", 32),
@@ -257,6 +263,9 @@ public final class ConfigCatalog {
         table("vampirism_heal", "vampirism_heal_per_level");
         table("empathy_dmg", "empathy_dmg_per_level");
         table("base_thorns", "thorns_per_level");
+        table("thorns_stone_radius", "thorns_stone_radius_per_level");
+        table("thorns_stone_damage", "thorns_stone_damage_per_level");
+        table("unstable_stone_power", "unstable_stone_power_per_level");
         table("unstable_explosion_chance", "unstable_explosion_chance_per_level");
         table("unstable_explosion_power", "unstable_explosion_power_per_level");
         table("unstable_effect_seconds", "unstable_effect_seconds_per_level");

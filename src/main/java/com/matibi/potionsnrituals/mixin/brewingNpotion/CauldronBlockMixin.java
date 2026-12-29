@@ -34,20 +34,14 @@ public class CauldronBlockMixin {
 
             if (itemContents != null && itemContents.hasEffects()) {
                 if (!level.isClientSide()) {
-                    if (BrewingCauldronBlock.isUnstable(itemContents.getAllEffects())) {
-                        BrewingCauldronBlock.explode(level, pos, player);
-                        if (!player.isCreative())
-                            itemStack.shrink(1);
-                        cir.setReturnValue(InteractionResult.SUCCESS);
-                        return;
-                    }
-
                     BlockState newState = ModBlocks.BREWING_CAULDRON.defaultBlockState().setValue(BrewingCauldronBlock.LEVEL, 1);
                     level.setBlock(pos, newState, 3);
 
                     BlockEntity be = level.getBlockEntity(pos);
-                    if (be instanceof BrewingCauldronBlockEntity cauldronBe)
+                    if (be instanceof BrewingCauldronBlockEntity cauldronBe) {
                         cauldronBe.setPotionContents(itemContents);
+                        if (BrewingCauldronBlock.isUnstable(itemContents.getAllEffects())) cauldronBe.startFuse(player);
+                    }
 
                     level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
                     if (!player.isCreative())

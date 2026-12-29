@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.datagen;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.block.custom.BloodTrailBlock;
 import com.matibi.potionsnrituals.block.custom.MiasmaticResidueBlock;
+import com.matibi.potionsnrituals.block.custom.StalagmiteBlock;
 import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlock;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
 import com.matibi.potionsnrituals.item.ModItems;
@@ -47,6 +48,10 @@ public class ModModelProvider extends FabricModelProvider {
         generateCauldronModel(gen);
         generateBloodTrailModel(gen);
         generateResidueModel(gen);
+        generateStalagmiteModel(gen);
+        // Invisibles : un modèle vide suffit, sans aucune texture.
+        for (Block unseen : List.of(ModBlocks.STONE_GLOW, ModBlocks.SPECTRAL))
+            gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(unseen, BlockModelGenerators.plainVariant(Identifier.withDefaultNamespace("block/air"))));
     }
 
     private void generateBlockNItem(BlockModelGenerators gen, Block block) {
@@ -138,6 +143,13 @@ public class ModModelProvider extends FabricModelProvider {
         genVariant(bloodMultipart, crossModel, true, true, true, true);
 
         gen.blockStateOutput.accept(bloodMultipart);
+    }
+
+    /** Les modèles vanilla de la stalagmite. */
+    private void generateStalagmiteModel(BlockModelGenerators gen) {
+        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.STALAGMITE)
+                .with(PropertyDispatch.initial(StalagmiteBlock.TIP).generate(tip -> BlockModelGenerators.plainVariant(
+                        ModelLocationUtils.getModelLocation(Blocks.POINTED_DRIPSTONE, tip ? "_up_tip" : "_up_frustum")))));
     }
 
     /** Un modèle par nombre de couches, comme la neige. Pas de rotation : les vagues de la texture se suivent d'un dépôt à l'autre. */

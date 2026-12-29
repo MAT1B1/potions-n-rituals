@@ -33,7 +33,7 @@ public class ModConfig {
     );
 
     /** Usure du Gantelet pour certains effets, « effet=usure ». Les autres coûtent 1. */
-    public static final List<String> DEFAULT_GAUNTLET_EFFECT_WEAR = List.of("alchemist=8");
+    public static final List<String> DEFAULT_GAUNTLET_EFFECT_WEAR = List.of("alchemist=8", "zeus=8");
 
     /** Commandes d'administration que la Plume de Phénix refuse d'écrire, même derrière {@code /execute ... run}. Une sous-commande suffit : « aging ageless ». */
     public static final List<String> DEFAULT_QUILL_FORBIDDEN_COMMANDS = List.of(
@@ -145,6 +145,8 @@ public class ModConfig {
 
     // ── Effect Combination ────────────────────────────────────────────────────
     @SerialEntry public int max_diff = 1;
+    /** Temps pendant lequel un chaudron instable fume avant d'exploser. */
+    @SerialEntry public int unstable_cauldron_fuse = 20 * 4;
 
     // ── Permanent Potion ──────────────────────────────────────────────────────
     @SerialEntry public double perm_heal = 2.0D;
@@ -230,6 +232,7 @@ public class ModConfig {
     @SerialEntry public float miasma_milk_reduction = 25.0f;
     @SerialEntry public float miasma_purification_reduction = 35.0f;
     @SerialEntry public float miasma_purification_threshold = 50.0f;
+    @SerialEntry public int purification_radius = 3;
 
     // ── Transfusion ───────────────────────────────────────────────────────────
     @SerialEntry public int transfusion_rejuvenation = 6000;
@@ -244,6 +247,7 @@ public class ModConfig {
     @SerialEntry public int rejuvenation_age_per_level = 50;
     @SerialEntry public int senescence_radius = 2;
     @SerialEntry public int senescence_radius_per_level = 1;
+    @SerialEntry public int rejuvenation_radius = 2;
 
     // ── Horcrux ───────────────────────────────────────────────────────────────
     @SerialEntry public float horcrux_backlash_damage = 30.0f;
@@ -253,6 +257,9 @@ public class ModConfig {
     // ── Ghost Walk ────────────────────────────────────────────────────────────
     @SerialEntry public float ghost_y_movement = 0.15f;
     @SerialEntry public float ghost_movement_absorber = 0.5f;
+    @SerialEntry public int ghost_passage_radius = 1;
+    @SerialEntry public int ghost_passage_depth = 3;
+    @SerialEntry public int ghost_passage_duration = 20 * 10;
 
     // ── Ignition ──────────────────────────────────────────────────────────────
     @SerialEntry public double fireball_speed = 1.5;
@@ -362,6 +369,11 @@ public class ModConfig {
     // ── Thorns ────────────────────────────────────────────────────────────────
     @SerialEntry public float base_thorns = 0.2f;
     @SerialEntry public float thorns_per_level = 0.1f;
+    @SerialEntry public int thorns_stone_radius = 1;
+    @SerialEntry public int thorns_stone_radius_per_level = 1;
+    @SerialEntry public float thorns_stone_damage = 2.0f;
+    @SerialEntry public float thorns_stone_damage_per_level = 1.0f;
+    @SerialEntry public int thorns_stone_duration = 20 * 3;
 
     // ── Unstable ──────────────────────────────────────────────────────────────
     @SerialEntry public int unstable_effect_seconds = 8;
@@ -370,6 +382,10 @@ public class ModConfig {
     @SerialEntry public float unstable_explosion_power_per_level = 1.0f;
     @SerialEntry public float unstable_explosion_chance = 0.30f;
     @SerialEntry public float unstable_explosion_chance_per_level = 0.20f;
+    @SerialEntry public int unstable_stone_fuse = 20 * 2;
+    /** 4 : la puissance d'une TNT. */
+    @SerialEntry public float unstable_stone_power = 4.0f;
+    @SerialEntry public float unstable_stone_power_per_level = 2.0f;
 
     // ── Reactivation ──────────────────────────────────────────────────────────
     @SerialEntry public int reactivation_duration = 2;
@@ -492,6 +508,7 @@ public class ModConfig {
 
     // ── Activation ────────────────────────────────────────────────────────────
     @SerialEntry public int activation_signal = 15;
+    @SerialEntry public int activation_stone_duration = 20 * 10;
 
     // ── Midas ─────────────────────────────────────────────────────────────────
     @SerialEntry public int midas_interval = 10;
@@ -514,6 +531,8 @@ public class ModConfig {
     @SerialEntry public int zeus_short_cooldown = 20;
     @SerialEntry public int zeus_cooldown = 20 * 5;
     @SerialEntry public int zeus_long_cooldown = 20 * 10;
+    /** Temps laissé pour reculer avant l'éclair de la pierre. */
+    @SerialEntry public int zeus_stone_delay = 20 * 2;
 
     @SerialEntry public double warden_echo_detection_range = 16.0;
     @SerialEntry public double warden_echo_detection_range_per_level = 4.0;

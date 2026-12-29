@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.block;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlockEntity;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlockEntity;
+import com.matibi.potionsnrituals.block.custom.spectral.SpectralBlockEntity;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,6 +29,16 @@ public class ModBlockEntities {
                     new BlockEntityType<>(
                             PedestalBlockEntity::new,
                             Set.of(ModBlocks.PEDESTAL)
+                    )
+            );
+
+    public static final BlockEntityType<SpectralBlockEntity> SPECTRAL =
+            Registry.register(
+                    BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                    ModUtils.id("spectral_block"),
+                    new BlockEntityType<>(
+                            SpectralBlockEntity::new,
+                            Set.of(ModBlocks.SPECTRAL)
                     )
             );
 

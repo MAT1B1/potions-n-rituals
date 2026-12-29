@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,7 +20,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Positions alimentées par les porteurs de l'effet Activation. SignalGetterMixin y répond comme s'il s'y trouvait un bloc de
+ * Positions alimentées par les porteurs de l'effet Activation, ou par sa pierre. SignalGetterMixin y répond comme s'il s'y trouvait un bloc de
  * redstone ; ici, on suit les déplacements et on prévient les blocs voisins, comme le jeu quand on pose ou casse ce bloc.
  */
 public class RedstoneAura {
@@ -29,12 +30,20 @@ public class RedstoneAura {
     /** Nombre de porteurs par position : deux joueurs peuvent se tenir au même endroit. */
     private static final Map<ServerLevel, Long2IntOpenHashMap> POWERED = new HashMap<>();
 
+    /** Blocs touchés par une pierre d'Activation, avec les ticks qui leur restent. */
+    private static final Map<ServerLevel, Long2IntOpenHashMap> TIMED = new HashMap<>();
+
     public static void register() {
-        ServerTickEvents.END_SERVER_TICK.register(_ -> List.copyOf(SOURCES.keySet()).forEach(RedstoneAura::update));
+        ServerTickEvents.END_SERVER_TICK.register(_ -> {
+            List.copyOf(SOURCES.keySet()).forEach(RedstoneAura::update);
+            TIMED.forEach(RedstoneAura::tickBlocks);
+        });
         // Avant la sauvegarde, pour ne pas laisser de lampes allumées dans le monde.
         ServerLifecycleEvents.SERVER_STOPPING.register(_ -> {
             List.copyOf(SOURCES.keySet()).forEach(RedstoneAura::release);
             SOURCES.clear();
+            TIMED.forEach((level, blocks) -> List.copyOf(blocks.keySet()).forEach(pos -> releaseBlock(level, pos)));
+            TIMED.clear();
             POWERED.clear();
         });
     }
@@ -42,6 +51,35 @@ public class RedstoneAura {
     public static void track(LivingEntity entity) {
         if (entity.level() instanceof ServerLevel level)
             SOURCES.putIfAbsent(entity, new Source(level, LongSet.of()));
+    }
+
+    public static void powerBlock(ServerLevel level, BlockPos pos, int ticks) {
+        boolean alreadyPowered = TIMED.computeIfAbsent(level, _ -> new Long2IntOpenHashMap()).put(pos.asLong(), ticks) > 0;
+        if (alreadyPowered) return;
+        add(level, pos.asLong());
+        notifyAround(level, pos);
+    }
+
+    private static void tickBlocks(ServerLevel level, Long2IntOpenHashMap blocks) {
+        for (long packed : blocks.keySet().toLongArray()) {
+            BlockPos pos = BlockPos.of(packed);
+            // Chunk déchargé : on attend son retour, sinon ses lampes resteraient allumées.
+            if (!level.isLoaded(pos)) continue;
+            int left = blocks.get(packed) - 1;
+            if (left > 0) {
+                blocks.put(packed, left);
+                if (left % 10 == 0)
+                    level.sendParticles(DustParticleOptions.REDSTONE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.4, 0.4, 0.4, 0.0);
+                continue;
+            }
+            blocks.remove(packed);
+            releaseBlock(level, packed);
+        }
+    }
+
+    private static void releaseBlock(ServerLevel level, long pos) {
+        remove(level, pos);
+        notifyAround(level, BlockPos.of(pos));
     }
 
     public static boolean isPowered(ServerLevel level, BlockPos pos) {

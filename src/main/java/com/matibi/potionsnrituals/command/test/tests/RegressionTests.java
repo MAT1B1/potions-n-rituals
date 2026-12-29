@@ -1,6 +1,9 @@
 package com.matibi.potionsnrituals.command.test.tests;
 
 import com.matibi.potionsnrituals.aging.AgingManager;
+import com.matibi.potionsnrituals.block.ModBlockEntities;
+import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlock;
+import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlockEntity;
 import com.matibi.potionsnrituals.command.test.TestContext;
 import com.matibi.potionsnrituals.command.test.TestRegistry;
 import com.matibi.potionsnrituals.command.test.TestResult;
@@ -24,6 +27,7 @@ import com.matibi.potionsnrituals.world.dimension.ModDimensions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.ServerLevel;
@@ -37,17 +41,21 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -184,6 +192,7 @@ public final class RegressionTests {
         var h = ctx.helper();
         List<Holder<MobEffect>> others = List.of(MobEffects.SPEED, MobEffects.POISON, ModEffects.GIANT, ModEffects.ACID, ModEffects.LOVE);
         ItemStack unstable = PotionContents.createItemStack(Items.POTION, ModPotions.UNSTABLE);
+        int fuse = ModConfig.get().unstable_cauldron_fuse;
         return MiasmaTests.onPlatform(ctx, pos -> MiasmaTests.inSurvival(ctx, () -> {
             for (Holder<MobEffect> other : others) {
                 ctx.level().setBlockAndUpdate(pos, Blocks.CAULDRON.defaultBlockState());
@@ -191,12 +200,46 @@ public final class RegressionTests {
                         new net.minecraft.world.item.alchemy.Potion("test", new MobEffectInstance(other, 600)))), pos);
                 h.assertFalse(ctx.level().getBlockState(pos).is(Blocks.CAULDRON), "the first potion is poured");
                 useOn(ctx.player(), unstable.copy(), pos);
-                h.assertTrue(ctx.level().getBlockState(pos).isAir(), "it explodes with " + other.getRegisteredName());
                 h.assertTrue(ctx.player().getMainHandItem().isEmpty(), "the potion is used up");
+                h.assertTrue(cauldronHolds(ctx, pos, ModPotions.UNSTABLE), "it becomes an Unstable potion with " + other.getRegisteredName());
+                tickCauldron(ctx, pos, fuse);
+                h.assertFalse(ctx.level().getBlockState(pos).isAir(), "it only smokes at first");
+                tickCauldron(ctx, pos, 1);
+                h.assertTrue(ctx.level().getBlockState(pos).isAir(), "then it explodes with " + other.getRegisteredName());
             }
             ctx.level().setBlockAndUpdate(pos, Blocks.CAULDRON.defaultBlockState());
             useOn(ctx.player(), unstable.copy(), pos);
-            h.assertTrue(ctx.level().getBlockState(pos).isAir(), "it explodes in an empty cauldron");
+            tickCauldron(ctx, pos, fuse);
+            useOn(ctx.player(), unstable.copy(), pos);
+            h.assertFalse(ctx.level().getBlockState(pos).isAir(), "not yet");
+            tickCauldron(ctx, pos, 1);
+            h.assertTrue(ctx.level().getBlockState(pos).isAir(), "it explodes when poured alone, and more of it does not delay it");
+
+            Inventory inventory = ctx.player().getInventory();
+            List<ItemStack> kept = new ArrayList<>();
+            for (int slot = 0; slot < inventory.getContainerSize(); slot++) kept.add(inventory.getItem(slot));
+            try {
+                for (ItemStack tool : List.of(new ItemStack(Items.GLASS_BOTTLE), new ItemStack(ModItems.ALCHEMICAL_STONE), new ItemStack(Items.ARROW))) {
+                    ctx.level().setBlockAndUpdate(pos, Blocks.CAULDRON.defaultBlockState());
+                    useOn(ctx.player(), unstable.copy(), pos);
+                    tickCauldron(ctx, pos, fuse);
+                    inventory.clearContent();
+                    useOn(ctx.player(), tool, pos);
+                    h.assertTrue(inventory.contains(stack -> BrewingCauldronBlock.isUnstable(stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getAllEffects())), "saved with " + tool);
+                    tickCauldron(ctx, pos, 2);
+                    h.assertTrue(ctx.level().getBlockState(pos).is(Blocks.CAULDRON), "an emptied cauldron is safe");
+                }
+            } finally {
+                for (int slot = 0; slot < kept.size(); slot++) inventory.setItem(slot, kept.get(slot));
+            }
+
+            useOn(ctx.player(), unstable.copy(), pos);
+            tickCauldron(ctx, pos, fuse);
+            BlockEntity saved = ctx.level().getBlockEntity(pos);
+            BlockEntity loaded = BlockEntity.loadStatic(pos, saved.getBlockState(), saved.saveWithFullMetadata(ctx.level().registryAccess()), ctx.level().registryAccess());
+            ctx.level().setBlockEntity(loaded);
+            tickCauldron(ctx, pos, 1);
+            h.assertTrue(ctx.level().getBlockState(pos).isAir(), "the fuse survives a reload");
             ctx.level().getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(8)).forEach(ItemEntity::discard);
 
             // L'ordre des effets d'un mélange suit celui des potions : le premier choisit la pierre chargée.
@@ -204,6 +247,19 @@ public final class RegressionTests {
             h.assertTrue(mixed.getFirst().is(ModEffects.ACID), "the order is kept");
             return TestResult.pass();
         }));
+    }
+
+    private static boolean cauldronHolds(TestContext ctx, BlockPos pos, Holder<Potion> potion) {
+        return ctx.level().getBlockEntity(pos) instanceof BrewingCauldronBlockEntity cauldron && cauldron.getPotionContents().is(potion);
+    }
+
+    /** Fait vieillir le chaudron, tant qu'il est là. */
+    private static void tickCauldron(TestContext ctx, BlockPos pos, int ticks) {
+        for (int tick = 0; tick < ticks; tick++) {
+            BlockState state = ctx.level().getBlockState(pos);
+            if (!(ctx.level().getBlockEntity(pos) instanceof BrewingCauldronBlockEntity cauldron)) return;
+            state.getTicker(ctx.level(), ModBlockEntities.BREWING_CAULDRON).tick(ctx.level(), pos, state, cauldron);
+        }
     }
 
     private static TestResult testResurrectionAnchor(TestContext ctx) {
@@ -215,12 +271,12 @@ public final class RegressionTests {
         try {
             h.clearEffects();
             TerrainEffect resurrection = (TerrainEffect) ModEffects.RESURRECTION.value();
-            resurrection.useOnBlock(ctx.level(), player, anchor, -1, 0);
+            resurrection.useOnBlock(ctx.level(), player, anchor, Direction.UP, -1, 0);
             h.assertNotNull(player.getAttached(ModAttachments.RESURRECTION_ANCHOR), "the stone sets an anchor");
             player.removeEffect(ModEffects.RESURRECTION);
             h.assertNull(player.getAttached(ModAttachments.RESURRECTION_ANCHOR), "no effect, no anchor");
 
-            resurrection.useOnBlock(ctx.level(), player, anchor, -1, 0);
+            resurrection.useOnBlock(ctx.level(), player, anchor, Direction.UP, -1, 0);
             AgingTests.lethalHit(ctx);
             h.assertTrue(player.isAlive(), "Resurrection saves the player");
             h.assertTrue(player.position().distanceTo(Vec3.atCenterOf(anchor)) < 2.0, "back at the anchor");

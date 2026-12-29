@@ -1,0 +1,8 @@
+[
+  {
+    "type": "potions-n-rituals:use_alchemical_stone"
+  },
+  {
+    "type": "minecraft:drop_item"
+  }
+]

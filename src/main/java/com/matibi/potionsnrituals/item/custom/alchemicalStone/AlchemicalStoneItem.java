@@ -54,7 +54,7 @@ public class AlchemicalStoneItem extends PotionItem {
                         player.sendOverlayMessage(
                                 Component.translatable("item.potions-n-rituals.alchemical_stone.block_not_good"));
                 } else {
-                    terrainEffect.useOnBlock(serverLevel, player, pos, effect.getDuration(), effect.getAmplifier());
+                    terrainEffect.useOnBlock(serverLevel, player, pos, context.getClickedFace(), effect.getDuration(), effect.getAmplifier());
                     applied = true;
                 }
             }

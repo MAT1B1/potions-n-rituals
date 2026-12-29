@@ -49,6 +49,7 @@
     "lock.LockGolemMixin",
     "world.LivingEntityMixin",
     "ZombieVillagerAccessor",
+    "PrimedTntAccessor",
     "ParseBoxResultAccessor",
     "aging.AgingDurationMixin",
     "aging.CloudDoseMixin",

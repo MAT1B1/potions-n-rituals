@@ -5,8 +5,11 @@ import com.matibi.potionsnrituals.block.custom.BagExitBlock;
 import com.matibi.potionsnrituals.block.custom.BagWallBlock;
 import com.matibi.potionsnrituals.block.custom.BloodTrailBlock;
 import com.matibi.potionsnrituals.block.custom.MiasmaticResidueBlock;
+import com.matibi.potionsnrituals.block.custom.StalagmiteBlock;
+import com.matibi.potionsnrituals.block.custom.StoneGlowBlock;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
 import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlock;
+import com.matibi.potionsnrituals.block.custom.spectral.SpectralBlock;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -18,6 +21,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
@@ -58,7 +62,33 @@ public class ModBlocks {
                     new BagExitBlock(properties
                             .strength(-1.0F, 3600000.0F)
                             .lightLevel(_ -> 10)
-                            .noOcclusion()));
+                            .noOcclusion())),
+
+            STONE_GLOW = regBlockOnly("stone_glow", properties ->
+                    new StoneGlowBlock(properties
+                            .strength(-1.0F, 3600000.8F)
+                            .lightLevel(LightBlock.LIGHT_EMISSION)
+                            .noCollision()
+                            .noLootTable()
+                            .noTerrainParticles()
+                            .replaceable()
+                            .pushReaction(PushReaction.POPPED))),
+
+            STALAGMITE = regBlockOnly("stalagmite", properties ->
+                    new StalagmiteBlock(properties
+                            .strength(1.0F)
+                            .sound(BlockSoundSets.POINTED_DRIPSTONE)
+                            .noCollision()
+                            .noLootTable()
+                            .pushReaction(PushReaction.POPPED)));
+
+    public static final SpectralBlock SPECTRAL = regBlockOnly("spectral_block", properties ->
+            new SpectralBlock(properties
+                    .strength(-1.0F, 3600000.0F)
+                    .noCollision()
+                    .noLootTable()
+                    .noTerrainParticles()
+                    .pushReaction(PushReaction.IMMOVEABLE)));
 
     private static Block reg(String name, Function<BlockBehaviour.Properties, Block> function, Component... tooltips) {
         Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, ModUtils.id(name))));
@@ -66,8 +96,8 @@ public class ModBlocks {
         return Registry.register(BuiltInRegistries.BLOCK, ModUtils.id(name), toRegister);
     }
 
-    private static Block regBlockOnly(String name, Function<BlockBehaviour.Properties, Block> function) {
-        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, ModUtils.id(name))));
+    private static <T extends Block> T regBlockOnly(String name, Function<BlockBehaviour.Properties, T> function) {
+        T toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, ModUtils.id(name))));
         return Registry.register(BuiltInRegistries.BLOCK, ModUtils.id(name), toRegister);
     }
 

@@ -123,6 +123,14 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         registerWithAlchemicalStone("alchemist", "Alchemist");
         addItem("alchemical_stone.effect.freezing", "Freezing Stone");
         addItem("alchemical_stone.effect.levitation", "Levitation Stone");
+        addItem("alchemical_stone.effect.glowing", "Glowing Stone");
+        addItem("alchemical_stone.effect.purification", "Purification Stone");
+        addItem("alchemical_stone.effect.rejuvenation", "Rejuvenation Stone");
+        addItem("alchemical_stone.effect.ghost_walk", "Ghost Walk Stone");
+        addItem("alchemical_stone.effect.activation", "Activation Stone");
+        addItem("alchemical_stone.effect.zeus", "Zeus Stone");
+        addItem("alchemical_stone.effect.thorns", "Thorns Stone");
+        addItem("alchemical_stone.effect.unstable", "Unstable Stone");
         registerWithAlchemicalStone("senescence", "Senescence");
 
         registerElixir("perm_health", "Health");
@@ -198,6 +206,9 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("block.potions-n-rituals.pedestal", "Pedestal");
         t.add("block.potions-n-rituals.brewing_cauldron", "Brewing Cauldron");
         t.add("block.potions-n-rituals.miasmatic_residue", "Miasmatic Residue");
+        t.add("block.potions-n-rituals.stalagmite", "Stalagmite");
+        t.add("block.potions-n-rituals.stone_glow", "Glow");
+        t.add("block.potions-n-rituals.spectral_block", "Spectral Block");
     }
 
     private void generateAdvancements() {
@@ -288,6 +299,16 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.freezing", "Turns nearby water into ice");
         addItem("alchemical_stone.desc.freezing.strong", "Turns the water of a wide area into ice");
         addItem("alchemical_stone.desc.senescence", "Oxidizes copper and crumbles stone around");
+        addItem("alchemical_stone.desc.rejuvenation", "Repairs stone and cleans copper around");
+        addItem("alchemical_stone.desc.purification", "Clears Miasma off the ground and turns barren soil green again");
+        addItem("alchemical_stone.desc.glowing", "A block gives light until it is broken");
+        addItem("alchemical_stone.desc.ghost_walk", "Opens a passage in a wall, which closes afterwards");
+        addItem("alchemical_stone.desc.activation", "A block powers redstone for a while");
+        addItem("alchemical_stone.desc.zeus", "Calls lightning on a block. Step back quickly");
+        addItem("alchemical_stone.desc.thorns", "Raises stalagmites, which soon crumble to dust");
+        addItem("alchemical_stone.desc.thorns.strong", "More stalagmites, and sharper ones");
+        addItem("alchemical_stone.desc.unstable", "Turns a block into lit TNT that still looks the same");
+        addItem("alchemical_stone.desc.unstable.strong", "The explosion is much stronger");
         addItem("alchemical_stone.block_only", "Runes can only be used on blocks");
         addItem("alchemical_stone.block_not_good", "The block is not compatible");
         t.add("itemGroup.potions-n-rituals.alchemy", "Alchemy");

@@ -116,6 +116,22 @@ public class AlbedoBookItem extends CustomBookItem {
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.FREEZING))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.SENESCENCE)),
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.SENESCENCE))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.REJUVENATION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.REJUVENATION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.PURIFICATION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.PURIFICATION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.GLOWING)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.GLOWING))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.GHOST_WALK)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.GHOST_WALK))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ACTIVATION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ACTIVATION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ZEUS)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ZEUS))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.THORNS)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.THORNS))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.UNSTABLE)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.UNSTABLE))
                         )
         );
     }

@@ -28,6 +28,7 @@ import com.matibi.potionsnrituals.item.custom.talisman.DecoyItem;
 import com.matibi.potionsnrituals.item.custom.talisman.LockItem;
 import com.matibi.potionsnrituals.item.custom.talisman.TalismanItem;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
+import com.matibi.potionsnrituals.item.custom.alchemicalStone.UseStoneDispenseBehavior;
 import com.matibi.potionsnrituals.miasma.MiasmaManager;
 import com.matibi.potionsnrituals.network.ModNetworking;
 import com.matibi.potionsnrituals.potion.BreakablePotions;
@@ -63,6 +64,7 @@ public class PotionsNRituals implements ModInitializer {
 		MilestoneTrigger.register();
 		ModPotions.register();
 		ModEffects.register();
+		UseStoneDispenseBehavior.register();
 		ModItems.register();
 		ModAlchemicalStone.register();
 		ModRecipeSerializer.register();
