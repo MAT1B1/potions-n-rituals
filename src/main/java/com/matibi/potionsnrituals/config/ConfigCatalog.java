@@ -237,7 +237,8 @@ public final class ConfigCatalog {
                 effect("mind", ModEffects.ACTIVATION, number("activation_signal", 15).from(1).strict(), time("activation_stone_duration", 300).from(1)),
                 effect("mind", ModEffects.XP_BOOST, factor("xp_boost_multiplier", 10), factor("xp_boost_multiplier_per_level", 10), number("xp_boost_stone_multiplier", 20).from(1)),
                 effect("mind", ModEffects.XP_REDUCTION, factor("xp_reduction_divisor", 10).from(1), factor("xp_reduction_divisor_per_level", 10), number("xp_reduction_stone_divisor", 20).from(1), number("xp_reduction_stone_items", 8).from(1)),
-                effect("mind", ModEffects.XP_LIFE, hearts("xp_life_health_per_level", 20).from(0.5)),
+                effect("mind", ModEffects.XP_LIFE, hearts("xp_life_health_per_level", 20).from(0.5),
+                        number("xp_bottle_points", 5000).from(1), share("sculk_echo_shard_chance")),
                 effect("mind", ModEffects.CLUMSINESS, percent("drop_percentage"), time("clumsiness_stone_duration", 600).from(1)),
                 // Pouvoirs
                 effect("power", ModEffects.IGNITION, number("fireball_speed", 5),

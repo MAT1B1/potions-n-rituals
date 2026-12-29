@@ -453,6 +453,8 @@ public final class ModConfigLanguageHelper {
             {"xp_reduction_stone_divisor", "XP d'un minerai, divisée par la pierre", "XP of an ore, divided by the stone"},
             {"xp_reduction_stone_items", "Objets ajoutés à un minerai par la pierre", "Items added to an ore by the stone"},
             {"xp_life_health_per_level", "Vie payée par un niveau", "Health paid for by one level"},
+            {"xp_bottle_points", "XP rangée dans une Fiole d'Écho", "XP stored in an Echo Bottle"},
+            {"sculk_echo_shard_chance", "Chance d'un éclat d'écho dans le sculk, sans Fortune", "Chance of an echo shard from sculk, without Fortune"},
             {"brainwashing_range", "Distance où un monstre cherche une cible", "Distance at which a monster looks for a target"},
             {"brainwashing_price_multiplier", "Prix d'un villageois, au plus", "Villager price, at most"},
             {"activation_signal", "Force du signal", "Signal strength"},

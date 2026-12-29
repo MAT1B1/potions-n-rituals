@@ -42,6 +42,8 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.nigredo.craft.syringe.craft", "Une fiole, une pépite de fer, et peu de scrupules.");
         t.add("book.potions-n-rituals.nigredo.craft.blood.title", "Le Sang");
         t.add("book.potions-n-rituals.nigredo.craft.blood.body", "Frappez une créature avec la seringue : elle cède ses effets ou, si elle n'en a pas, son §4sang§r. Un clic droit la tourne contre vous.\n\nVersé au sol, le sang trace les §4rituels§r.");
+        t.add("book.potions-n-rituals.nigredo.craft.echo.title", "La Fiole d'Écho");
+        t.add("book.potions-n-rituals.nigredo.craft.echo.body", "Un §2éclat d'écho§r à l'alambic change une fiole vide. Le sculk en cache parfois.\n\nPuisez avec elle dans une réserve de §2Vie d'XP§r. Brisée, elle rend tout à qui la lance.");
         t.add("book.potions-n-rituals.citrinitas.how.chapter", "Accomplir un Rituel");
         t.add("book.potions-n-rituals.citrinitas.how.pedestal.title", "Le Piédestal");
         t.add("book.potions-n-rituals.citrinitas.how.pedestal.body", "Tapis rouge, dalle de pierre, muret en pierre taillée.\n\nPosez-y l'offrande.");
@@ -591,6 +593,8 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.nigredo.craft.syringe.craft", "A glass bottle, an iron nugget, and few scruples.");
         t.add("book.potions-n-rituals.nigredo.craft.blood.title", "Blood");
         t.add("book.potions-n-rituals.nigredo.craft.blood.body", "Hit a creature with the syringe: it yields its effects or, if it has none, its §4blood§r. Right-click to turn it on yourself.\n\nPoured on the ground, blood draws §4rituals§r.");
+        t.add("book.potions-n-rituals.nigredo.craft.echo.title", "The Echo Bottle");
+        t.add("book.potions-n-rituals.nigredo.craft.echo.body", "In a brewing stand, an §2echo shard§r changes an empty bottle. Sculk sometimes hides one.\n\nDraw with it from an §2XP Life§r store. Shattered, it returns everything to its thrower.");
         t.add("book.potions-n-rituals.citrinitas.how.chapter", "Performing a Ritual");
         t.add("book.potions-n-rituals.citrinitas.how.pedestal.title", "The Pedestal");
         t.add("book.potions-n-rituals.citrinitas.how.pedestal.body", "Red carpet, stone slab, stone brick wall.\n\nPlace the offering.");

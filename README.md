@@ -301,7 +301,7 @@ A stone changes **one block**: the one you touch. A **Strong** stone does the sa
 | Masking       | The block fades for 10 s and lets you through. Chests, unbreakable blocks and Horcruxes stay in place, and the block waits for you to leave before coming back |
 | Reality Check | A block made walk-through by Ghost Walk, or slippery ground, becomes normal again |
 | Clumsiness    | The block is as slippery as ice for 30 s |
-| XP Life       | Stores all your XP in the block, which gives it back to whoever breaks it. No explosion can destroy it. Only works in a player's hand |
+| XP Life       | Stores all your XP in the block, which gives it back to any player who breaks it, even a thief. Explosions cannot destroy it, but if anything else than a player does (a Wither for example), the XP is lost. Only works in a player's hand |
 | XP Boost      | The ore gives twice as much XP but no item. Iron, gold and copper ores give 2 XP. Silk Touch gets the plain ore |
 | XP Reduction  | The reverse of XP Boost: the ore drops one more item but half its XP. Silk Touch gets the plain ore |
 | Short Cooldown | The furnace, campfire or brewing stand works twice as fast for 1 min |
@@ -465,6 +465,7 @@ Five in-game books with custom GUI, recipes, lore, and illustrations - no wiki r
 | Syringe                 | Extract/inject potion effects from/to entities; if no potions effect is found, give a blood bag | Craft                                        |
 | Blood Bag               | Stores blood, places Blood Trail blocks                                                         | Syringe use                                  |
 | Young Blood Bag         | Blood of a baby mob. Transfused with a Syringe, it rejuvenates slightly (side effects: Paranoia) | Syringe use on a baby mob                    |
+| Echo Bottle             | Right-click an XP Life block to store up to 100 of its XP points in a Bottle o' Enchanting. Thrown, it gives them all back to the thrower; from a dispenser, it drops them as orbs. XP Boost never multiplies them | Brew an Echo Shard into a Glass Bottle. Sculk drops an Echo Shard as often as gravel drops flint (10%, more with Fortune) |
 | Alchemist's Ashes       | Ingredient of the Philosopher's Stone ritual                                                    | Left on the body of a player who died of old age |
 | Philosopher's Stone     | Consume it to return to Adulthood and become Ageless                                            | Ritual                                       |
 | Alchemical Nail         | Binds a mob, an item or a block to your soul (Horcrux)                                          | Craft (Philosopher's Stone + Iron Ingot)     |

@@ -163,6 +163,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         addItem("blood_bag", "Poche de Sang");
         addItem("young_blood_bag", "Poche de Sang Jeune");
         addItem("miasmatic_bucket", "Seau Miasmatique");
+        addItem("echo_bottle", "Fiole d'Écho");
         addItem("alchemist_ashes", "Cendres d'Alchimiste");
         addItem("philosophers_stone", "Pierre Philosophale");
         addItem("alchemical_nail", "Clou Alchimique");
@@ -335,7 +336,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.masking", "Un bloc s'efface un moment et laisse passer");
         addItem("alchemical_stone.desc.reality_check", "Rend solide un bloc traversable, ou sûr un sol glissant");
         addItem("alchemical_stone.desc.clumsiness", "Un bloc glisse comme la glace, un moment");
-        addItem("alchemical_stone.desc.xp_life", "Range votre XP dans un bloc. Le casser la rend");
+        addItem("alchemical_stone.desc.xp_life", "Range votre XP dans un bloc. Tout joueur qui le casse la prend");
         addItem("alchemical_stone.desc.xp_boost", "Un minerai donne bien plus d'XP, mais aucun objet");
         addItem("alchemical_stone.desc.xp_boost.strong", "Touche aussi les minerais autour");
         addItem("alchemical_stone.desc.xp_reduction", "Un minerai donne un objet de plus, mais aucune XP");
@@ -361,6 +362,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("tooltip.potions-n-rituals.talisman_charged_line", "Le talisman déborde d'énergie spirituelle.");
         t.add("tooltip.potions-n-rituals.bookmarks_count_line", "%s Marque-pages");
         t.add("tooltip.potions-n-rituals.imbued_line", "%s (%s coups restants)");
+        t.add("tooltip.potions-n-rituals.stored_xp", "%s points d'XP");
         t.add("tooltip.potions-n-rituals.capture_sphere.contains", "Contient: %s");
         t.add("tooltip.potions-n-rituals.horcrux", "Un fragment d'âme est lié à cet objet");
 

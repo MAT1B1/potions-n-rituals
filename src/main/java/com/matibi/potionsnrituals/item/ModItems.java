@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.item;
 
+import com.matibi.potionsnrituals.item.custom.EchoBottleItem;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.effect.ModEffects;
@@ -69,6 +70,8 @@ public class ModItems {
             BREAKABLE_POTION = register("breakable_potion", new BreakablePotionItem(props("breakable_potion")
                     .component(DataComponents.POTION_CONTENTS, PotionContents.EMPTY))),
             YOUNG_BLOOD_BAG = register("young_blood_bag", new YoungBloodBagItem(props("young_blood_bag"))),
+
+            ECHO_BOTTLE = register("echo_bottle", new EchoBottleItem(props("echo_bottle"))),
 
             // Vieillissement
             ALCHEMIST_ASHES = registerSimple("alchemist_ashes"),

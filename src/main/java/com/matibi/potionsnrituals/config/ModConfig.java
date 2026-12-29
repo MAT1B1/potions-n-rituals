@@ -579,6 +579,8 @@ public class ModConfig {
     @SerialEntry public int xp_reduction_stone_divisor = 2;
     @SerialEntry public int xp_reduction_stone_items = 1;
     @SerialEntry public float xp_life_health_per_level = 2.0f;
+    @SerialEntry public int xp_bottle_points = 100;
+    @SerialEntry public float sculk_echo_shard_chance = 0.1f;
 
     // ── Brainwashing ──────────────────────────────────────────────────────────
     @SerialEntry public double brainwashing_range = 16.0D;

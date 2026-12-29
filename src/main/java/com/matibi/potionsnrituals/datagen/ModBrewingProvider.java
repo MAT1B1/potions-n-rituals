@@ -2,15 +2,21 @@ package com.matibi.potionsnrituals.datagen;
 
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.potion.ModPotions;
+import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.BrewingProvider;
 import net.minecraft.data.recipes.BrewingRecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.packs.VanillaBrewingProvider;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.crafting.BrewingRecipe;
+import net.minecraft.world.item.crafting.PotionIngredient;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -52,6 +58,9 @@ public class ModBrewingProvider extends BrewingProvider {
             buildMix(mix.from(), mix.ingredient(), mix.to());
         }
         new BreakableVanillaMixes().buildRecipes();
+        // Depuis une fiole vide : la Potion étrange et l'éclat d'écho donnent déjà la Résonance.
+        output.accept(ResourceKey.create(Registries.RECIPE, ModUtils.id("brewing/echo_bottle")), new BrewingRecipe(
+                PotionIngredient.of(Items.GLASS_BOTTLE), PotionIngredient.of(Items.ECHO_SHARD), new ItemStackTemplate(ModItems.ECHO_BOTTLE)), null);
     }
 
     /** Toute potion enregistrée a sa version cassable, même sans recette dans le mod. */

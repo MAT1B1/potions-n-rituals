@@ -88,6 +88,13 @@ public class DisguiseBlock extends Block implements EntityBlock {
         level.setBlock(pos, original(level, pos), SILENT);
     }
 
+    /** Retire au plus {@code max} points de la réserve ; une fois vide, le bloc d'origine revient. */
+    public static int drainXp(ServerLevel level, BlockPos pos, DisguiseBlockEntity disguise, int max) {
+        int taken = disguise.takeXp(max);
+        if (disguise.xp() == 0) level.setBlock(pos, disguise.original(), SILENT);
+        return taken;
+    }
+
     /** Le bloc caché ici, ou de l'air si son contenu a disparu. */
     public static BlockState original(BlockGetter level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof DisguiseBlockEntity disguise ? disguise.original() : Blocks.AIR.defaultBlockState();

@@ -1,5 +1,13 @@
 package com.matibi.potionsnrituals.command.test.tests;
 
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownExperienceBottle;
+import net.minecraft.world.level.block.entity.BrewingStandBlockEntity;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.BrewingInput;
+import net.minecraft.resources.ResourceKey;
+import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
+import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.block.custom.disguise.ChargedOreBlock;
 import com.matibi.potionsnrituals.block.custom.disguise.DisguiseBlock;
 import com.matibi.potionsnrituals.block.custom.disguise.DisguiseBlockEntity;
@@ -85,6 +93,8 @@ public final class BlockStoneTests {
         TestRegistry.register("ghost_walk_stone_hides_a_passage", BlockStoneTests::testGhostWalk);
         TestRegistry.register("clumsiness_stone_makes_ground_slippery", BlockStoneTests::testClumsiness);
         TestRegistry.register("xp_life_stone_stores_xp", BlockStoneTests::testXpLife);
+        TestRegistry.register("echo_bottle_carries_xp", BlockStoneTests::testEchoBottle);
+        TestRegistry.register("sculk_drops_echo_shards", BlockStoneTests::testSculk);
         TestRegistry.register("xp_stones_change_ores", BlockStoneTests::testOres);
         TestRegistry.register("cooldown_stones_change_machines", BlockStoneTests::testCooldowns);
         TestRegistry.register("reactivation_stone_wakes_a_trial_spawner", BlockStoneTests::testReactivation);
@@ -432,6 +442,12 @@ public final class BlockStoneTests {
                     h.assertEquals(points + 3, StoredXp.points(player), "given back to the point, XP Boost or not");
                     h.assertEquals(levels, player.experienceLevel, "same level");
                 }
+
+                set(ctx, pos, Blocks.STONE);
+                stone.useOnBlock(ctx.level(), player, pos, Direction.UP, 1, 0);
+                ctx.level().destroyBlock(pos, true);
+                h.assertEquals(0, collect(ctx, pos)[1], "destroyed by anything else than a player, the XP is lost");
+                h.assertEquals(0, StoredXp.points(player), "for its owner too");
                 ctx.level().getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(2)).forEach(ItemEntity::discard);
                 return TestResult.pass();
             } finally {
@@ -440,6 +456,124 @@ public final class BlockStoneTests {
                 player.totalExperience = total;
             }
         }));
+    }
+
+    private static TestResult testEchoBottle(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        int level = player.experienceLevel, total = player.totalExperience;
+        float progress = player.experienceProgress;
+        return MiasmaTests.onPlatform(ctx, pos -> MiasmaTests.inSurvival(ctx, () -> {
+            ServerLevel world = ctx.level();
+            TestHelper h = ctx.helper();
+            int size = ModConfig.get().xp_bottle_points;
+            try {
+                var brew = ctx.server().getRecipeManager().getRecipeFor(RecipeType.BREWING,
+                        new BrewingInput(new ItemStack(Items.GLASS_BOTTLE), new ItemStack(Items.ECHO_SHARD)), world);
+                h.assertTrue(brew.isPresent() && brew.get().value().getOutput().create().is(ModItems.ECHO_BOTTLE), "brewed from a glass bottle");
+                set(ctx, pos, Blocks.BREWING_STAND);
+                BrewingStandBlockEntity stand = (BrewingStandBlockEntity) world.getBlockEntity(pos);
+                h.assertTrue(stand.canPlaceItem(0, new ItemStack(Items.GLASS_BOTTLE)) && stand.canPlaceItem(3, new ItemStack(Items.ECHO_SHARD)), "both fit in the stand");
+
+                set(ctx, pos, Blocks.STONE);
+                ModBlocks.XP_STORE.disguise(world, pos, 0);
+                ((DisguiseBlockEntity) world.getBlockEntity(pos)).addXp(size + 7);
+                player.getInventory().clearContent();
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ECHO_BOTTLE, 3));
+                fill(player, pos);
+                h.assertEquals(7, ((DisguiseBlockEntity) world.getBlockEntity(pos)).xp(), "one bottle taken out of the block");
+                fill(player, pos);
+                h.assertTrue(at(ctx, pos) == Blocks.STONE, "emptied, the block is back to normal");
+                fill(player, pos);
+                h.assertEquals(1, player.getMainHandItem().getCount(), "nothing more to take");
+                ItemStack full = bottle(player, size), rest = bottle(player, 7);
+                h.assertFalse(full.isEmpty() || rest.isEmpty(), "one full bottle, one with the rest");
+
+                player.setExperienceLevels(0);
+                player.setExperiencePoints(0);
+                player.addEffect(new MobEffectInstance(ModEffects.XP_BOOST, 200, 0));
+                shatter(ctx, pos, full, player);
+                h.assertEquals(size, StoredXp.points(player), "the thrower gets it to the point, despite XP Boost");
+                h.assertEquals(0, collect(ctx, pos)[1], "without orbs");
+
+                shatter(ctx, pos, full, null);
+                List<ExperienceOrb> orbs = world.getEntitiesOfClass(ExperienceOrb.class, new AABB(pos).inflate(3));
+                h.assertEquals(size, orbs.stream().mapToInt(ExperienceOrb::getValue).sum(), "orbs from a dispenser");
+                for (ExperienceOrb orb : orbs) {
+                    player.takeXpDelay = 0;
+                    orb.playerTouch(player);
+                }
+                h.assertEquals(2 * size, StoredXp.points(player), "and XP Boost does not multiply them");
+
+                shatter(ctx, pos, new ItemStack(Items.EXPERIENCE_BOTTLE), player);
+                h.assertEquals(2 * size, StoredXp.points(player), "a normal bottle gives nothing directly");
+                int normal = collect(ctx, pos)[1];
+                h.assertTrue(normal >= 3 && normal <= 11, "but its usual orbs: " + normal);
+                return TestResult.pass();
+            } finally {
+                player.takeXpDelay = 0;
+                player.removeEffect(ModEffects.XP_BOOST);
+                player.getInventory().clearContent();
+                player.setExperienceLevels(level);
+                player.experienceProgress = progress;
+                player.totalExperience = total;
+            }
+        }));
+    }
+
+    private static void fill(ServerPlayer player, BlockPos pos) {
+        player.gameMode.useItemOn(player, player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+    }
+
+    private static ItemStack bottle(ServerPlayer player, int points) {
+        for (ItemStack stack : player.getInventory())
+            if (stack.is(Items.EXPERIENCE_BOTTLE) && Integer.valueOf(points).equals(stack.get(ModDataComponents.STORED_XP))) return stack.copy();
+        return ItemStack.EMPTY;
+    }
+
+    /** La bouteille tombe sur la plateforme, lancée par {@code thrower} ou par un distributeur. */
+    private static void shatter(TestContext ctx, BlockPos pos, ItemStack stack, ServerPlayer thrower) {
+        Vec3 from = Vec3.atCenterOf(pos.above());
+        ThrownExperienceBottle bottle = new ThrownExperienceBottle(ctx.level(), from.x, from.y, from.z, stack);
+        bottle.setOwner(thrower);
+        bottle.setDeltaMovement(0, -1, 0);
+        for (int i = 0; i < 20 && !bottle.isRemoved(); i++) bottle.tick();
+        ctx.helper().assertTrue(bottle.isRemoved(), "the bottle shattered");
+    }
+
+    private static TestResult testSculk(TestContext ctx) {
+        return MiasmaTests.onPlatform(ctx, pos -> {
+            TestHelper h = ctx.helper();
+            float chance = ModConfig.get().sculk_echo_shard_chance;
+            try {
+                ModConfig.get().sculk_echo_shard_chance = 0.1F;
+                assertBetween(h, 850, 1150, shards(ctx, pos, null, 0), "10% bare-handed, as flint");
+                assertBetween(h, 1270, 1590, shards(ctx, pos, Enchantments.FORTUNE, 1), "14% with Fortune I");
+                assertBetween(h, 2300, 2700, shards(ctx, pos, Enchantments.FORTUNE, 2), "25% with Fortune II");
+                h.assertEquals(10000, shards(ctx, pos, Enchantments.FORTUNE, 3), "always with Fortune III");
+                h.assertEquals(0, shards(ctx, pos, Enchantments.SILK_TOUCH, 1), "never with Silk Touch");
+                ModConfig.get().sculk_echo_shard_chance = 0.0F;
+                h.assertEquals(0, shards(ctx, pos, Enchantments.FORTUNE, 3), "the config can turn it off");
+                return TestResult.pass();
+            } finally {
+                ModConfig.get().sculk_echo_shard_chance = chance;
+            }
+        });
+    }
+
+    private static void assertBetween(TestHelper h, int min, int max, int actual, String message) {
+        h.assertTrue(actual >= min && actual <= max, message + ": " + actual);
+    }
+
+    /** Éclats d'écho obtenus en minant 10 000 blocs de sculk. */
+    private static int shards(TestContext ctx, BlockPos pos, ResourceKey<Enchantment> enchantment, int level) {
+        ItemStack hoe = new ItemStack(Items.DIAMOND_HOE);
+        if (enchantment != null) hoe.enchant(ctx.level().registryAccess().getOrThrow(enchantment), level);
+        int shards = 0;
+        for (int i = 0; i < 10000; i++)
+            for (ItemStack drop : Block.getDrops(Blocks.SCULK.defaultBlockState(), ctx.level(), pos, null, ctx.player(), hoe))
+                if (drop.is(Items.ECHO_SHARD)) shards += drop.getCount();
+        return shards;
     }
 
     private static TestResult testOres(TestContext ctx) {

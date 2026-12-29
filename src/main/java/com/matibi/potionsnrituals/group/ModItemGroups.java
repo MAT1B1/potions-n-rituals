@@ -100,6 +100,7 @@ public class ModItemGroups {
                         entries.accept(ModItems.MIASMATIC_BUCKET);
 
                         entries.accept(Items.GLASS_BOTTLE);
+                        entries.accept(ModItems.ECHO_BOTTLE);
                         addPotionType(Items.POTION, entries, all);
                         addPotionType(Items.SPLASH_POTION, entries, all);
                         addPotionType(Items.LINGERING_POTION, entries, all);

@@ -1,5 +1,9 @@
 package com.matibi.potionsnrituals.datacomponent;
 
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
+import net.minecraft.util.ExtraCodecs;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.util.ModUtils;
 import com.mojang.serialization.Codec;
@@ -47,6 +51,12 @@ public final class ModDataComponents {
                     .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.INT));
 
+    /** Points d'une bouteille d'XP remplie à une réserve ; une bouteille sans ce nombre reste celle du jeu. */
+    public static final DataComponentType<Integer> STORED_XP = register("stored_xp",
+            builder -> builder
+                    .persistent(ExtraCodecs.POSITIVE_INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
     public static final DataComponentType<UUID> LOCK_ID = register("lock_id",
             builder -> builder
                     .persistent(UUIDUtil.CODEC)
@@ -80,5 +90,9 @@ public final class ModDataComponents {
         ImbuedEffect.registerTooltip();
         PersonalBookmark.registerTooltip();
         CapturedMob.registerTooltip();
+        ItemTooltipCallback.EVENT.register((stack, _, _, lines) -> {
+            Integer points = stack.get(STORED_XP);
+            if (points != null) lines.add(Component.translatable("tooltip.potions-n-rituals.stored_xp", points).withStyle(ChatFormatting.GRAY));
+        });
     }
 }

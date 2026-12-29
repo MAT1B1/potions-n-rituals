@@ -39,6 +39,8 @@
     "effect.WeightMixin",
     "effect.WeightSwimmingMixin",
     "effect.XpMixin",
+    "effect.ExactXpOrbMixin",
+    "effect.StoredXpBottleMixin",
     "effect.ZeusMixin",
     "effect.ghost_walker.EntityMixin",
     "effect.ghost_walker.LivingEntityMixin",

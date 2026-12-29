@@ -31,6 +31,8 @@ public class NigredoBookItem extends CustomBookItem {
                                 .subChapter(ModItems.SYRINGE, "book.potions-n-rituals.nigredo.craft.syringe.title", sub -> sub
                                         .page(BookUtils.createCraftingPage("syringe", "book.potions-n-rituals.nigredo.craft.syringe.title", ModItems.SYRINGE, "book.potions-n-rituals.nigredo.craft.syringe.craft"))
                                         .page(BookUtils.createStandardPage("blood", "book.potions-n-rituals.nigredo.craft.blood.title", "book.potions-n-rituals.nigredo.craft.blood.body")))
+                                .subChapter(ModItems.ECHO_BOTTLE, "book.potions-n-rituals.nigredo.craft.echo.title", sub -> sub
+                                        .page(BookUtils.createStandardPage("echo_bottle", "book.potions-n-rituals.nigredo.craft.echo.title", "book.potions-n-rituals.nigredo.craft.echo.body")))
                         )
                         // ── Chapitre : Potions Customs ──────────────────────────────────
                         .chapter("book.potions-n-rituals.nigredo.chapter.potions", alch -> alch

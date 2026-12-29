@@ -1,5 +1,14 @@
 package com.matibi.potionsnrituals.util;
 
+import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.ItemInstance;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.item.ModItems;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableSource;
@@ -33,6 +42,8 @@ public class ModMobDrops {
     private record DropAction(EntityType<?> entity, Item item, float initialChance, float decreasePerDrop, float minChanceCap, int maxCount, boolean tiered) {}
 
     private static final List<DropAction> DROPS_REGISTRY = new ArrayList<>();
+    /** Chance du silex à chaque niveau de Fortune (10, 14, 25 puis 100 %), rapportée à celle sans Fortune. */
+    private static final float[] FLINT_FORTUNE = {1.0F, 10.0F / 7.0F, 2.5F, 10.0F};
 
     public static void register() {
         addTieredDrops(EntityTypes.CAT, ModItems.CLAW, 1.00f, 0.25f, 0.10f, 2);
@@ -50,6 +61,10 @@ public class ModMobDrops {
         // Écouteur d'événements de Fabric
         LootTableEvents.MODIFY.register(ModMobDrops::handleLootTable);
 
+        LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> {
+            if (Blocks.SCULK.getLootTable().filter(table::is).isPresent()) addEchoShard(context, drops);
+        });
+
         // Comme la patate empoisonnée : 2 % de chance sur une culture mature
         LootTableEvents.MODIFY.register((key, tableBuilder, _, _) -> {
             Identifier path = key.identifier();
@@ -58,6 +73,16 @@ public class ModMobDrops {
             else if (path.equals(Identifier.withDefaultNamespace("blocks/beetroots")))
                 addPoisonousCropDrop(tableBuilder, ModItems.POISONOUS_BEETROOT, Blocks.BEETROOTS, BlockStateProperties.AGE_3, 3);
         });
+    }
+
+    /** L'éclat d'écho du sculk suit le silex du gravier : mêmes bonus de Fortune, rien avec Toucher de soie. Lue à chaque bloc, la chance change sans redémarrer. */
+    private static void addEchoShard(LootContext context, List<ItemStack> drops) {
+        ItemInstance tool = context.getOptional(LootContextParams.TOOL);
+        if (drops.stream().anyMatch(stack -> stack.is(Items.SCULK)) || !ExplosionCondition.survivesExplosion().build().test(context)) return;
+        int fortune = tool == null ? 0 : EnchantmentHelper.getItemEnchantmentLevel(
+                context.getLevel().registryAccess().getOrThrow(Enchantments.FORTUNE), tool);
+        float chance = ModConfig.get().sculk_echo_shard_chance * FLINT_FORTUNE[Math.clamp(fortune, 0, FLINT_FORTUNE.length - 1)];
+        if (context.getRandom().nextFloat() < chance) drops.add(new ItemStack(Items.ECHO_SHARD));
     }
 
     private static void addPoisonousCropDrop(LootTable.Builder tableBuilder, Item item, Block crop, IntegerProperty ageProperty, int matureAge) {

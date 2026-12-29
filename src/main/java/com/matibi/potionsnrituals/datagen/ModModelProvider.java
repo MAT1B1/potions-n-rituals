@@ -288,7 +288,8 @@ public class ModModelProvider extends FabricModelProvider {
                 ModItems.ALCHEMIST_ASHES,
                 ModItems.PHILOSOPHERS_STONE,
                 ModItems.YOUNG_BLOOD_BAG,
-                ModItems.MIASMATIC_BUCKET
+                ModItems.MIASMATIC_BUCKET,
+                ModItems.ECHO_BOTTLE
         );
 
         items.forEach(item -> gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM));

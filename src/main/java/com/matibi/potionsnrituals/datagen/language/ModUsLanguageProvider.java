@@ -167,6 +167,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         addItem("blood_bag", "Blood Bag");
         addItem("young_blood_bag", "Young Blood Bag");
         addItem("miasmatic_bucket", "Miasmatic Bucket");
+        addItem("echo_bottle", "Echo Bottle");
         addItem("alchemist_ashes", "Alchemist's Ashes");
         addItem("philosophers_stone", "Philosopher's Stone");
         addItem("alchemical_nail", "Alchemical Nail");
@@ -339,7 +340,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.masking", "A block fades for a while and lets you through");
         addItem("alchemical_stone.desc.reality_check", "Makes a walk-through block solid, or slippery ground safe");
         addItem("alchemical_stone.desc.clumsiness", "A block is as slippery as ice for a while");
-        addItem("alchemical_stone.desc.xp_life", "Stores your XP in a block. Break it to get it back");
+        addItem("alchemical_stone.desc.xp_life", "Stores your XP in a block. Any player who breaks it takes it");
         addItem("alchemical_stone.desc.xp_boost", "An ore gives much more XP, but no item");
         addItem("alchemical_stone.desc.xp_boost.strong", "Affects the ores around it too");
         addItem("alchemical_stone.desc.xp_reduction", "An ore gives one more item, but no XP");
@@ -365,6 +366,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("tooltip.potions-n-rituals.talisman_charged_line", "The talisman overflows with spiritual energy.");
         t.add("tooltip.potions-n-rituals.bookmarks_count_line", "%s Bookmarks");
         t.add("tooltip.potions-n-rituals.imbued_line", "%s (%s hits remaining)");
+        t.add("tooltip.potions-n-rituals.stored_xp", "%s XP points");
         t.add("tooltip.potions-n-rituals.capture_sphere.contains", "Contains: %s");
         t.add("tooltip.potions-n-rituals.horcrux", "A fragment of a soul is bound to this");
 
