@@ -1,9 +1,10 @@
 package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.aging.AgingManager;
-import com.matibi.potionsnrituals.block.custom.disguise.DisguiseBlock;
+import com.matibi.potionsnrituals.block.custom.spectral.SpectralBlock;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.helper.StoneParticles;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -65,20 +66,21 @@ public class MaskingEffect extends MobEffect implements TerrainEffect {
         effects.forEach(effect -> AgingManager.addEffectUnscaled(mob, effect));
     }
 
-    /** Le bloc garde son apparence, mais on passe au travers : une porte que personne ne voit. Voir DisguiseBlock. */
+    /** Le bloc s'efface et laisse passer. Il revient de lui-même : voir SpectralBlock. */
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
         int radius = ModConfig.get().masking_stone_reach + amplifier * ModConfig.get().masking_stone_reach_per_level;
-        for (BlockPos pos : TerrainEffect.cube(block, radius)) {
+        List<BlockPos> zone = TerrainEffect.cube(block, radius);
+        for (BlockPos pos : zone) {
             if (isBlockNonApplicable(world, pos)) continue;
-            ModBlocks.VEILED.disguise(world, pos, 0);
-            world.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 20, 0.5, 0.5, 0.5, 0.0);
+            ModBlocks.SPECTRAL.fade(world, pos);
+            StoneParticles.around(world, ParticleTypes.SMOKE, pos, 20, 0.0, zone.size());
         }
         world.playSound(null, block, SoundEvents.ILLUSIONER_CAST_SPELL, SoundSource.BLOCKS, 0.6F, 0.8F);
     }
 
     @Override
     public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
-        return !DisguiseBlock.canDisguise(world, block);
+        return !SpectralBlock.canFade(world, block);
     }
 }

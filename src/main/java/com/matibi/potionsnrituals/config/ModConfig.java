@@ -258,7 +258,7 @@ public class ModConfig {
     // ── Ghost Walk ────────────────────────────────────────────────────────────
     @SerialEntry public float ghost_y_movement = 0.15f;
     @SerialEntry public float ghost_movement_absorber = 0.5f;
-    @SerialEntry public int ghost_passage_duration = 20 * 10;
+    @SerialEntry public int masking_passage_duration = 20 * 10;
 
     // ── Ignition ──────────────────────────────────────────────────────────────
     @SerialEntry public double fireball_speed = 1.5;

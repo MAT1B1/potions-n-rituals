@@ -65,7 +65,7 @@ public final class StoneTests {
         TestRegistry.register("purification_stone_cleans_the_ground", StoneTests::testPurification);
         TestRegistry.register("rejuvenation_stone_repairs_blocks", StoneTests::testRejuvenation);
         TestRegistry.register("glowing_stone_lights_a_block", StoneTests::testGlowing);
-        TestRegistry.register("ghost_walk_stone_opens_a_wall", StoneTests::testGhostWalk);
+        TestRegistry.register("masking_stone_opens_a_wall", StoneTests::testMasking);
         TestRegistry.registerAsync("activation_stone_powers_a_block", StoneTests::testActivation);
         TestRegistry.register("zeus_stone_strikes_the_block", StoneTests::testZeus);
         TestRegistry.register("thorns_stone_raises_stalagmites", StoneTests::testThorns);
@@ -151,10 +151,10 @@ public final class StoneTests {
         });
     }
 
-    private static TestResult testGhostWalk(TestContext ctx) {
+    private static TestResult testMasking(TestContext ctx) {
         return MiasmaTests.onPlatform(ctx, pos -> {
             ServerLevel level = ctx.level();
-            TerrainEffect stone = stone(ctx, ModEffects.GHOST_WALK);
+            TerrainEffect stone = stone(ctx, ModEffects.MASKING);
             // Mur de 3 d'épaisseur vers le sud, touché sur sa face nord.
             for (BlockPos wall : BlockPos.betweenClosed(pos.offset(-2, 0, 0), pos.offset(2, 2, 2)))
                 set(ctx, wall, Blocks.STONE.defaultBlockState());
@@ -308,7 +308,7 @@ public final class StoneTests {
             ctx.helper().assertEquals(1, dispense(ctx, dispenser, AlchemicalStone.getItemStack(ModEffects.RESURRECTION, 0)), "Resurrection needs a player");
 
             for (BlockPos wall : BlockPos.betweenClosed(target.offset(0, 0, -1), target.offset(2, 2, 1))) set(ctx, wall, Blocks.STONE.defaultBlockState());
-            ctx.helper().assertEquals(0, dispense(ctx, dispenser, AlchemicalStone.getItemStack(ModEffects.GHOST_WALK, 0)), "a passage");
+            ctx.helper().assertEquals(0, dispense(ctx, dispenser, AlchemicalStone.getItemStack(ModEffects.MASKING, 0)), "a passage");
             ctx.helper().assertTrue(level.getBlockState(target).is(ModBlocks.SPECTRAL), "in front of the dispenser");
             ctx.helper().assertTrue(level.getBlockState(pos).is(Blocks.DISPENSER), "which stays");
 

@@ -318,7 +318,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.rejuvenation", "Désoxyde un bloc de cuivre, ou répare la pierre");
         addItem("alchemical_stone.desc.purification", "Efface un dépôt de Miasme, ou fait reverdir la terre stérile");
         addItem("alchemical_stone.desc.glowing", "Un bloc éclaire jusqu'à ce qu'on le casse");
-        addItem("alchemical_stone.desc.ghost_walk", "Un bloc s'efface un moment et laisse passer");
+        addItem("alchemical_stone.desc.ghost_walk", "Un bloc garde son aspect, mais se laisse traverser");
         addItem("alchemical_stone.desc.activation", "Un bloc alimente la redstone un moment");
         addItem("alchemical_stone.desc.zeus", "Appelle la foudre sur un bloc. Reculez vite");
         addItem("alchemical_stone.desc.thorns", "Fait surgir une stalagmite, un court instant");
@@ -332,8 +332,8 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.giant", "Une dalle, un escalier ou un muret devient un bloc plein");
         addItem("alchemical_stone.desc.giant.strong", "Agrandit aussi les blocs autour");
         addItem("alchemical_stone.desc.oblivion", "Un bloc teint oublie sa couleur");
-        addItem("alchemical_stone.desc.masking", "Un bloc garde son aspect, mais se laisse traverser");
-        addItem("alchemical_stone.desc.reality_check", "Rend solide un bloc voilé, ou sûr un sol glissant");
+        addItem("alchemical_stone.desc.masking", "Un bloc s'efface un moment et laisse passer");
+        addItem("alchemical_stone.desc.reality_check", "Rend solide un bloc traversable, ou sûr un sol glissant");
         addItem("alchemical_stone.desc.clumsiness", "Un bloc glisse comme la glace, un moment");
         addItem("alchemical_stone.desc.xp_life", "Range votre XP dans un bloc. Le casser la rend");
         addItem("alchemical_stone.desc.xp_boost", "Un minerai donne bien plus d'XP, mais aucun objet");

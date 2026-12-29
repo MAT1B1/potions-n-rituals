@@ -82,7 +82,7 @@ public final class BlockStoneTests {
         TestRegistry.register("freezing_stone_makes_denser_ice_in_the_middle", BlockStoneTests::testIceLayers);
         TestRegistry.register("dwarf_and_giant_stones_change_shapes", BlockStoneTests::testShapes);
         TestRegistry.register("oblivion_stone_fades_dyes", BlockStoneTests::testOblivion);
-        TestRegistry.register("masking_stone_hides_a_passage", BlockStoneTests::testMasking);
+        TestRegistry.register("ghost_walk_stone_hides_a_passage", BlockStoneTests::testGhostWalk);
         TestRegistry.register("clumsiness_stone_makes_ground_slippery", BlockStoneTests::testClumsiness);
         TestRegistry.register("xp_life_stone_stores_xp", BlockStoneTests::testXpLife);
         TestRegistry.register("xp_stones_change_ores", BlockStoneTests::testOres);
@@ -335,12 +335,12 @@ public final class BlockStoneTests {
         });
     }
 
-    private static TestResult testMasking(TestContext ctx) {
+    private static TestResult testGhostWalk(TestContext ctx) {
         return MiasmaTests.onPlatform(ctx, pos -> MiasmaTests.inSurvival(ctx, () -> {
             ServerLevel level = ctx.level();
             ServerPlayer player = ctx.player();
             TestHelper h = ctx.helper();
-            TerrainEffect stone = StoneTests.stone(ctx, ModEffects.MASKING), reality = StoneTests.stone(ctx, ModEffects.REALITY_CHECK);
+            TerrainEffect stone = StoneTests.stone(ctx, ModEffects.GHOST_WALK), reality = StoneTests.stone(ctx, ModEffects.REALITY_CHECK);
             BlockPos chest = pos.east(2);
             set(ctx, chest, Blocks.CHEST);
             h.assertTrue(stone.isBlockNonApplicable(level, chest), "a chest keeps the stone");

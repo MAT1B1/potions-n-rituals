@@ -26,7 +26,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.NonNull;
 
 /**
- * Bloc rendu traversable par une pierre de Marche spectrale. Il garde le bloc d'origine et le rend au bout d'un moment ;
+ * Bloc rendu traversable par une pierre du Voile d'oubli. Il garde le bloc d'origine et le rend au bout d'un moment ;
  * son tick programmé et son contenu sont sauvegardés avec le monde, le mur revient donc même après un arrêt du serveur.
  */
 public class SpectralBlock extends Block implements EntityBlock {
@@ -35,7 +35,7 @@ public class SpectralBlock extends Block implements EntityBlock {
     private static final int SILENT = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     /** Délai avant un nouvel essai quand quelqu'un se tient encore dans le passage. */
     private static final int RETRY_TICKS = 10;
-    private static final DustParticleOptions MIST = new DustParticleOptions(0xA9E5FF, 0.8F);
+    private static final DustParticleOptions MIST = new DustParticleOptions(0x5A5A5A, 0.8F);
 
     public SpectralBlock(Properties properties) {
         super(properties);
@@ -55,7 +55,7 @@ public class SpectralBlock extends Block implements EntityBlock {
         BlockState original = level.getBlockState(pos);
         level.setBlock(pos, defaultBlockState(), SILENT);
         if (level.getBlockEntity(pos) instanceof SpectralBlockEntity spectral) spectral.setOriginal(original);
-        level.scheduleTick(pos, this, Math.max(1, ModConfig.get().ghost_passage_duration));
+        level.scheduleTick(pos, this, Math.max(1, ModConfig.get().masking_passage_duration));
     }
 
     /** Rend le bloc, sauf si quelqu'un s'y tient : personne ne finit emmuré. */

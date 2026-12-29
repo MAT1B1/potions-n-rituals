@@ -322,7 +322,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.rejuvenation", "Cleans a copper block, or repairs stone");
         addItem("alchemical_stone.desc.purification", "Clears a deposit of Miasma, or turns barren soil green again");
         addItem("alchemical_stone.desc.glowing", "A block gives light until it is broken");
-        addItem("alchemical_stone.desc.ghost_walk", "A block fades for a while and lets you through");
+        addItem("alchemical_stone.desc.ghost_walk", "A block looks the same, but lets you walk through it");
         addItem("alchemical_stone.desc.activation", "A block powers redstone for a while");
         addItem("alchemical_stone.desc.zeus", "Calls lightning on a block. Step back quickly");
         addItem("alchemical_stone.desc.thorns", "Raises a stalagmite, which soon crumbles to dust");
@@ -336,8 +336,8 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.giant", "A slab, stairs or a wall grows into a full block");
         addItem("alchemical_stone.desc.giant.strong", "Grows the blocks around it too");
         addItem("alchemical_stone.desc.oblivion", "A dyed block forgets its color");
-        addItem("alchemical_stone.desc.masking", "A block looks the same, but lets you walk through it");
-        addItem("alchemical_stone.desc.reality_check", "Makes a masked block solid, or slippery ground safe");
+        addItem("alchemical_stone.desc.masking", "A block fades for a while and lets you through");
+        addItem("alchemical_stone.desc.reality_check", "Makes a walk-through block solid, or slippery ground safe");
         addItem("alchemical_stone.desc.clumsiness", "A block is as slippery as ice for a while");
         addItem("alchemical_stone.desc.xp_life", "Stores your XP in a block. Break it to get it back");
         addItem("alchemical_stone.desc.xp_boost", "An ore gives much more XP, but no item");

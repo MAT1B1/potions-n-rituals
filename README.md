@@ -288,7 +288,7 @@ A stone changes **one block**: the one you touch. A **Strong** stone does the sa
 | Rejuvenation  | The reverse of Senescence: copper loses one stage of oxidation, cracked bricks are repaired, gravel → cobblestone → stone |
 | Purification  | Clears Miasmatic Residue without releasing its cloud, or turns coarse dirt back into grass |
 | Glowing       | The block gives light on all its free sides, underwater too, until it is broken or moved |
-| Ghost Walk    | The block fades for 10 s and lets you through. Chests, unbreakable blocks and Horcruxes stay in place, and the block waits for you to leave before coming back |
+| Ghost Walk    | The block looks the same, but anyone can walk through it: a secret door. It drops the original block when broken |
 | Activation    | The block acts as a block of redstone for 10 s |
 | Zeus          | Lightning strikes the block after 2 s. On a lightning rod, it gives Charged Copper |
 | Thorns        | Raises a stalagmite. It hurts and slows whoever touches it, then crumbles after 3 s. Strong: more damage |
@@ -296,8 +296,8 @@ A stone changes **one block**: the one you touch. A **Strong** stone does the sa
 | Dwarfism      | Shrinks a full block into its slab, if it has one. Touch it from below to keep the upper half |
 | Giant         | The reverse of Dwarfism: a slab, stairs, wall, fence, glass pane or carpet grows into the full block |
 | Oblivion      | A dyed block forgets its color: terracotta, glass, a candle or a shulker box (with its content) becomes undyed, the rest turns white |
-| Masking       | The block looks the same, but anyone can walk through it: a secret door. It drops the original block when broken |
-| Reality Check | A masked block or slippery ground becomes normal again |
+| Masking       | The block fades for 10 s and lets you through. Chests, unbreakable blocks and Horcruxes stay in place, and the block waits for you to leave before coming back |
+| Reality Check | A block made walk-through by Ghost Walk, or slippery ground, becomes normal again |
 | Clumsiness    | The block is as slippery as ice for 30 s |
 | XP Life       | Stores all your XP in the block, which gives it back to whoever breaks it. No explosion can destroy it. Only works in a player's hand |
 | XP Boost      | The ore gives 5 times more XP but no item. Iron, gold and copper ores give 5 XP. Silk Touch gets the plain ore |

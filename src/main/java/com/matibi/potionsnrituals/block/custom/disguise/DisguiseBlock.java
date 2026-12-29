@@ -37,7 +37,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 /**
- * Bloc qui garde l'apparence d'un autre : passage secret (Masque), sol glissant (Maladresse), réserve d'XP (Vie d'XP), minerai chargé.
+ * Bloc qui garde l'apparence d'un autre : passage secret (Marche spectrale), sol glissant (Maladresse), réserve d'XP (Vie d'XP), minerai chargé.
  * Le bloc d'origine est dans son contenu ; casser, copier ou miner le déguisement revient à le faire sur l'original.
  */
 public class DisguiseBlock extends Block implements EntityBlock {

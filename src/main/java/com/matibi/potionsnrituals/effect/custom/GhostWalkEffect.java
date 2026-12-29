@@ -1,6 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom;
 
-import com.matibi.potionsnrituals.block.custom.spectral.SpectralBlock;
+import com.matibi.potionsnrituals.block.custom.disguise.DisguiseBlock;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.helper.StoneParticles;
@@ -70,21 +70,21 @@ public class GhostWalkEffect extends MobEffect implements TerrainEffect {
         }
     }
 
-    /** Le bloc s'efface et laisse passer. Il revient de lui-même : voir SpectralBlock. */
+    /** Le bloc garde son apparence, mais on passe au travers : une porte que personne ne voit. Voir DisguiseBlock. */
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
         int radius = ModConfig.get().ghost_walk_stone_reach + amplifier * ModConfig.get().ghost_walk_stone_reach_per_level;
         List<BlockPos> zone = TerrainEffect.cube(block, radius);
         for (BlockPos pos : zone) {
-            if (!SpectralBlock.canFade(world, pos)) continue;
-            ModBlocks.SPECTRAL.fade(world, pos);
-            StoneParticles.around(world, ParticleTypes.SOUL, pos, 8, 0.03, zone.size());
+            if (isBlockNonApplicable(world, pos)) continue;
+            ModBlocks.VEILED.disguise(world, pos, 0);
+            StoneParticles.around(world, ParticleTypes.SOUL, pos, 20, 0.03, zone.size());
         }
         world.playSound(null, block, SoundEvents.SOUL_ESCAPE.value(), SoundSource.BLOCKS, 3.0F, 0.8F);
     }
 
     @Override
     public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
-        return !SpectralBlock.canFade(world, block);
+        return !DisguiseBlock.canDisguise(world, block);
     }
 }

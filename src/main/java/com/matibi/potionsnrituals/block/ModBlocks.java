@@ -93,7 +93,7 @@ public class ModBlocks {
                     .noTerrainParticles()
                     .pushReaction(PushReaction.IMMOVEABLE)));
 
-    /** Garde l'apparence du bloc, mais se traverse (Masque). */
+    /** Garde l'apparence du bloc, mais se traverse (Marche spectrale). */
     public static final DisguiseBlock VEILED = regDisguise("veiled_block", properties -> properties.strength(1.5F, 6.0F).noCollision().noOcclusion());
     /** Garde l'apparence du bloc, mais glisse comme la glace (Maladresse). */
     public static final DisguiseBlock SLIPPERY = regDisguise("slippery_block", properties -> properties.strength(1.5F, 6.0F).friction(0.98F));
