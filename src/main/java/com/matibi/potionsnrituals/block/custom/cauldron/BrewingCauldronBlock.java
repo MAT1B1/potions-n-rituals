@@ -4,6 +4,7 @@ import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import net.minecraft.util.Prediction;
 import com.matibi.potionsnrituals.block.ModBlockEntities;
 import com.matibi.potionsnrituals.block.ModBlocks;
+import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.item.ModItems;
@@ -11,7 +12,9 @@ import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
 import com.matibi.potionsnrituals.miasma.MiasmaManager;
 import com.matibi.potionsnrituals.potion.ModPotions;
+import com.matibi.potionsnrituals.recipe.AlchemicalStoneRecipe;
 import com.matibi.potionsnrituals.util.CombinationUtils;
+import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
@@ -233,12 +236,13 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
             PotionContents contents = be.getPotionContents();
             int newLevel = be.getLiquidLevel() - 1;
 
-            int dipped = stack.getCount();
-            for (MobEffectInstance effect : contents.getAllEffects())
-                if (effect.is(ModEffects.DEATH)) dipped = Math.min(dipped, ModConfig.get().death_arrows_per_level);
-
+            int dipped = ModUtils.amount(ModConfig.get().arrows_per_level, contents, stack.getCount());
             ItemStack tippedStack = new ItemStack(Items.TIPPED_ARROW, dipped);
             tippedStack.set(DataComponents.POTION_CONTENTS, contents);
+            if (dipped == 0 || Bans.isUnobtainable(tippedStack)) {
+                player.sendOverlayMessage(Component.translatable("message.potions-n-rituals.arrow.refused"));
+                return InteractionResult.SUCCESS;
+            }
 
             if (newLevel == 0)
                 level.setBlock(pos, Blocks.CAULDRON.defaultBlockState(), 3);
@@ -285,8 +289,9 @@ public class BrewingCauldronBlock extends BaseEntityBlock {
 
             int newLevel = be.getLiquidLevel() - 1;
 
-            // Un niveau de chaudron charge au plus 8 pierres (comme la recette de craft).
-            int charged = Math.min(stack.getCount(), 8);
+            // Un niveau de chaudron charge autant de pierres que la recette de craft.
+            int charged = Math.min(stack.getCount(), AlchemicalStoneRecipe.charged(contents));
+            if (charged == 0) return InteractionResult.PASS;
             ItemStack stoneStack = AlchemicalStone.getItemStack(Holder.direct(matchingStone));
             stoneStack.setCount(charged);
 

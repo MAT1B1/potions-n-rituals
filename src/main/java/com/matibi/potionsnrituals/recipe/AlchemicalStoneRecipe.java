@@ -1,7 +1,9 @@
 package com.matibi.potionsnrituals.recipe;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
+import com.matibi.potionsnrituals.util.ModUtils;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
@@ -18,6 +20,11 @@ import org.jspecify.annotations.NonNull;
 public class AlchemicalStoneRecipe extends CustomRecipe {
 
     private static final int STONES = 8;
+
+    /** Pierres chargées par une potion ou par un niveau de chaudron. */
+    public static int charged(PotionContents contents) {
+        return ModUtils.amount(ModConfig.get().stones_per_level, contents, STONES);
+    }
 
     public static final MapCodec<AlchemicalStoneRecipe> MAP_CODEC =
             MapCodec.unit(new AlchemicalStoneRecipe());
@@ -38,7 +45,7 @@ public class AlchemicalStoneRecipe extends CustomRecipe {
                     if (j == 1 && i == 1) {
                         if (!stack.is(Items.POTION)) return false;
                         PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
-                        if (contents == null || !contents.hasEffects()) return false;
+                        if (contents == null || !contents.hasEffects() || charged(contents) == 0) return false;
                     } else if (!stack.is(ModItems.ALCHEMICAL_STONE)) return false;
                 }
             }
@@ -52,21 +59,28 @@ public class AlchemicalStoneRecipe extends CustomRecipe {
         ItemStack center = input.getItem(1 + input.width());
         if (!center.is(Items.POTION)) return ItemStack.EMPTY;
         PotionContents contents = center.get(DataComponents.POTION_CONTENTS);
-        ItemStack result = AlchemicalStone.getItemStack(contents, STONES);
+        if (contents == null) return ItemStack.EMPTY;
+        ItemStack result = AlchemicalStone.getItemStack(contents, charged(contents));
         result.limitSize(result.getMaxStackSize());
         return result;
     }
 
-    /** Les pierres qui ne tiennent pas dans la pile obtenue restent dans la grille. */
+    /** Les pierres qui ne tiennent pas dans la pile obtenue restent dans la grille, comme celles restées vides. */
     @Override
     public @NonNull NonNullList<ItemStack> getRemainingItems(@NonNull CraftingInput input) {
         NonNullList<ItemStack> remaining = super.getRemainingItems(input);
         ItemStack result = assemble(input);
         if (result.isEmpty()) return remaining;
 
-        int left = STONES - result.getCount();
-        for (int slot = 0; slot < input.size() && left > 0; slot++) {
+        int charged = charged(input.getItem(1 + input.width()).getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY));
+        int left = charged - result.getCount(), empty = STONES - charged;
+        for (int slot = 0; slot < input.size() && left + empty > 0; slot++) {
             if (!remaining.get(slot).isEmpty()) continue;
+            if (left == 0) {
+                remaining.set(slot, new ItemStack(ModItems.ALCHEMICAL_STONE));
+                empty--;
+                continue;
+            }
             ItemStack kept = result.copyWithCount(Math.min(left, result.getMaxStackSize()));
             left -= kept.getCount();
             remaining.set(slot, kept);

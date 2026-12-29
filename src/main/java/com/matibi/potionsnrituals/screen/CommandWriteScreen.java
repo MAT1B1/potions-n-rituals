@@ -1,12 +1,15 @@
 package com.matibi.potionsnrituals.screen;
 
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.network.ExecuteCommandPayload;
+import com.matibi.potionsnrituals.util.AttributeUtils;
 import com.matibi.potionsnrituals.util.CommandPricing;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
@@ -22,6 +25,8 @@ public class CommandWriteScreen extends Screen {
 
     private EditBox commandBox;
     private float currentCost = 0.0F;
+    /** La vie max ne suffit pas : la commande coûtera la vie. */
+    private boolean deadly = false;
 
     private static final Identifier FULL_HEART_TEXTURE = Identifier.withDefaultNamespace("hud/heart/full");
     private static final Identifier HALF_HEART_TEXTURE = Identifier.withDefaultNamespace("hud/heart/half");
@@ -50,7 +55,7 @@ public class CommandWriteScreen extends Screen {
         this.setInitialFocus(this.commandBox);
 
         Button executeButton = Button.builder(Component.translatable("screen.potions-n-rituals.command_write.execute"), _ -> this.executeCommand())
-                .bounds(centerX - 75, centerY + 45, 150, 20)
+                .bounds(centerX - 75, centerY + 54, 150, 20)
                 .build();
         this.addRenderableWidget(executeButton);
 
@@ -68,6 +73,7 @@ public class CommandWriteScreen extends Screen {
         this.currentCost = 0.0F;
         if (!cleanCommand.isEmpty())
             this.currentCost = CommandPricing.cost(Minecraft.getInstance().player, cleanCommand);
+        this.deadly = !AttributeUtils.canLoseHealth(Minecraft.getInstance().player, this.currentCost);
     }
 
     private void executeCommand() {
@@ -120,6 +126,14 @@ public class CommandWriteScreen extends Screen {
 
             graphics.text(this.font, xpText, xpStartX, xpY + 4, 0xFF0BE637, true);
             graphics.item(new ItemStack(Items.EXPERIENCE_BOTTLE), xpStartX + xpTextWidth, xpY);
+
+            if (this.deadly) {
+                Component danger = Component.translatable("screen.potions-n-rituals.command_write.danger");
+                int dangerX = centerX - (18 + 4 + this.font.width(danger)) / 2;
+                int dangerY = centerY + 32;
+                graphics.blitSprite(GuiPipeline.TEXTURED, Hud.getMobEffectSprite(ModEffects.DEATH), dangerX, dangerY, 18, 18);
+                graphics.text(this.font, danger, dangerX + 22, dangerY + 5, 0xFFFF5555, true);
+            }
         }
     }
 

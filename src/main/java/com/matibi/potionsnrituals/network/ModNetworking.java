@@ -21,6 +21,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 
 import java.util.List;
 
@@ -63,62 +64,75 @@ public final class ModNetworking {
         }));
 
         ServerPlayNetworking.registerGlobalReceiver(ExecuteCommandPayload.TYPE, (payload, context) ->
-                context.server().execute(() -> {
-            var player = context.player();
+                context.server().execute(() -> useQuill(context.player(), payload.command())));
+    }
 
-            ItemStack quillStack = player.getMainHandItem().is(ModItems.PHOENIX_QUILL)
-                    ? player.getMainHandItem()
-                    : player.getOffhandItem().is(ModItems.PHOENIX_QUILL) ? player.getOffhandItem() : ItemStack.EMPTY;
-            if (quillStack.isEmpty() || Bans.refuses(quillStack, player)) return;
+    /** Écrit une commande avec la Plume tenue en main, contre des niveaux et de la vie max, ou la mort. */
+    public static void useQuill(ServerPlayer player, String written) {
+        var server = player.level().getServer();
+        ItemStack quillStack = player.getMainHandItem().is(ModItems.PHOENIX_QUILL)
+                ? player.getMainHandItem()
+                : player.getOffhandItem().is(ModItems.PHOENIX_QUILL) ? player.getOffhandItem() : ItemStack.EMPTY;
+        if (quillStack.isEmpty() || Bans.refuses(quillStack, player)) return;
 
-            String command = CommandPricing.normalize(payload.command());
-            if (command.isEmpty()) return;
+        String command = CommandPricing.normalize(written);
+        if (command.isEmpty()) return;
 
-            var elevatedSource = player.createCommandSourceStack().withPermission(PermissionSet.ALL_PERMISSIONS);
-            var result = context.server().getCommands().parseBox().parse(command, ParseContext.of(elevatedSource));
-            var parsed = ((ParseBoxResultAccessor) result).pnr$getParseResults();
-            if (parsed.getReader().canRead() || parsed.getContext().getNodes().isEmpty()) {
-                player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.invalid"));
+        var elevatedSource = player.createCommandSourceStack().withPermission(PermissionSet.ALL_PERMISSIONS);
+        var result = server.getCommands().parseBox().parse(command, ParseContext.of(elevatedSource));
+        var parsed = ((ParseBoxResultAccessor) result).pnr$getParseResults();
+        if (parsed.getReader().canRead() || parsed.getContext().getNodes().isEmpty()) {
+            player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.invalid"));
+            return;
+        }
+
+        if (CommandPricing.hasForbiddenWord(command, ModConfig.get().quill_forbidden_words)
+                || CommandPricing.isForbidden(parsed, ModConfig.get().quill_forbidden_commands)) {
+            player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.forbidden"));
+            return;
+        }
+
+        float cost = CommandPricing.cost(player, command, parsed);
+        int xpPrice = Math.max(0, ModConfig.get().xp_command_price);
+
+        if (cost > 0) {
+            if (player.experienceLevel < xpPrice) {
+                player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.lack_of_xp"));
                 return;
             }
+            player.setExperienceLevels(player.experienceLevel - xpPrice);
+        }
 
-            if (CommandPricing.hasForbiddenWord(command, ModConfig.get().quill_forbidden_words)
-                    || CommandPricing.isForbidden(parsed, ModConfig.get().quill_forbidden_commands)) {
-                player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.forbidden"));
-                return;
-            }
+        quillStack.shrink(1);
+        int quills = player.getInventory().countItem(ModItems.PHOENIX_QUILL);
 
-            float cost = CommandPricing.cost(player, command, parsed);
-            int xpPrice = Math.max(0, ModConfig.get().xp_command_price);
+        // Le prix se décide et se paie avant : la commande peut changer la vie max ou le mode de jeu.
+        boolean deadly = !AttributeUtils.canLoseHealth(player, cost);
+        GameType mode = player.gameMode();
+        if (!deadly) AttributeUtils.changeHealthBy(player, -cost);
 
-            if (cost > 0) {
-                if (player.experienceLevel < xpPrice) {
-                    player.sendOverlayMessage(Component.translatable("screen.potions-n-rituals.command_write.lack_of_xp"));
-                    return;
-                }
-                player.setExperienceLevels(player.experienceLevel - xpPrice);
-            }
+        server.getCommands().performPrefixedCommand(elevatedSource, command);
+        // Une copie (/item ... from) ne nomme pas la Plume : on reprend celles qu'elle a fait apparaître.
+        int copies = player.getInventory().countItem(ModItems.PHOENIX_QUILL) - quills;
+        for (int slot = player.getInventory().getContainerSize() - 1; slot >= 0 && copies > 0; slot--) {
+            ItemStack copy = player.getInventory().getItem(slot);
+            if (!copy.is(ModItems.PHOENIX_QUILL)) continue;
+            int removed = Math.min(copies, copy.getCount());
+            copy.shrink(removed);
+            copies -= removed;
+        }
+        MilestoneTrigger.reach(player, MilestoneTrigger.QUILL);
+        AgingManager.addAge(player, ModConfig.get().aging_quill_penalty);
 
-            quillStack.shrink(1);
-            int quills = player.getInventory().countItem(ModItems.PHOENIX_QUILL);
+        // La mort vient après, pour que ce que la commande a donné tombe avec le reste.
+        if (deadly) payWithDeath(player, mode);
+    }
 
-            context.server().getCommands().performPrefixedCommand(elevatedSource, command);
-            // Une copie (/item ... from) ne nomme pas la Plume : on reprend celles qu'elle a fait apparaître.
-            int copies = player.getInventory().countItem(ModItems.PHOENIX_QUILL) - quills;
-            for (int slot = player.getInventory().getContainerSize() - 1; slot >= 0 && copies > 0; slot--) {
-                ItemStack copy = player.getInventory().getItem(slot);
-                if (!copy.is(ModItems.PHOENIX_QUILL)) continue;
-                int removed = Math.min(copies, copy.getCount());
-                copy.shrink(removed);
-                copies -= removed;
-            }
-            MilestoneTrigger.reach(player, MilestoneTrigger.QUILL);
-            AgingManager.addAge(player, ModConfig.get().aging_quill_penalty);
-
-            if (cost >= player.getMaxHealth())
-                ModUtils.kill(player.level(), player, player.level().damageSources().magic());
-            else
-                AttributeUtils.changeHealthBy(player, -cost);
-        }));
+    /** La mort se joue dans le mode d'avant la commande, et on y réapparaît : /gamemode ne sert qu'à qui y survit. */
+    private static void payWithDeath(ServerPlayer player, GameType before) {
+        GameType chosen = player.gameMode();
+        player.setGameMode(before);
+        ModUtils.kill(player.level(), player, player.level().damageSources().magic());
+        if (!player.isDeadOrDying()) player.setGameMode(chosen);
     }
 }

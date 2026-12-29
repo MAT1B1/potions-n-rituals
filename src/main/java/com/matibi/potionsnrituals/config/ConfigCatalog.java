@@ -118,7 +118,8 @@ public final class ConfigCatalog {
                 page("brewing", ModItems.MATERIA_PRIMA,
                         stack("max_potion_stack"), stack("max_splash_potion_stack"), stack("max_lingering_potion_stack"), stack("alchemical_stone_stack"),
                         number("blaze_replacer_fuel", 40).from(1).restart(),
-                        number("max_diff", 5), time("unstable_cauldron_fuse", 30), number("default_hit", 64).from(1), number("instant_hit", 64).from(1))
+                        number("max_diff", 5), time("unstable_cauldron_fuse", 30), number("default_hit", 64).from(1), number("instant_hit", 64).from(1),
+                        list("arrows_per_level"), list("stones_per_level"))
         ));
     }
 
@@ -152,8 +153,7 @@ public final class ConfigCatalog {
                 effect("combat", ModEffects.THORNS, gain("base_thorns", 1), gain("thorns_per_level", 1),
                         hearts("thorns_stone_damage", 20), hearts("thorns_stone_damage_per_level", 20), time("thorns_stone_duration", 60).from(1)),
                 effect("combat", ModEffects.DEATH,
-                        share("boss_death_damage"), share("boss_death_backlash"), share("undead_death_heal"), share("undead_death_backlash"),
-                        number("death_arrows_per_level", 64)),
+                        share("boss_death_damage"), share("boss_death_backlash"), share("undead_death_heal"), share("undead_death_backlash")),
                 effect("combat", ModEffects.AFTERMATH, share("health_required_after_aftermath")),
                 effect("combat", ModEffects.BERSERK,
                         gain("berserk_damage", 4), gain("berserk_attack_speed", 4), gain("berserk_mining", 4), gain("berserk_speed", 2),
@@ -173,7 +173,7 @@ public final class ConfigCatalog {
                 // Corps
                 effect("body", ModEffects.GIANT,
                         gain("giant_size", 4), gain("giant_reach", 4), gain("giant_damage", 4), gain("giant_speed", 4), gain("giant_jump", 4),
-                        gain("giant_step", 4), share("giant_attack_speed_loss")),
+                        gain("giant_step", 4), share("giant_attack_speed_loss"), share("giant_attack_speed_min")),
                 effect("body", ModEffects.DWARF,
                         share("dwarf_size_loss"), share("dwarf_reach_loss"), share("dwarf_damage_loss"), share("dwarf_speed_loss"),
                         share("dwarf_jump_loss"), share("dwarf_step_loss"), gain("dwarf_attack_speed", 4)),
@@ -236,7 +236,7 @@ public final class ConfigCatalog {
                         blocks("magnetism_range", 32), blocks("magnetism_range_per_level", 16), number("magnetism_pull_strength", 1)),
                 effect("mind", ModEffects.ACTIVATION, number("activation_signal", 15).from(1).strict(), time("activation_stone_duration", 300).from(1)),
                 effect("mind", ModEffects.XP_BOOST, factor("xp_boost_multiplier", 10), factor("xp_boost_multiplier_per_level", 10), number("xp_boost_stone_multiplier", 20).from(1)),
-                effect("mind", ModEffects.XP_REDUCTION, factor("xp_reduction_divisor", 10).from(1), factor("xp_reduction_divisor_per_level", 10), number("xp_reduction_stone_items", 8).from(1)),
+                effect("mind", ModEffects.XP_REDUCTION, factor("xp_reduction_divisor", 10).from(1), factor("xp_reduction_divisor_per_level", 10), number("xp_reduction_stone_divisor", 20).from(1), number("xp_reduction_stone_items", 8).from(1)),
                 effect("mind", ModEffects.XP_LIFE, hearts("xp_life_health_per_level", 20).from(0.5)),
                 effect("mind", ModEffects.CLUMSINESS, percent("drop_percentage"), time("clumsiness_stone_duration", 600).from(1)),
                 // Pouvoirs

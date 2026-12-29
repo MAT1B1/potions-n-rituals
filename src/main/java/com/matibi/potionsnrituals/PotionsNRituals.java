@@ -22,6 +22,7 @@ import com.matibi.potionsnrituals.effect.helper.SealedBlocks;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientMobHandler;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientVillagerHandler;
 import com.matibi.potionsnrituals.effect.custom.ResurrectionEffect;
+import com.matibi.potionsnrituals.effect.helper.HeldEffects;
 import com.matibi.potionsnrituals.entity.ModEntities;
 import com.matibi.potionsnrituals.group.ModItemGroups;
 import com.matibi.potionsnrituals.horcrux.HorcruxManager;
@@ -107,6 +108,7 @@ public class PotionsNRituals implements ModInitializer {
 		LockItem.blockChest();
 		ResurrectionEffect.registerDeathHandler();
 		BerserkEffect.registerDeathHandler();
+		BerserkEffect.registerExhaustion();
 		LoveEffect.registerPeace();
 		PetrificationEffect.registerImmunity();
 		BreakablePotions.register();
@@ -117,6 +119,7 @@ public class PotionsNRituals implements ModInitializer {
 
 		GhostWalkItemBlocker.register();
 		ActiveEffectHandler.register();
+		HeldEffects.register();
 		RedstoneAura.register();
 		MachinePace.register();
 		SealedBlocks.register();

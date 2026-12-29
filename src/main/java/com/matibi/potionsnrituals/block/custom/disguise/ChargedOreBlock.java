@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -70,6 +71,14 @@ public class ChargedOreBlock extends DisguiseBlock {
             if (hasNoXp(state)) popExperience(level, pos, times);
             else for (int i = 0; i < times; i++) state.spawnAfterBreak(level, pos, tool, true, player);
         } else {
+            int divisor = Math.max(1, ModConfig.get().xp_reduction_stone_divisor);
+            if (state.getBlock() instanceof DropExperienceBlock block) {
+                int xp = EnchantmentHelper.processBlockExperience(level, tool, ((DropExperienceBlockAccessor) block).pnr$getXpRange().sample(level.getRandom()));
+                // Le reste de la division se joue au hasard : un seul point ne disparaît pas toujours.
+                popExperience(level, pos, (xp + level.getRandom().nextInt(divisor)) / divisor);
+            }
+            // Redstone et minerais d'autres mods : leur XP ne se lit pas d'avance, elle tombe donc une fois sur {@code divisor}.
+            else if (level.getRandom().nextInt(divisor) == 0) state.spawnAfterBreak(level, pos, tool, true, player);
             drops.forEach(drop -> popResource(level, pos, drop));
             if (!drops.isEmpty()) popResource(level, pos, drops.getFirst().copyWithCount(Math.max(1, ModConfig.get().xp_reduction_stone_items)));
         }

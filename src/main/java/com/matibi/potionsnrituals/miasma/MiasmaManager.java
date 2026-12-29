@@ -7,6 +7,7 @@ import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.block.custom.MiasmaticResidueBlock;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.effect.helper.HeldEffects;
 import com.matibi.potionsnrituals.effect.helper.PersistentEffects;
 import com.matibi.potionsnrituals.world.data.ModAttachments;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -255,9 +256,9 @@ public final class MiasmaManager {
                 removeBenefits(player);
         }
 
-        // La vieillesse inflige aussi certains de ces effets : on ne les retire que si personne ne les veut.
+        // La vieillesse et les objets tenus infligent aussi certains de ces effets : on ne les retire que si personne ne les veut.
         for (Holder<MobEffect> effect : PENALTIES.keySet())
-            PersistentEffects.keep(player, effect, imposes(player, effect) || AgingManager.imposes(player, effect));
+            PersistentEffects.keep(player, effect, imposes(player, effect) || AgingManager.imposes(player, effect) || HeldEffects.imposes(player, effect));
     }
 
     private static void removeBenefits(ServerPlayer player) {

@@ -111,16 +111,7 @@ public class GauntletItem extends Item {
 
     /** Usure d'une utilisation : celle de la config si l'effet y figure, sinon 1. Une ligne mal écrite est ignorée. */
     public static int wear(Holder<MobEffect> effect) {
-        List<String> names = ModUtils.effectNames(effect);
-        for (String line : ModConfig.get().gauntlet_effect_wear) {
-            String[] parts = line.split("=", 2);
-            if (parts.length < 2 || !names.contains(parts[0].trim())) continue;
-            try {
-                return Math.max(0, Integer.parseInt(parts[1].trim()));
-            } catch (NumberFormatException _) {
-            }
-        }
-        return 1;
+        return ModUtils.amount(ModConfig.get().gauntlet_effect_wear, effect, 1);
     }
 
     /** Vrai si la pierre porte un effet trop puissant pour un gantelet qui ne consomme pas ses pierres. */

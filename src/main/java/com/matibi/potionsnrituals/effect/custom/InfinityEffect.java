@@ -62,7 +62,13 @@ public class InfinityEffect extends MobEffect {
                     effect.showIcon()
             ))) cost++;
         }
-        if (target instanceof Player player)
-            AttributeUtils.changeHealthBy(player, - cost * ModConfig.get().max_health_lost_per_effect);
+        if (!(target instanceof Player player)) return;
+
+        cost *= ModConfig.get().max_health_lost_per_effect;
+        if (AttributeUtils.canLoseHealth(player, cost) || player.getAbilities().invulnerable)
+            AttributeUtils.changeHealthBy(player, -cost);
+        else if (player.level() instanceof ServerLevel level)
+            // Même source que /kill : la vie elle-même est dépensée, ni Totem, ni Résurrection, ni Berserk, ni Horcruxe n'y répondent.
+            player.hurtServer(level, level.damageSources().genericKill(), Float.MAX_VALUE);
     }
 }

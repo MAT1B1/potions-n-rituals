@@ -26,6 +26,8 @@ public class ActiveEffectHandler {
                     var holder = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect);
                     var instance = player.getEffect(holder);
                     if (instance == null) return;
+                    // Invulnérable et capable de frapper, une statue serait sans défaut.
+                    if (player.hasEffect(ModEffects.PETRIFICATION)) return;
                     if (isOnCooldown(player, effectId)) return;
 
                     int amplifier = Math.max(0, instance.getAmplifier());

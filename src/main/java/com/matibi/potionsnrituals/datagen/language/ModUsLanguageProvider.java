@@ -401,6 +401,9 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.banned", "This is banned in this world.");
         t.add("tooltip.potions-n-rituals.banned", "Banned");
         t.add("message.potions-n-rituals.ritual.hint.banned", "This ritual is banned in this world...");
+        t.add("message.potions-n-rituals.double_health.refused", "You still have a second life to lose.");
+        t.add("message.potions-n-rituals.arrow.refused", "This essence does not cling to arrows.");
+        t.add("message.potions-n-rituals.berserk.refused", "Your body could not bear another rage.");
         t.add("message.potions-n-rituals.gauntlet.refused", "The gauntlet refuses the power of this stone.");
         t.add("message.potions-n-rituals.ritual.hint.no_match", "This pattern answers to no ritual...");
         t.add("message.potions-n-rituals.ritual.hint.broken", "The pattern was broken!");
@@ -455,6 +458,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("screen.potions-n-rituals.command_write.invalid", "Invalid command");
         t.add("screen.potions-n-rituals.command_write.forbidden", "The Quill refuses to write this command");
         t.add("screen.potions-n-rituals.command_write.cost", "COST");
+        t.add("screen.potions-n-rituals.command_write.danger", "DANGER: this price will kill you");
         t.add("screen.potions-n-rituals.command_write.execute", "Pay the Price");
     }
 

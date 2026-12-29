@@ -68,9 +68,10 @@ public final class BreakablePotions {
     }
 
     private static boolean tryBreak(ServerPlayer player, ItemStack stack) {
-        if (!stack.is(ModItems.BREAKABLE_POTION) || isBlocked(stack) || Bans.isBanned(stack)) return false;
+        if (!stack.is(ModItems.BREAKABLE_POTION) || Bans.isUnobtainable(stack)) return false;
         PotionContents contents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
         if (!contents.hasEffects() || player.getCooldowns().isOnCooldown(stack)) return false;
+        if (RefusedPotions.refusal(player, contents) != null) return false;
 
         float scale = stack.getOrDefault(DataComponents.POTION_DURATION_SCALE, 1.0F);
         // Avant l'effet : une potion de Mort ou de Dégâts ne doit pas en casser une seconde.

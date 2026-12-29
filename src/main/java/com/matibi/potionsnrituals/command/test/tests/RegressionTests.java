@@ -7,6 +7,7 @@ import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlockEnti
 import com.matibi.potionsnrituals.command.test.TestContext;
 import com.matibi.potionsnrituals.command.test.TestRegistry;
 import com.matibi.potionsnrituals.command.test.TestResult;
+import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.datacomponent.ImbuedEffect;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
@@ -14,12 +15,16 @@ import com.matibi.potionsnrituals.datacomponent.ReturnLocation;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import com.matibi.potionsnrituals.effect.custom.PregnantEffect;
+import com.matibi.potionsnrituals.effect.helper.HeldEffects;
 import com.matibi.potionsnrituals.horcrux.HorcruxManager;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.talisman.AlchemicalBagItem;
+import com.matibi.potionsnrituals.miasma.MiasmaManager;
+import com.matibi.potionsnrituals.network.ModNetworking;
 import com.matibi.potionsnrituals.potion.ModPotions;
+import com.matibi.potionsnrituals.util.AttributeUtils;
 import com.matibi.potionsnrituals.util.CombinationUtils;
 import com.matibi.potionsnrituals.util.CommandPricing;
 import com.matibi.potionsnrituals.world.data.ModAttachments;
@@ -39,14 +44,20 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.crafting.BrewingInput;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -56,6 +67,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -67,6 +79,17 @@ public final class RegressionTests {
         TestRegistry.register("saved_stone_stacks_with_a_new_one", RegressionTests::testStoneStacking);
         TestRegistry.register("ghost_walk_survives_removal", RegressionTests::testGhostWalkRemoval);
         TestRegistry.register("quill_price_reads_the_real_command", RegressionTests::testQuillPrice);
+        TestRegistry.register("quill_is_paid_even_in_creative", RegressionTests::testQuillPayment);
+        TestRegistry.register("infinity_takes_its_full_price", RegressionTests::testInfinityPrice);
+        TestRegistry.register("infinity_ignores_cheating_effects", RegressionTests::testInfinityRefusals);
+        TestRegistry.register("strong_potions_fill_fewer_arrows_and_stones", RegressionTests::testAmounts);
+        TestRegistry.register("berserk_waits_for_its_aftermath", RegressionTests::testBerserkExhaustion);
+        TestRegistry.register("elixirs_can_only_be_drunk", RegressionTests::testElixirForms);
+        TestRegistry.register("double_health_waits_until_it_is_spent", RegressionTests::testDoubleHealthOnce);
+        TestRegistry.register("holding_death_withers", RegressionTests::testHeldDeath);
+        TestRegistry.register("mighty_potions_weigh_on_the_hand", RegressionTests::testHeldPowers);
+        TestRegistry.register("toxic_items_and_miasma_do_not_fight", RegressionTests::testHeldAndMiasma);
+        TestRegistry.register("giants_always_swing", RegressionTests::testGiantSwing);
         TestRegistry.register("age_bonus_applies_once", RegressionTests::testAgeBonusOnce);
         TestRegistry.register("freezing_spares_waterlogged_blocks", RegressionTests::testFreezing);
         TestRegistry.register("unstable_always_explodes", RegressionTests::testUnstable);
@@ -148,6 +171,295 @@ public final class RegressionTests {
         String twisted = "execute unless score \"a o matches 1 run give @s stone[custom_name='\" run say x'] 6400";
         ctx.helper().assertTrue(CommandPricing.cost(player, twisted, ItemTests.parse(ctx, twisted)) > max, "the server is not fooled");
         return TestResult.pass();
+    }
+
+    private static TestResult testQuillPayment(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        var h = ctx.helper();
+        int levels = player.experienceLevel;
+        float progress = player.experienceProgress, max = player.getMaxHealth();
+        return AgingTests.withRestoredAging(player, () -> MiasmaTests.inSurvival(ctx, () -> {
+            try {
+                // Berserk retient la mort à un demi-cœur : on voit qu'elle a eu lieu sans perdre l'inventaire.
+                player.addEffect(new MobEffectInstance(ModEffects.BERSERK, 1000));
+                for (String mode : List.of("creative", "spectator")) {
+                    player.setGameMode(GameType.SURVIVAL);
+                    player.setHealth(max);
+                    player.damageCooldownTime = 0;
+                    player.setExperienceLevels(ModConfig.get().xp_command_price);
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PHOENIX_QUILL));
+                    ModNetworking.useQuill(player, "/gamemode " + mode);
+                    h.assertEquals(mode, player.gameMode().getName(), "the command ran");
+                    h.assertEquals(1.0F, player.getHealth(), mode + " does not dodge the price");
+                    h.assertTrue(player.getAbilities().invulnerable, mode + " protects again afterwards");
+                }
+
+                player.setGameMode(GameType.SURVIVAL);
+                player.setExperienceLevels(ModConfig.get().xp_command_price);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PHOENIX_QUILL));
+                ModNetworking.useQuill(player, "/tp @s ~ ~ ~");
+                h.assertEquals(max * 0.5F, player.getMaxHealth(), "a cheaper command takes its share");
+
+                AttributeUtils.changeHealthBy(player, 2.0F - player.getMaxHealth());
+                player.setHealth(2.0F);
+                player.damageCooldownTime = 0;
+                player.setExperienceLevels(ModConfig.get().xp_command_price);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PHOENIX_QUILL));
+                ModNetworking.useQuill(player, "/tp @s ~ ~ ~");
+                h.assertEquals(1.0F, player.getHealth(), "the last heart cannot pay: death");
+            } finally {
+                AttributeUtils.changeHealthBy(player, max - player.getMaxHealth());
+                player.setExperienceLevels(levels);
+                player.experienceProgress = progress;
+            }
+            return TestResult.pass();
+        }));
+    }
+
+    private static TestResult testInfinityPrice(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        var h = ctx.helper();
+        return MiasmaTests.inSurvival(ctx, () -> {
+            float max = player.getMaxHealth();
+            double price = ModConfig.get().max_health_lost_per_effect;
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 1000));
+            player.addEffect(new MobEffectInstance(MobEffects.LUCK, 1000));
+            try {
+                h.assertFalse(AttributeUtils.canLoseHealth(player, max), "spending every heart is deadly");
+
+                ModConfig.get().max_health_lost_per_effect = max;
+                // Un effet que Contre-effet refuserait ne compte pas dans le prix.
+                player.addEffect(new MobEffectInstance(ModEffects.COUNTER_EFFECT, 1000));
+                instant(player, ModEffects.INFINITY);
+                h.assertEquals(max, player.getMaxHealth(), "refused effects are free");
+                player.removeEffect(ModEffects.COUNTER_EFFECT);
+
+                ModConfig.get().max_health_lost_per_effect = (max - 2.0) / 2.0;
+                instant(player, ModEffects.INFINITY);
+                h.assertEquals(-1, player.getEffect(MobEffects.SPEED).getDuration(), "the last heart is enough to live");
+                h.assertEquals(2.0F, player.getMaxHealth(), "and the full price is paid");
+            } finally {
+                ModConfig.get().max_health_lost_per_effect = price;
+                AttributeUtils.changeHealthBy(player, max - player.getMaxHealth());
+            }
+            return TestResult.pass();
+        });
+    }
+
+    private static TestResult testInfinityRefusals(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        return MiasmaTests.inSurvival(ctx, () -> {
+            float max = player.getMaxHealth();
+            for (Holder<MobEffect> effect : List.of(ModEffects.XP_LIFE, ModEffects.PURIFICATION)) {
+                player.addEffect(new MobEffectInstance(effect, 1000));
+                instant(player, ModEffects.INFINITY);
+                ctx.helper().assertTrue(player.getEffect(effect).getDuration() > 0, effect.getRegisteredName() + " stays finite");
+            }
+            ctx.helper().assertEquals(max, player.getMaxHealth(), "and costs nothing");
+            return TestResult.pass();
+        });
+    }
+
+    private static TestResult testAmounts(TestContext ctx) {
+        var h = ctx.helper();
+        ServerPlayer player = ctx.player();
+        Map<Holder<Potion>, int[]> expected = Map.of(
+                ModPotions.RESURRECTION, new int[]{1, 1}, ModPotions.DEATH, new int[]{8, 0}, ModPotions.GIANT, new int[]{64, 8});
+        var recipes = ctx.level().getServer().getRecipeManager();
+        return MiasmaTests.onPlatform(ctx, pos -> MiasmaTests.inSurvival(ctx, () -> {
+            expected.forEach((potion, amounts) -> {
+                for (Item dipped : List.of(Items.ARROW, ModItems.ALCHEMICAL_STONE)) {
+                    boolean arrow = dipped == Items.ARROW;
+                    int most = amounts[arrow ? 0 : 1];
+                    if (most == 0) continue;
+                    Item filled = arrow ? Items.TIPPED_ARROW : ModItems.ALCHEMICAL_STONE;
+                    ItemStack before = player.getMainHandItem();
+                    ctx.level().setBlockAndUpdate(pos, Blocks.CAULDRON.defaultBlockState());
+                    useOn(player, PotionContents.createItemStack(Items.POTION, potion), pos);
+                    int size = arrow ? 64 : 8;
+                    useOn(player, new ItemStack(dipped, size), pos);
+                    h.assertEquals(size - most, player.getMainHandItem().is(dipped) && !player.getMainHandItem().getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).hasEffects()
+                            ? player.getMainHandItem().getCount() : 0, potion.getRegisteredName() + " in a cauldron, " + dipped);
+                    player.getInventory().clearOrCountMatchingItems(stack -> stack.is(filled) && stack.has(DataComponents.POTION_CONTENTS), false, -1, player.inventoryMenu.getCraftSlots());
+                    player.setItemInHand(InteractionHand.MAIN_HAND, before);
+
+                    List<ItemStack> grid = new ArrayList<>(Collections.nCopies(9, new ItemStack(dipped)));
+                    grid.set(4, PotionContents.createItemStack(arrow ? Items.LINGERING_POTION : Items.POTION, potion));
+                    CraftingInput input = CraftingInput.of(3, 3, grid);
+                    var recipe = recipes.getRecipeFor(RecipeType.CRAFTING, input, ctx.level()).orElseThrow().value();
+                    int crafted = recipe.assemble(input).getCount();
+                    h.assertEquals(Math.min(8, most), crafted, potion.getRegisteredName() + " at a crafting table, " + dipped);
+                    h.assertEquals(8 - crafted, recipe.getRemainingItems(input).stream().filter(stack -> stack.is(dipped)).mapToInt(ItemStack::getCount).sum(), "the others are kept");
+                }
+            });
+            return TestResult.pass();
+        }));
+    }
+
+    private static TestResult testElixirForms(TestContext ctx) {
+        var h = ctx.helper();
+        ServerPlayer player = ctx.player();
+        var recipes = ctx.level().getServer().getRecipeManager();
+        for (Holder<Potion> elixir : List.of(ModPotions.PERM_HEALTH, ModPotions.PERM_SPEED, ModPotions.PERM_STRENGTH)) {
+            String name = elixir.getRegisteredName();
+            ItemStack drink = PotionContents.createItemStack(Items.POTION, elixir), splash = PotionContents.createItemStack(Items.SPLASH_POTION, elixir);
+            h.assertFalse(Bans.isUnobtainable(drink), name + " can be drunk");
+            for (Item form : List.of(Items.SPLASH_POTION, Items.LINGERING_POTION, ModItems.BREAKABLE_POTION, Items.TIPPED_ARROW))
+                h.assertTrue(Bans.isUnobtainable(PotionContents.createItemStack(form, elixir)), name + " has no " + form);
+            Map.of(Items.GUNPOWDER, drink, Items.DRAGON_BREATH, splash, Items.AMETHYST_SHARD, splash).forEach((reagent, bottle) ->
+                    h.assertTrue(recipes.getRecipeFor(RecipeType.BREWING, new BrewingInput(bottle, new ItemStack(reagent)), ctx.level()).isEmpty(), name + " with " + reagent));
+            List<ItemStack> grid = new ArrayList<>(Collections.nCopies(9, new ItemStack(Items.ARROW)));
+            grid.set(4, PotionContents.createItemStack(Items.LINGERING_POTION, elixir));
+            h.assertTrue(recipes.getRecipeFor(RecipeType.CRAFTING, CraftingInput.of(3, 3, grid), ctx.level()).isEmpty(), name + " on arrows");
+        }
+        h.assertTrue(recipes.getRecipeFor(RecipeType.BREWING, new BrewingInput(PotionContents.createItemStack(Items.POTION, ModPotions.GIANT),
+                new ItemStack(Items.GUNPOWDER)), ctx.level()).isPresent(), "other potions can still be thrown");
+        return MiasmaTests.onPlatform(ctx, pos -> MiasmaTests.inSurvival(ctx, () -> {
+            ctx.level().setBlockAndUpdate(pos, Blocks.CAULDRON.defaultBlockState());
+            useOn(player, PotionContents.createItemStack(Items.POTION, ModPotions.PERM_HEALTH), pos);
+            useOn(player, new ItemStack(Items.ARROW, 64), pos);
+            h.assertEquals(64, player.getMainHandItem().getCount(), "a cauldron of elixir dips no arrow");
+            return TestResult.pass();
+        }));
+    }
+
+    private static TestResult testDoubleHealthOnce(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        var h = ctx.helper();
+        return MiasmaTests.inSurvival(ctx, () -> {
+            ItemStack potion = PotionContents.createItemStack(Items.POTION, ModPotions.STRONG_DOUBLE_HEALTH);
+            player.setItemInHand(InteractionHand.MAIN_HAND, potion);
+            player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1000));
+            instant(player, ModEffects.DOUBLE_HEALTH);
+            float full = player.getAbsorptionAmount();
+            h.assertEquals(player.getMaxHealth() * ModConfig.get().double_health_bonus, full, "a golden apple does not prevent it");
+
+            player.setAbsorptionAmount(1.0F);
+            instant(player, ModEffects.DOUBLE_HEALTH);
+            h.assertEquals(1.0F, player.getAbsorptionAmount(), "not while a heart remains");
+            player.gameMode.useItem(player, player.level(), potion, InteractionHand.MAIN_HAND);
+            h.assertFalse(player.isUsingItem(), "the potion is kept");
+
+            player.removeEffect(MobEffects.ABSORPTION);
+            player.setAbsorptionAmount(0.0F);
+            player.gameMode.useItem(player, player.level(), potion, InteractionHand.MAIN_HAND);
+            h.assertTrue(player.isUsingItem(), "then it can be drunk again");
+            player.stopUsingItem();
+            instant(player, ModEffects.DOUBLE_HEALTH);
+            h.assertEquals(full, player.getAbsorptionAmount(), "for its full effect");
+            return TestResult.pass();
+        });
+    }
+
+    private static TestResult testHeldDeath(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        var h = ctx.helper();
+        return MiasmaTests.inSurvival(ctx, () -> {
+            float max = player.getMaxHealth();
+            for (Item form : List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION, ModItems.BREAKABLE_POTION, Items.TIPPED_ARROW)) {
+                hold(player, PotionContents.createItemStack(form, ModPotions.DEATH));
+                MobEffectInstance wither = player.getEffect(MobEffects.WITHER);
+                h.assertTrue(wither != null && wither.isInfiniteDuration() && wither.isAmbient(), form + " withers");
+                hold(player, ItemStack.EMPTY);
+                h.assertFalse(player.hasEffect(MobEffects.WITHER), "until it is put away");
+            }
+            hold(player, PotionContents.createItemStack(Items.POTION, ModPotions.RESURRECTION));
+            h.assertFalse(player.hasEffect(MobEffects.WITHER), "other potions are harmless");
+
+            hold(player, PotionContents.createItemStack(Items.POTION, ModPotions.DEATH));
+            instant(player, ModEffects.INFINITY);
+            h.assertEquals(max, player.getMaxHealth(), "Infinity does not count it");
+            hold(player, ItemStack.EMPTY);
+            h.assertFalse(player.hasEffect(MobEffects.WITHER), "nor makes it last");
+
+            player.addEffect(new MobEffectInstance(MobEffects.WITHER, 1000));
+            hold(player, PotionContents.createItemStack(Items.POTION, ModPotions.DEATH));
+            hold(player, ItemStack.EMPTY);
+            h.assertTrue(player.hasEffect(MobEffects.WITHER), "a real Wither is not cured");
+            player.removeEffect(MobEffects.WITHER);
+
+            player.addEffect(new MobEffectInstance(ModEffects.PURIFICATION, 1000));
+            hold(player, PotionContents.createItemStack(Items.POTION, ModPotions.DEATH));
+            h.assertFalse(player.hasEffect(MobEffects.WITHER), "Purification protects");
+            return TestResult.pass();
+        });
+    }
+
+    private static TestResult testHeldPowers(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        var h = ctx.helper();
+        return MiasmaTests.inSurvival(ctx, () -> {
+            Map.of(ModPotions.INFINITY, ModEffects.SENESCENCE, ModPotions.ZEUS, ModEffects.HYDROPHOBIA, ModPotions.MIDAS, ModEffects.WEIGHT,
+                    ModPotions.GHOST_WALK, MobEffects.WEAKNESS, ModPotions.XP_LIFE, ModEffects.XP_REDUCTION).forEach((potion, malus) -> {
+                hold(player, PotionContents.createItemStack(Items.POTION, potion));
+                h.assertTrue(player.hasEffect(malus), potion.getRegisteredName() + " gives " + malus.getRegisteredName());
+                hold(player, ItemStack.EMPTY);
+                h.assertTrue(player.getActiveEffects().isEmpty(), "and nothing once put away");
+            });
+            return TestResult.pass();
+        });
+    }
+
+    private static TestResult testHeldAndMiasma(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        var h = ctx.helper();
+        return MiasmaTests.inSurvival(ctx, () -> {
+            Map.of(ModPotions.ACID, MobEffects.POISON, ModPotions.UNSTABLE, ModEffects.CLUMSINESS, ModPotions.COLD, MobEffects.MINING_FATIGUE).forEach((potion, malus) -> {
+                String name = malus.getRegisteredName();
+                MiasmaManager.set(player, 0.0F);
+                hold(player, PotionContents.createItemStack(Items.POTION, potion));
+                MiasmaManager.update(player);
+                h.assertTrue(player.hasEffect(malus), "the Miasma leaves " + name + " to the held item");
+                MiasmaManager.set(player, MiasmaManager.MAX);
+                hold(player, ItemStack.EMPTY);
+                h.assertTrue(player.hasEffect(malus), "the held item leaves " + name + " to the Miasma");
+                MiasmaManager.set(player, 0.0F);
+                MiasmaManager.update(player);
+                h.assertFalse(player.hasEffect(malus), name + " ends once nothing wants it");
+            });
+            return TestResult.pass();
+        });
+    }
+
+    private static void hold(ServerPlayer player, ItemStack stack) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        HeldEffects.update(player);
+    }
+
+    private static TestResult testBerserkExhaustion(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        var h = ctx.helper();
+        return MiasmaTests.inSurvival(ctx, () -> {
+            ItemStack potion = PotionContents.createItemStack(Items.POTION, ModPotions.LONG_BERSERK);
+            player.addEffect(new MobEffectInstance(ModEffects.BERSERK, 100));
+            player.addEffect(new MobEffectInstance(ModEffects.BERSERK, 1000, 1));
+            h.assertEquals(100, player.getEffect(ModEffects.BERSERK).getDuration(), "rage is not extended");
+            instant(player, ModEffects.MASKING);
+            h.assertFalse(player.getEffect(ModEffects.BERSERK).isVisible(), "Masking still hides it");
+            player.setItemInHand(InteractionHand.MAIN_HAND, potion);
+            player.gameMode.useItem(player, player.level(), potion, InteractionHand.MAIN_HAND);
+            h.assertFalse(player.isUsingItem(), "the potion is kept");
+
+            player.removeAllEffects();
+            player.addEffect(new MobEffectInstance(ModEffects.AFTERMATH, 100));
+            player.addEffect(new MobEffectInstance(ModEffects.BERSERK, 100));
+            h.assertFalse(player.hasEffect(ModEffects.BERSERK), "nor taken during its aftermath");
+            player.removeAllEffects();
+            player.addEffect(new MobEffectInstance(ModEffects.BERSERK, 100));
+            h.assertTrue(player.hasEffect(ModEffects.BERSERK), "but it is afterwards");
+            return TestResult.pass();
+        });
+    }
+
+    private static TestResult testGiantSwing(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        return MiasmaTests.inSurvival(ctx, () -> {
+            double normal = player.getAttributeValue(Attributes.ATTACK_SPEED);
+            player.addEffect(new MobEffectInstance(ModEffects.GIANT, 100, 3));
+            double giant = player.getAttributeValue(Attributes.ATTACK_SPEED), least = normal * ModConfig.get().giant_attack_speed_min;
+            ctx.helper().assertTrue(Math.abs(giant - least) < 0.001, "attack speed " + giant + ", expected " + least);
+            return TestResult.pass();
+        });
     }
 
     private static TestResult testAgeBonusOnce(TestContext ctx) {

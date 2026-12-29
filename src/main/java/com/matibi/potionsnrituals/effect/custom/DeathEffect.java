@@ -4,6 +4,7 @@ import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.AreaEffectCloud;
@@ -65,14 +66,14 @@ public class DeathEffect extends MobEffect {
         target.setHealth(maxHealth * ModConfig.get().boss_death_damage);
 
         if (attacker instanceof LivingEntity livingAttacker)
-            livingAttacker.hurtServer(world, world.damageSources().magic(), livingAttacker.getMaxHealth() * ModConfig.get().boss_death_backlash);
+            livingAttacker.hurtServer(world, new Backlash(world), livingAttacker.getMaxHealth() * ModConfig.get().boss_death_backlash);
     }
 
     private static void handleUndead(ServerLevel world, @Nullable Entity attacker, LivingEntity target) {
         target.setHealth(target.getMaxHealth() * ModConfig.get().undead_death_heal);
 
         if (attacker instanceof LivingEntity livingAttacker)
-            livingAttacker.hurtServer(world, world.damageSources().magic(), livingAttacker.getMaxHealth() * ModConfig.get().undead_death_backlash);
+            livingAttacker.hurtServer(world, new Backlash(world), livingAttacker.getMaxHealth() * ModConfig.get().undead_death_backlash);
     }
 
     private static void killTarget(ServerLevel world, @Nullable Entity attacker, LivingEntity target) {
@@ -80,6 +81,13 @@ public class DeathEffect extends MobEffect {
             ModUtils.kill(world, target, world.damageSources().mobAttack(livingAttacker));
         else
             ModUtils.kill(world, target, world.damageSources().magic());
+    }
+
+    /** Le prix de la Mort lancée : des dégâts magiques, que la rage de Berserk n'évite pas. */
+    public static final class Backlash extends DamageSource {
+        private Backlash(ServerLevel world) {
+            super(world.damageSources().magic().typeHolder());
+        }
     }
 
     private static boolean isBoss(LivingEntity e) {

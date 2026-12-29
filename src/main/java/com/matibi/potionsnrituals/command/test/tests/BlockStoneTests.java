@@ -447,7 +447,7 @@ public final class BlockStoneTests {
             ServerLevel level = ctx.level();
             TestHelper h = ctx.helper();
             TerrainEffect boost = StoneTests.stone(ctx, ModEffects.XP_BOOST), reduction = StoneTests.stone(ctx, ModEffects.XP_REDUCTION);
-            int times = ModConfig.get().xp_boost_stone_multiplier, more = ModConfig.get().xp_reduction_stone_items;
+            int times = ModConfig.get().xp_boost_stone_multiplier, less = ModConfig.get().xp_reduction_stone_divisor, more = ModConfig.get().xp_reduction_stone_items;
 
             for (Block refused : List.of(Blocks.STONE, Blocks.ANCIENT_DEBRIS, Blocks.DIAMOND_BLOCK)) {
                 set(ctx, pos, refused);
@@ -471,7 +471,9 @@ public final class BlockStoneTests {
             charge(ctx, reduction, pos, Blocks.DIAMOND_ORE);
             loot = mine(ctx, pos, Items.DIAMOND_PICKAXE);
             h.assertEquals(1 + more, loot[0], "XP Reduction: more diamonds");
-            h.assertEquals(0, loot[1], "XP Reduction: no XP");
+            h.assertTrue(loot[1] >= 3 / less && loot[1] <= 7 / less + 1, "XP Reduction: a share of the XP, got " + loot[1]);
+            charge(ctx, reduction, pos, Blocks.IRON_ORE);
+            h.assertEquals(0, mine(ctx, pos, Items.DIAMOND_PICKAXE)[1], "XP Reduction: iron still has none");
 
             for (TerrainEffect stone : List.of(boost, reduction)) {
                 charge(ctx, stone, pos, Blocks.DIAMOND_ORE);

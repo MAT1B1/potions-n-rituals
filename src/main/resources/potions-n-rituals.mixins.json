@@ -12,6 +12,7 @@
     "PortalShapeMixin",
     "brewingNpotion.CauldronBlockMixin",
     "brewingNpotion.FurnaceLeaveBucketMixin",
+    "brewingNpotion.ImbueRecipeMixin",
     "brewingNpotion.LingeringPotionItemMixin",
     "brewingNpotion.PlayerDamageMixin",
     "brewingNpotion.SplashPotionItemMixin",

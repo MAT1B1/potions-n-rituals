@@ -19,9 +19,13 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.fox.Fox;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PotionItem;
+import net.minecraft.world.item.TippedArrowItem;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -44,9 +48,35 @@ public class ModUtils {
                 ? List.of(id.toString(), id.getPath()) : List.of(id.toString())).orElse(List.of());
     }
 
+    /** Nombre donné à l'effet par une liste « effet=nombre » de la config, sinon {@code other}. Une ligne mal écrite est ignorée. */
+    public static int amount(List<String> lines, Holder<MobEffect> effect, int other) {
+        List<String> names = effectNames(effect);
+        for (String line : lines) {
+            String[] parts = line.split("=", 2);
+            if (parts.length < 2 || !names.contains(parts[0].trim())) continue;
+            try {
+                return Math.max(0, Integer.parseInt(parts[1].trim()));
+            } catch (NumberFormatException _) {
+            }
+        }
+        return other;
+    }
+
+    /** Le plus petit nombre donné aux effets d'une potion, au plus {@code most}. */
+    public static int amount(List<String> lines, PotionContents contents, int most) {
+        int amount = most;
+        for (MobEffectInstance effect : contents.getAllEffects()) amount = Math.min(amount, amount(lines, effect.getEffect(), most));
+        return amount;
+    }
+
     /** Vrai si l'effet figure dans une liste de la config. */
     public static boolean isListed(List<String> names, Holder<MobEffect> effect) {
         return !names.isEmpty() && effectNames(effect).stream().anyMatch(names::contains);
+    }
+
+    /** Une fiole, une flèche ou une pierre : l'objet n'est que son effet, contrairement à une arme ou un plat. */
+    public static boolean isImbued(ItemStack stack) {
+        return stack.getItem() instanceof PotionItem || stack.getItem() instanceof TippedArrowItem;
     }
 
     /** Identifiant écrit dans la config : sans espace de noms, il est du mod. {@code null} s'il ne se lit pas. */

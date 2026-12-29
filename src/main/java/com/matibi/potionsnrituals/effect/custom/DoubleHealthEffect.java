@@ -41,7 +41,14 @@ public class DoubleHealthEffect extends MobEffect {
         return super.applyEffectTick(level, entity, amplifier);
     }
 
+    /** Vrai tant qu'il reste des cœurs de la dernière prise. L'absorption d'une pomme dorée, elle, a une durée. */
+    public static boolean isActive(LivingEntity entity) {
+        MobEffectInstance absorption = entity.getEffect(MobEffects.ABSORPTION);
+        return absorption != null && absorption.isInfiniteDuration() && entity.getAbsorptionAmount() > 0;
+    }
+
     private static void applyDoubleHealth(LivingEntity target, int amplifier) {
+        if (isActive(target)) return;
         // Par défaut, autant d'absorption que de vie max actuelle (deux fois plus au niveau II).
         float bonus = Math.max(target.getAbsorptionAmount(), target.getMaxHealth() * ModConfig.get().double_health_bonus * (amplifier + 1));
         // L'Absorption vanilla plafonne à 4 points par niveau : on prend le niveau qui suffit, puis on règle au point près.

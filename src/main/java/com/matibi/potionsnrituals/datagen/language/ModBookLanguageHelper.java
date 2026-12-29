@@ -35,7 +35,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.nigredo.craft.mixing.title", "Les Mélanges");
         t.add("book.potions-n-rituals.nigredo.craft.mixing.body", "Un §2chaudron§r vide accueille jusqu'à trois potions. Leurs âmes s'y mêlent et partagent leur durée.\n\n§4Au-delà de deux effets, équilibrez bien et mal. S'il fume, videz-le vite !§r");
         t.add("book.potions-n-rituals.nigredo.craft.dipping.title", "Tremper");
-        t.add("book.potions-n-rituals.nigredo.craft.dipping.body", "Une dose du chaudron imprègne :\n\n• une §2fiole§r vide\n\n• une pile de §2flèches§r\n\n• huit §2Pierres§r Alchimiques, si leur pouvoir existe");
+        t.add("book.potions-n-rituals.nigredo.craft.dipping.body", "Une dose du chaudron imprègne :\n\n• une §2fiole§r vide\n\n• une pile de §2flèches§r\n\n• huit §2Pierres§r Alchimiques, si leur pouvoir existe\n\nLes plus grands pouvoirs en imprègnent moins.");
         t.add("book.potions-n-rituals.nigredo.craft.imbuing.title", "Armes et Repas");
         t.add("book.potions-n-rituals.nigredo.craft.imbuing.body", "À l'établi, une potion peut hanter :\n\n• une §2arme§r non enchantée : ses prochains coups la portent.\n\n• un §2repas§r : qui le mange la reçoit.");
         t.add("book.potions-n-rituals.nigredo.craft.syringe.title", "La Seringue");
@@ -142,7 +142,7 @@ public class ModBookLanguageHelper {
                 "Vous inversez la §4potion de célérité§r avec un §4œil d'araignée fermenté§r.");
         registerPotionLines(t, "acid",
                 "Substance hautement §2toxique§r,\n\nÀ utiliser avec précaution.\n\nPeut causer des indigestions.",
-                "Inflige des dégâts toutes les secondes.",
+                "Inflige des dégâts toutes les secondes.\n\nSes §2vapeurs§r empoisonnent déjà qui la tient en main.",
                 "Mélangez de la §2viande putréfiée§r et une §2potion de poison§r pour obtenir un mélange hautement toxique.");
         registerPotionLines(t, "alchemist",
                 "\nLe rêve de tout alchimiste,\n\ndu §7charbon§r qui devient de l'§6or§r.",
@@ -166,7 +166,7 @@ public class ModBookLanguageHelper {
                 "L'essence d'un §7Totem d'Éternité§r diluée dans une §7potion étrange§r permet de tromper la mort une fois de plus.");
         registerPotionLines(t, "berserk",
                 "\nPlus rien d'autre ne compte que le sang.\n\nLe §cValhalla§r ouvrira peut être ces porte.",
-                "Votre force physique et vitesse est décuplée, votre adrénaline vous empêche de mourir, mais faite attention au contre-coups.",
+                "Votre force physique et vitesse est décuplée, votre adrénaline vous empêche de mourir, mais faite attention au contre-coups.\n\nTant qu'il dure, votre corps refuse une autre rage.",
                 "La chaleur d'une §7fleur-torche§r infusée dans une §7potion étrange§r réveillera votre rage intérieure.");
         registerPotionLines(t, "brainwashing",
                 "\nIls vous écouteront, sans poser de questions.",
@@ -174,11 +174,11 @@ public class ModBookLanguageHelper {
                 "Un §7cerveau de zombie§r macéré dans une §7potion étrange§r suffit à prendre le contrôle de leurs esprits dociles.");
         registerPotionLines(t, "death",
                 "\nIl n'y a pas d'échappatoire.\n\nC'est §8l'arrêt définitif§r...",
-                "Inflige des dégâts massifs et inévitables qui consument la force vitale jusqu'à ce que mort s'ensuive.",
+                "Inflige des dégâts massifs et inévitables qui consument la force vitale jusqu'à ce que mort s'ensuive.\n\nMême fermée, la fiole §8flétrit§r la main qui la tient.",
                 "Inversez le miracle de la potion de §7résurrection§r en y trempant une cruelle §7rose du Wither§r.");
         registerPotionLines(t, "double_health",
                 "\nDeux fois plus dur à tuer.\n\nUn second §csouffle de vie§r.",
-                "Double instantanément votre jauge de santé maximale, c'est une vie qui §cabsorbe§r les dégâts mais ne se régenere pas.",
+                "Double instantanément votre jauge de santé maximale, c'est une vie qui §cabsorbe§r les dégâts mais ne se régenere pas.\n\nTant qu'il en reste, en reboire est impossible.",
                 "L'abondance d'une §7pomme dorée§r combinée à un §7soin instantané puissant§r renforce considérablement votre vitalité.");
         registerPotionLines(t, "dwarf",
                 "\nAttention où vous mettez les pieds !\n\nVous faites maintenant §33 pommes§r de haut.",
@@ -194,7 +194,7 @@ public class ModBookLanguageHelper {
                 "Plongez une §7boule de neige§r dans une potion de §7rhume§r pour obtenir un froid véritablement mordant.");
         registerPotionLines(t, "ghost_walk",
                 "\nLes murs ne sont plus que des suggestions.",
-                "Vous permet de traverser les blocs solides comme si vous étiez un véritable spectre, mais vous avez une vision considérablement réduite.",
+                "Vous permet de traverser les blocs solides comme si vous étiez un véritable spectre, mais vous avez une vision considérablement réduite.\n\nLa main qui la tient s'efface, et ses coups §7faiblissent§r.",
                 "La tristesse d'une §7larme de Ghast§r distillée dans une §7potion étrange§r vous dématérialise partiellement.");
         registerPotionLines(t, "liquid_walker",
                 "\nPourquoi §3nager§r quand on peut marcher ?",
@@ -246,7 +246,7 @@ public class ModBookLanguageHelper {
                 "Réduisez un §7éclat d'écho§r en poudre dans une §7potion étrange§r pour réveiller cette capacité.");
         registerPotionLines(t, "infinity",
                 "\nLa matière se renouvelle d'elle-même.\n\n§5La source sans limites.§r",
-                "Vos effets actifs prennent une durée infinie, mais chacun prend %s de vos cœurs.\n\nÀ la mort, votre nouveau corps retrouve ses cœurs, §cmais perd ces effets§r.",
+                "Vos effets actifs prennent une durée infinie, mais chacun prend %s de vos cœurs. S'ils n'y suffisent pas, §4vous mourez§r, et rien ne vous sauvera.\n\nÀ la mort, votre nouveau corps retrouve ses cœurs, §cmais perd ces effets§r.\n\nLa tenir en main §8accélère votre temps§r.",
                 "Ce pouvoir divin ne s'obtient que par le biais de l'§5alchimie avancée§r.");
         registerPotionLines(t, "rust",
                 "\nL'acier se §6détériore§r, le fer se §6brise§r.",
@@ -274,7 +274,7 @@ public class ModBookLanguageHelper {
                 "Le jus d'un §7cactus§r pressé dans une §7potion étrange§r durcira votre épiderme.");
         registerPotionLines(t, "unstable",
                 "\nAttention, ça va §6péter§r !",
-                "Effet extrêmement instable, vous avez de forte chances d'exploser, une chose est sur, rien de bon ne vient de cet effet.",
+                "Effet extrêmement instable, vous avez de forte chances d'exploser, une chose est sur, rien de bon ne vient de cet effet.\n\nLa fiole tremble tant qu'elle peut vous glisser des mains.",
                 "Si vous faite n'importe quoi avec vos recettes, vous risquez de créer cette potion.");
         registerPotionLines(t, "vampirism",
                 "\nLeur douleur est votre remède.\n\n§cDu sang pour du sang.§r",
@@ -290,15 +290,15 @@ public class ModBookLanguageHelper {
                 "L'amertume d'un §7œil fermenté§r altère les propriétés d'une potion de §7boost d'XP§r.");
         registerPotionLines(t, "xp_life",
                 "\nVotre savoir coule dans vos veines.",
-                "Votre vie est remplacé par votre bar d'expérience.\n\nLe savoir devient votre chair !",
+                "Votre vie est remplacé par votre bar d'expérience.\n\nLe savoir devient votre chair !\n\nEn main, elle §2boit§r une part de l'expérience que vous gagnez.",
                 "Le croisement d'une §7tranche de melon scintillant§r et d'une potion de §7boost d'XP§r convertit l'esprit en chair.");
         registerPotionLines(t, "zeus",
                 "\nLa foudre frappe toujours deux fois.",
-                "Vos attaques invoque la colère de §3Zeus§r sur la cible, vous pouvez aussi l'invoquer manuellement.",
+                "Vos attaques invoque la colère de §3Zeus§r sur la cible, vous pouvez aussi l'invoquer manuellement.\n\nEn main, elle vous charge d'électricité : fuyez §3l'eau§r et la pluie.",
                 "Associez de la mystique §7Materia Prima§r à une potion d'§7étourdissement§r pour invoquer la foudre.");
         registerPotionLines(t, "cold",
                 "\n§3Brrrr§r... Prévoyez un manteau.",
-                "Vous toussez de manière aléatoire, transmettant ainsi votre maladie a d'autre entité.",
+                "Vous toussez de manière aléatoire, transmettant ainsi votre maladie a d'autre entité.\n\nLa tenir en main §3engourdit§r les doigts : vous minez moins vite.",
                 "Une banale §7boule de neige§r fondue dans une §7potion étrange§r refroidira les ardeurs de n'importe qui.");
         registerPotionLines(t, "clumsiness",
                 "\n§7Oups§r, je l'ai encore fait tomber.",
@@ -318,7 +318,7 @@ public class ModBookLanguageHelper {
                 "Catalysez une puissante potion de §7pétrification§r avec de la §7Materia Prima§r pour transmettre la malédiction.");
         registerPotionLines(t, "midas",
                 "\nTout ce qui §6brille§r... coûte cher.",
-                "Transforme les armures et armes dans leurs version dorée...",
+                "Transforme les armures et armes dans leurs version dorée...\n\nL'§6or§r pèse déjà lourd dans la main : impossible de sauter ou de nager.",
                 "L'amplification d'une potion d'§7alchimiste§r avec de la §7Materia Prima§r rend la transmutation incontrôlable.");
         registerPotionLines(t, "active_teleport",
                 "\nUn §5clignement d'œil§r et vous y êtes.",
@@ -584,7 +584,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.nigredo.craft.mixing.title", "Mixing");
         t.add("book.potions-n-rituals.nigredo.craft.mixing.body", "An empty §2cauldron§r welcomes up to three potions. Their souls blend and share their duration.\n\n§4Beyond two effects, balance good and evil. If it smokes, empty it fast!§r");
         t.add("book.potions-n-rituals.nigredo.craft.dipping.title", "Dipping");
-        t.add("book.potions-n-rituals.nigredo.craft.dipping.body", "One dose from the cauldron seeps into:\n\n• an empty §2bottle§r\n\n• a stack of §2arrows§r\n\n• eight Alchemical §2Stones§r, if their power exists");
+        t.add("book.potions-n-rituals.nigredo.craft.dipping.body", "One dose from the cauldron seeps into:\n\n• an empty §2bottle§r\n\n• a stack of §2arrows§r\n\n• eight Alchemical §2Stones§r, if their power exists\n\nThe greatest powers seep into fewer.");
         t.add("book.potions-n-rituals.nigredo.craft.imbuing.title", "Weapons and Meals");
         t.add("book.potions-n-rituals.nigredo.craft.imbuing.body", "At a crafting table, a potion can haunt:\n\n• an unenchanted §2weapon§r: its next hits carry it.\n\n• a §2meal§r: whoever eats it receives it.");
         t.add("book.potions-n-rituals.nigredo.craft.syringe.title", "The Syringe");
@@ -692,7 +692,7 @@ public class ModBookLanguageHelper {
                 "You reverse the §4potion of haste§r with a §4fermented spider eye§r");
         registerPotionLines(t, "acid",
                 "Substance highly §2toxic§r,\n\nUse with precaution.\n\nCan cause indigestion.",
-                "Damages you every seconds",
+                "Damages you every second.\n\nIts §2fumes§r already poison whoever holds it.",
                 "Mix a §2rotten flesh§r and a §2poison potion§r to get a highly toxic mixture.");
         registerPotionLines(t, "alchemist",
                 "\nThe dream of every alchemist,\n\n§7coal§r that become §6gold§r.",
@@ -716,7 +716,7 @@ public class ModBookLanguageHelper {
                 "The essence of a §7Totem of Undying§r diluted in an §7awkward potion§r allows you to cheat death once more.");
         registerPotionLines(t, "berserk",
                 "\nNothing else matters but blood.\n\n§cValhalla§r might open its doors.",
-                "Your physical strength and speed are multiplied, your adrenaline prevents you from dying, but beware of the backlash.",
+                "Your physical strength and speed are multiplied, your adrenaline prevents you from dying, but beware of the backlash.\n\nUntil it fades, your body refuses another rage.",
                 "The heat of a §7torchflower§r infused in an §7awkward potion§r will awaken your inner rage.");
         registerPotionLines(t, "brainwashing",
                 "\nThey will listen to you, no questions asked.",
@@ -724,11 +724,11 @@ public class ModBookLanguageHelper {
                 "A §7zombie brain§r macerated in an §7awkward potion§r is enough to take control of their docile minds.");
         registerPotionLines(t, "death",
                 "\nThere is no escape.\n\nIt is §8the definitive stop§r...",
-                "Inflicts massive and unavoidable damage that consumes life force until death ensues.",
+                "Inflicts massive and unavoidable damage that consumes life force until death ensues.\n\nEven sealed, the vial §8withers§r the hand that holds it.",
                 "Reverse the miracle of the §7resurrection potion§r by dipping a cruel §7Wither rose§r into it.");
         registerPotionLines(t, "double_health",
                 "\nTwice as hard to kill.\n\nA second §csurge of life§r.",
-                "Instantly doubles your maximum health bar; it is a life that §cabsorbs§r damage but does not regenerate.",
+                "Instantly doubles your maximum health bar; it is a life that §cabsorbs§r damage but does not regenerate.\n\nWhile any of it remains, you cannot drink more.",
                 "The abundance of a §7golden apple§r combined with a §7strong healing potion§r considerably strengthens your vitality.");
         registerPotionLines(t, "dwarf",
                 "\nWatch where you step!\n\nYou are now §3three apples§r tall.",
@@ -744,7 +744,7 @@ public class ModBookLanguageHelper {
                 "Plunge a §7snowball§r into a §7cold potion§r to obtain a truly biting cold.");
         registerPotionLines(t, "ghost_walk",
                 "\nWalls are merely suggestions now.",
-                "Allows you to pass through solid blocks as if you were a true specter, but you have considerably reduced vision.",
+                "Allows you to pass through solid blocks as if you were a true specter, but you have considerably reduced vision.\n\nThe hand that holds it fades, and its blows §7weaken§r.",
                 "The sadness of a §7Ghast tear§r distilled in an §7awkward potion§r partially dematerializes you.");
         registerPotionLines(t, "liquid_walker",
                 "\nWhy §3swim§r when you can walk?",
@@ -796,7 +796,7 @@ public class ModBookLanguageHelper {
                 "Grind an §7echo shard§r into powder in an §7awkward potion§r to awaken this ability.");
         registerPotionLines(t, "infinity",
                 "\nMatter renews itself.\n\n§5The boundless source.§r",
-                "Your active effects take on an infinite duration, but each takes %s of your hearts.\n\nUpon death, your new body regains its hearts, §cbut loses these effects§r.",
+                "Your active effects take on an infinite duration, but each takes %s of your hearts. If they are not enough, §4you die§r, and nothing will save you.\n\nUpon death, your new body regains its hearts, §cbut loses these effects§r.\n\nHolding it §8speeds up your time§r.",
                 "This divine power can only be obtained through §5advanced alchemy§r.");
         registerPotionLines(t, "rust",
                 "\nSteel §6deteriorates§r, iron §6breaks§r.",
@@ -824,7 +824,7 @@ public class ModBookLanguageHelper {
                 "The juice of a §7cactus§r squeezed into an §7awkward potion§r will harden your epidermis.");
         registerPotionLines(t, "unstable",
                 "\nWatch out, it's going to §6blow§r!",
-                "Extremely unstable effect, you have a high chance of exploding. One thing is certain: nothing good comes from this effect.",
+                "Extremely unstable effect, you have a high chance of exploding. One thing is certain: nothing good comes from this effect.\n\nThe vial shakes so much that it may slip from your hands.",
                 "If you mess around with your recipes, you risk creating this potion.");
         registerPotionLines(t, "vampirism",
                 "\nTheir pain is your cure.\n\n§cBlood for blood.§r",
@@ -840,15 +840,15 @@ public class ModBookLanguageHelper {
                 "The bitterness of a §7fermented spider eye§r alters the properties of an §7XP boost potion§r.");
         registerPotionLines(t, "xp_life",
                 "\nYour knowledge flows in your veins.",
-                "Your life is replaced by your experience bar.\n\nKnowledge becomes your flesh!",
+                "Your life is replaced by your experience bar.\n\nKnowledge becomes your flesh!\n\nIn your hand, it §2drinks§r part of the experience you gain.",
                 "The crossing of a §7glistering melon slice§r and an §7XP boost potion§r converts mind into flesh.");
         registerPotionLines(t, "zeus",
                 "\nLightning always strikes twice.",
-                "Your attacks invoke the wrath of §3Zeus§r upon the target, you can also invoke it manually.",
+                "Your attacks invoke the wrath of §3Zeus§r upon the target, you can also invoke it manually.\n\nIn your hand, it charges you with electricity: stay away from §3water§r and rain.",
                 "Combine mystical §7Materia Prima§r with a §7stun potion§r to summon lightning.");
         registerPotionLines(t, "cold",
                 "\n§3Brrrr§r... Bring a coat.",
-                "You cough randomly, transmitting your disease to other entities.",
+                "You cough randomly, transmitting your disease to other entities.\n\nHolding it §3numbs§r your fingers: you mine slower.",
                 "A mundane §7snowball§r melted in an §7awkward potion§r will cool anyone's ardor.");
         registerPotionLines(t, "clumsiness",
                 "\n§7Oops§r, I dropped it again.",
@@ -868,7 +868,7 @@ public class ModBookLanguageHelper {
                 "Catalyze a strong §7petrification potion§r with §7Materia Prima§r to transmit the curse.");
         registerPotionLines(t, "midas",
                 "\nAll that §6glitters§r... is expensive.",
-                "Transforms armors and weapons into their golden versions...",
+                "Transforms armors and weapons into their golden versions...\n\n§6Gold§r already weighs on your hand: you cannot jump or swim.",
                 "Amplifying an §7alchemist potion§r with §7Materia Prima§r makes transmutation uncontrollable.");
         registerPotionLines(t, "active_teleport",
                 "\nA §5blink of an eye§r and you're there.",

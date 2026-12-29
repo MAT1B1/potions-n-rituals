@@ -9,6 +9,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -39,6 +40,14 @@ public class ModConfig {
             Map.entry(ModEffects.ALCHEMIST, 8), Map.entry(ModEffects.ZEUS_BENEDICTION, 8), Map.entry(ModEffects.REACTIVATION, 8)
     );
 
+    /** Flèches trempées par niveau de chaudron ou par potion persistante. Les autres effets prennent toute la pile. */
+    public static final Map<Holder<MobEffect>, Integer> DEFAULT_ARROWS_PER_LEVEL = ordered(
+            Map.entry(ModEffects.DEATH, 8), Map.entry(ModEffects.RESURRECTION, 1)
+    );
+
+    /** Pierres chargées par niveau de chaudron ou par potion. Les autres effets en chargent 8. */
+    public static final Map<Holder<MobEffect>, Integer> DEFAULT_STONES_PER_LEVEL = ordered(Map.entry(ModEffects.RESURRECTION, 1));
+
     /** Commandes d'administration que la Plume de Phénix refuse d'écrire, même derrière {@code /execute ... run}. Une sous-commande suffit : « aging ageless ». */
     public static final List<String> DEFAULT_QUILL_FORBIDDEN_COMMANDS = List.of(
             "op", "deop", "ban", "ban-ip", "banlist", "pardon", "pardon-ip", "kick", "whitelist",
@@ -63,7 +72,9 @@ public class ModConfig {
 
     // ── Non-serialized (runtime only) ──────────────────────────────────────────────────
     public Set<Holder<MobEffect>> infinity_blacklist = Set.of(
-            ModEffects.RESONANCE, ModEffects.BERSERK, ModEffects.GHOST_WALK, ModEffects.COUNTER_EFFECT
+            ModEffects.RESONANCE, ModEffects.BERSERK, ModEffects.GHOST_WALK, ModEffects.COUNTER_EFFECT,
+            // L'une ferait oublier les cœurs payés, l'autre tout le Miasme à venir.
+            ModEffects.XP_LIFE, ModEffects.PURIFICATION
     );
 
     /** Berserk empêche de mourir : le prolonger rendrait immortel, et Résurrection est déjà sans durée. */
@@ -74,6 +85,9 @@ public class ModConfig {
             ModEffects.PERM_HEALTH, ModEffects.PERM_SPEED, ModEffects.PERM_STRENGTH,
             ModEffects.INFINITY, ModEffects.DEATH, ModEffects.RESURRECTION
     );
+
+    /** Élixirs : une fiole à boire et rien d'autre. Un seul nuage donnerait le bonus plusieurs fois. */
+    public Set<Holder<MobEffect>> drink_only = Set.of(ModEffects.PERM_HEALTH, ModEffects.PERM_SPEED, ModEffects.PERM_STRENGTH);
 
     /** Effets que le rituel aléatoire ne donne jamais : les mortels, et ceux qui coûtent un grand rituel ou une potion rare. */
     public Set<Holder<MobEffect>> random_ritual_blacklist = Set.of(
@@ -116,6 +130,9 @@ public class ModConfig {
     @SerialEntry public int splash_potion_long_cooldown = 10 * 20;
 
     // ── Breakable Potion ──────────────────────────────────────────────────────
+    /** « effet=nombre », une ligne par effet. */
+    @SerialEntry public List<String> arrows_per_level = amountLines(DEFAULT_ARROWS_PER_LEVEL);
+    @SerialEntry public List<String> stones_per_level = amountLines(DEFAULT_STONES_PER_LEVEL);
     @SerialEntry public int breakable_potion_cooldown = 30 * 20;
     @SerialEntry public int breakable_potion_short_cooldown = 15 * 20;
     @SerialEntry public int breakable_potion_long_cooldown = 60 * 20;
@@ -168,7 +185,7 @@ public class ModConfig {
     @SerialEntry public int gauntlet_cooldown = 5 * 20;
     @SerialEntry public int gauntlet_durability = 64;
     /** « effet=usure », une ligne par effet. */
-    @SerialEntry public List<String> gauntlet_effect_wear = wearLines(DEFAULT_GAUNTLET_EFFECT_WEAR);
+    @SerialEntry public List<String> gauntlet_effect_wear = amountLines(DEFAULT_GAUNTLET_EFFECT_WEAR);
     @SerialEntry public List<String> quill_forbidden_commands = new ArrayList<>(DEFAULT_QUILL_FORBIDDEN_COMMANDS);
     @SerialEntry public List<String> quill_forbidden_words = new ArrayList<>(DEFAULT_QUILL_FORBIDDEN_WORDS);
     /** Absent, donc 0, dans un fichier écrit avant que ce nombre existe : voir {@link #upgrade}. */
@@ -363,7 +380,6 @@ public class ModConfig {
     @SerialEntry public float undead_death_heal = 1.0f;
     @SerialEntry public float boss_death_backlash = 0.5f;
     @SerialEntry public float undead_death_backlash = 0.2f;
-    @SerialEntry public int death_arrows_per_level = 8;
 
     // ── Alchemist ─────────────────────────────────────────────────────────────
     @SerialEntry public int alchemist_max_items = 8;
@@ -522,6 +538,8 @@ public class ModConfig {
     @SerialEntry public double giant_jump = 1.0D;
     @SerialEntry public double giant_step = 1.0D;
     @SerialEntry public double giant_attack_speed_loss = 0.5D;
+    /** Part de la vitesse d'attaque gardée quel que soit le niveau. */
+    @SerialEntry public double giant_attack_speed_min = 0.25D;
 
     // ── Pierres de Cooldown réduit et allongé, de Mains liées et de Maladresse ──
     @SerialEntry public int short_cooldown_stone_duration = 20 * 60;
@@ -556,8 +574,9 @@ public class ModConfig {
     @SerialEntry public float xp_boost_multiplier_per_level = 1.0f;
     @SerialEntry public float xp_reduction_divisor = 2.0f;
     @SerialEntry public float xp_reduction_divisor_per_level = 1.0f;
-    /** Minerai touché par la pierre : son XP multipliée, ou ses objets en plus. */
-    @SerialEntry public int xp_boost_stone_multiplier = 5;
+    /** Minerai touché par la pierre : son XP multipliée, ou son XP divisée et ses objets en plus. */
+    @SerialEntry public int xp_boost_stone_multiplier = 2;
+    @SerialEntry public int xp_reduction_stone_divisor = 2;
     @SerialEntry public int xp_reduction_stone_items = 1;
     @SerialEntry public float xp_life_health_per_level = 2.0f;
 
@@ -621,9 +640,9 @@ public class ModConfig {
         return new ArrayList<>(effects.stream().map(ModConfig::name).toList());
     }
 
-    private static List<String> wearLines(Map<Holder<MobEffect>, Integer> wear) {
+    private static List<String> amountLines(Map<Holder<MobEffect>, Integer> amounts) {
         List<String> lines = new ArrayList<>();
-        wear.forEach((effect, uses) -> lines.add(name(effect) + "=" + uses));
+        amounts.forEach((effect, amount) -> lines.add(name(effect) + "=" + amount));
         return lines;
     }
 
@@ -738,19 +757,25 @@ public class ModConfig {
                 PotionsNRituals.LOGGER.error("Option de config illisible, elle reprend sa valeur d'origine : {} = {}", field.getName(), value, e);
             }
         }
+        // L'ancien réglage ne valait que pour la Mort.
+        if (json.get("death_arrows_per_level") instanceof JsonPrimitive arrows && arrows.isNumber() && !json.has("arrows_per_level"))
+            config.arrows_per_level.replaceAll(line -> line.startsWith("death=") ? "death=" + arrows.getAsInt() : line);
         return config;
     }
 
     /** Ajoute une seule fois à une ancienne config ce qu'elle ne peut pas connaître ; le joueur peut ensuite l'enlever. */
     public boolean upgrade() {
-        if (this.config_version >= 2) return false;
+        if (this.config_version >= 3) return false;
         if (this.config_version < 1 && !this.quill_forbidden_commands.contains("aging ageless")) {
             this.quill_forbidden_commands = new ArrayList<>(this.quill_forbidden_commands);
             this.quill_forbidden_commands.add("aging ageless");
         }
         // Un seul nombre valait pour les trois fioles.
-        this.max_splash_potion_stack = this.max_lingering_potion_stack = this.max_potion_stack;
-        this.config_version = 2;
+        if (this.config_version < 2)
+            this.max_splash_potion_stack = this.max_lingering_potion_stack = this.max_potion_stack;
+        // Une valeur choisie par le joueur reste ; l'ancienne valeur d'origine suit la nouvelle.
+        if (this.xp_boost_stone_multiplier == 5) this.xp_boost_stone_multiplier = DEFAULTS.xp_boost_stone_multiplier;
+        this.config_version = 3;
         return true;
     }
 }

@@ -29,8 +29,7 @@ import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PotionItem;
-import net.minecraft.world.item.TippedArrowItem;
+import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -152,7 +151,7 @@ public final class Bans {
         if (rules.items.contains(stack.getItem())) return true;
         if (rules.effects.isEmpty() && rules.potions.isEmpty()) return false;
         // Une arme, un plat ou une seringue gardent leur usage : seul l'effet disparaît.
-        if (!(stack.getItem() instanceof PotionItem || stack.getItem() instanceof TippedArrowItem)) return false;
+        if (!ModUtils.isImbued(stack)) return false;
 
         PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
         if (contents == null) return false;
@@ -161,14 +160,16 @@ public final class Bans {
         return !effects.isEmpty() && effects.stream().allMatch(effect -> rules.effects.contains(effect.getEffect().value()));
     }
 
-    /** Ne se fabrique plus et ne se trouve plus : un objet interdit, ou une potion cassable qui ne se casserait jamais. */
+    /** Ne se fabrique pas et ne se trouve pas : un objet interdit, une potion cassable qui ne se casserait jamais, ou un élixir qui ne se boit pas. */
     public static boolean isUnobtainable(ItemStack stack) {
-        return isBanned(stack) || stack.is(ModItems.BREAKABLE_POTION) && BreakablePotions.isBlocked(stack);
+        return isBanned(stack) || stack.is(ModItems.BREAKABLE_POTION) && BreakablePotions.isBlocked(stack) || isUndrinkableElixir(stack);
     }
 
-    /** Vrai si toute recette est permise, sans avoir à regarder ce qu'elle donne. */
-    public static boolean allowsEverything() {
-        return isEmpty() && ModConfig.get().breakable_blocked_effects.isEmpty();
+    private static boolean isUndrinkableElixir(ItemStack stack) {
+        if (stack.is(Items.POTION) || !ModUtils.isImbued(stack)) return false;
+        for (MobEffectInstance effect : stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getAllEffects())
+            if (ModConfig.get().drink_only.contains(effect.getEffect())) return true;
+        return false;
     }
 
     /** Un rituel dont la récompense est interdite. */

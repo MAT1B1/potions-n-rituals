@@ -47,9 +47,14 @@ public final class ConfigTests {
         h.assertEquals(List.of("resurrection"), normal.masking_exceptions, "masking");
         h.assertEquals(List.of("ageless", "pregnant"), normal.counter_effect_exceptions, "counter effect");
         h.assertEquals(List.of("alchemist=8", "zeus=8", "reactivation=8"), normal.gauntlet_effect_wear, "wear, always in this order");
+        h.assertEquals(List.of("death=8", "resurrection=1"), normal.arrows_per_level, "arrows");
+        h.assertEquals(List.of("resurrection=1"), normal.stones_per_level, "stones");
 
         ModConfig old = ModConfig.parse("""
-                {"breakable_blocked_effects": ["potions-n-rituals:double_health"]}""");
+                {"breakable_blocked_effects": ["potions-n-rituals:double_health"], "death_arrows_per_level": 3, "xp_boost_stone_multiplier": 5}""");
+        h.assertEquals("death=3", old.arrows_per_level.getFirst(), "the old number for Death is kept");
+        old.upgrade();
+        h.assertEquals(normal.xp_boost_stone_multiplier, old.xp_boost_stone_multiplier, "the old default follows the new one");
         Setting blocked = ConfigCatalog.homes().keySet().stream()
                 .filter(setting -> setting.name().equals("breakable_blocked_effects")).findFirst().orElseThrow();
         h.assertEquals(blocked.defaultValue(), blocked.get(old), "an old file does not look changed");

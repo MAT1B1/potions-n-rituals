@@ -24,9 +24,10 @@ import java.util.function.ToDoubleFunction;
 public abstract class AttributeEffect extends MobEffect {
 
     private record Change(Holder<Attribute> attribute, Identifier id, ToDoubleFunction<ModConfig> amount,
-                          AttributeModifier.Operation operation) {
+                          ToDoubleFunction<ModConfig> least, AttributeModifier.Operation operation) {
         AttributeModifier at(int amplifier) {
-            return new AttributeModifier(id, amount.applyAsDouble(ModConfig.get()) * (amplifier + 1), operation);
+            ModConfig config = ModConfig.get();
+            return new AttributeModifier(id, Math.max(amount.applyAsDouble(config) * (amplifier + 1), least.applyAsDouble(config)), operation);
         }
     }
 
@@ -38,12 +39,17 @@ public abstract class AttributeEffect extends MobEffect {
 
     /** Montant au niveau I ; chaque niveau l'ajoute encore une fois. */
     protected void change(Holder<Attribute> attribute, String id, AttributeModifier.Operation operation, ToDoubleFunction<ModConfig> amount) {
-        this.changes.add(new Change(attribute, ModUtils.id(id), amount, operation));
+        this.changes.add(new Change(attribute, ModUtils.id(id), amount, _ -> Double.NEGATIVE_INFINITY, operation));
     }
 
     /** Le cas courant : une part de la valeur totale, 0.5 pour +50 %. */
     protected void scale(Holder<Attribute> attribute, String id, ToDoubleFunction<ModConfig> amount) {
         change(attribute, id, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, amount);
+    }
+
+    /** Une perte qui s'arrête à {@code least}, quel que soit le niveau. */
+    protected void scale(Holder<Attribute> attribute, String id, ToDoubleFunction<ModConfig> amount, ToDoubleFunction<ModConfig> least) {
+        this.changes.add(new Change(attribute, ModUtils.id(id), amount, least, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
 
     @Override

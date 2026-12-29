@@ -18,7 +18,7 @@ public abstract class RecipeCollectionMixin {
     @ModifyVariable(method = "selectRecipes", at = @At("HEAD"), argsOnly = true)
     private Predicate<RecipeDisplay> onlyAllowed(Predicate<RecipeDisplay> selector) {
         var level = Minecraft.getInstance().level;
-        if (Bans.allowsEverything() || level == null) return selector;
+        if (level == null) return selector;
         return selector.and(display -> !Bans.isUnobtainable(display.result().resolveForFirstStack(SlotDisplayContext.fromLevel(level))));
     }
 }

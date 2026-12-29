@@ -397,6 +397,9 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("message.potions-n-rituals.banned", "C'est interdit dans ce monde.");
         t.add("tooltip.potions-n-rituals.banned", "Interdit");
         t.add("message.potions-n-rituals.ritual.hint.banned", "Ce rituel est interdit dans ce monde...");
+        t.add("message.potions-n-rituals.double_health.refused", "Il vous reste une seconde vie à perdre.");
+        t.add("message.potions-n-rituals.arrow.refused", "Cette essence n'imprègne pas les flèches.");
+        t.add("message.potions-n-rituals.berserk.refused", "Votre corps ne supporterait pas une autre rage.");
         t.add("message.potions-n-rituals.gauntlet.refused", "Le gantelet refuse le pouvoir de cette pierre.");
         t.add("message.potions-n-rituals.ritual.hint.no_match", "Ce motif ne répond à aucun rituel...");
         t.add("message.potions-n-rituals.ritual.hint.broken", "Le motif a été rompu !");
@@ -451,6 +454,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("screen.potions-n-rituals.command_write.invalid", "Commande invalide");
         t.add("screen.potions-n-rituals.command_write.forbidden", "La Plume refuse d'écrire cette commande");
         t.add("screen.potions-n-rituals.command_write.cost", "COÛT");
+        t.add("screen.potions-n-rituals.command_write.danger", "DANGER : ce prix vous tuera");
         t.add("screen.potions-n-rituals.command_write.execute", "Payer le Prix");
     }
 

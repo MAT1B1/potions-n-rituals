@@ -5,6 +5,7 @@ import com.matibi.potionsnrituals.effect.helper.AttributeEffect;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.util.TickManager;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -62,11 +63,27 @@ public class BerserkEffect extends AttributeEffect {
         return true;
     }
 
+    /** Ni pendant la rage, ni pendant son contrecoup : reboire à temps rendrait immortel. */
+    public static boolean isExhausted(LivingEntity entity) {
+        return entity.hasEffect(ModEffects.BERSERK) || entity.hasEffect(ModEffects.AFTERMATH);
+    }
+
+    public static void registerExhaustion() {
+        ServerMobEffectEvents.ALLOW_ADD.register((instance, entity, _) -> {
+            if (!instance.is(ModEffects.BERSERK) || !isExhausted(entity)) return true;
+            // Voile d'oubli repose l'effet tel quel pour le cacher : rien n'est prolongé.
+            MobEffectInstance current = entity.getEffect(ModEffects.BERSERK);
+            return current != null && !instance.isInfiniteDuration()
+                    && instance.getDuration() <= current.getDuration() && instance.getAmplifier() <= current.getAmplifier();
+        });
+    }
+
     public static void registerDeathHandler() {
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, _) -> {
             if (!(entity instanceof Player player)) return true;
             if (!player.hasEffect(ModEffects.BERSERK)) return true;
-            if (damageSource.is(DamageTypes.FELL_OUT_OF_WORLD) || damageSource.is(DamageTypes.GENERIC_KILL))
+            if (damageSource.is(DamageTypes.FELL_OUT_OF_WORLD) || damageSource.is(DamageTypes.GENERIC_KILL)
+                    || damageSource instanceof DeathEffect.Backlash)
                 return true;
             player.setHealth(1.0F);
             return false;

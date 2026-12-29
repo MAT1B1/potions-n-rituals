@@ -5,6 +5,7 @@ import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.effect.helper.HeldEffects;
 import com.matibi.potionsnrituals.effect.helper.PersistentEffects;
 import com.matibi.potionsnrituals.horcrux.HorcruxManager;
 import com.matibi.potionsnrituals.item.ModItems;
@@ -342,9 +343,11 @@ public final class AgingManager {
         boolean asthma = !ageless && stage.ordinal() >= AgeStage.MATURE.ordinal();
         boolean clumsiness = !ageless && stage == AgeStage.SENESCENCE;
 
-        // Le Miasme inflige aussi ces effets : on ne les retire que si personne ne les veut.
-        PersistentEffects.keep(player, ModEffects.ASTHMA, asthma || MiasmaManager.imposes(player, ModEffects.ASTHMA));
-        PersistentEffects.keep(player, ModEffects.CLUMSINESS, clumsiness || MiasmaManager.imposes(player, ModEffects.CLUMSINESS));
+        // Le Miasme et les objets tenus infligent aussi ces effets : on ne les retire que si personne ne les veut.
+        PersistentEffects.keep(player, ModEffects.ASTHMA, asthma || MiasmaManager.imposes(player, ModEffects.ASTHMA)
+                || HeldEffects.imposes(player, ModEffects.ASTHMA));
+        PersistentEffects.keep(player, ModEffects.CLUMSINESS, clumsiness || MiasmaManager.imposes(player, ModEffects.CLUMSINESS)
+                || HeldEffects.imposes(player, ModEffects.CLUMSINESS));
         applyHealthPenalty(player, ageless ? 0.0D : healthPenaltyOf(stage));
     }
 

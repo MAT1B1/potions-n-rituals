@@ -20,6 +20,15 @@ public class AttributeUtils {
     private static final double MAX_STRENGTH_BONUS = 20.0D;
     private static final double MAX_SPEED_BONUS = 0.3D;
 
+    /** Vrai si le joueur peut perdre toute cette vie max et garder au moins un cœur. Un bonus passager (vieillesse, effet) ne paie pas. */
+    public static boolean canLoseHealth(Player player, double amount) {
+        AttributeInstance attr = player.getAttribute(Attributes.MAX_HEALTH);
+        if (attr == null || amount <= 0) return true;
+        AttributeModifier bonus = attr.getModifier(HEALTH_BONUS_ID);
+        double own = attr.getBaseValue() + (bonus == null ? 0 : bonus.amount());
+        return Math.min(own, attr.getValue()) - amount >= MIN_MAX_HEALTH;
+    }
+
     public static void changeHealthBy(Player player, double delta) {
         AttributeInstance attr = player.getAttribute(Attributes.MAX_HEALTH);
         if (attr == null) return;
