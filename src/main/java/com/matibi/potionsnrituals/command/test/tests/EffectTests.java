@@ -966,7 +966,7 @@ public final class EffectTests {
         var inventory = helper.player().getInventory();
         resetBreakables(helper);
         try {
-            for (var potion : List.of(ModPotions.STRONG_DOUBLE_HEALTH, ModPotions.PETRIFICATION, Potions.WATER)) {
+            for (var potion : List.of(ModPotions.DOUBLE_HEALTH, ModPotions.STRONG_DOUBLE_HEALTH, Potions.WATER)) {
                 inventory.setItem(0, PotionContents.createItemStack(ModItems.BREAKABLE_POTION, potion));
                 zombieHit(helper, 6.0F);
                 helper.assertEquals(1, breakables(helper), "This potion should not break");
@@ -974,7 +974,12 @@ public final class EffectTests {
             inventory.setItem(0, PotionContents.createItemStack(ModItems.BREAKABLE_POTION, Potions.SWIFTNESS));
             zombieHit(helper, 1.0F);
             helper.assertEquals(1, breakables(helper), "Small hits should not break anything");
+            inventory.setItem(0, PotionContents.createItemStack(ModItems.BREAKABLE_POTION, ModPotions.PETRIFICATION));
+            zombieHit(helper, 6.0F);
+            helper.assertEquals(0, breakables(helper), "Petrification should break");
+            helper.assertTrue(helper.player().hasEffect(ModEffects.PETRIFICATION), "Petrification should apply");
         } finally {
+            helper.clearEffects();
             resetBreakables(helper);
         }
         return TestResult.pass();

@@ -271,7 +271,7 @@ A **dispenser** uses a charged stone on the block in front of it. If the block i
 
 <div align="center">
 
-A stone changes **one block**: the one you touch. A **Strong** stone does the same to every suitable block in the **3×3×3 cube** around it. Petrification and Unstable always change a single block, while Freezing and Hydrophobia start with a 3×3×3 cube and reach 5×5×5 when Strong. The config has two settings for each stone: its radius, and the radius added per level. The two halves of a door or a double chest count as one.
+A stone changes **one block**: the one you touch. A **Strong** stone does the same to every suitable block in the **3×3×3 cube** around it. Petrification and Unstable always change a single block, while Freezing and Hydrophobia start with a 3×3×3 cube and reach 5×5×5 when Strong. The config has almost always two settings for each stone: its radius, and the radius added per level. The two halves of a door or a double chest count as one.
 
 | Stone         | Effect on Terrain                                                                       |
 |---------------|-----------------------------------------------------------------------------------------|
@@ -317,7 +317,7 @@ A stone changes **one block**: the one you touch. A **Strong** stone does the sa
 
 </div>
 
-- **Breakable Potions**: Brew a splash potion with an Amethyst Shard. Exists for every potion except Double Health and Petrification, which cannot be made and are not in the creative menu (this list can be changed in the config). The first hit worth at least one heart breaks one bottle (hotbar first) and applies its effect for a third of its duration, then nothing breaks for 30 s (15 s with Short Cooldown, 60 s with Long Cooldown). They do not stack, do not save you from a deadly hit, ignore fire, drowning, poison and self-inflicted damage, and count as a drunk potion for aging.
+- **Breakable Potions**: Brew a splash potion with an Amethyst Shard. Exists for every potion except Double Health: its breakable version cannot be made and is not in the creative menu (this list can be changed in the config). The first hit worth at least one heart breaks one bottle (hotbar first) and applies its effect for a third of its duration, then nothing breaks for 30 s (15 s with Short Cooldown, 60 s with Long Cooldown). They do not stack, do not save you from a deadly hit, ignore fire, drowning, poison and self-inflicted damage, and count as a drunk potion for aging.
 - **Weapon Imbuing**: Combine a weapon with a potion in a Crafting Table. Each hit, or each hit of a thrown trident, delivers the effect for a number of hits based on the potion's duration (minimum 10 hits, a single hit for instant effects).
 - **Food Imbuing**: Combine any food item with one or more potions in a Crafting Table. Eating applies all imbued effects.
 

@@ -173,7 +173,8 @@ public final class BanTests {
                 Item breakable = ModItems.BREAKABLE_POTION;
                 ItemStack shard = new ItemStack(Items.AMETHYST_SHARD), apple = new ItemStack(Items.GOLDEN_APPLE);
                 h.assertTrue(brews(ctx, stack(Items.SPLASH_POTION, Potions.SWIFTNESS), shard), "swiftness has a breakable version");
-                for (Holder<Potion> potion : List.of(ModPotions.DOUBLE_HEALTH, ModPotions.STRONG_DOUBLE_HEALTH, ModPotions.PETRIFICATION, ModPotions.LONG_PETRIFICATION)) {
+                h.assertTrue(brews(ctx, stack(Items.SPLASH_POTION, ModPotions.PETRIFICATION), shard), "and petrification too");
+                for (Holder<Potion> potion : List.of(ModPotions.DOUBLE_HEALTH, ModPotions.STRONG_DOUBLE_HEALTH)) {
                     h.assertFalse(brews(ctx, stack(Items.SPLASH_POTION, potion), shard), potion.getRegisteredName() + " has none");
                     h.assertTrue(Bans.isUnobtainable(stack(breakable, potion)), potion.getRegisteredName() + " is hidden");
                     h.assertFalse(Bans.isUnobtainable(stack(Items.SPLASH_POTION, potion)), "its splash version is not");
@@ -182,10 +183,10 @@ public final class BanTests {
                 h.assertTrue(brews(ctx, stack(Items.POTION, Potions.STRONG_HEALING), apple), "but it can still be drunk");
 
                 h.assertTrue(crafts(ctx, CraftingInput.of(2, 1, List.of(stack(breakable, Potions.SWIFTNESS), stack(breakable, Potions.STRENGTH)))), "breakable potions mix");
-                h.assertFalse(crafts(ctx, CraftingInput.of(2, 1, List.of(stack(breakable, Potions.SWIFTNESS), stack(breakable, ModPotions.PETRIFICATION)))), "not with a blocked one");
+                h.assertFalse(crafts(ctx, CraftingInput.of(2, 1, List.of(stack(breakable, Potions.SWIFTNESS), stack(breakable, ModPotions.DOUBLE_HEALTH)))), "not with a blocked one");
 
                 config.breakable_blocked_effects = List.of();
-                h.assertTrue(brews(ctx, stack(Items.SPLASH_POTION, ModPotions.PETRIFICATION), shard), "allowed again by the config");
+                h.assertTrue(brews(ctx, stack(Items.SPLASH_POTION, ModPotions.DOUBLE_HEALTH), shard), "allowed again by the config");
                 config.breakable_blocked_effects = before;
             });
         } finally {

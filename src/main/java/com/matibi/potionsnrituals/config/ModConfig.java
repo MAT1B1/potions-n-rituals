@@ -32,7 +32,7 @@ import java.util.Set;
 public class ModConfig {
 
     /** Effets sans potion cassable : ils rendraient son porteur intouchable. */
-    public static final List<Holder<MobEffect>> DEFAULT_BREAKABLE_BLOCKED_EFFECTS = List.of(ModEffects.DOUBLE_HEALTH, ModEffects.PETRIFICATION);
+    public static final List<Holder<MobEffect>> DEFAULT_BREAKABLE_BLOCKED_EFFECTS = List.of(ModEffects.DOUBLE_HEALTH);
 
     /** Usure du Gantelet pour certains effets. Les autres coûtent 1. */
     public static final Map<Holder<MobEffect>, Integer> DEFAULT_GAUNTLET_EFFECT_WEAR = ordered(

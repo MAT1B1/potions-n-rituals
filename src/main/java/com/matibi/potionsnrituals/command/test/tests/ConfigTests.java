@@ -43,13 +43,13 @@ public final class ConfigTests {
     private static TestResult testEffectLists(TestContext ctx) {
         TestHelper h = ctx.helper();
         ModConfig normal = ModConfig.defaults();
-        h.assertEquals(List.of("double_health", "petrification"), normal.breakable_blocked_effects, "breakable");
+        h.assertEquals(List.of("double_health"), normal.breakable_blocked_effects, "breakable");
         h.assertEquals(List.of("resurrection"), normal.masking_exceptions, "masking");
         h.assertEquals(List.of("ageless", "pregnant"), normal.counter_effect_exceptions, "counter effect");
         h.assertEquals(List.of("alchemist=8", "zeus=8", "reactivation=8"), normal.gauntlet_effect_wear, "wear, always in this order");
 
         ModConfig old = ModConfig.parse("""
-                {"breakable_blocked_effects": ["potions-n-rituals:double_health", "potions-n-rituals:petrification"]}""");
+                {"breakable_blocked_effects": ["potions-n-rituals:double_health"]}""");
         Setting blocked = ConfigCatalog.homes().keySet().stream()
                 .filter(setting -> setting.name().equals("breakable_blocked_effects")).findFirst().orElseThrow();
         h.assertEquals(blocked.defaultValue(), blocked.get(old), "an old file does not look changed");
