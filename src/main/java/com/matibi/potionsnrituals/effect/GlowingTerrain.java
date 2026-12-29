@@ -1,7 +1,8 @@
 package com.matibi.potionsnrituals.effect;
 
-import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.block.custom.StoneGlowBlock;
+import com.matibi.potionsnrituals.block.ModBlocks;
+import com.matibi.potionsnrituals.config.ModConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -19,6 +20,13 @@ final class GlowingTerrain implements TerrainEffect {
 
     @Override
     public void useOnBlock(ServerLevel level, BlockPos block, int duration, int amplifier) {
+        int radius = ModConfig.get().glowing_stone_reach + amplifier * ModConfig.get().glowing_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius))
+            if (pos.equals(block) || level.getBlockState(pos).isSolidRender()) light(level, pos);
+        level.playSound(null, block, SoundEvents.GLOW_INK_SAC_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+    }
+
+    private static void light(ServerLevel level, BlockPos block) {
         for (Direction side : Direction.values()) {
             BlockPos pos = block.relative(side);
             if (!isFree(level, pos)) continue;
@@ -28,7 +36,6 @@ final class GlowingTerrain implements TerrainEffect {
                     .setValue(LightBlock.WATERLOGGED, water), Block.UPDATE_ALL);
         }
         level.sendParticles(ParticleTypes.GLOW, block.getX() + 0.5, block.getY() + 0.5, block.getZ() + 0.5, 20, 0.5, 0.5, 0.5, 0.0);
-        level.playSound(null, block, SoundEvents.GLOW_INK_SAC_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
     @Override

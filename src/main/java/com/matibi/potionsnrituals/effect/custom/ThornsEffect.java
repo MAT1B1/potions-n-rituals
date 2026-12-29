@@ -1,7 +1,7 @@
 package com.matibi.potionsnrituals.effect.custom;
 
-import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.block.custom.StalagmiteBlock;
+import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
@@ -58,14 +58,14 @@ public class ThornsEffect extends MobEffect implements TerrainEffect {
     }
 
     /** Une place par colonne, posée sur sa propre surface. */
-    private static List<BlockPos> feet(ServerLevel world, BlockPos center, int amplifier) {
-        int radius = ModConfig.get().thorns_stone_radius + amplifier * ModConfig.get().thorns_stone_radius_per_level;
+    private static List<BlockPos> feet(ServerLevel world, BlockPos block, int amplifier) {
         List<BlockPos> feet = new ArrayList<>();
-        for (int x = -radius; x <= radius; x++)
-            for (int z = -radius; z <= radius; z++) {
-                BlockPos foot = foot(world, center.offset(x, 1, z));
-                if (foot != null) feet.add(foot);
-            }
+        int radius = ModConfig.get().thorns_stone_reach + amplifier * ModConfig.get().thorns_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius)) {
+            if (pos.getY() != block.getY()) continue;
+            BlockPos foot = foot(world, pos.above());
+            if (foot != null) feet.add(foot);
+        }
         return feet;
     }
 

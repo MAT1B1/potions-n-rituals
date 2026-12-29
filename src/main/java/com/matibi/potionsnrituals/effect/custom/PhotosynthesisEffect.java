@@ -1,27 +1,26 @@
 package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.TerrainEffect;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.ChorusFlowerBlock;
 import net.minecraft.world.level.block.FrostedIceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.Level;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-
-import com.matibi.potionsnrituals.effect.TerrainEffect;
 
 public class PhotosynthesisEffect extends MobEffect implements TerrainEffect {
     /** Largement assez pour la culture la plus lente ; évite seulement une boucle sans fin. */
@@ -65,26 +64,29 @@ public class PhotosynthesisEffect extends MobEffect implements TerrainEffect {
         return super.applyEffectTick(world, entity, amplifier);
     }
 
-    /** Fait mûrir les cultures autour du bloc touché, et pousser la plante touchée quelle qu'elle soit. */
+    /** Fait mûrir la culture touchée, ou pousser toute autre plante. La terre labourée compte pour la culture qu'elle porte. */
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
-        int radius = ModConfig.get().photosynthesis_radius + amplifier * ModConfig.get().photosynthesis_radius_per_level;
-        growOne(world, block, amplifier);
-        for (BlockPos pos : field(block, radius))
-            if (isUnripeCrop(world, pos)) ripen(world, pos.immutable());
+        BlockPos plant = plant(world, block);
+        int radius = ModConfig.get().photosynthesis_stone_reach + amplifier * ModConfig.get().photosynthesis_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(plant, radius)) {
+            if (isUnripeCrop(world, pos)) ripen(world, pos);
+            else if (pos.equals(plant) || !spreads(world.getBlockState(pos))) growOne(world, pos, amplifier);
+        }
     }
 
     @Override
     public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
-        if (canGrow(world, block)) return false;
-        for (BlockPos pos : field(block, ModConfig.get().photosynthesis_radius))
-            if (isUnripeCrop(world, pos)) return false;
-        return true;
+        return !canGrow(world, plant(world, block));
     }
 
-    /** Deux couches : on peut toucher la culture ou la terre labourée qui la porte. */
-    private static Iterable<BlockPos> field(BlockPos center, int radius) {
-        return BlockPos.betweenClosed(center.offset(-radius, 0, -radius), center.offset(radius, 1, radius));
+    private static BlockPos plant(ServerLevel world, BlockPos block) {
+        return canGrow(world, block) || !canGrow(world, block.above()) ? block : block.above();
+    }
+
+    /** L'herbe et la mousse répandent d'autres plantes : seulement si on les touche elles-mêmes. */
+    private static boolean spreads(BlockState state) {
+        return state.getBlock() instanceof BonemealableBlock plant && plant.getType() == BonemealableBlock.Type.NEIGHBOR_SPREADER;
     }
 
     private static boolean isUnripeCrop(ServerLevel world, BlockPos pos) {
@@ -116,7 +118,7 @@ public class PhotosynthesisEffect extends MobEffect implements TerrainEffect {
         world.levelEvent(2005, pos, 0);
     }
 
-    /** Pousse, herbe, canne à sucre... : seulement la plante touchée, pas ses voisines. */
+    /** Pousse, herbe, canne à sucre.... */
     private static void growOne(ServerLevel world, BlockPos pos, int amplifier) {
         if (isUnripeCrop(world, pos) || !canGrow(world, pos)) return;
 

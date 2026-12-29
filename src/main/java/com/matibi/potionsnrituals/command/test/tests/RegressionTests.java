@@ -183,7 +183,7 @@ public final class RegressionTests {
             level.setBlock(pos.north(), Blocks.WATER.defaultBlockState(), 2);
             ((TerrainEffect) MobEffects.FREEZING.value()).useOnBlock(level, pos, 1, 0);
             ctx.helper().assertTrue(level.getBlockState(pos).is(Blocks.CHEST), "a waterlogged chest stays");
-            ctx.helper().assertTrue(level.getBlockState(pos.north()).is(Blocks.ICE), "a water source freezes");
+            ctx.helper().assertTrue(level.getBlockState(pos.north()).is(Blocks.BRITTLE_ICE), "a water source freezes, brittle at the edge");
             return TestResult.pass();
         });
     }

@@ -2,15 +2,16 @@ package com.matibi.potionsnrituals.config;
 
 import com.google.gson.ExclusionStrategy;
 import com.google.gson.FieldAttributes;
-import com.google.gson.Gson;
 import com.google.gson.FormattingStyle;
+import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
-import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.PotionsNRituals;
+import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -22,18 +23,21 @@ import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class ModConfig {
 
     /** Effets dont la potion cassable existe mais ne se casse pas : ils rendraient son porteur intouchable. */
-    public static final List<String> DEFAULT_BREAKABLE_BLOCKED_EFFECTS = List.of(
-            "potions-n-rituals:double_health", "potions-n-rituals:petrification"
-    );
+    public static final List<Holder<MobEffect>> DEFAULT_BREAKABLE_BLOCKED_EFFECTS = List.of(ModEffects.DOUBLE_HEALTH, ModEffects.PETRIFICATION);
 
-    /** Usure du Gantelet pour certains effets, « effet=usure ». Les autres coûtent 1. */
-    public static final List<String> DEFAULT_GAUNTLET_EFFECT_WEAR = List.of("alchemist=8", "zeus=8");
+    /** Usure du Gantelet pour certains effets. Les autres coûtent 1. */
+    public static final Map<Holder<MobEffect>, Integer> DEFAULT_GAUNTLET_EFFECT_WEAR = ordered(
+            Map.entry(ModEffects.ALCHEMIST, 8), Map.entry(ModEffects.ZEUS_BENEDICTION, 8), Map.entry(ModEffects.REACTIVATION, 8)
+    );
 
     /** Commandes d'administration que la Plume de Phénix refuse d'écrire, même derrière {@code /execute ... run}. Une sous-commande suffit : « aging ageless ». */
     public static final List<String> DEFAULT_QUILL_FORBIDDEN_COMMANDS = List.of(
@@ -46,10 +50,10 @@ public class ModConfig {
     public static final List<String> DEFAULT_QUILL_FORBIDDEN_WORDS = List.of("command_block", "phoenix_quill", "philosophers_stone");
 
     /** Une Résurrection cachée ferait oublier qu'il reste des vies. */
-    public static final List<String> DEFAULT_MASKING_EXCEPTIONS = List.of("resurrection");
+    public static final List<Holder<MobEffect>> DEFAULT_MASKING_EXCEPTIONS = List.of(ModEffects.RESURRECTION);
 
     /** États posés par le mod lui-même, que Contre-effet ne doit pas bloquer. */
-    public static final List<String> DEFAULT_COUNTER_EFFECT_EXCEPTIONS = List.of("ageless", "pregnant");
+    public static final List<Holder<MobEffect>> DEFAULT_COUNTER_EFFECT_EXCEPTIONS = List.of(ModEffects.AGELESS, ModEffects.PREGNANT);
 
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("potionsnrituals.json");
 
@@ -118,7 +122,7 @@ public class ModConfig {
     @SerialEntry public int breakable_potion_stack = 1;
     @SerialEntry public float breakable_duration_scale = 1.0f / 3.0f;
     @SerialEntry public float breakable_min_damage = 2.0f;
-    @SerialEntry public List<String> breakable_blocked_effects = new ArrayList<>(DEFAULT_BREAKABLE_BLOCKED_EFFECTS);
+    @SerialEntry public List<String> breakable_blocked_effects = names(DEFAULT_BREAKABLE_BLOCKED_EFFECTS);
 
     // ── Brewing Stand Alternative Fuel ────────────────────────────────────────
     @SerialEntry public int blaze_replacer_fuel = 4;
@@ -163,7 +167,8 @@ public class ModConfig {
     @SerialEntry public int xp_command_price = 50;
     @SerialEntry public int gauntlet_cooldown = 5 * 20;
     @SerialEntry public int gauntlet_durability = 64;
-    @SerialEntry public List<String> gauntlet_effect_wear = new ArrayList<>(DEFAULT_GAUNTLET_EFFECT_WEAR);
+    /** « effet=usure », une ligne par effet. */
+    @SerialEntry public List<String> gauntlet_effect_wear = wearLines(DEFAULT_GAUNTLET_EFFECT_WEAR);
     @SerialEntry public List<String> quill_forbidden_commands = new ArrayList<>(DEFAULT_QUILL_FORBIDDEN_COMMANDS);
     @SerialEntry public List<String> quill_forbidden_words = new ArrayList<>(DEFAULT_QUILL_FORBIDDEN_WORDS);
     /** Absent, donc 0, dans un fichier écrit avant que ce nombre existe : voir {@link #upgrade}. */
@@ -232,7 +237,6 @@ public class ModConfig {
     @SerialEntry public float miasma_milk_reduction = 25.0f;
     @SerialEntry public float miasma_purification_reduction = 35.0f;
     @SerialEntry public float miasma_purification_threshold = 50.0f;
-    @SerialEntry public int purification_radius = 3;
 
     // ── Transfusion ───────────────────────────────────────────────────────────
     @SerialEntry public int transfusion_rejuvenation = 6000;
@@ -245,9 +249,6 @@ public class ModConfig {
     @SerialEntry public int senescence_age_per_level = 200;
     @SerialEntry public int rejuvenation_age_per_second = 50;
     @SerialEntry public int rejuvenation_age_per_level = 50;
-    @SerialEntry public int senescence_radius = 2;
-    @SerialEntry public int senescence_radius_per_level = 1;
-    @SerialEntry public int rejuvenation_radius = 2;
 
     // ── Horcrux ───────────────────────────────────────────────────────────────
     @SerialEntry public float horcrux_backlash_damage = 30.0f;
@@ -257,8 +258,6 @@ public class ModConfig {
     // ── Ghost Walk ────────────────────────────────────────────────────────────
     @SerialEntry public float ghost_y_movement = 0.15f;
     @SerialEntry public float ghost_movement_absorber = 0.5f;
-    @SerialEntry public int ghost_passage_radius = 1;
-    @SerialEntry public int ghost_passage_depth = 3;
     @SerialEntry public int ghost_passage_duration = 20 * 10;
 
     // ── Ignition ──────────────────────────────────────────────────────────────
@@ -267,6 +266,72 @@ public class ModConfig {
     @SerialEntry public int fireball_cooldown = 5 * 20;
     @SerialEntry public int fireball_long_cooldown = 10 * 20;
 
+    // ── Rayon des pierres alchimiques ─────────────────────────────────────────
+    // 0 : le bloc touché, seul. 1 : un cube de 3×3×3. 2 : 5×5×5. Chaque niveau au-dessus du premier ajoute le sien.
+    @SerialEntry public int acid_stone_reach = 0;
+    @SerialEntry public int acid_stone_reach_per_level = 1;
+    @SerialEntry public int petrification_stone_reach = 0;
+    @SerialEntry public int petrification_stone_reach_per_level = 0;
+    @SerialEntry public int photosynthesis_stone_reach = 0;
+    @SerialEntry public int photosynthesis_stone_reach_per_level = 1;
+    @SerialEntry public int freezing_stone_reach = 1;
+    @SerialEntry public int freezing_stone_reach_per_level = 1;
+    @SerialEntry public int thorns_stone_reach = 0;
+    @SerialEntry public int thorns_stone_reach_per_level = 1;
+    @SerialEntry public int unstable_stone_reach = 0;
+    @SerialEntry public int unstable_stone_reach_per_level = 0;
+    @SerialEntry public int hydrophobia_stone_reach = 1;
+    @SerialEntry public int hydrophobia_stone_reach_per_level = 1;
+    @SerialEntry public int dwarf_stone_reach = 0;
+    @SerialEntry public int dwarf_stone_reach_per_level = 1;
+    @SerialEntry public int giant_stone_reach = 0;
+    @SerialEntry public int giant_stone_reach_per_level = 1;
+    @SerialEntry public int xp_boost_stone_reach = 0;
+    @SerialEntry public int xp_boost_stone_reach_per_level = 1;
+    @SerialEntry public int xp_reduction_stone_reach = 0;
+    @SerialEntry public int xp_reduction_stone_reach_per_level = 1;
+    @SerialEntry public int alchemist_stone_reach = 0;
+    @SerialEntry public int alchemist_stone_reach_per_level = 1;
+    @SerialEntry public int ignition_stone_reach = 0;
+    @SerialEntry public int ignition_stone_reach_per_level = 1;
+    @SerialEntry public int levitation_stone_reach = 0;
+    @SerialEntry public int levitation_stone_reach_per_level = 1;
+    @SerialEntry public int senescence_stone_reach = 0;
+    @SerialEntry public int senescence_stone_reach_per_level = 1;
+    @SerialEntry public int rejuvenation_stone_reach = 0;
+    @SerialEntry public int rejuvenation_stone_reach_per_level = 1;
+    @SerialEntry public int purification_stone_reach = 0;
+    @SerialEntry public int purification_stone_reach_per_level = 1;
+    @SerialEntry public int glowing_stone_reach = 0;
+    @SerialEntry public int glowing_stone_reach_per_level = 1;
+    @SerialEntry public int ghost_walk_stone_reach = 0;
+    @SerialEntry public int ghost_walk_stone_reach_per_level = 1;
+    @SerialEntry public int activation_stone_reach = 0;
+    @SerialEntry public int activation_stone_reach_per_level = 1;
+    @SerialEntry public int zeus_stone_reach = 0;
+    @SerialEntry public int zeus_stone_reach_per_level = 1;
+    @SerialEntry public int oblivion_stone_reach = 0;
+    @SerialEntry public int oblivion_stone_reach_per_level = 1;
+    @SerialEntry public int masking_stone_reach = 0;
+    @SerialEntry public int masking_stone_reach_per_level = 1;
+    @SerialEntry public int reality_check_stone_reach = 0;
+    @SerialEntry public int reality_check_stone_reach_per_level = 1;
+    @SerialEntry public int clumsiness_stone_reach = 0;
+    @SerialEntry public int clumsiness_stone_reach_per_level = 1;
+    @SerialEntry public int short_cooldown_stone_reach = 0;
+    @SerialEntry public int short_cooldown_stone_reach_per_level = 1;
+    @SerialEntry public int long_cooldown_stone_reach = 0;
+    @SerialEntry public int long_cooldown_stone_reach_per_level = 1;
+    @SerialEntry public int reactivation_stone_reach = 0;
+    @SerialEntry public int reactivation_stone_reach_per_level = 1;
+    @SerialEntry public int no_interaction_stone_reach = 0;
+    @SerialEntry public int no_interaction_stone_reach_per_level = 1;
+    @SerialEntry public int asthma_stone_reach = 0;
+    @SerialEntry public int asthma_stone_reach_per_level = 1;
+    @SerialEntry public int brainwashing_stone_reach = 0;
+    @SerialEntry public int brainwashing_stone_reach_per_level = 1;
+    @SerialEntry public int zombie_contagion_stone_reach = 0;
+    @SerialEntry public int zombie_contagion_stone_reach_per_level = 1;
     // ── Vampirism ─────────────────────────────────────────────────────────────
     @SerialEntry public float vampirism_heal = 0.20f;
     @SerialEntry public float vampirism_heal_per_level = 0.10f;
@@ -275,24 +340,11 @@ public class ModConfig {
     @SerialEntry public float empathy_dmg = 0.30f;
     @SerialEntry public float empathy_dmg_per_level = 0.20f;
 
-    // ── Acid ──────────────────────────────────────────────────────────────────
-    @SerialEntry public int acid_radius = 1;
-    @SerialEntry public int acid_depth = 1;
-    @SerialEntry public int acid_radius_per_level = 1;
-    @SerialEntry public int acid_depth_per_level = 1;
-
-    // ── Freezing (pierre alchimique) : noms « frost » gardés pour ne pas perdre les réglages déjà enregistrés ──
-    @SerialEntry public int frost_radius = 1;
-    @SerialEntry public int frost_radius_per_level = 1;
-
     // ── Photosynthesis (pierre alchimique) ────────────────────────────────────
-    @SerialEntry public int photosynthesis_radius = 1;
-    @SerialEntry public int photosynthesis_radius_per_level = 1;
     @SerialEntry public int growth_max_tries = 4;
     @SerialEntry public int growth_max_tries_per_level = 4;
 
     // ── Levitation (pierre alchimique) ────────────────────────────────────────
-    @SerialEntry public int levitation_lift_radius = 1;
     @SerialEntry public int levitation_lift_height = 3;
 
     // ── Resurrection ──────────────────────────────────────────────────────────
@@ -340,8 +392,8 @@ public class ModConfig {
     @SerialEntry public float thick = 0.15f;
 
     // ── Masking, Counter-effect ───────────────────────────────────────────────
-    @SerialEntry public List<String> masking_exceptions = new ArrayList<>(DEFAULT_MASKING_EXCEPTIONS);
-    @SerialEntry public List<String> counter_effect_exceptions = new ArrayList<>(DEFAULT_COUNTER_EFFECT_EXCEPTIONS);
+    @SerialEntry public List<String> masking_exceptions = names(DEFAULT_MASKING_EXCEPTIONS);
+    @SerialEntry public List<String> counter_effect_exceptions = names(DEFAULT_COUNTER_EFFECT_EXCEPTIONS);
 
     // ── Photosynthesis ────────────────────────────────────────────────────────
     @SerialEntry public int photosynthesis_food = 1;
@@ -369,8 +421,6 @@ public class ModConfig {
     // ── Thorns ────────────────────────────────────────────────────────────────
     @SerialEntry public float base_thorns = 0.2f;
     @SerialEntry public float thorns_per_level = 0.1f;
-    @SerialEntry public int thorns_stone_radius = 1;
-    @SerialEntry public int thorns_stone_radius_per_level = 1;
     @SerialEntry public float thorns_stone_damage = 2.0f;
     @SerialEntry public float thorns_stone_damage_per_level = 1.0f;
     @SerialEntry public int thorns_stone_duration = 20 * 3;
@@ -473,6 +523,12 @@ public class ModConfig {
     @SerialEntry public double giant_step = 1.0D;
     @SerialEntry public double giant_attack_speed_loss = 0.5D;
 
+    // ── Pierres de Cooldown réduit et allongé, de Mains liées et de Maladresse ──
+    @SerialEntry public int short_cooldown_stone_duration = 20 * 60;
+    @SerialEntry public int long_cooldown_stone_duration = 20 * 60;
+    @SerialEntry public int no_interaction_stone_duration = 20 * 30;
+    @SerialEntry public int clumsiness_stone_duration = 20 * 30;
+
     // ── Long Legs ─────────────────────────────────────────────────────────────
     @SerialEntry public double long_leg_step = 0.4D;
     @SerialEntry public double long_leg_speed = 0.1D;
@@ -500,6 +556,9 @@ public class ModConfig {
     @SerialEntry public float xp_boost_multiplier_per_level = 1.0f;
     @SerialEntry public float xp_reduction_divisor = 2.0f;
     @SerialEntry public float xp_reduction_divisor_per_level = 1.0f;
+    /** Minerai touché par la pierre : son XP multipliée, ou ses objets en plus. */
+    @SerialEntry public int xp_boost_stone_multiplier = 5;
+    @SerialEntry public int xp_reduction_stone_items = 1;
     @SerialEntry public float xp_life_health_per_level = 2.0f;
 
     // ── Brainwashing ──────────────────────────────────────────────────────────
@@ -543,6 +602,30 @@ public class ModConfig {
     @SerialEntry public int warden_echo_short_cooldown = 20 * 3;
     @SerialEntry public int warden_echo_cooldown = 20 * 5;
     @SerialEntry public int warden_echo_long_cooldown = 20 * 10;
+
+    // ── Valeurs d'origine en texte, comme dans le fichier ──────────────────────────────────
+
+    /** Garde l'ordre d'écriture : celui de {@link Map#of} change à chaque lancement, et la liste paraîtrait modifiée. */
+    @SafeVarargs
+    private static <K, V> Map<K, V> ordered(Map.Entry<K, V>... entries) {
+        Map<K, V> map = new LinkedHashMap<>();
+        for (Map.Entry<K, V> entry : entries) map.put(entry.getKey(), entry.getValue());
+        return Collections.unmodifiableMap(map);
+    }
+
+    private static String name(Holder<MobEffect> effect) {
+        return ModUtils.writeId(effect.unwrapKey().orElseThrow().identifier());
+    }
+
+    private static List<String> names(List<Holder<MobEffect>> effects) {
+        return new ArrayList<>(effects.stream().map(ModConfig::name).toList());
+    }
+
+    private static List<String> wearLines(Map<Holder<MobEffect>, Integer> wear) {
+        List<String> lines = new ArrayList<>();
+        wear.forEach((effect, uses) -> lines.add(name(effect) + "=" + uses));
+        return lines;
+    }
 
     // ── Accès ───────────────────────────────────────────────────────────────────────────
 

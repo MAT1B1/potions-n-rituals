@@ -66,6 +66,9 @@ public final class ConfigCatalog {
     /** Un réglage et la page où il se trouve d'abord. */
     public record Home(Chapter chapter, Page page) {}
 
+    /** Rayon de la pierre d'un effet : ces deux réglages se rangent d'eux-mêmes sur sa page. */
+    public static final String STONE_REACH = "_stone_reach", STONE_REACH_PER_LEVEL = "_stone_reach_per_level";
+
     private static final Map<String, Setting> SETTINGS = new LinkedHashMap<>();
 
     public static final List<String> THEMES = List.of("combat", "body", "magic", "mind", "power");
@@ -147,7 +150,6 @@ public final class ConfigCatalog {
                 effect("combat", ModEffects.VAMPIRISM, gain("vampirism_heal", 1), gain("vampirism_heal_per_level", 1)),
                 effect("combat", ModEffects.EMPATHY, gain("empathy_dmg", 1), gain("empathy_dmg_per_level", 1)),
                 effect("combat", ModEffects.THORNS, gain("base_thorns", 1), gain("thorns_per_level", 1),
-                        blocks("thorns_stone_radius", 4), blocks("thorns_stone_radius_per_level", 2),
                         hearts("thorns_stone_damage", 20), hearts("thorns_stone_damage_per_level", 20), time("thorns_stone_duration", 60).from(1)),
                 effect("combat", ModEffects.DEATH,
                         share("boss_death_damage"), share("boss_death_backlash"), share("undead_death_heal"), share("undead_death_backlash"),
@@ -162,12 +164,11 @@ public final class ConfigCatalog {
                         seconds("unstable_effect_seconds", 60), seconds("unstable_effect_seconds_per_level", 60),
                         number("unstable_stone_power", 10), number("unstable_stone_power_per_level", 5), time("unstable_stone_fuse", 30).from(1)),
                 effect("combat", ModEffects.RUST, gain("rust_damage", 0.05), number("rust_min_damage", 20)),
-                effect("combat", ModEffects.ACID,
-                        blocks("acid_radius", 8), blocks("acid_radius_per_level", 4), blocks("acid_depth", 8), blocks("acid_depth_per_level", 4)),
-                effect("combat", MobEffects.FREEZING, blocks("frost_radius", 8), blocks("frost_radius_per_level", 4)),
+                effect("combat", ModEffects.ACID),
+                effect("combat", MobEffects.FREEZING),
                 effect("combat", ModEffects.DOUBLE_HEALTH, gain("double_health_bonus", 4)),
                 effect("combat", ModEffects.STUN, share("stun_loss")),
-                effect("combat", ModEffects.NO_INTERACTION),
+                effect("combat", ModEffects.NO_INTERACTION, time("no_interaction_stone_duration", 600).from(1)),
                 effect("combat", ModEffects.PETRIFICATION),
                 // Corps
                 effect("body", ModEffects.GIANT,
@@ -185,9 +186,9 @@ public final class ConfigCatalog {
                 effect("body", ModEffects.SATURATION, number("base_saturation", 0.1), number("saturation_per_level", 0.1)),
                 effect("body", ModEffects.PHOTOSYNTHESIS,
                         number("photosynthesis_food", 10), number("photosynthesis_base_saturation", 2), number("photosynthesis_saturation_per_level", 1),
-                        blocks("photosynthesis_radius", 8), blocks("photosynthesis_radius_per_level", 4),
                         number("growth_max_tries", 32), number("growth_max_tries_per_level", 32)),
-                effect("body", MobEffects.LEVITATION, blocks("levitation_lift_radius", 4), blocks("levitation_lift_height", 8).from(1)),
+                effect("body", MobEffects.LEVITATION, blocks("levitation_lift_height", 8).from(1)),
+                effect("body", MobEffects.GLOWING),
                 effect("body", ModEffects.PREGNANT, time("pregnancy_duration", 7200).from(20), blocks("max_distance_pregnancy", 32)),
                 effect("body", ModEffects.COLD, seconds("min_cough_time", 60), seconds("max_cough_time", 60)),
                 effect("body", ModEffects.ASTHMA,
@@ -197,11 +198,9 @@ public final class ConfigCatalog {
                         hearts("hydrophobia_damage", 20), hearts("hydrophobia_damage_per_level", 20),
                         hearts("hydrophobia_potion_damage", 20), hearts("hydrophobia_potion_damage_per_level", 20)),
                 effect("body", ModEffects.SENESCENCE,
-                        age("senescence_age_per_second", 5000), age("senescence_age_per_level", 5000),
-                        blocks("senescence_radius", 8), blocks("senescence_radius_per_level", 4)),
+                        age("senescence_age_per_second", 5000), age("senescence_age_per_level", 5000)),
                 effect("body", ModEffects.REJUVENATION,
-                        age("rejuvenation_age_per_second", 5000), age("rejuvenation_age_per_level", 5000), time("rejuvenation_cure_duration", 300).from(1),
-                        blocks("rejuvenation_radius", 8)),
+                        age("rejuvenation_age_per_second", 5000), age("rejuvenation_age_per_level", 5000), time("rejuvenation_cure_duration", 300).from(1)),
                 effect("body", ModEffects.AGELESS),
                 effect("body", ModEffects.PERM_HEALTH, known("perm_heal")),
                 effect("body", ModEffects.PERM_SPEED, known("perm_speed")),
@@ -213,8 +212,7 @@ public final class ConfigCatalog {
                         factor("reactivation_duration", 10).from(1), factor("reactivation_duration_per_level", 10),
                         time("reactivation_max_duration", 7200)),
                 effect("magic", ModEffects.RESONANCE, blocks("resonance_radius", 32), blocks("resonance_radius_per_level", 16)),
-                effect("magic", ModEffects.PURIFICATION, percent("miasma_purification_reduction"), percent("miasma_purification_threshold"),
-                        blocks("purification_radius", 8)),
+                effect("magic", ModEffects.PURIFICATION, percent("miasma_purification_reduction"), percent("miasma_purification_threshold")),
                 effect("magic", ModEffects.COUNTER_EFFECT, list("counter_effect_exceptions").of(Choice.EFFECT)),
                 effect("magic", ModEffects.MASKING, list("masking_exceptions").of(Choice.EFFECT)),
                 effect("magic", ModEffects.RECALL),
@@ -222,8 +220,7 @@ public final class ConfigCatalog {
                         blocks("teleportation_min_distance", 64), blocks("teleportation_max_distance", 64), number("tp_max_try", 200).from(1)),
                 effect("magic", ModEffects.ALCHEMIST, number("alchemist_max_items", 64)),
                 effect("magic", ModEffects.MIDAS_BENEDICTION, time("midas_interval", 30).from(1)),
-                effect("magic", ModEffects.GHOST_WALK, number("ghost_y_movement", 1), share("ghost_movement_absorber"),
-                        blocks("ghost_passage_radius", 4), blocks("ghost_passage_depth", 16).from(1), time("ghost_passage_duration", 60).from(1)),
+                effect("magic", ModEffects.GHOST_WALK, number("ghost_y_movement", 1), share("ghost_movement_absorber"), time("ghost_passage_duration", 60).from(1)),
                 // Esprit
                 effect("mind", ModEffects.ORE_SENSE,
                         blocks("ore_scan_range", 24), blocks("ore_scan_range_per_level", 12), time("ore_scan_interval", 5).from(1),
@@ -238,10 +235,10 @@ public final class ConfigCatalog {
                 effect("mind", ModEffects.MAGNETISM,
                         blocks("magnetism_range", 32), blocks("magnetism_range_per_level", 16), number("magnetism_pull_strength", 1)),
                 effect("mind", ModEffects.ACTIVATION, number("activation_signal", 15).from(1).strict(), time("activation_stone_duration", 300).from(1)),
-                effect("mind", ModEffects.XP_BOOST, factor("xp_boost_multiplier", 10), factor("xp_boost_multiplier_per_level", 10)),
-                effect("mind", ModEffects.XP_REDUCTION, factor("xp_reduction_divisor", 10).from(1), factor("xp_reduction_divisor_per_level", 10)),
+                effect("mind", ModEffects.XP_BOOST, factor("xp_boost_multiplier", 10), factor("xp_boost_multiplier_per_level", 10), number("xp_boost_stone_multiplier", 20).from(1)),
+                effect("mind", ModEffects.XP_REDUCTION, factor("xp_reduction_divisor", 10).from(1), factor("xp_reduction_divisor_per_level", 10), number("xp_reduction_stone_items", 8).from(1)),
                 effect("mind", ModEffects.XP_LIFE, hearts("xp_life_health_per_level", 20).from(0.5)),
-                effect("mind", ModEffects.CLUMSINESS, percent("drop_percentage")),
+                effect("mind", ModEffects.CLUMSINESS, percent("drop_percentage"), time("clumsiness_stone_duration", 600).from(1)),
                 // Pouvoirs
                 effect("power", ModEffects.IGNITION, number("fireball_speed", 5),
                         time("fireball_cooldown", 60), time("fireball_short_cooldown", 60), time("fireball_long_cooldown", 60)),
@@ -257,22 +254,17 @@ public final class ConfigCatalog {
                         time("warden_echo_cooldown", 60), time("warden_echo_short_cooldown", 60), time("warden_echo_long_cooldown", 60)),
                 effect("power", ModEffects.LOVE, blocks("love_follow_range", 64), number("love_follow_speed", 4))
         ));
-        pages.add(gathering("magic", ModEffects.SHORT_COOLDOWN, name -> name.endsWith("_short_cooldown")));
-        pages.add(gathering("magic", ModEffects.LONG_COOLDOWN, name -> name.endsWith("_long_cooldown")));
+        pages.add(gathering("magic", ModEffects.SHORT_COOLDOWN, name -> name.endsWith("_short_cooldown"), time("short_cooldown_stone_duration", 600).from(1)));
+        pages.add(gathering("magic", ModEffects.LONG_COOLDOWN, name -> name.endsWith("_long_cooldown"), time("long_cooldown_stone_duration", 600).from(1)));
 
         table("vampirism_heal", "vampirism_heal_per_level");
         table("empathy_dmg", "empathy_dmg_per_level");
         table("base_thorns", "thorns_per_level");
-        table("thorns_stone_radius", "thorns_stone_radius_per_level");
         table("thorns_stone_damage", "thorns_stone_damage_per_level");
-        table("unstable_stone_power", "unstable_stone_power_per_level");
         table("unstable_explosion_chance", "unstable_explosion_chance_per_level");
         table("unstable_explosion_power", "unstable_explosion_power_per_level");
+        table("unstable_stone_power", "unstable_stone_power_per_level");
         table("unstable_effect_seconds", "unstable_effect_seconds_per_level");
-        table("acid_radius", "acid_radius_per_level");
-        table("acid_depth", "acid_depth_per_level");
-        table("frost_radius", "frost_radius_per_level");
-        table("photosynthesis_radius", "photosynthesis_radius_per_level");
         table("growth_max_tries", "growth_max_tries_per_level");
         table("base_climb", "climb_per_level");
         table("base_saturation", "saturation_per_level");
@@ -280,7 +272,6 @@ public final class ConfigCatalog {
         table("hydrophobia_damage", "hydrophobia_damage_per_level");
         table("hydrophobia_potion_damage", "hydrophobia_potion_damage_per_level");
         table("senescence_age_per_second", "senescence_age_per_level");
-        table("senescence_radius", "senescence_radius_per_level");
         table("rejuvenation_age_per_second", "rejuvenation_age_per_level");
         table("reactivation_duration", "reactivation_duration_per_level");
         table("resonance_radius", "resonance_radius_per_level");
@@ -390,10 +381,15 @@ public final class ConfigCatalog {
     }
 
     private static Page effect(String theme, Holder<MobEffect> effect, boolean summary, List<Setting> settings) {
-        String id = "effect." + effect.unwrapKey().orElseThrow().identifier().getPath();
+        String name = effect.unwrapKey().orElseThrow().identifier().getPath();
         List<Setting> all = new ArrayList<>(lengths(effect::equals));
         all.addAll(settings);
-        return new Page(id, effect.value().getDisplayName(), Icon.of(effect), theme, summary, List.copyOf(all));
+        if (Setting.exists(name + STONE_REACH)) {
+            all.add(blocks(name + STONE_REACH, 8));
+            all.add(blocks(name + STONE_REACH_PER_LEVEL, 4));
+            table(name + STONE_REACH, name + STONE_REACH_PER_LEVEL);
+        }
+        return new Page("effect." + name, effect.value().getDisplayName(), Icon.of(effect), theme, summary, List.copyOf(all));
     }
 
     /** Un effet de Minecraft : la durée de ses potions est réglée avec celle des autres, dans le chapitre des potions. */
@@ -408,9 +404,11 @@ public final class ConfigCatalog {
                 .map(potion -> new Setting(potion, 20 * 60 * 30)).toList();
     }
 
-    /** Page d'un effet qui agit sur les réglages des autres : elle les rassemble tous. */
-    private static Page gathering(String theme, Holder<MobEffect> effect, Predicate<String> names) {
-        return effect(theme, effect, true, SETTINGS.values().stream().filter(setting -> names.test(setting.name())).toList());
+    /** Page d'un effet qui agit sur les réglages des autres : elle les rassemble tous, avec les siens. */
+    private static Page gathering(String theme, Holder<MobEffect> effect, Predicate<String> names, Setting... own) {
+        List<Setting> settings = new ArrayList<>(SETTINGS.values().stream().filter(setting -> names.test(setting.name())).toList());
+        settings.addAll(List.of(own));
+        return effect(theme, effect, true, settings);
     }
 
     // ── Réglages ────────────────────────────────────────────────────────────────────────

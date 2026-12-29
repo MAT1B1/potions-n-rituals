@@ -7,6 +7,8 @@ import com.matibi.potionsnrituals.block.custom.BloodTrailBlock;
 import com.matibi.potionsnrituals.block.custom.MiasmaticResidueBlock;
 import com.matibi.potionsnrituals.block.custom.StalagmiteBlock;
 import com.matibi.potionsnrituals.block.custom.StoneGlowBlock;
+import com.matibi.potionsnrituals.block.custom.disguise.ChargedOreBlock;
+import com.matibi.potionsnrituals.block.custom.disguise.DisguiseBlock;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
 import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlock;
 import com.matibi.potionsnrituals.block.custom.spectral.SpectralBlock;
@@ -29,6 +31,7 @@ import net.minecraft.world.level.material.PushReaction;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 public class ModBlocks {
 
@@ -89,6 +92,30 @@ public class ModBlocks {
                     .noLootTable()
                     .noTerrainParticles()
                     .pushReaction(PushReaction.IMMOVEABLE)));
+
+    /** Garde l'apparence du bloc, mais se traverse (Masque). */
+    public static final DisguiseBlock VEILED = regDisguise("veiled_block", properties -> properties.strength(1.5F, 6.0F).noCollision().noOcclusion());
+    /** Garde l'apparence du bloc, mais glisse comme la glace (Maladresse). */
+    public static final DisguiseBlock SLIPPERY = regDisguise("slippery_block", properties -> properties.strength(1.5F, 6.0F).friction(0.98F));
+    /** Garde l'apparence du bloc, et l'XP d'un joueur (Vie d'XP). Aucune explosion ne la disperse. */
+    public static final DisguiseBlock XP_STORE = regDisguise("xp_store", properties -> properties.strength(1.5F, 3600000.0F));
+
+    /** Minerais changés par les pierres de Boost et de Réduction d'XP. */
+    public static final ChargedOreBlock XP_ORE = regDisguise("xp_ore", properties -> properties.strength(3.0F, 3.0F), properties -> new ChargedOreBlock(properties, true, 0x80FF20));
+    public static final ChargedOreBlock LOOT_ORE = regDisguise("loot_ore", properties -> properties.strength(3.0F, 3.0F), properties -> new ChargedOreBlock(properties, false, 0xFFC83D));
+
+    public static final List<DisguiseBlock> DISGUISES = List.of(VEILED, SLIPPERY, XP_STORE, XP_ORE, LOOT_ORE);
+
+    private static DisguiseBlock regDisguise(String name, UnaryOperator<BlockBehaviour.Properties> settings) {
+        return regDisguise(name, settings, DisguiseBlock::new);
+    }
+
+    private static <T extends DisguiseBlock> T regDisguise(String name, UnaryOperator<BlockBehaviour.Properties> settings, Function<BlockBehaviour.Properties, T> function) {
+        return regBlockOnly(name, properties -> function.apply(settings.apply(properties)
+                .lightLevel(state -> state.getValue(DisguiseBlock.LIGHT))
+                .noLootTable()
+                .pushReaction(PushReaction.IMMOVEABLE)));
+    }
 
     private static Block reg(String name, Function<BlockBehaviour.Properties, Block> function, Component... tooltips) {
         Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, ModUtils.id(name))));

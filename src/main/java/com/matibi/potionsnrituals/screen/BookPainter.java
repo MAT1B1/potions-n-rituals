@@ -29,6 +29,8 @@ final class BookPainter {
     private static final Identifier BOOKMARK = ModUtils.id("textures/gui/bookmark.png");
     private static final Identifier POTION_LIQUID = Identifier.withDefaultNamespace("textures/item/potion_overlay.png");
     private static final int LIQUID_COLOR = 0xFFAA3CC8;
+    /** Le même que derrière les effets du grimoire. */
+    private static final int ICON_BACKGROUND = 0xFFE6D8BA;
     static final int BOOK_WIDTH = 572, BOOK_HEIGHT = 350;
     private static final int BOOKMARK_WIDTH = 24, BOOKMARK_HEIGHT = 73;
     static final int ARROW_WIDTH = 23, ARROW_HEIGHT = 13;
@@ -152,12 +154,19 @@ final class BookPainter {
 
     /** Icône à sa taille, ou deux fois plus grande dans un grand médaillon. */
     void medallion(ConfigCatalog.Icon icon, int x, int y, int size) {
-        rect(x + 1, y, size - 2, size, 0xFF3B2A1E);
-        rect(x, y + 1, size, size - 2, 0xFF3B2A1E);
-        rect(x + 1, y + 1, size - 2, size - 2, 0xFF241912);
+        rounded(x, y, size, size > 30 ? new int[]{4, 2, 1, 1} : new int[]{2, 1}, ICON_BACKGROUND);
         int scale = size > 30 ? 2 : 1;
         int side = (icon.effect() != null ? 18 : 16) * scale;
         icon(icon, x + (size - side) / 2, y + (size - side) / 2, scale);
+    }
+
+    /** Carré aux coins arrondis : {@code corner} dit de combien rentre chaque ligne, depuis le bord. */
+    private void rounded(int x, int y, int size, int[] corner, int color) {
+        for (int i = 0; i < corner.length; i++) {
+            rect(x + corner[i], y + i, size - 2 * corner[i], 1, color);
+            rect(x + corner[i], y + size - 1 - i, size - 2 * corner[i], 1, color);
+        }
+        rect(x, y + corner.length, size, size - 2 * corner.length, color);
     }
 
     void icon(ConfigCatalog.Icon icon, int x, int y, int scale) {

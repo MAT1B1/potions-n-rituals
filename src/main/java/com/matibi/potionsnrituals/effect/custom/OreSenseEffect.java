@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import com.matibi.potionsnrituals.block.custom.disguise.DisguiseBlock;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.helper.Ore;
 import com.matibi.potionsnrituals.effect.helper.OreBlocks;
@@ -71,6 +72,8 @@ public class OreSenseEffect extends MobEffect {
             if (!world.hasChunkAt(pos)) continue;
 
             BlockState state = world.getBlockState(pos);
+            // Un minerai chargé par une pierre se détecte comme les autres.
+            if (state.getBlock() instanceof DisguiseBlock) state = DisguiseBlock.original(world, pos);
             if (Ore.of(state) == null && !added.containsKey(state.getBlock())) continue;
 
             Vec3 center = Vec3.atCenterOf(pos);

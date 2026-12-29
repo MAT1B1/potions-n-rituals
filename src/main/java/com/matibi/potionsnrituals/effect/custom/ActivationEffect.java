@@ -32,7 +32,9 @@ public class ActivationEffect extends MobEffect implements TerrainEffect {
     /** Le bloc touché devient pour un moment un bloc de redstone. */
     @Override
     public void useOnBlock(ServerLevel level, BlockPos block, int duration, int amplifier) {
-        RedstoneAura.powerBlock(level, block, Math.max(1, ModConfig.get().activation_stone_duration));
+        int radius = ModConfig.get().activation_stone_reach + amplifier * ModConfig.get().activation_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius))
+            if (!level.getBlockState(pos).isAir()) RedstoneAura.powerBlock(level, pos, Math.max(1, ModConfig.get().activation_stone_duration));
         level.playSound(null, block, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.5F, 0.8F);
     }
 }

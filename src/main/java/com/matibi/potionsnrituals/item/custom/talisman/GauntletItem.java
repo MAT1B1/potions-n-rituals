@@ -23,6 +23,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -37,7 +38,14 @@ public class GauntletItem extends Item {
     }
 
     @Override
-    public @NonNull InteractionResult useOn(UseOnContext context) {
+    public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
+        BlockHitResult water = targetsWater(player.getItemInHand(hand)) ? TerrainEffect.waterInSight(player) : null;
+        return water == null ? super.use(level, player, hand) : useOn(new UseOnContext(player, hand, water));
+    }
+
+    @Override
+    public @NonNull InteractionResult useOn(UseOnContext clicked) {
+        UseOnContext context = targetsWater(clicked.getItemInHand()) ? TerrainEffect.aimAtWater(clicked) : clicked;
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         ItemStack stack = context.getItemInHand();
@@ -67,7 +75,7 @@ public class GauntletItem extends Item {
         MobEffectInstance activeEffect = effectList.get(activeIndex);
 
         TerrainEffect terrainEffect = TerrainEffect.of(activeEffect.getEffect());
-        // Gantelets chargés avant que cette pierre ne soit refusée, ou ne perde son pouvoir (Géant).
+        // Gantelets chargés avant que cette pierre ne soit refusée.
         if (terrainEffect == null || ModConfig.get().gauntlet_blacklist.contains(activeEffect.getEffect())) {
             if (player != null)
                 player.sendOverlayMessage(Component.translatable("message.potions-n-rituals.gauntlet.refused"));
@@ -76,7 +84,7 @@ public class GauntletItem extends Item {
 
         if (player != null && (!serverLevel.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), stack)))
             return InteractionResult.FAIL;
-        if (terrainEffect.isBlockNonApplicable(serverLevel, pos)) {
+        if (terrainEffect.refuses(serverLevel, player, pos, activeEffect.getAmplifier())) {
             if (player != null)
                 player.sendOverlayMessage(Component.translatable("item.potions-n-rituals.alchemical_stone.block_not_good"));
             return InteractionResult.FAIL;
@@ -90,6 +98,15 @@ public class GauntletItem extends Item {
             stack.hurtAndBreak(wear, player, context.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    private static boolean targetsWater(ItemStack gauntlet) {
+        List<MobEffectInstance> effects = new ArrayList<>();
+        gauntlet.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getAllEffects().forEach(effects::add);
+        if (effects.isEmpty()) return false;
+        int active = gauntlet.getOrDefault(ModDataComponents.INDEX, 0);
+        TerrainEffect terrain = TerrainEffect.of(effects.get(active < effects.size() ? active : 0).getEffect());
+        return terrain != null && terrain.targetWater();
     }
 
     /** Usure d'une utilisation : celle de la config si l'effet y figure, sinon 1. Une ligne mal écrite est ignorée. */

@@ -14,9 +14,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.WeatheringCopper;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.Optional;
@@ -72,21 +73,21 @@ public class SenescenceEffect extends MobEffect implements TerrainEffect {
 
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
-        int radius = ModConfig.get().senescence_radius + amplifier * ModConfig.get().senescence_radius_per_level;
-        BlockPos.betweenClosed(block.offset(-radius, -radius, -radius), block.offset(radius, radius, radius))
-                .forEach(pos -> {
-                    BlockState state = world.getBlockState(pos);
-                    BlockState aged = age(state);
-                    if (aged == null) return;
-
-                    world.setBlock(pos, aged, 3);
-                    world.sendParticles(ParticleTypes.ASH,
-                            pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-                            4, 0.3, 0.3, 0.3, 0.01);
-                });
+        int radius = ModConfig.get().senescence_stone_reach + amplifier * ModConfig.get().senescence_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius)) {
+            BlockState aged = age(world.getBlockState(pos));
+            if (aged == null) continue;
+            world.setBlock(pos, aged, 3);
+            world.sendParticles(ParticleTypes.ASH, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0.01);
+        }
     }
 
-    private static BlockState age(BlockState state) {
+    @Override
+    public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
+        return age(world.getBlockState(block)) == null;
+    }
+
+    private static @Nullable BlockState age(BlockState state) {
         Optional<Block> oxidized = WeatheringCopper.getNext(state.getBlock());
         if (oxidized.isPresent())
             return oxidized.get().withPropertiesOf(state);

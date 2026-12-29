@@ -8,8 +8,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.HangingEntity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
@@ -18,16 +18,14 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
-/** Action de la pierre de Lévitation : le sol monte, avec ce qui se trouve dessus. L'effet vanilla n'a pas de classe à lui. */
+/** Action de la pierre de Lévitation : le bloc touché monte, avec ce qui se trouve dessus. L'effet vanilla n'a pas de classe à lui. */
 final class LevitationTerrain implements TerrainEffect {
-
-    /** Écart de relief suivi autour du bloc touché. */
-    private static final int MAX_STEP = 2;
 
     /** Un morceau de colonne à soulever : son bloc du haut, et combien de blocs partent. */
     private record Slab(BlockPos top, int thickness) {}
@@ -35,7 +33,7 @@ final class LevitationTerrain implements TerrainEffect {
     @Override
     public void useOnBlock(ServerLevel level, BlockPos center, int duration, int amplifier) {
         int height = ModConfig.get().levitation_lift_height;
-        List<Slab> slabs = slabs(level, center);
+        List<Slab> slabs = slabs(level, center, amplifier);
 
         Set<Entity> riders = new LinkedHashSet<>();
         for (Slab slab : slabs) riders.addAll(riders(level, slab.top(), height));
@@ -67,31 +65,27 @@ final class LevitationTerrain implements TerrainEffect {
 
     @Override
     public boolean isBlockNonApplicable(ServerLevel level, BlockPos center) {
-        return slabs(level, center).isEmpty();
+        return slabs(level, center, 0).isEmpty();
     }
 
-    private static List<Slab> slabs(ServerLevel level, BlockPos center) {
-        int radius = ModConfig.get().levitation_lift_radius;
-        List<Slab> slabs = new ArrayList<>();
-        for (int x = -radius; x <= radius; x++)
-            for (int z = -radius; z <= radius; z++) {
-                Slab slab = slab(level, center.offset(x, 0, z));
-                if (slab != null) slabs.add(slab);
-            }
-        return slabs;
+    /** Une pierre forte soulève un cube : ses blocs forment trois étages par colonne. */
+    private static List<Slab> slabs(ServerLevel level, BlockPos center, int amplifier) {
+        List<BlockPos> cube = TerrainEffect.cube(center, ModConfig.get().levitation_stone_reach + amplifier * ModConfig.get().levitation_stone_reach_per_level);
+        Map<Long, Slab> columns = new LinkedHashMap<>();
+        for (BlockPos pos : cube) {
+            long column = BlockPos.asLong(pos.getX(), 0, pos.getZ());
+            if (columns.containsKey(column) || isClear(level, pos)) continue;
+            Slab slab = slab(level, pos, pos.getY() - cube.getLast().getY() + 1);
+            if (slab != null) columns.put(column, slab);
+        }
+        return List.copyOf(columns.values());
     }
 
-    /** Chaque colonne part de sa propre surface. Null si rien ne peut monter : bloc fixe, plafond, créature sans place au-dessus. */
-    private static @Nullable Slab slab(ServerLevel level, BlockPos start) {
-        BlockPos top = start;
-        if (isClear(level, top)) {
-            for (int i = 0; i < MAX_STEP && isClear(level, top); i++) top = top.below();
-        } else
-            for (int i = 0; i < MAX_STEP && !isClear(level, top.above()); i++) top = top.above();
-
+    /** Null si rien ne peut monter : bloc fixe, plafond, créature sans place au-dessus. */
+    private static @Nullable Slab slab(ServerLevel level, BlockPos top, int most) {
         int height = ModConfig.get().levitation_lift_height;
         int thickness = 0;
-        while (thickness < height && canLift(level, top.below(thickness))) thickness++;
+        while (thickness < Math.min(height, most) && canLift(level, top.below(thickness))) thickness++;
         if (thickness == 0) return null;
 
         for (int y = 1; y <= height; y++)

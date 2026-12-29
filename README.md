@@ -26,7 +26,7 @@ This Mod is a rework of **The Alchemist's Touch**
 
 ### Main Features
 - **60+ new potions** with new unique effects.
-- **17 Alchemical Stones**: apply some effects to the **terrain**, by hand or with a dispenser.
+- **35 Alchemical Stones**: apply some effects to the **terrain**, by hand or with a dispenser.
 - New potions uses:
   - Mix up to 3 potions into a cauldron to get a multi-effect brew (durations are shared between the bottles).
   - **Breakable potions**: keep them in your inventory, they break and apply their effect when you get hurt.
@@ -267,29 +267,49 @@ Items capable of **storing potion essences** and **applying the effect to the te
 
 Charge them in a cauldron of potion, or in a Crafting Table: one potion surrounded by 8 empty stones. Right-click a block to use one.
 
-A **dispenser** uses a charged stone on the block in front of it. If the block is not suitable, or if there is none, it keeps the stone. A dropper just drops it. The Resurrection Stone only works in a player's hand.
+A **dispenser** uses a charged stone on the block in front of it. If the block is not suitable, or if there is none, it keeps the stone. A dropper just drops it. The Resurrection, XP Life and Empathy Stones only work in a player's hand.
 
 <div align="center">
 
+A stone changes **one block**: the one you touch. A **Strong** stone does the same to every suitable block in the **3×3×3 cube** around it. Petrification and Unstable always change a single block, while Freezing and Hydrophobia start with a 3×3×3 cube and reach 5×5×5 when Strong. The config has two settings for each stone: its radius, and the radius added per level. The two halves of a door or a double chest count as one.
+
 | Stone         | Effect on Terrain                                                                       |
 |---------------|-----------------------------------------------------------------------------------------|
-| Acidity       | Destroys weak blocks (hardness < 50) in a radius. Strong: larger radius, any hardness   |
-| Petrification | Converts blocks to cobblestone (or sandstone for sand). Strong: converts to **bedrock** |
+| Acidity       | Destroys the block, unless it is as hard as obsidian (hardness 50). Strong: any hardness |
+| Petrification | Turns the block into cobblestone, or sand into sandstone. Strong: into **bedrock**, still a single block |
 | Alchemist     | Transmutes coal blocks/ore into gold blocks/ore                                         |
 | Ignition      | Smelts blocks like a furnace                                                            |
-| Photosynthesis | Ripens the crops in a 3×3 area under the open sky, or grows the plant you touch. Strong: larger area |
-| Levitation    | Lifts the ground 3 blocks up in a 3×3 area, with everything standing on it. Chests, unbreakable blocks and Horcruxes stay in place |
+| Photosynthesis | Ripens the crop you touch, or grows any other plant, under the open sky. Touching the farmland works too |
+| Levitation    | Lifts the block 3 blocks up, with everything standing on it. Chests, unbreakable blocks and Horcruxes stay in place |
 | Resurrection  | Grants Resurrection effect and sets teleport anchor point                               |
-| Freezing      | Freezes nearby water sources into ice in a radius. Strong: larger radius                |
-| Senescence    | Oxidizes copper by one stage and crumbles stone (stone → cobblestone → gravel → sand) in a radius |
-| Rejuvenation  | The reverse of Senescence, in a radius: copper loses one stage of oxidation, cracked bricks are repaired, gravel → cobblestone → stone |
-| Purification  | Clears Miasmatic Residue in a radius without releasing its cloud, and turns coarse dirt back into grass |
+| Freezing      | Freezes the water sources of a 3×3×3 cube: ice in the middle, **brittle ice** at the edge. Aim at the water itself. Strong: 5×5×5, with packed ice in the middle. A wider radius, set in the config, goes up to blue ice |
+| Hydrophobia   | Soaks up the water of a 3×3×3 cube, like a sponge. Aim at the water itself. Waterlogged blocks stay, without their water. Strong: 5×5×5 |
+| Senescence    | Oxidizes copper by one stage or crumbles stone (stone → cobblestone → gravel → sand) |
+| Rejuvenation  | The reverse of Senescence: copper loses one stage of oxidation, cracked bricks are repaired, gravel → cobblestone → stone |
+| Purification  | Clears Miasmatic Residue without releasing its cloud, or turns coarse dirt back into grass |
 | Glowing       | The block gives light on all its free sides, underwater too, until it is broken or moved |
-| Ghost Walk    | Opens a 3×3 passage, 3 blocks deep, for 10 s. Chests, unbreakable blocks and Horcruxes stay in place, and the wall waits for you to leave before closing |
+| Ghost Walk    | The block fades for 10 s and lets you through. Chests, unbreakable blocks and Horcruxes stay in place, and the block waits for you to leave before coming back |
 | Activation    | The block acts as a block of redstone for 10 s |
 | Zeus          | Lightning strikes the block after 2 s. On a lightning rod, it gives Charged Copper |
-| Thorns        | Raises stalagmites in a 3×3 area. They hurt and slow whoever touches them, then crumble after 3 s. Strong: larger area, more damage |
-| Unstable      | Turns the block into lit TNT that keeps its look and explodes after 2 s. Chests and blocks as hard as obsidian are refused. Strong: bigger explosion. To charge it in a cauldron, be quick: it smokes, then explodes. The Crafting Table is safe |
+| Thorns        | Raises a stalagmite. It hurts and slows whoever touches it, then crumbles after 3 s. Strong: more damage |
+| Unstable      | Turns the block into lit TNT that keeps its look and explodes after 2 s. Chests and blocks as hard as obsidian are refused. To charge it in a cauldron, be quick: it smokes, then explodes. The Crafting Table is safe. Strong: bigger explosion, still a single block |
+| Dwarfism      | Shrinks a full block into its slab, if it has one. Touch it from below to keep the upper half |
+| Giant         | The reverse of Dwarfism: a slab, stairs, wall, fence, glass pane or carpet grows into the full block |
+| Oblivion      | A dyed block forgets its color: terracotta, glass, a candle or a shulker box (with its content) becomes undyed, the rest turns white |
+| Masking       | The block looks the same, but anyone can walk through it: a secret door. It drops the original block when broken |
+| Reality Check | A masked block or slippery ground becomes normal again |
+| Clumsiness    | The block is as slippery as ice for 30 s |
+| XP Life       | Stores all your XP in the block, which gives it back to whoever breaks it. No explosion can destroy it. Only works in a player's hand |
+| XP Boost      | The ore gives 5 times more XP but no item. Iron, gold and copper ores give 5 XP. Silk Touch gets the plain ore |
+| XP Reduction  | The reverse of XP Boost: the ore drops one more item but no XP. Silk Touch gets the plain ore |
+| Short Cooldown | The furnace, campfire or brewing stand works twice as fast for 1 min |
+| Long Cooldown | Freezes the furnace, campfire, brewing stand or hopper for 1 min |
+| Reactivation  | Restarts a resting trial spawner at once. Wears the Gauntlet by 8 |
+| Empathy       | Links two blocks, one stone on each: opening, lighting or pressing one does the same to the other. Works with doors, trapdoors, gates, levers, buttons, lamps, campfires and candles of the same dimension. Only works in a player's hand |
+| Hands Bound   | Nobody can use the door, chest, lever, button or workstation for 30 s |
+| Asthma        | Smothers the fire, campfire or candle you touch, or the one on top of the block |
+| Brain Washing | The villager working at this block gets new trades, and keeps its level |
+| Zombie Contagion | A zombie rises from dirt or grass, a husk from sand. Kept in Peaceful |
 
 ![Séparateur Simple](asset/separate_simple.png)
 

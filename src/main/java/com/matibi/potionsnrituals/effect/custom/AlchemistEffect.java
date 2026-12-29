@@ -5,15 +5,15 @@ import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Prediction;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
@@ -67,6 +67,11 @@ public class AlchemistEffect extends MobEffect implements TerrainEffect {
 
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
+        int radius = ModConfig.get().alchemist_stone_reach + amplifier * ModConfig.get().alchemist_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius)) transmute(world, pos);
+    }
+
+    private static void transmute(ServerLevel world, BlockPos block) {
         var blockType = world.getBlockState(block).getBlock();
 
         if (blockType == Blocks.COAL_BLOCK)

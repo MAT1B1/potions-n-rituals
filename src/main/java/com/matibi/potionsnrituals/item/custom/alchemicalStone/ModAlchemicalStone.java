@@ -46,7 +46,30 @@ public class ModAlchemicalStone {
             THORNS = register("thorns", ModEffects.THORNS, 0),
             STRONG_THORNS = register("strong_thorns", ModEffects.THORNS, 1),
             UNSTABLE = register("unstable", ModEffects.UNSTABLE, 0),
-            STRONG_UNSTABLE = register("strong_unstable", ModEffects.UNSTABLE, 1);
+            STRONG_UNSTABLE = register("strong_unstable", ModEffects.UNSTABLE, 1),
+            HYDROPHOBIA = register("hydrophobia", ModEffects.HYDROPHOBIA, 0),
+            STRONG_HYDROPHOBIA = register("strong_hydrophobia", ModEffects.HYDROPHOBIA, 1),
+            DWARF = register("dwarf", ModEffects.DWARF, 0),
+            STRONG_DWARF = register("strong_dwarf", ModEffects.DWARF, 1),
+            GIANT = register("giant", ModEffects.GIANT, 0),
+            STRONG_GIANT = register("strong_giant", ModEffects.GIANT, 1),
+            OBLIVION = register("oblivion", ModEffects.OBLIVION, 0),
+            MASKING = register("masking", ModEffects.MASKING, 0),
+            REALITY_CHECK = register("reality_check", ModEffects.REALITY_CHECK, 0),
+            CLUMSINESS = register("clumsiness", ModEffects.CLUMSINESS, 0),
+            XP_LIFE = register("xp_life", ModEffects.XP_LIFE, 0),
+            SHORT_COOLDOWN = register("short_cooldown", ModEffects.SHORT_COOLDOWN, 0),
+            LONG_COOLDOWN = register("long_cooldown", ModEffects.LONG_COOLDOWN, 0),
+            REACTIVATION = register("reactivation", ModEffects.REACTIVATION, 0),
+            EMPATHY = register("empathy", ModEffects.EMPATHY, 0),
+            NO_INTERACTION = register("no_interaction", ModEffects.NO_INTERACTION, 0),
+            ASTHMA = register("asthma", ModEffects.ASTHMA, 0),
+            BRAINWASHING = register("brainwashing", ModEffects.BRAINWASHING, 0),
+            ZOMBIE_CONTAGION = register("zombie_contagion", ModEffects.ZOMBIE_CONTAGION, 0),
+            XP_BOOST = register("xp_boost", ModEffects.XP_BOOST, 0),
+            STRONG_XP_BOOST = register("strong_xp_boost", ModEffects.XP_BOOST, 1),
+            XP_REDUCTION = register("xp_reduction", ModEffects.XP_REDUCTION, 0),
+            STRONG_XP_REDUCTION = register("strong_xp_reduction", ModEffects.XP_REDUCTION, 1);
 
     public static Holder<AlchemicalStone> register(String name, Holder<MobEffect> effect, int amplifier) {
         Identifier id = ModUtils.id(name + "_alchemical_stone");

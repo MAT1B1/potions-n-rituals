@@ -114,6 +114,8 @@ public class AlbedoBookItem extends CustomBookItem {
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.RESURRECTION))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.FREEZING)),
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.FREEZING))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.HYDROPHOBIA)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.HYDROPHOBIA))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.SENESCENCE)),
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.SENESCENCE))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.REJUVENATION)),
@@ -132,6 +134,40 @@ public class AlbedoBookItem extends CustomBookItem {
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.THORNS))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.UNSTABLE)),
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.UNSTABLE))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.DWARF)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.DWARF))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.GIANT)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.GIANT))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.OBLIVION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.OBLIVION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.MASKING)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.MASKING))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.REALITY_CHECK)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.REALITY_CHECK))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.CLUMSINESS)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.CLUMSINESS))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.XP_LIFE)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.XP_LIFE))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.XP_BOOST)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.XP_BOOST))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.XP_REDUCTION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.XP_REDUCTION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.SHORT_COOLDOWN)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.SHORT_COOLDOWN))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.LONG_COOLDOWN)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.LONG_COOLDOWN))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.REACTIVATION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.REACTIVATION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.EMPATHY)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.EMPATHY))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.NO_INTERACTION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.NO_INTERACTION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ASTHMA)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ASTHMA))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.BRAINWASHING)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.BRAINWASHING))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ZOMBIE_CONTAGION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ZOMBIE_CONTAGION))
                         )
         );
     }

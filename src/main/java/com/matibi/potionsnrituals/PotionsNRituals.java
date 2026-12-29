@@ -16,7 +16,9 @@ import com.matibi.potionsnrituals.effect.custom.CounterEffect;
 import com.matibi.potionsnrituals.effect.custom.LoveEffect;
 import com.matibi.potionsnrituals.effect.custom.PetrificationEffect;
 import com.matibi.potionsnrituals.effect.helper.ActiveEffectHandler;
+import com.matibi.potionsnrituals.effect.helper.MachinePace;
 import com.matibi.potionsnrituals.effect.helper.RedstoneAura;
+import com.matibi.potionsnrituals.effect.helper.SealedBlocks;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientMobHandler;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientVillagerHandler;
 import com.matibi.potionsnrituals.effect.custom.ResurrectionEffect;
@@ -116,6 +118,8 @@ public class PotionsNRituals implements ModInitializer {
 		GhostWalkItemBlocker.register();
 		ActiveEffectHandler.register();
 		RedstoneAura.register();
+		MachinePace.register();
+		SealedBlocks.register();
 		ModMobDrops.register();
 	}
 }

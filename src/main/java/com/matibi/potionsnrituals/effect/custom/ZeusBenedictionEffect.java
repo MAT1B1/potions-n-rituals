@@ -56,6 +56,14 @@ public class ZeusBenedictionEffect extends MobEffect implements ActiveEffect, Te
     /** La foudre se fait attendre : elle blesse tout ce qui est à moins de 3 blocs, il faut le temps de reculer. */
     @Override
     public void useOnBlock(ServerLevel world, @Nullable Player player, BlockPos block, Direction face, int duration, int amplifier) {
+        int radius = ModConfig.get().zeus_stone_reach + amplifier * ModConfig.get().zeus_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius))
+            if (pos.equals(block) || pos.getY() == block.getY() && !world.getBlockState(pos).isAir()) call(world, player, pos);
+        world.playSound(null, block, SoundEvents.TRIDENT_RETURN, SoundSource.BLOCKS, 1.0F, 0.5F);
+    }
+
+    /** Un éclair par colonne : au même niveau que le bloc touché. */
+    private static void call(ServerLevel world, @Nullable Player player, BlockPos block) {
         int delay = Math.max(1, ModConfig.get().zeus_stone_delay);
         for (int tick = 1; tick < delay; tick += 5)
             TickManager.runLater(tick, _ -> world.sendParticles(ParticleTypes.ELECTRIC_SPARK,
@@ -63,7 +71,6 @@ public class ZeusBenedictionEffect extends MobEffect implements ActiveEffect, Te
         TickManager.runLater(delay, _ -> {
             if (world.isLoaded(block)) strike(world, player, block);
         });
-        world.playSound(null, block, SoundEvents.TRIDENT_RETURN, SoundSource.BLOCKS, 1.0F, 0.5F);
     }
 
     /** Pile sur le dessus du bloc : un paratonnerre ne se charge que si l'éclair le touche lui. */

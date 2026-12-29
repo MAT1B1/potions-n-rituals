@@ -32,6 +32,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.NonNull;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ModModelProvider extends FabricModelProvider {
@@ -49,8 +50,10 @@ public class ModModelProvider extends FabricModelProvider {
         generateBloodTrailModel(gen);
         generateResidueModel(gen);
         generateStalagmiteModel(gen);
-        // Invisibles : un modèle vide suffit, sans aucune texture.
-        for (Block unseen : List.of(ModBlocks.STONE_GLOW, ModBlocks.SPECTRAL))
+        // Invisibles : un modèle vide suffit, sans aucune texture. Les blocs déguisés prennent celui de leur original : voir DisguiseModel.
+        List<Block> unseenBlocks = new ArrayList<>(ModBlocks.DISGUISES);
+        unseenBlocks.addAll(List.of(ModBlocks.STONE_GLOW, ModBlocks.SPECTRAL));
+        for (Block unseen : unseenBlocks)
             gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(unseen, BlockModelGenerators.plainVariant(Identifier.withDefaultNamespace("block/air"))));
     }
 

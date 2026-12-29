@@ -77,7 +77,13 @@ public class IgnitionEffect extends MobEffect implements TerrainEffect, ActiveEf
     }
 
     @Override
-    public void useOnBlock(ServerLevel world, BlockPos blockPos, int duration, int amplifier) {
+    public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
+        int radius = ModConfig.get().ignition_stone_reach + amplifier * ModConfig.get().ignition_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius))
+            if (!isBlockNonApplicable(world, pos)) smelt(world, pos);
+    }
+
+    private static void smelt(ServerLevel world, BlockPos blockPos) {
         BlockState state = world.getBlockState(blockPos);
         Block block = state.getBlock();
 

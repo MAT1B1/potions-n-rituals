@@ -17,11 +17,12 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level.ExplosionInteraction;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level.ExplosionInteraction;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -87,15 +88,20 @@ public class UnstableEffect extends MobEffect implements TerrainEffect {
     /** Le bloc devient une TNT allumée qui garde son apparence. */
     @Override
     public void useOnBlock(ServerLevel world, @Nullable Player player, BlockPos block, Direction face, int duration, int amplifier) {
+        int radius = ModConfig.get().unstable_stone_reach + amplifier * ModConfig.get().unstable_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius))
+            if (!isBlockNonApplicable(world, pos)) ignite(world, player, pos, amplifier);
+        world.playSound(null, block, SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1.0F, 1.0F);
+    }
+
+    private static void ignite(ServerLevel world, @Nullable Player player, BlockPos pos, int amplifier) {
         ModConfig cfg = ModConfig.get();
-        PrimedTnt tnt = new PrimedTnt(world, block.getX() + 0.5, block.getY(), block.getZ() + 0.5, player);
-        tnt.setBlockState(world.getBlockState(block));
+        PrimedTnt tnt = new PrimedTnt(world, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player);
+        tnt.setBlockState(world.getBlockState(pos));
         tnt.setFuse(Math.max(1, cfg.unstable_stone_fuse));
         ((PrimedTntAccessor) tnt).pnr$setExplosionPower(cfg.unstable_stone_power + amplifier * cfg.unstable_stone_power_per_level);
-
-        world.removeBlock(block, false);
+        world.removeBlock(pos, false);
         world.addFreshEntity(tnt);
-        world.playSound(null, block, SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
     /** Ni coffre, ni bloc très dur (obsidienne, bedrock...), ni Horcruxe, qui serait détruit d'un clic. */
@@ -103,6 +109,6 @@ public class UnstableEffect extends MobEffect implements TerrainEffect {
     public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
         BlockState state = world.getBlockState(block);
         float hardness = state.getDestroySpeed(world, block);
-        return state.isAir() || state.hasBlockEntity() || hardness < 0 || hardness >= 50 || HorcruxManager.isHorcruxBlock(world, block);
+        return state.isAir() || state.getBlock() instanceof LiquidBlock || state.hasBlockEntity() || hardness < 0 || hardness >= 50 || HorcruxManager.isHorcruxBlock(world, block);
     }
 }

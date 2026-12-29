@@ -41,9 +41,9 @@ public final class ItemTests {
         TestRegistry.register("quill_cannot_write_quills", ItemTests::testQuillPricing);
         //TestRegistry.registerAsync("syringe_extracts_blood", ItemTests::testSyringeExtract);
         //TestRegistry.registerAsync("talisman_charges_souls", ItemTests::testTalismanCharge);
-        TestRegistry.register("photosynthesis_stone_ripens_a_field", ItemTests::testPhotosynthesisStone);
+        TestRegistry.register("photosynthesis_stone_ripens_a_crop", ItemTests::testPhotosynthesisStone);
         TestRegistry.register("levitation_stone_lifts_the_ground", ItemTests::testLevitationStone);
-        TestRegistry.register("giant_has_no_stone", ItemTests::testGiantStone);
+        TestRegistry.register("stones_exist", ItemTests::testStonesExist);
         //TestRegistry.registerAsync("alchemical_stone_applies_effects", ItemTests::testAlchemicalStoneApply);
         //TestRegistry.registerAsync("spirit_mirror_teleports", ItemTests::testSpiritMirrorTeleport);
         //TestRegistry.registerAsync("nether_seal_breaker_breaks", ItemTests::testNetherSealBreaker);
@@ -76,14 +76,14 @@ public final class ItemTests {
 
             ctx.helper().assertFalse(stone.isBlockNonApplicable(level, pos.below()), "the soil under a crop is enough");
             stone.useOnBlock(level, pos.below(), 1, 0);
-            ctx.helper().assertTrue(stone.isBlockNonApplicable(level, pos.below()), "nothing is left to ripen");
+            ctx.helper().assertTrue(stone.isBlockNonApplicable(level, pos.below()), "ripe at once");
+            ctx.helper().assertEquals(0, level.getBlockState(pos.west()).getValue(CropBlock.AGE), "one crop for one stone");
+            stone.useOnBlock(level, pos.east(), 1, 1);
+            stone.useOnBlock(level, pos.west(), 1, 0);
             ctx.helper().assertEquals(7, level.getBlockState(pos.west()).getValue(CropBlock.AGE), "ripe wheat");
             ctx.helper().assertTrue(level.getBlockState(pos.offset(1, 1, 0)).is(Blocks.PITCHER_CROP), "the pitcher crop has its upper half");
             ctx.helper().assertTrue(level.getBlockState(pos.offset(0, 0, 1)).is(Blocks.TORCHFLOWER), "the torchflower has bloomed");
-            ctx.helper().assertEquals(0, level.getBlockState(pos.offset(2, 0, 0)).getValue(CropBlock.AGE), "out of range");
-
-            stone.useOnBlock(level, pos.below(), 1, 1);
-            ctx.helper().assertEquals(7, level.getBlockState(pos.offset(2, 0, 0)).getValue(CropBlock.AGE), "the strong stone reaches further");
+            ctx.helper().assertEquals(7, level.getBlockState(pos.offset(2, 0, 0)).getValue(CropBlock.AGE), "a strong stone ripens the crops around");
             return TestResult.pass();
         });
     }
@@ -104,20 +104,18 @@ public final class ItemTests {
 
             stone.useOnBlock(level, ground, 1, 0);
             ctx.helper().assertTrue(level.getBlockState(ground.above(3)).is(Blocks.GRASS_BLOCK), "the ground rises");
-            ctx.helper().assertTrue(level.getBlockState(ground.above(2)).is(Blocks.GOLD_BLOCK), "with what is under it");
-            ctx.helper().assertTrue(level.getBlockState(ground).isAir() && level.getBlockState(ground.below()).isAir(), "nothing is duplicated");
-            ctx.helper().assertTrue(level.getBlockState(ground.below(2)).is(Blocks.BEDROCK), "bedrock stays");
-            ctx.helper().assertTrue(level.getBlockState(chest).is(Blocks.CHEST), "a chest stays");
-            ctx.helper().assertTrue(level.getBlockState(ground.north()).is(Blocks.OBSIDIAN), "obsidian stays");
-            ctx.helper().assertTrue(level.getBlockState(roofed).is(Blocks.GRASS_BLOCK), "no room, no lift");
-            ctx.helper().assertTrue(level.getBlockState(ground.offset(2, 0, 0)).is(Blocks.GRASS_BLOCK), "out of range");
+            ctx.helper().assertTrue(level.getBlockState(ground).isAir(), "nothing is duplicated");
+            ctx.helper().assertTrue(level.getBlockState(ground.below()).is(Blocks.GOLD_BLOCK), "the block under it stays");
+            for (BlockPos kept : List.of(chest, ground.north(), roofed))
+                ctx.helper().assertTrue(stone.isBlockNonApplicable(level, kept), level.getBlockState(kept) + " keeps the stone");
+            ctx.helper().assertTrue(level.getBlockState(ground.south()).is(Blocks.GRASS_BLOCK), "the ground next to it stays");
             ctx.helper().assertEquals(before + 3, cow.getY(), "the cow rises with the ground");
             return TestResult.pass();
         });
     }
 
-    private static TestResult testGiantStone(TestContext ctx) {
-        ctx.helper().assertTrue(AlchemicalStone.getItemStack(ModEffects.GIANT, 0).isEmpty(), "Giant cannot be put in a stone");
+    private static TestResult testStonesExist(TestContext ctx) {
+        ctx.helper().assertTrue(AlchemicalStone.getItemStack(ModEffects.VAMPIRISM, 0).isEmpty(), "an effect that does nothing to the ground cannot be put in a stone");
         for (AlchemicalStone stone : ModAlchemicalStone.ALCHEMICAL_STONE_REGISTRY)
             ctx.helper().assertFalse(AlchemicalStone.getItemStack(stone.effect(), stone.amplifier()).isEmpty(), stone.id() + " exists");
         return TestResult.pass();

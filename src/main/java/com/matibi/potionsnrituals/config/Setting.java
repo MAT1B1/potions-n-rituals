@@ -1,10 +1,13 @@
 package com.matibi.potionsnrituals.config;
 
 import com.matibi.potionsnrituals.PotionsNRituals;
+import com.matibi.potionsnrituals.util.ModUtils;
+import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -50,6 +53,10 @@ public final class Setting {
     private boolean display;
     private @Nullable Setting perLevel;
     private @Nullable Choice choice;
+
+    static boolean exists(String name) {
+        return Arrays.stream(ModConfig.class.getFields()).anyMatch(field -> field.getName().equals(name));
+    }
 
     /** {@code max} borne le curseur ; une valeur écrite à la main peut le dépasser, sauf {@link #strict}. */
     Setting(String name, Unit unit, double max) {
@@ -206,6 +213,11 @@ public final class Setting {
             case Number number when isWhole() -> (double) Math.round(number.doubleValue());
             case Number number when this.field.getType() == float.class -> Double.parseDouble(Float.toString(number.floatValue()));
             case Number number -> number.doubleValue();
+            // « potions-n-rituals:acid » et « acid » désignent le même effet.
+            case List<?> list when this.choice == Choice.EFFECT -> list.stream().map(entry -> {
+                Identifier id = ModUtils.readId((String) entry);
+                return id == null ? entry : ModUtils.writeId(id);
+            }).toList();
             case List<?> list -> List.copyOf(list);
             default -> value;
         };

@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.block;
 
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlockEntity;
+import com.matibi.potionsnrituals.block.custom.disguise.DisguiseBlockEntity;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlockEntity;
 import com.matibi.potionsnrituals.block.custom.spectral.SpectralBlockEntity;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -39,6 +40,16 @@ public class ModBlockEntities {
                     new BlockEntityType<>(
                             SpectralBlockEntity::new,
                             Set.of(ModBlocks.SPECTRAL)
+                    )
+            );
+
+    public static final BlockEntityType<DisguiseBlockEntity> DISGUISE =
+            Registry.register(
+                    BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                    ModUtils.id("disguise"),
+                    new BlockEntityType<>(
+                            DisguiseBlockEntity::new,
+                            Set.copyOf(ModBlocks.DISGUISES)
                     )
             );
 

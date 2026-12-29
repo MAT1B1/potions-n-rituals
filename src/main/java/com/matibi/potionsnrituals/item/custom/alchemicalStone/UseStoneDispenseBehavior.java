@@ -54,7 +54,7 @@ public final class UseStoneDispenseBehavior implements DispenseBehavior {
         boolean applied = false;
         for (MobEffectInstance effect : contents.getAllEffects()) {
             TerrainEffect terrain = TerrainEffect.of(effect.getEffect());
-            if (terrain == null || terrain.needsPlayer() || terrain.isBlockNonApplicable(level, target)) continue;
+            if (terrain == null || terrain.needsPlayer() || terrain.refuses(level, null, target, effect.getAmplifier())) continue;
             terrain.useOnBlock(level, null, target, facing.getOpposite(), effect.getDuration(), effect.getAmplifier());
             applied = true;
         }

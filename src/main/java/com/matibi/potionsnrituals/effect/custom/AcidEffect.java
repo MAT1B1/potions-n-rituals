@@ -3,6 +3,9 @@ package com.matibi.potionsnrituals.effect.custom;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -10,10 +13,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 public class AcidEffect extends MobEffect implements TerrainEffect {
     private static final ParticleOptions ACID_DUST = new DustParticleOptions(0x7FFF00, 1.0f);
@@ -34,25 +38,26 @@ public class AcidEffect extends MobEffect implements TerrainEffect {
     }
 
     @Override
-    public void useOnBlock(ServerLevel world, BlockPos center, int duration, int amplifier) {
-        int radius = ModConfig.get().acid_radius + amplifier * ModConfig.get().acid_radius_per_level;
-        int depth = ModConfig.get().acid_depth + amplifier *  ModConfig.get().acid_depth_per_level;
-
-        for (int dx = -radius; dx <= radius; dx++) {
-            for (int dz = -radius; dz <= radius; dz++) {
-                for (int dy = 0; dy > -depth; dy--) {
-                    BlockPos target = center.offset(dx, dy, dz);
-                    float hardness = world.getBlockState(target).getDestroySpeed(world, target);
-                    if (!world.getBlockState(target).isAir()
-                            && hardness >= 0.0F
-                            && world.getBlockEntity(target) == null
-                            && (hardness < 50.0f || amplifier > 0)) {
-                        world.destroyBlock(target, false);
-                        spawnAcidParticles(world, target, amplifier);
-                    }
-                }
-            }
+    public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
+        int radius = ModConfig.get().acid_stone_reach + amplifier * ModConfig.get().acid_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius)) {
+            if (!dissolves(world, pos, amplifier)) continue;
+            world.destroyBlock(pos, false);
+            spawnAcidParticles(world, pos, amplifier);
         }
+    }
+
+    @Override
+    public boolean refuses(ServerLevel world, @Nullable Player player, BlockPos block, int amplifier) {
+        return !dissolves(world, block, amplifier);
+    }
+
+    /** Une pierre forte vient aussi à bout de l'obsidienne. Jamais des blocs à contenu ni de l'incassable. */
+    private static boolean dissolves(ServerLevel world, BlockPos pos, int amplifier) {
+        BlockState state = world.getBlockState(pos);
+        float hardness = state.getDestroySpeed(world, pos);
+        return !state.isAir() && !(state.getBlock() instanceof LiquidBlock) && world.getBlockEntity(pos) == null
+                && hardness >= 0.0F && (hardness < 50.0F || amplifier > 0);
     }
 
     private static void spawnAcidParticles(ServerLevel world, BlockPos pos, int amplifier) {

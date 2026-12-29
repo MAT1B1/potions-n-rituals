@@ -54,7 +54,8 @@ public class PurificationEffect extends MobEffect implements TerrainEffect {
     /** Efface les dépôts de Miasme sans libérer leur nuage, et rend son herbe à la terre stérile. */
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
-        for (BlockPos pos : area(block)) {
+        int radius = ModConfig.get().purification_stone_reach + amplifier * ModConfig.get().purification_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(stained(world, block), radius)) {
             BlockState clean = clean(world, pos);
             if (clean == null) continue;
             world.setBlock(pos, clean, 3);
@@ -65,18 +66,12 @@ public class PurificationEffect extends MobEffect implements TerrainEffect {
 
     @Override
     public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
-        for (BlockPos pos : area(block))
-            if (clean(world, pos) != null) return false;
-        return true;
+        return clean(world, stained(world, block)) == null;
     }
 
-    /** De haut en bas : un dépôt doit avoir disparu avant que la terre qu'il couvrait ne reverdisse. */
-    private static Iterable<BlockPos> area(BlockPos center) {
-        int radius = ModConfig.get().purification_radius;
-        return BlockPos.betweenClosedStream(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius))
-                .map(BlockPos::immutable)
-                .sorted((a, b) -> b.getY() - a.getY())
-                .toList();
+    /** Le dépôt posé sur le bloc touché passe avant lui : la terre qu'il couvre se purifie ensuite. */
+    private static BlockPos stained(ServerLevel world, BlockPos block) {
+        return world.getBlockState(block.above()).is(ModBlocks.MIASMATIC_RESIDUE) ? block.above() : block;
     }
 
     /** Le bloc purifié, ou null s'il n'y a rien à purifier ici. */

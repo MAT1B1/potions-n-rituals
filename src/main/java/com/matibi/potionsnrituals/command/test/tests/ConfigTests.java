@@ -1,7 +1,7 @@
 package com.matibi.potionsnrituals.command.test.tests;
 
-import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.command.test.TestContext;
+import com.matibi.potionsnrituals.command.test.TestHelper;
 import com.matibi.potionsnrituals.command.test.TestRegistry;
 import com.matibi.potionsnrituals.command.test.TestResult;
 import com.matibi.potionsnrituals.config.ConfigCatalog;
@@ -9,6 +9,7 @@ import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.config.SerialEntry;
 import com.matibi.potionsnrituals.config.Setting;
 import com.matibi.potionsnrituals.effect.ModEffects;
+import com.matibi.potionsnrituals.PotionsNRituals;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
@@ -23,6 +24,7 @@ public final class ConfigTests {
     static {
         TestRegistry.register("config_every_setting_has_a_page", ConfigTests::testSettings);
         TestRegistry.register("config_every_effect_has_a_page", ConfigTests::testEffects);
+        TestRegistry.register("config_effect_lists_keep_their_names", ConfigTests::testEffectLists);
         TestRegistry.register("config_values_survive_the_screen", ConfigTests::testValues);
         TestRegistry.register("config_file_is_read_back", ConfigTests::testFile);
         TestRegistry.register("config_attributes_follow_the_config", ConfigTests::testAttributes);
@@ -34,6 +36,23 @@ public final class ConfigTests {
         for (Field field : ModConfig.class.getFields())
             if (field.isAnnotationPresent(SerialEntry.class) && !field.getName().equals("config_version"))
                 ctx.helper().assertTrue(shown.contains(field.getName()), field.getName() + " has a page");
+        return TestResult.pass();
+    }
+
+    /** Les effets d'origine s'écrivent dans le fichier par leur nom court, et un ancien nom complet vaut le même réglage. */
+    private static TestResult testEffectLists(TestContext ctx) {
+        TestHelper h = ctx.helper();
+        ModConfig normal = ModConfig.defaults();
+        h.assertEquals(List.of("double_health", "petrification"), normal.breakable_blocked_effects, "breakable");
+        h.assertEquals(List.of("resurrection"), normal.masking_exceptions, "masking");
+        h.assertEquals(List.of("ageless", "pregnant"), normal.counter_effect_exceptions, "counter effect");
+        h.assertEquals(List.of("alchemist=8", "zeus=8", "reactivation=8"), normal.gauntlet_effect_wear, "wear, always in this order");
+
+        ModConfig old = ModConfig.parse("""
+                {"breakable_blocked_effects": ["potions-n-rituals:double_health", "potions-n-rituals:petrification"]}""");
+        Setting blocked = ConfigCatalog.homes().keySet().stream()
+                .filter(setting -> setting.name().equals("breakable_blocked_effects")).findFirst().orElseThrow();
+        h.assertEquals(blocked.defaultValue(), blocked.get(old), "an old file does not look changed");
         return TestResult.pass();
     }
 

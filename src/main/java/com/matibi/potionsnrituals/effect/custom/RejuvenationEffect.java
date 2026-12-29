@@ -18,8 +18,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.zombie.ZombieVillager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.WeatheringCopper;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -72,7 +72,8 @@ public class RejuvenationEffect extends MobEffect implements TerrainEffect {
 
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
-        for (BlockPos pos : area(block)) {
+        int radius = ModConfig.get().rejuvenation_stone_reach + amplifier * ModConfig.get().rejuvenation_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius)) {
             BlockState restored = restore(world.getBlockState(pos));
             if (restored == null) continue;
             world.setBlock(pos, restored, 3);
@@ -83,14 +84,7 @@ public class RejuvenationEffect extends MobEffect implements TerrainEffect {
 
     @Override
     public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
-        for (BlockPos pos : area(block))
-            if (restore(world.getBlockState(pos)) != null) return false;
-        return true;
-    }
-
-    private static Iterable<BlockPos> area(BlockPos center) {
-        int radius = ModConfig.get().rejuvenation_radius;
-        return BlockPos.betweenClosed(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius));
+        return restore(world.getBlockState(block)) == null;
     }
 
     /** Le bloc rajeuni d'un cran, ou null s'il est déjà comme neuf. */

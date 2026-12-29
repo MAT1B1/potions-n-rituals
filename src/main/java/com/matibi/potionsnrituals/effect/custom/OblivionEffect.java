@@ -1,8 +1,15 @@
 package com.matibi.potionsnrituals.effect.custom;
 
-import net.minecraft.util.Prediction;
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.helper.BlockColors;
+import com.matibi.potionsnrituals.effect.TerrainEffect;
+import com.matibi.potionsnrituals.horcrux.HorcruxManager;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
@@ -12,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-public class OblivionEffect extends MobEffect {
+public class OblivionEffect extends MobEffect implements TerrainEffect {
     public OblivionEffect() {
         super(MobEffectCategory.HARMFUL, 0x383838);
     }
@@ -50,5 +57,22 @@ public class OblivionEffect extends MobEffect {
             if (!removed.isEmpty())
                 player.drop(removed, true, Prediction.SERVER_ONLY);
         }
+    }
+
+    /** Le bloc oublie sa couleur. */
+    @Override
+    public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
+        int radius = ModConfig.get().oblivion_stone_reach + amplifier * ModConfig.get().oblivion_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius)) {
+            if (!BlockColors.isDyed(world.getBlockState(pos)) || HorcruxManager.isHorcruxBlock(world, pos)) continue;
+            BlockColors.forget(world, pos);
+            world.sendParticles(ParticleTypes.WHITE_ASH, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 12, 0.5, 0.5, 0.5, 0.0);
+        }
+        world.playSound(null, block, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 0.4F, 1.6F);
+    }
+
+    @Override
+    public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
+        return !BlockColors.isDyed(world.getBlockState(block)) || HorcruxManager.isHorcruxBlock(world, block);
     }
 }

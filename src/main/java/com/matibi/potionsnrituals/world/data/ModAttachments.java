@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.world.data;
 
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.aging.AgingData;
+import com.matibi.potionsnrituals.effect.helper.EmpathyLinks;
 import com.matibi.potionsnrituals.horcrux.HorcruxRegistry;
 import com.matibi.potionsnrituals.util.ModUtils;
 import com.mojang.serialization.Codec;
@@ -90,6 +91,18 @@ public class ModAttachments {
     public static final AttachmentType<UUID> LOVE_TARGET = AttachmentRegistry.createPersistent(
             ModUtils.id("love_target"),
             UUIDUtil.CODEC
+    );
+
+    /** Paires de blocs liés par l'Empathie, portées par chaque dimension. */
+    public static final AttachmentType<EmpathyLinks> EMPATHY_LINKS = AttachmentRegistry.createPersistent(
+            ModUtils.id("empathy_links"),
+            EmpathyLinks.CODEC
+    );
+
+    /** Premier bloc touché par une pierre d'Empathie, en attendant le second. */
+    public static final AttachmentType<GlobalPos> EMPATHY_FIRST = AttachmentRegistry.createPersistent(
+            ModUtils.id("empathy_first"),
+            GlobalPos.CODEC
     );
 
     public static void register() {

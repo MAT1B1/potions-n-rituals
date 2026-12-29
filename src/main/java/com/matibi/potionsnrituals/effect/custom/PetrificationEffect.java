@@ -1,7 +1,9 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
+import com.matibi.potionsnrituals.horcrux.HorcruxManager;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.BlockPos;
@@ -11,7 +13,11 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 
 public class PetrificationEffect extends MobEffect implements TerrainEffect {
     public PetrificationEffect() {
@@ -81,21 +87,27 @@ public class PetrificationEffect extends MobEffect implements TerrainEffect {
 
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
-        if (amplifier == 0 && !world.getBlockState(block).is(Blocks.COBBLESTONE)) {
-            if (world.getBlockState(block).is(Blocks.SAND) || world.getBlockState(block).is(Blocks.RED_SAND))
-                world.setBlock(block, Blocks.SANDSTONE.defaultBlockState(), 3);
-            else
-                world.setBlock(block, Blocks.COBBLESTONE.defaultBlockState(), 3);
-        } else if (amplifier > 0)
-            world.setBlock(block, Blocks.BEDROCK.defaultBlockState(), 3);
+        int radius = ModConfig.get().petrification_stone_reach + amplifier * ModConfig.get().petrification_stone_reach_per_level;
+        for (BlockPos pos : TerrainEffect.cube(block, radius))
+            if (petrifies(world, pos, amplifier)) world.setBlock(pos, petrified(world.getBlockState(pos), amplifier), 3);
     }
 
     @Override
-    public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
-        var state = world.getBlockState(block);
-        // Jamais sur l'incassable ni sur un bloc à contenu (coffre, spawner...) : son contenu serait détruit.
-        return state.is(Blocks.BEDROCK)
-                || state.getDestroySpeed(world, block) < 0.0F
-                || world.getBlockEntity(block) != null;
+    public boolean refuses(ServerLevel world, @Nullable Player player, BlockPos block, int amplifier) {
+        return !petrifies(world, block, amplifier);
+    }
+
+    /** Jamais l'incassable, un Horcruxe ni un bloc à contenu (coffre, spawner...) : son contenu serait détruit. */
+    private static boolean petrifies(ServerLevel world, BlockPos pos, int amplifier) {
+        BlockState state = world.getBlockState(pos);
+        return !state.isAir() && !(state.getBlock() instanceof LiquidBlock) && state.getDestroySpeed(world, pos) >= 0.0F
+                && world.getBlockEntity(pos) == null && !HorcruxManager.isHorcruxBlock(world, pos)
+                && !state.is(petrified(state, amplifier).getBlock());
+    }
+
+    private static BlockState petrified(BlockState state, int amplifier) {
+        if (amplifier > 0) return Blocks.BEDROCK.defaultBlockState();
+        boolean sand = state.is(Blocks.SAND) || state.is(Blocks.RED_SAND);
+        return (sand ? Blocks.SANDSTONE : Blocks.COBBLESTONE).defaultBlockState();
     }
 }
