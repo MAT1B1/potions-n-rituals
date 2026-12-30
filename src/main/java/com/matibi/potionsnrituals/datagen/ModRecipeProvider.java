@@ -138,8 +138,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .pattern(" C ").pattern(" S ").pattern(" W ")
                         .define('C', Items.CARPET.red())
                         .define('S', Items.STONE_SLAB)
-                        .define('W', Items.STONE_BRICK_WALL)
-                        .unlockedBy("has_red_carpet", has(Items.CARPET.red()))
+                        .define('W', Items.END_STONE_BRICK_WALL)
+                        .unlockedBy(getHasName(Items.END_STONE), has(Items.END_STONE))
                         .save(output);
 
                 shaped(RecipeCategory.TOOLS, ModItems.ALCHEMICAL_BAG)

@@ -471,7 +471,7 @@ Five in-game books with custom GUI, recipes, lore, and illustrations - no wiki r
 | Zombie Lung             | Ingredient + edible (grants Asthma)                                                             | Drop (Zombie, Zombie Villager, Husk)         |
 | Witch's Finger          | Ingredient used in several rituals                                                              | Drop (Witch)                                 |
 | Poisonous Carrot / Beetroot | Edible (poison) + alternative Poison potion ingredient                                      | Rare drop when harvesting mature carrots / beetroots (2%) |
-| Pedestal                | Block holding the items of a ritual pattern                                                     | Craft (red carpet, stone slab, stone brick wall) |
+| Pedestal                | Block holding the items of a ritual pattern                                                     | Craft (red carpet, stone slab, end stone brick wall): needs the End |
 | Syringe                 | Extract/inject potion effects from/to entities; if no potions effect is found, give a blood bag | Craft                                        |
 | Blood Bag               | Stores blood, places Blood Trail blocks                                                         | Syringe use                                  |
 | Young Blood Bag         | Blood of a baby mob. Transfused with a Syringe, it rejuvenates slightly (side effects: Paranoia) | Syringe use on a baby mob                    |
