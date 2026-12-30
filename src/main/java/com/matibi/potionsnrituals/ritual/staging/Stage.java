@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.ritual.staging;
 import com.matibi.potionsnrituals.block.custom.BloodTrailBlock;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlockEntity;
+import com.matibi.potionsnrituals.particle.RingParticleOptions;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -14,6 +15,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -53,6 +55,7 @@ public final class Stage {
     /** Part du chemin que l'objet fait en un tick, en retombant ou en remontant. */
     private static final float SINKING = 0.12F;
 
+    private @Nullable Entity keeper;
     private @Nullable BlockPos faltering;
     private boolean alert = false;
     private final Map<BlockPos, Float> sunk = new HashMap<>();
@@ -71,6 +74,18 @@ public final class Stage {
         this.radius = radius(this.cells, centerPos);
         this.now = startTick;
         this.previous = startTick;
+    }
+
+    /** L'entité du rituel : ce qui la suit disparaît avec elle, même si le rituel est interrompu. */
+    public Stage keptBy(Entity keeper) {
+        this.keeper = keeper;
+        return this;
+    }
+
+    /** Un cercle de taille fixe autour du motif. En renvoyer un avant la fin du précédent le prolonge. */
+    void ring(RingParticleOptions ring, double height) {
+        if (this.keeper != null) ring = ring.following(this.keeper, (float) (this.center.y + height - this.keeper.getY()));
+        this.particle(ring, this.keeper != null ? this.center : this.center.add(0, height, 0), Vec3.ZERO);
     }
 
     /** Cases occupées par le motif d'un rituel. */

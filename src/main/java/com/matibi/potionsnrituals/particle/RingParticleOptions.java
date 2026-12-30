@@ -27,10 +27,11 @@ import org.jspecify.annotations.NonNull;
  * @param particles     nombre de particules par tick
  * @param entity        numéro de l'entité suivie, ou {@link #NOBODY}
  * @param height        hauteur au-dessus de la position ou des pieds de l'entité
+ * @param sweep         ticks que met le cercle à se tracer, une étoile au bout du trait, ou 0 pour le montrer entier
  */
 public record RingParticleOptions(SparkStyle particle, RingStyle ring, int particleColor, int ringColor, float speed,
                                   float startRadius, float endRadius, float width, int duration,
-                                  int particles, float particleSize, int entity, float height) implements ParticleOptions {
+                                  int particles, float particleSize, int entity, float height, int sweep) implements ParticleOptions {
     public static final int NOBODY = -1;
 
     public static final MapCodec<RingParticleOptions> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
@@ -46,7 +47,8 @@ public record RingParticleOptions(SparkStyle particle, RingStyle ring, int parti
             Codec.intRange(0, 512).optionalFieldOf("particles", 10).forGetter(RingParticleOptions::particles),
             Codec.floatRange(0.01F, 4).optionalFieldOf("particle_size", 1F).forGetter(RingParticleOptions::particleSize),
             Codec.INT.optionalFieldOf("entity", NOBODY).forGetter(RingParticleOptions::entity),
-            Codec.floatRange(-64, 64).optionalFieldOf("height", 0F).forGetter(RingParticleOptions::height)
+            Codec.floatRange(-64, 64).optionalFieldOf("height", 0F).forGetter(RingParticleOptions::height),
+            Codec.intRange(0, 1200).optionalFieldOf("sweep", 0).forGetter(RingParticleOptions::sweep)
     ).apply(inst, RingParticleOptions::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, RingParticleOptions> STREAM_CODEC = StreamCodec.of(
@@ -64,35 +66,41 @@ public record RingParticleOptions(SparkStyle particle, RingStyle ring, int parti
                 buf.writeFloat(ring.particleSize);
                 buf.writeVarInt(ring.entity);
                 buf.writeFloat(ring.height);
+                buf.writeVarInt(ring.sweep);
             },
             buf -> new RingParticleOptions(buf.readEnum(SparkStyle.class), buf.readEnum(RingStyle.class), buf.readInt(), buf.readInt(),
                     buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(),
-                    buf.readVarInt(), buf.readFloat(), buf.readVarInt(), buf.readFloat()));
+                    buf.readVarInt(), buf.readFloat(), buf.readVarInt(), buf.readFloat(), buf.readVarInt()));
 
     /** Un cercle d'une seconde qui grandit jusqu'à 4 blocs ; les méthodes suivantes règlent le reste. */
     public RingParticleOptions(SparkStyle particle, RingStyle ring, int particleColor, int ringColor, float speed) {
-        this(particle, ring, particleColor, ringColor, speed, 0.5F, 4, 1, 20, 10, 1, NOBODY, 0);
+        this(particle, ring, particleColor, ringColor, speed, 0.5F, 4, 1, 20, 10, 1, NOBODY, 0, 0);
     }
 
     public RingParticleOptions radius(float start, float end) {
-        return new RingParticleOptions(particle, ring, particleColor, ringColor, speed, start, end, width, duration, particles, particleSize, entity, height);
+        return new RingParticleOptions(particle, ring, particleColor, ringColor, speed, start, end, width, duration, particles, particleSize, entity, height, sweep);
     }
 
     public RingParticleOptions width(float blocks) {
-        return new RingParticleOptions(particle, ring, particleColor, ringColor, speed, startRadius, endRadius, blocks, duration, particles, particleSize, entity, height);
+        return new RingParticleOptions(particle, ring, particleColor, ringColor, speed, startRadius, endRadius, blocks, duration, particles, particleSize, entity, height, sweep);
     }
 
     public RingParticleOptions lasting(int ticks) {
-        return new RingParticleOptions(particle, ring, particleColor, ringColor, speed, startRadius, endRadius, width, ticks, particles, particleSize, entity, height);
+        return new RingParticleOptions(particle, ring, particleColor, ringColor, speed, startRadius, endRadius, width, ticks, particles, particleSize, entity, height, sweep);
     }
 
     public RingParticleOptions sparks(int perTick, float size) {
-        return new RingParticleOptions(particle, ring, particleColor, ringColor, speed, startRadius, endRadius, width, duration, perTick, size, entity, height);
+        return new RingParticleOptions(particle, ring, particleColor, ringColor, speed, startRadius, endRadius, width, duration, perTick, size, entity, height, sweep);
     }
 
     /** Le cercle accompagne cette entité. S'il ne grandit pas, en renvoyer un prolonge celui qu'elle porte déjà. */
     public RingParticleOptions following(Entity entity, float height) {
-        return new RingParticleOptions(particle, ring, particleColor, ringColor, speed, startRadius, endRadius, width, duration, particles, particleSize, entity.getId(), height);
+        return new RingParticleOptions(particle, ring, particleColor, ringColor, speed, startRadius, endRadius, width, duration, particles, particleSize, entity.getId(), height, sweep);
+    }
+
+    /** Le cercle se trace peu à peu, et ne se referme qu'au bout de ce temps. */
+    public RingParticleOptions tracing(int ticks) {
+        return new RingParticleOptions(particle, ring, particleColor, ringColor, speed, startRadius, endRadius, width, duration, particles, particleSize, entity, height, ticks);
     }
 
     public boolean grows() {

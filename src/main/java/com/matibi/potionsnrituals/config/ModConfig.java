@@ -449,6 +449,15 @@ public class ModConfig {
     @SerialEntry public float scale_orbit = 0.45f;
     @SerialEntry public int orbit_particle_color = 0xC29DC7;
 
+    // ── Cercle des rituels ────────────────────────────────────────────────────
+    /** Il prend la couleur du rituel. */
+    @SerialEntry public RingStyle circle_ring = RingStyle.RUNES;
+    @SerialEntry public float circle_ring_width = 1.0f;
+    @SerialEntry public float circle_ring_speed = 0.01f;
+    @SerialEntry public SparkStyle circle_particle = SparkStyle.NONE;
+    @SerialEntry public int circle_particles = 4;
+    @SerialEntry public float circle_particle_size = 1.0f;
+
     // ── Onde de choc des rituels ──────────────────────────────────────────────
     @SerialEntry public boolean shockwave_ritual_color = true;
     @SerialEntry public RingStyle shockwave_ring = RingStyle.TRAIL;

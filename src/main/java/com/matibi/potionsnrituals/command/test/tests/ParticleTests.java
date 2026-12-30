@@ -8,7 +8,13 @@ import com.matibi.potionsnrituals.effect.custom.ResonanceEffect;
 import com.matibi.potionsnrituals.particle.RingParticleOptions;
 import com.matibi.potionsnrituals.particle.RingStyle;
 import com.matibi.potionsnrituals.particle.SparkStyle;
+import com.matibi.potionsnrituals.ritual.RitualManager;
+import com.matibi.potionsnrituals.ritual.staging.Stage;
+import com.matibi.potionsnrituals.ritual.staging.StageEffects;
+import com.matibi.potionsnrituals.ritual.staging.Timing;
+import com.matibi.potionsnrituals.util.ModUtils;
 import io.netty.buffer.Unpooled;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.NbtOps;
@@ -24,6 +30,7 @@ public final class ParticleTests {
         TestRegistry.register("ring_survives_network_and_command", ParticleTests::testCodecs);
         TestRegistry.register("ring_and_particles_can_each_be_left_out", ParticleTests::testNone);
         TestRegistry.register("resonance_sends_few_rings", ParticleTests::testResonance);
+        TestRegistry.register("ritual_blood_lights_from_the_edge", ParticleTests::testBlood);
         TestRegistry.register("config_unknown_ring_keeps_default", ParticleTests::testConfig);
     }
 
@@ -32,7 +39,7 @@ public final class ParticleTests {
         for (RingStyle ring : RingStyle.values())
             for (SparkStyle spark : SparkStyle.values()) {
                 ParticleOptions sent = new RingParticleOptions(spark, ring, 0x123456, 0xFEDCBA, 0.25F)
-                        .radius(1, 6).width(0.5F).lasting(33).sparks(7, 1.5F).following(ctx.player(), 1.25F);
+                        .radius(1, 6).width(0.5F).lasting(33).sparks(7, 1.5F).following(ctx.player(), 1.25F).tracing(12);
                 var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), ctx.player().registryAccess());
                 ParticleTypes.STREAM_CODEC.encode(buf, sent);
                 h.assertEquals(sent, ParticleTypes.STREAM_CODEC.decode(buf), "network " + ring + " " + spark);
@@ -93,6 +100,23 @@ public final class ParticleTests {
         for (int tick = 0; tick < 120; tick++)
             sent += ResonanceEffect.rings(ctx.player(), 0, 4, List.of(), tick).size();
         return sent;
+    }
+
+    /** Une case du bord s'allume avant celle du centre, tout reste allumé, puis s'éteint. */
+    private static TestResult testBlood(TestContext ctx) {
+        var h = ctx.helper();
+        BlockPos center = ctx.player().blockPosition();
+        Stage stage = new Stage(ctx.level(), RitualManager.getAllRituals().get(ModUtils.id("phoenix_quill_ritual")), center, 100, 0);
+        BlockPos edge = center.offset((int) stage.radius, 0, 0);
+        var glow = new StageEffects.BloodGlow(Timing.between(0, 0.8F), 0.5F, 0xFF0000);
+        h.assertEquals(0F, glow.light(stage, edge, 0), "dark at first");
+        h.assertTrue(glow.light(stage, edge, 15) > 0.5F, "the edge is lit");
+        h.assertEquals(0F, glow.light(stage, center, 15), "the center is still dark");
+        h.assertTrue(glow.light(stage, center, 60) > 0.5F, "the center is lit");
+        h.assertEquals(glow.light(stage, center, 60), glow.light(stage, edge, 60), "the same light everywhere");
+        h.assertTrue(glow.light(stage, center, 80) > glow.light(stage, center, 60), "brighter and brighter");
+        h.assertEquals(0F, glow.light(stage, center, 91), "out before the ending");
+        return TestResult.pass();
     }
 
     private static TestResult testConfig(TestContext ctx) {

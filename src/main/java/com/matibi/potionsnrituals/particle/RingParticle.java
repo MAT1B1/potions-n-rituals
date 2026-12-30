@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.ParticleGroupRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -78,8 +79,19 @@ public class RingParticle extends Particle {
         }
         this.shown++;
         this.lastAngle = this.angle;
-        this.angle += this.options.speed();
+        // Un cercle ne tourne qu'une fois fermé : son départ quitterait les étoiles du tracé.
+        if (this.traced(0) >= 1) this.angle += this.options.speed();
         this.spawnSparks();
+        this.spawnTip();
+    }
+
+    /** Une étoile court au bout d'un cercle qui se trace. */
+    private void spawnTip() {
+        float traced = this.traced(0);
+        if (traced >= 1) return;
+        double tip = this.angle + Math.PI * 2 * traced, radius = this.radius(this.age);
+        Vec3 pos = this.center(1).add(Math.cos(tip) * radius, 0.05, Math.sin(tip) * radius);
+        this.level.addParticle(ParticleTypes.END_ROD, false, false, pos.x, pos.y, pos.z, 0, 0, 0);
     }
 
     private void spawnSparks() {
@@ -91,8 +103,9 @@ public class RingParticle extends Particle {
         double rise = this.options.grows() ? 0 : 0.3;
         // Sur un cercle qui grandit, un nouveau départ à chaque tick : sinon elles dessineraient des rayons.
         double first = this.options.grows() ? this.random.nextDouble() * Math.PI * 2 : this.angle;
+        double arc = Math.PI * 2 * this.traced(0);
         for (int i = 0; i < count; i++) {
-            double direction = first + Math.PI * 2 * i / count;
+            double direction = first + arc * i / count;
             Vec3 out = new Vec3(Math.cos(direction), 0, Math.sin(direction));
             Vec3 pos = center.add(out.scale(radius));
             ParticleOptions spark = this.options.particle().create(this.options.particleColor(), this.options.particleSize(),
@@ -108,6 +121,12 @@ public class RingParticle extends Particle {
 
     private float progress(float time) {
         return Math.clamp(time / this.lifetime, 0F, 1F);
+    }
+
+    /** Part du cercle déjà tracée. */
+    private float traced(float partialTicks) {
+        int sweep = this.options.sweep();
+        return sweep <= 0 ? 1 : Math.min(1, (this.shown + partialTicks) / sweep);
     }
 
     /** Vite au départ, puis de plus en plus lentement. */
@@ -143,17 +162,20 @@ public class RingParticle extends Particle {
         int tiles = Math.clamp(Math.round(Mth.TWO_PI * widest / width), 4, MAX_SEGMENTS);
         int cuts = Math.max(1, Math.ceilDiv(MIN_SEGMENTS, tiles));
         return new Drawn(texture, center.subtract(camera), radius, width, (float) Mth.lerp(partialTicks, this.lastAngle, this.angle),
-                this.color(time, alpha), tiles, cuts);
+                this.color(time, alpha), tiles, cuts, this.traced(partialTicks));
     }
 
     /** Ce qu'il faut pour dessiner un cercle sur une image. */
-    private record Drawn(Identifier texture, Vec3 center, float radius, float width, float angle, int color, int tiles, int cuts) {
+    private record Drawn(Identifier texture, Vec3 center, float radius, float width, float angle, int color, int tiles, int cuts, float traced) {
         void draw(PoseStack.Pose pose, VertexConsumer buffer) {
             float inner = Math.max(0, radius - width / 2), outer = radius + width / 2;
             int segments = tiles * cuts;
-            for (int i = 0; i < segments; i++) {
-                float from = angle + Mth.TWO_PI * i / segments, to = angle + Mth.TWO_PI * (i + 1) / segments;
-                float u0 = i % cuts / (float) cuts, u1 = u0 + 1F / cuts;
+            float drawn = segments * traced;
+            for (int i = 0; i < drawn; i++) {
+                // Le dernier segment d'un cercle en train de se tracer est coupé.
+                float part = Math.min(1, drawn - i);
+                float from = angle + Mth.TWO_PI * i / segments, to = angle + Mth.TWO_PI * (i + part) / segments;
+                float u0 = i % cuts / (float) cuts, u1 = u0 + part / cuts;
                 // Une face vers le haut, une vers le bas : le cercle se voit aussi d'en dessous.
                 vertex(pose, buffer, from, outer, u0, 0);
                 vertex(pose, buffer, from, inner, u0, 1);

@@ -243,7 +243,7 @@ public class RitualControllerEntity extends Entity {
             Identifier id = Identifier.tryParse(this.entityData.get(RECIPE));
             Ritual ritual = id == null ? null : RitualManager.getAllRituals().get(id);
             if (ritual == null) return;
-            this.stage = new Stage(this.level(), ritual, this.blockPosition(), duration, this.isAccomplished() ? duration : known);
+            this.stage = new Stage(this.level(), ritual, this.blockPosition(), duration, this.isAccomplished() ? duration : known).keptBy(this);
         }
         int next = this.stage.tick() + 1;
         if (this.isAccomplished())

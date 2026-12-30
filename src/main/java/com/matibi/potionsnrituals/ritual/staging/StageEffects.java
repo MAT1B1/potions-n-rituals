@@ -43,8 +43,10 @@ public final class StageEffects {
         return Optional.ofNullable(StageEffect.TYPES.get(name));
     }
 
-    /** Un cercle se trace autour du motif, puis scintille. {@code trace} : part de la période que prend le tracé. */
+    /** Un cercle se trace autour du motif, puis y reste. {@code trace} : part de la période que prend le tracé. */
     public record Circle(Timing timing, float trace) implements StageEffect {
+        private static final int RENEWAL = 10, LIFE = 20, FADE = 4;
+
         public static final Type<Circle> TYPE = StageEffect.register("circle", RecordCodecBuilder.mapCodec(inst -> inst.group(
                 Timing.PERIOD.forGetter(Circle::timing),
                 Codec.floatRange(0, 1).optionalFieldOf("trace", 0.25F).forGetter(Circle::trace)
@@ -55,22 +57,23 @@ public final class StageEffects {
 
         @Override
         public void tick(Stage stage) {
-            if (!stage.isDuring(this.timing)) return;
-            float progress = stage.progress(this.timing);
-            double arc = Math.PI * 2 * (this.trace <= 0 ? 1 : Math.min(1, progress / this.trace));
-
-            int count = (int) Math.ceil(stage.radius * 4 * arc / (Math.PI * 2));
-            for (int i = 0; i < count; i++) {
-                Vec3 pos = stage.onCircle(stage.random().nextDouble() * arc, stage.radius, 0.08);
-                stage.glow(stage.color(), pos, pos.add(0, 0.12, 0), 16);
-            }
-            if (progress < this.trace)
-                stage.particle(ParticleTypes.END_ROD, stage.onCircle(arc, stage.radius, 0.15), Vec3.ZERO);
+            // Prolongé peu à peu : un joueur qui arrive en cours de rituel le voit aussi.
+            if (!stage.isBeat(this.timing, RENEWAL, RENEWAL)) return;
+            ModConfig config = ModConfig.local();
+            int end = this.timing.end(stage.duration);
+            RingParticleOptions ring = new RingParticleOptions(config.circle_particle, config.circle_ring, stage.color(), stage.color(), config.circle_ring_speed)
+                    .radius((float) stage.radius, (float) stage.radius).width(config.circle_ring_width)
+                    .lasting(Math.min(LIFE, end - stage.tick() + FADE)).sparks(config.circle_particles, config.circle_particle_size)
+                    .tracing(Math.round(this.trace * (end - this.timing.start(stage.duration))));
+            if (!ring.isEmpty()) stage.ring(ring, 0.1);
         }
     }
 
-    /** Le sang s'illumine du bord vers le centre. {@code spread} : part de la période que met la lueur à l'atteindre. */
+    /** Le sang s'allume du bord vers le centre, comme de la redstone. {@code spread} : part de la période que met la lueur à l'atteindre. */
     public record BloodGlow(Timing timing, float spread, int color) implements StageEffect {
+        /** Ticks que met une case à s'allumer, et tout le sang à s'éteindre. */
+        private static final float KINDLE = 6, FADE = 10;
+
         public static final Type<BloodGlow> TYPE = StageEffect.register("blood_glow", RecordCodecBuilder.mapCodec(inst -> inst.group(
                 Timing.PERIOD.forGetter(BloodGlow::timing),
                 Codec.floatRange(0, 1).optionalFieldOf("spread", 0.3F).forGetter(BloodGlow::spread),
@@ -80,24 +83,17 @@ public final class StageEffects {
         @Override
         public Type<?> type() { return TYPE; }
 
+        /** Le sang lui-même est dessiné par RitualControllerRenderer. */
         @Override
-        public void tick(Stage stage) {
-            if (!stage.isDuring(this.timing)) return;
-            float progress = stage.progress(this.timing);
-            double reached = stage.radius * (this.spread <= 0 ? 0 : 1 - progress / this.spread);
+        public void tick(Stage stage) {}
 
-            for (BlockPos cell : stage.blood()) {
-                Vec3 middle = Vec3.atBottomCenterOf(cell).add(0, 0.08, 0);
-                double distance = stage.distance(middle);
-                if (distance < reached) continue;
-
-                RandomSource random = stage.random();
-                Vec3 pos = middle.add(random.nextDouble() * 0.8 - 0.4, 0, random.nextDouble() * 0.8 - 0.4);
-                stage.glow(this.color, pos, pos.add(0, 0.15 + 0.35 * progress, 0), 18);
-                // Le front de la lueur crépite.
-                if (distance < reached + 0.8 && random.nextInt(4) == 0)
-                    stage.particle(ParticleTypes.SMALL_FLAME, pos, new Vec3(0, 0.02, 0));
-            }
+        /** Éclat de cette case, de 0 à 1 : elle s'allume à son tour, puis gagne en force jusqu'à la fin. */
+        public float light(Stage stage, BlockPos cell, float time) {
+            float start = this.timing.start(stage.duration), end = this.timing.end(stage.duration);
+            double fromEdge = Math.clamp(1 - stage.distance(Vec3.atCenterOf(cell)) / stage.radius, 0.0, 1.0);
+            float lit = (float) (time - start - fromEdge * this.spread * (end - start));
+            float kindled = Math.clamp(lit / KINDLE, 0F, 1F), fading = Math.clamp(1 - (time - end) / FADE, 0F, 1F);
+            return kindled * fading * (0.6F + 0.4F * this.timing.progress(time, stage.duration));
         }
     }
 
