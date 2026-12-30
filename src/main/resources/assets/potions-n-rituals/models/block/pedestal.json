@@ -4,6 +4,7 @@
 	"texture_size": [64, 64],
 	"textures": {
 		"1": "potions-n-rituals:block/pedestal",
+		"2": "potions-n-rituals:block/pedestal_cloth",
 		"particle": "potions-n-rituals:block/pedestal"
 	},
 	"elements": [
@@ -77,12 +78,12 @@
 			"to": [9, 11, 0],
 			"rotation": {"angle": 0, "axis": "y", "origin": [7, 9, 0]},
 			"faces": {
-				"north": {"uv": [7, 5.75, 7.5, 6], "texture": "#1"},
-				"east": {"uv": [0, 0, 0, 0.25], "texture": "#1"},
-				"south": {"uv": [7.5, 5.75, 8, 6], "texture": "#1"},
-				"west": {"uv": [0, 0, 0, 0.25], "texture": "#1"},
-				"up": {"uv": [0.5, 0, 0, 0], "texture": "#1"},
-				"down": {"uv": [0.5, 0, 0, 0], "texture": "#1"}
+				"north": {"uv": [7, 5.75, 7.5, 6], "texture": "#2", "tintindex": 1},
+				"east": {"uv": [0, 0, 0, 0.25], "texture": "#2", "tintindex": 1},
+				"south": {"uv": [7.5, 5.75, 8, 6], "texture": "#2", "tintindex": 1},
+				"west": {"uv": [0, 0, 0, 0.25], "texture": "#2", "tintindex": 1},
+				"up": {"uv": [0.5, 0, 0, 0], "texture": "#2", "tintindex": 1},
+				"down": {"uv": [0.5, 0, 0, 0], "texture": "#2", "tintindex": 1}
 			}
 		},
 		{
@@ -90,12 +91,12 @@
 			"to": [9, 11, 16],
 			"rotation": {"angle": 0, "axis": "y", "origin": [7, 9, 16]},
 			"faces": {
-				"north": {"uv": [3, 8, 3.5, 8.25], "texture": "#1"},
-				"east": {"uv": [0, 0, 0, 0.25], "texture": "#1"},
-				"south": {"uv": [3.5, 8, 4, 8.25], "texture": "#1"},
-				"west": {"uv": [0, 0, 0, 0.25], "texture": "#1"},
-				"up": {"uv": [0.5, 0, 0, 0], "texture": "#1"},
-				"down": {"uv": [0.5, 0, 0, 0], "texture": "#1"}
+				"north": {"uv": [3, 8, 3.5, 8.25], "texture": "#2", "tintindex": 1},
+				"east": {"uv": [0, 0, 0, 0.25], "texture": "#2", "tintindex": 1},
+				"south": {"uv": [3.5, 8, 4, 8.25], "texture": "#2", "tintindex": 1},
+				"west": {"uv": [0, 0, 0, 0.25], "texture": "#2", "tintindex": 1},
+				"up": {"uv": [0.5, 0, 0, 0], "texture": "#2", "tintindex": 1},
+				"down": {"uv": [0.5, 0, 0, 0], "texture": "#2", "tintindex": 1}
 			}
 		},
 		{
@@ -103,12 +104,12 @@
 			"to": [2, 11, 9],
 			"rotation": {"x": 0, "y": 90, "z": 0, "origin": [0, 9, 9]},
 			"faces": {
-				"north": {"uv": [8, 5.75, 8.5, 6], "texture": "#1"},
-				"east": {"uv": [0, 0, 0, 0.25], "texture": "#1"},
-				"south": {"uv": [3, 8.25, 3.5, 8.5], "texture": "#1"},
-				"west": {"uv": [0, 0, 0, 0.25], "texture": "#1"},
-				"up": {"uv": [0.5, 0, 0, 0], "texture": "#1"},
-				"down": {"uv": [0.5, 0, 0, 0], "texture": "#1"}
+				"north": {"uv": [8, 5.75, 8.5, 6], "texture": "#2", "tintindex": 1},
+				"east": {"uv": [0, 0, 0, 0.25], "texture": "#2", "tintindex": 1},
+				"south": {"uv": [3, 8.25, 3.5, 8.5], "texture": "#2", "tintindex": 1},
+				"west": {"uv": [0, 0, 0, 0.25], "texture": "#2", "tintindex": 1},
+				"up": {"uv": [0.5, 0, 0, 0], "texture": "#2", "tintindex": 1},
+				"down": {"uv": [0.5, 0, 0, 0], "texture": "#2", "tintindex": 1}
 			}
 		},
 		{
@@ -116,12 +117,24 @@
 			"to": [18, 11, 9],
 			"rotation": {"x": 0, "y": 90, "z": 0, "origin": [16, 9, 9]},
 			"faces": {
-				"north": {"uv": [3.5, 8.25, 4, 8.5], "texture": "#1"},
-				"east": {"uv": [0, 0, 0, 0.25], "texture": "#1"},
-				"south": {"uv": [9, 6.75, 9.5, 7], "texture": "#1"},
-				"west": {"uv": [0, 0, 0, 0.25], "texture": "#1"},
-				"up": {"uv": [0.5, 0, 0, 0], "texture": "#1"},
-				"down": {"uv": [0.5, 0, 0, 0], "texture": "#1"}
+				"north": {"uv": [3.5, 8.25, 4, 8.5], "texture": "#2", "tintindex": 1},
+				"east": {"uv": [0, 0, 0, 0.25], "texture": "#2", "tintindex": 1},
+				"south": {"uv": [9, 6.75, 9.5, 7], "texture": "#2", "tintindex": 1},
+				"west": {"uv": [0, 0, 0, 0.25], "texture": "#2", "tintindex": 1},
+				"up": {"uv": [0.5, 0, 0, 0], "texture": "#2", "tintindex": 1},
+				"down": {"uv": [0.5, 0, 0, 0], "texture": "#2", "tintindex": 1}
+			}
+		},
+		{
+			"from": [0, 11, 0],
+			"to": [16, 13, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-2, 2, -2]},
+			"faces": {
+				"north": {"uv": [8.5, 5.5, 12.5, 6], "texture": "#2", "tintindex": 1},
+				"east": {"uv": [6, 8.5, 10, 9], "texture": "#2", "tintindex": 1},
+				"south": {"uv": [9, 0, 13, 0.5], "texture": "#2", "tintindex": 1},
+				"west": {"uv": [9, 0.5, 13, 1], "texture": "#2", "tintindex": 1},
+				"up": {"uv": [4, 4, 0, 0], "texture": "#2", "tintindex": 1}
 			}
 		}
 	],
@@ -169,7 +182,7 @@
 			"origin": [-2, -9, -2],
 			"scope": 0,
 			"color": 0,
-			"children": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+			"children": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 		}
 	]
 }

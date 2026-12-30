@@ -34,6 +34,7 @@ import com.matibi.potionsnrituals.util.ModUtils;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
@@ -42,10 +43,14 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.monster.illager.Vindicator;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -77,6 +82,7 @@ public final class RitualTests {
         TestRegistry.register("ritual_trial_rekindle", RitualTests::testTrialRekindle);
         TestRegistry.register("ritual_trial_defend", RitualTests::testTrialDefend);
         TestRegistry.register("ritual_locks_pedestals", RitualTests::testPedestalLock);
+        TestRegistry.register("pedestal_cloth_takes_dye", RitualTests::testPedestalDye);
         TestRegistry.register("ritual_night_takes_any_bed", RitualTests::testNightBeds);
         TestRegistry.register("ritual_staging_flames", RitualTests::testStagingFlames);
         TestRegistry.registerAsync("ritual_staging_plays", RitualTests::testStagingPlays);
@@ -117,6 +123,50 @@ public final class RitualTests {
     private static void pedestal(ServerLevel level, BlockPos pos, ItemStack item) {
         level.setBlockAndUpdate(pos, ModBlocks.PEDESTAL.defaultBlockState());
         if (level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal) pedestal.setItem(item);
+    }
+
+    private static ItemStack craft(ServerLevel level, int width, int height, ItemStack... items) {
+        CraftingInput grid = CraftingInput.of(width, height, List.of(items));
+        return level.getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level)
+                .map(recipe -> recipe.value().assemble(grid)).orElse(ItemStack.EMPTY);
+    }
+
+    /** La couleur vient du tapis ou de l'établi et suit l'objet ; sur le bloc posé, une teinture est une offrande. */
+    private static TestResult testPedestalDye(TestContext ctx) {
+        var h = ctx.helper();
+        ServerPlayer player = ctx.player();
+        ItemStack held = player.getMainHandItem().copy();
+        try {
+            return inTheSky(ctx, center -> {
+                ServerLevel level = ctx.level();
+                for (DyeColor dye : DyeColor.values()) {
+                    ItemStack made = craft(level, 1, 3, new ItemStack(Items.CARPET.pick(dye)),
+                            new ItemStack(Items.STONE_SLAB), new ItemStack(Items.END_STONE_BRICK_WALL));
+                    h.assertTrue(made.is(ModBlocks.PEDESTAL.asItem()), dye + " carpet makes a pedestal");
+                    h.assertEquals(dye == DyeColor.RED ? null : DyedItemColor.applyDyes((DyedItemColor) null, List.of(dye)),
+                            made.get(DataComponents.DYED_COLOR), dye + " carpet gives its colour");
+                }
+                ItemStack blue = craft(level, 2, 1, new ItemStack(ModBlocks.PEDESTAL), new ItemStack(Items.DYE.blue()));
+                var color = blue.get(DataComponents.DYED_COLOR);
+                h.assertTrue(color != null, "a dye recolours it in the crafting table");
+
+                pedestal(level, center, ItemStack.EMPTY);
+                PedestalBlockEntity pedestal = (PedestalBlockEntity) level.getBlockEntity(center);
+                pedestal.applyComponentsFromItemStack(blue);
+                List<ItemStack> drops = Block.getDrops(level.getBlockState(center), level, center, pedestal, player, ItemStack.EMPTY);
+                h.assertEquals(1, drops.size(), "it drops itself");
+                h.assertEquals(color, drops.getFirst().get(DataComponents.DYED_COLOR), "the drop keeps its colour");
+
+                ItemStack lime = new ItemStack(Items.DYE.lime());
+                player.setItemInHand(InteractionHand.MAIN_HAND, lime);
+                level.getBlockState(center).useItemOn(lime, level, player, InteractionHand.MAIN_HAND,
+                        new BlockHitResult(Vec3.atCenterOf(center), Direction.UP, center, false));
+                h.assertEquals(color, pedestal.getColor(), "a dye leaves the placed cloth alone");
+                h.assertTrue(pedestal.getItem().is(Items.DYE.lime()), "it is an offering");
+            });
+        } finally {
+            player.setItemInHand(InteractionHand.MAIN_HAND, held);
+        }
     }
 
     private static TestResult testRandomEffectPotion(TestContext ctx) {

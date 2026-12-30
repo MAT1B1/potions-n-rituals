@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.block.ModBlockEntities;
 import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlock;
+import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
 import com.matibi.potionsnrituals.block.custom.disguise.DisguiseModel;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlockEntityRenderer;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
@@ -77,6 +78,7 @@ public class PotionsNRitualsClient implements ClientModInitializer {
 		});
 
 		BrewingCauldronBlock.registerTint();
+		PedestalBlock.registerTint();
 		DisguiseModel.register();
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.RITUAL_CONTROLLER, RitualControllerRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.PORTAL_BUILDER, NoopRenderer::new);

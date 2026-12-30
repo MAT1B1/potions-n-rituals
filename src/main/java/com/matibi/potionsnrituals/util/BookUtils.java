@@ -41,6 +41,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -295,7 +296,20 @@ public class BookUtils {
                         ? display instanceof ShapedCraftingRecipeDisplay || display instanceof ShapelessCraftingRecipeDisplay
                         : targetType == RecipeType.SMELTING && display instanceof FurnaceRecipeDisplay)
                 .filter(display -> display.result().resolveForFirstStack(contextMap).is(item))
-                .findFirst().orElse(null);
+                .filter(display -> !startsFrom(display, item, contextMap))
+                // L'objet tel quel d'abord, avant ses versions teintes.
+                .min(Comparator.comparing(display -> !display.result().resolveForFirstStack(contextMap).getComponentsPatch().isEmpty())).orElse(null);
+    }
+
+    /** Teindre un objet le redonne : ce n'est pas ainsi qu'on l'obtient. */
+    @Environment(EnvType.CLIENT)
+    private static boolean startsFrom(RecipeDisplay display, Item item, ContextMap contextMap) {
+        List<SlotDisplay> ingredients = switch (display) {
+            case ShapedCraftingRecipeDisplay shaped -> shaped.ingredients();
+            case ShapelessCraftingRecipeDisplay shapeless -> shapeless.ingredients();
+            default -> List.of();
+        };
+        return ingredients.stream().anyMatch(slot -> slot.resolveForFirstStack(contextMap).is(item));
     }
 
     @Environment(EnvType.CLIENT)

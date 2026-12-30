@@ -1,5 +1,7 @@
 package com.matibi.potionsnrituals.datagen;
 
+import net.minecraft.client.color.item.Constant;
+import net.minecraft.client.color.item.Dye;
 import net.minecraft.client.data.models.model.TextureMapping;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.block.custom.BloodTrailBlock;
@@ -78,6 +80,8 @@ public class ModModelProvider extends FabricModelProvider {
                         .with(new ConditionBuilder().term(PedestalBlock.LIT, true),
                                 BlockModelGenerators.plainVariant(pedestalFireModel))
         );
+        gen.itemModelOutput.accept(ModBlocks.PEDESTAL.asItem(),
+                ItemModelUtils.tintedModel(pedestalModel, new Constant(0xFFFFFFFF), new Dye(PedestalBlock.CLOTH_COLOR)));
     }
 
     private void generateCauldronModel(BlockModelGenerators gen) {

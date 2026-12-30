@@ -12,10 +12,17 @@ import net.minecraft.advancements.predicates.FluidPredicate;
 import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.advancements.triggers.PlayerTrigger;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.*;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.CookingBookCategory;
@@ -23,6 +30,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.material.Fluids;
 import org.jspecify.annotations.NonNull;
 
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
@@ -134,13 +143,22 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.PHILOSOPHERS_STONE), has(ModItems.PHILOSOPHERS_STONE))
                         .save(output);
 
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.PEDESTAL.asItem())
-                        .pattern(" C ").pattern(" S ").pattern(" W ")
-                        .define('C', Items.CARPET.red())
-                        .define('S', Items.STONE_SLAB)
-                        .define('W', Items.END_STONE_BRICK_WALL)
-                        .unlockedBy(getHasName(Items.END_STONE), has(Items.END_STONE))
-                        .save(output);
+                // Le tissu prend la couleur du tapis ; un tapis rouge laisse le rouge d'origine.
+                for (DyeColor dye : DyeColor.values()) {
+                    boolean red = dye == DyeColor.RED;
+                    DataComponentPatch cloth = red ? DataComponentPatch.EMPTY : DataComponentPatch.builder()
+                            .set(DataComponents.DYED_COLOR, DyedItemColor.applyDyes((DyedItemColor) null, List.of(dye))).build();
+                    CustomCraftingRecipeBuilder.customCrafting(RecipeCategory.BUILDING_BLOCKS, (commonInfo, bookInfo) ->
+                                    new ShapedRecipe(commonInfo, bookInfo, ShapedRecipePattern.of(Map.of(
+                                            'C', Ingredient.of(Items.CARPET.pick(dye)),
+                                            'S', Ingredient.of(Items.STONE_SLAB),
+                                            'W', Ingredient.of(Items.END_STONE_BRICK_WALL)), " C ", " S ", " W "),
+                                            new ItemStackTemplate(ModBlocks.PEDESTAL.asItem(), cloth)))
+                            .group("pedestal")
+                            .unlockedBy(getHasName(Items.END_STONE), has(Items.END_STONE))
+                            .save(output, "potions-n-rituals:pedestal" + (red ? "" : "_" + dye.getName()));
+                }
+                dyedItem(ModBlocks.PEDESTAL.asItem(), "dyed_pedestal");
 
                 shaped(RecipeCategory.TOOLS, ModItems.ALCHEMICAL_BAG)
                         .pattern(" S ").pattern(" T ").pattern(" L ")

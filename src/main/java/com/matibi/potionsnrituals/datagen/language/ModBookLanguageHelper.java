@@ -46,7 +46,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.nigredo.craft.echo.body", "Un §2éclat d'écho§r à l'alambic change une fiole vide. Le sculk en cache parfois.\n\nPuisez avec elle dans une réserve de §2Vie d'XP§r. Brisée, elle rend tout à qui la lance.");
         t.add("book.potions-n-rituals.citrinitas.how.chapter", "Accomplir un Rituel");
         t.add("book.potions-n-rituals.citrinitas.how.pedestal.title", "Le Piédestal");
-        t.add("book.potions-n-rituals.citrinitas.how.pedestal.body", "Tapis rouge, dalle de pierre, muret en briques de pierre de l'§2End§r.\n\nPosez-y l'offrande.");
+        t.add("book.potions-n-rituals.citrinitas.how.pedestal.body", "Son muret vient de l'§2End§r.\nPosez-y l'offrande. Le §2tapis§r donne sa couleur.");
         t.add("book.potions-n-rituals.citrinitas.how.pattern.title", "Le Tracé");
         t.add("book.potions-n-rituals.citrinitas.how.pattern.body", "Tracez-le à plat, le §2haut de la page au nord§r.\n\nLes offrandes vont sur des piédestaux. Le sang et les blocs reposent à même le sol.");
         t.add("book.potions-n-rituals.citrinitas.how.trigger.title", "L'Étincelle");
@@ -601,7 +601,7 @@ public class ModBookLanguageHelper {
         t.add("book.potions-n-rituals.nigredo.craft.echo.body", "In a brewing stand, an §2echo shard§r changes an empty bottle. Sculk sometimes hides one.\n\nDraw with it from an §2XP Life§r store. Shattered, it returns everything to its thrower.");
         t.add("book.potions-n-rituals.citrinitas.how.chapter", "Performing a Ritual");
         t.add("book.potions-n-rituals.citrinitas.how.pedestal.title", "The Pedestal");
-        t.add("book.potions-n-rituals.citrinitas.how.pedestal.body", "Red carpet, stone slab, §2end§r stone brick wall.\n\nPlace the offering.");
+        t.add("book.potions-n-rituals.citrinitas.how.pedestal.body", "Its wall comes from the §2End§r.\nPlace the offering. The §2carpet§r gives its color.");
         t.add("book.potions-n-rituals.citrinitas.how.pattern.title", "The Tracing");
         t.add("book.potions-n-rituals.citrinitas.how.pattern.body", "Trace it flat, the §2top of the page facing north§r.\n\nOfferings go on pedestals. Blood and blocks rest on the bare ground.");
         t.add("book.potions-n-rituals.citrinitas.how.trigger.title", "The Spark");

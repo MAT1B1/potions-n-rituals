@@ -6,7 +6,10 @@ import net.minecraft.server.level.ServerPlayer;
 import com.matibi.potionsnrituals.entity.RitualControllerEntity;
 import com.matibi.potionsnrituals.ritual.RitualTriggerManager;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
+import com.matibi.potionsnrituals.block.ModBlocks;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -19,8 +22,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -36,6 +41,8 @@ import org.jspecify.annotations.Nullable;
 public class PedestalBlock extends Block implements EntityBlock {
     public static final BooleanProperty LIT = BooleanProperty.create("lit");
     public static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 13, 16);
+    /** Le rouge du tissu tant qu'il n'est pas teint. */
+    public static final int CLOTH_COLOR = 0xFFD01010;
 
     public PedestalBlock(Properties properties) {
         super(properties);
@@ -110,6 +117,23 @@ public class PedestalBlock extends Block implements EntityBlock {
             }
         }
         return InteractionResult.PASS;
+    }
+
+    /** La couche 0 du modèle, sans teinte, est la pierre ; la couche 1 est le tissu. */
+    public static void registerTint() {
+        BlockColorRegistry.register((_, level, pos, tintValues) -> {
+            DyedItemColor color = level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal ? pedestal.getColor() : null;
+            tintValues.add(0xFFFFFFFF);
+            tintValues.add(color == null ? CLOTH_COLOR : 0xFF000000 | color.rgb());
+        }, ModBlocks.PEDESTAL);
+    }
+
+    @Override
+    protected @NonNull ItemStack getCloneItemStack(@NonNull LevelReader level, @NonNull BlockPos pos, @NonNull BlockState state, boolean includeData) {
+        ItemStack stack = super.getCloneItemStack(level, pos, state, includeData);
+        if (level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal && pedestal.getColor() != null)
+            stack.set(DataComponents.DYED_COLOR, pedestal.getColor());
+        return stack;
     }
 
     private InteractionResult ignite(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack) {
