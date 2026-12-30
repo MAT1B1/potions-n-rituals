@@ -1,10 +1,17 @@
 package com.matibi.potionsnrituals.book;
 
-import net.minecraft.world.item.Item;
 import com.matibi.potionsnrituals.config.Bans;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import org.jspecify.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -70,6 +77,9 @@ public class BookStructure {
             }
         }
 
+        // Avant le sommaire, qui ne doit pas trahir le titre d'une page scellée.
+        flatPages.replaceAll(page -> seal(page, null));
+
         if (hasAutoSummary) {
             Component summaryBody = generateSummaryText(rootElements);
             flatPages.set(0, new BookPage.TextPage("summary", Component.translatable(summaryTitle), summaryBody));
@@ -78,13 +88,21 @@ public class BookStructure {
         return this;
     }
 
+    /** Selon ce sceau, ou sans lui selon l'id de la page. */
+    @Environment(EnvType.CLIENT)
+    private static BookPage seal(BookPage page, @Nullable BookCondition seal) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) return page;
+        return seal == null ? BookSeals.apply(page, player) : BookSeals.apply(page, seal, player);
+    }
+
     private void flattenChapter(Chapter chapter, boolean isRoot) {
         String prefix = isRoot ? "chapter_" : "subchapter_";
         anchorToPageIndex.put(prefix + chapter.title, flatPages.size());
 
         for (BookPage page : chapter.pages) {
             int index = flatPages.size();
-            flatPages.add(page);
+            flatPages.add(chapter.seal == null ? page : seal(page, chapter.seal));
             if (page.id() != null) {
                 anchorToPageIndex.put(page.id(), index);
             }
@@ -101,7 +119,7 @@ public class BookStructure {
             if (element instanceof Chapter chat) {
                 Integer chatIndex = anchorToPageIndex.get("chapter_" + chat.title);
                 if (chatIndex != null) {
-                    text.append(Component.translatable(chat.title)
+                    text.append(linkText("", chat.title, chatIndex, chat.pageCount())
                             .withStyle(ChatFormatting.DARK_RED)
                             .append("\n")
                             .withStyle(s -> s.withClickEvent(new ClickEvent.ChangePage(chatIndex))));
@@ -110,8 +128,7 @@ public class BookStructure {
                 for (Chapter subChat : chat.subChapters) {
                     Integer subIndex = anchorToPageIndex.get("subchapter_" + subChat.title);
                     if (subIndex != null) {
-                        text.append(Component.literal("- ")
-                                .append(Component.translatable(subChat.title))
+                        text.append(linkText("- ", subChat.title, subIndex, 1)
                                 .withStyle(ChatFormatting.DARK_GRAY)
                                 .append("\n")
                                 .withStyle(s -> s.withClickEvent(new ClickEvent.ChangePage(subIndex))));
@@ -122,6 +139,17 @@ public class BookStructure {
         return text;
     }
 
+    /** Le titre d'un lien, en runes si les pages qu'il annonce sont toutes scellées : un chapitre entier, ou la page visée d'une partie. */
+    private MutableComponent linkText(String prefix, String title, int index, int pages) {
+        Component name = Component.translatable(title);
+        boolean sealed = flatPages.subList(index, index + pages).stream().allMatch(BookStructure::isSealed);
+        return sealed ? Runes.link(flatPages.get(index).id(), prefix, name) : Component.literal(prefix).append(name);
+    }
+
+    private static boolean isSealed(BookPage page) {
+        return page instanceof BookPage.SealedPage || page instanceof BookPage.SidedPage sided && isSealed(sided.page());
+    }
+
     public Component getBookTitle() { return bookTitle; }
     public List<BookPage> getFlatPages() { return flatPages; }
 
@@ -130,6 +158,7 @@ public class BookStructure {
         private final List<BookPage> pages = new ArrayList<>();
         private final List<Chapter> subChapters = new ArrayList<>();
         private boolean lostSubChapter;
+        private @Nullable BookCondition seal;
 
         public Chapter(String title) {
             this.title = title;
@@ -137,6 +166,12 @@ public class BookStructure {
 
         public Chapter page(BookPage page) {
             this.pages.add(page);
+            return this;
+        }
+
+        /** Ferme toutes les pages de cette partie, mais pas ses sous-parties. */
+        public Chapter sealed(BookCondition seal) {
+            this.seal = seal;
             return this;
         }
 
@@ -153,6 +188,10 @@ public class BookStructure {
             return subChapter(title, sub -> {
                 if (!Bans.isItemBanned(artifact)) configuration.accept(sub);
             });
+        }
+
+        private int pageCount() {
+            return this.pages.size() + this.subChapters.stream().mapToInt(Chapter::pageCount).sum();
         }
 
         /** Tout ce qu'il décrivait est interdit : une illustration seule ne fait pas un chapitre. */

@@ -12,6 +12,7 @@ public sealed interface BookPage permits
         BookPage.EmptyPage,
         BookPage.ImagePage,
         BookPage.RecipePage,
+        BookPage.SealedPage,
         BookPage.SidedPage,
         BookPage.TextPage
 {
@@ -45,6 +46,19 @@ public sealed interface BookPage permits
             if (page instanceof SidedPage sided) page = sided.page();
         }
 
+        @Override
+        public @Nullable String id() {
+            return page.id();
+        }
+
+        @Override
+        public @Nullable Component title() {
+            return page.title();
+        }
+    }
+
+    /** Page que le joueur ne peut pas encore lire. CustomBookScreen la montre en runes. */
+    record SealedPage(BookPage page) implements BookPage {
         @Override
         public @Nullable String id() {
             return page.id();

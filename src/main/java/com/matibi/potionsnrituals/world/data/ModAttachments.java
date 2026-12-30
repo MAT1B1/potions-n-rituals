@@ -2,6 +2,7 @@ package com.matibi.potionsnrituals.world.data;
 
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.aging.AgingData;
+import com.matibi.potionsnrituals.book.Discoveries;
 import com.matibi.potionsnrituals.effect.helper.EmpathyLinks;
 import com.matibi.potionsnrituals.horcrux.HorcruxRegistry;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -57,6 +58,15 @@ public class ModAttachments {
                     .initializer(() -> 0.0f)
                     .persistent(Codec.FLOAT)
                     .syncWith(ByteBufCodecs.FLOAT, AttachmentSyncPredicate.targetOnly())
+    );
+
+    /** Ce que le joueur a découvert, pour les pages scellées des livres ; conservé à la mort. */
+    public static final AttachmentType<Discoveries> DISCOVERIES = AttachmentRegistry.create(
+            ModUtils.id("discoveries"),
+            builder -> builder
+                    .persistent(Discoveries.CODEC)
+                    .copyOnDeath()
+                    .syncWith(Discoveries.STREAM_CODEC, AttachmentSyncPredicate.targetOnly())
     );
 
     /** Registre des Horcruxes, porté par l'Overworld. */

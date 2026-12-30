@@ -322,6 +322,11 @@ public class ModPotions {
         VANILLA_BOOK_MIXES.add(new Mix(Potions.WATER, Items.FERMENTED_SPIDER_EYE, Potions.WEAKNESS));
         VANILLA_BOOK_MIXES.add(new Mix(Potions.SWIFTNESS, Items.FERMENTED_SPIDER_EYE, Potions.SLOWNESS));
         VANILLA_BOOK_MIXES.add(new Mix(Potions.HEALING, Items.FERMENTED_SPIDER_EYE, Potions.HARMING));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.ICE_BALL, Potions.FREEZING));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.SLIME_BLOCK, Potions.OOZING));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.STONE, Potions.INFESTED));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.COBWEB, Potions.WEAVING));
+        VANILLA_BOOK_MIXES.add(new Mix(Potions.AWKWARD, Items.BREEZE_ROD, Potions.WIND_CHARGED));
     }
 
     private static void defineMixes() {

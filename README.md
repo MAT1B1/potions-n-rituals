@@ -449,11 +449,11 @@ The creatures vanish when the ritual ends. While a ritual runs, the items on its
 </div>
 
 Five in-game books with custom GUI, recipes, lore, and illustrations - no wiki required:
-1. **Magnus Opus: The Foundations of Alchemy** - introduction to the four stages - obtention through cleric trades 
-2. **Nigredo: Chronicles of Chaos** - all custom potion recipes - obtention with achievement
-3. **Albedo: Vessel of Order** - talismans, artifacts, Alchemical Stones - obtention with achievement
-4. **Citrinitas: Anchor of Enlightenment** - ritual documentation - obtention with achievement
-5. **Rubedo: Apex of Mastery** - grand rituals - obtention with achievement
+1. **Magnus Opus: The Foundations of Alchemy** - introduction to the four stages and the three Principles - obtention through cleric trades 
+2. **Nigredo: Chronicles of Chaos** - Materia Prima, blood, Miasma, aging, and where to find every brewing ingredient (vanilla ones included) - obtention with achievement (first Principle: Sulfur, Mercury or Salt)
+3. **Albedo: Vessel of Order** - all potion recipes, each in runes until you have felt its effect (configurable), mixing and imbuing, the Nether Gate ritual - obtention with achievement (Materia Prima)
+4. **Citrinitas: Anchor of Enlightenment** - talismans, artifacts, Alchemical Stones - obtention with achievement (Nether Quartz)
+5. **Rubedo: Apex of Mastery** - all the rituals, the Philosopher's Stone and Horcruxes (these and the permanent elixirs stay in runes until you have held the Stone) - obtention with achievement (End Stone)
 
 <div align="center">
 
@@ -623,6 +623,7 @@ Operators can use `/miasma get|set`.
 - A grimoire with 7 chapters: Potions, Items, Effects, Aging, Miasma, Display, Banned, plus a list of everything you changed
 - A page for every effect of the mod, a search field, and the result at levels I to IV
 - Tweak every number: durations, cooldowns, strengths, ranges, colors
+- Choose whether players must try a potion to read its pages, or can read them all from the start
 - Ban any effect, potion or artifact: it can no longer be made, found or used, and its pages leave the books
 - Choose the blocks Ore Sense shows and their colors, and the effects Masking and Counter-effect spare
 - A duration for every potion, Minecraft's included, set on the page of its effect

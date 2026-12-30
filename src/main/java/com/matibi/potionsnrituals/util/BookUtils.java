@@ -4,8 +4,10 @@ import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.PotionsNRituals;
+import com.matibi.potionsnrituals.book.BookCondition;
 import com.matibi.potionsnrituals.book.BookPage;
 import com.matibi.potionsnrituals.book.BookStructure;
+import com.matibi.potionsnrituals.book.Runes;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.network.ServerSyncPayload;
 import com.matibi.potionsnrituals.potion.PotionIconHelper;
@@ -21,7 +23,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
@@ -46,8 +47,6 @@ import java.util.List;
 import java.util.stream.Stream;
 
 public class BookUtils {
-    private static final FontDescription RUNES = new FontDescription.Resource(Identifier.withDefaultNamespace("alt"));
-
     public static String getIdString(Holder<?> holder) {
         return holder.unwrapKey()
                 .map(key -> key.identifier().getPath())
@@ -101,6 +100,14 @@ public class BookUtils {
                 Component.translatable(title),
                 body != null ? Component.translatable(body, values) : null
         );
+    }
+
+    /** Où trouver un ingrédient. Deux objets au plus : au-delà, les images passeraient sur le texte. */
+    @Environment(EnvType.CLIENT)
+    public static BookPage createIngredientPage(String id, String title, Item... items) {
+        return new BookPage.ImagePage("ingredient_" + id, Component.translatable(title),
+                Stream.of(items).map(item -> BookPage.Image.fromItem(new ItemStack(item), 48, 48, null, 0x00000000)).toList(),
+                Component.translatable("book.potions-n-rituals.nigredo.ingredient." + id));
     }
 
     @Environment(EnvType.CLIENT)
@@ -219,7 +226,7 @@ public class BookUtils {
     private static Component runes(Component text) {
         String letters = Normalizer.normalize(text.getString(), Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "").replaceAll("[^A-Za-z]+", " ").trim();
-        return Component.literal(letters).withStyle(style -> style.withFont(RUNES).withColor(ChatFormatting.DARK_RED));
+        return Component.literal(letters).withStyle(style -> style.withFont(Runes.FONT).withColor(ChatFormatting.DARK_RED));
     }
 
     /** Fiche tirée des données du rituel (déclencheur, conditions, durée), suivie de sa description si elle est donnée. */
@@ -240,7 +247,8 @@ public class BookUtils {
                                            String resume, String explanation, String brew, Object... values) {
         if (Bans.isPotionBanned(potion)) return;
         String id = getIdString(potion);
-        sub .page(createPotionPage(potion, resume).onLeftSide())
+        sub .sealed(new BookCondition.KnowsPotion(potion))
+            .page(createPotionPage(potion, resume).onLeftSide())
             .page(createStandardPage(id + "_explanation", "book.potions-n-rituals.page.how_it_works", explanation, values))
             .page(createBrewingPage(
                     id + "_brewing",
@@ -382,6 +390,8 @@ public class BookUtils {
             ingredient = new ItemStack(mix.ingredient());
             break;
         }
+        // Née d'un rituel ou d'un raté : pas d'alambic à montrer.
+        if (ingredient.isEmpty()) return createStandardPage(pageId, title, description);
 
         return new BookPage.RecipePage(pageId, Component.translatable(title), BookPage.Recipe.brewing(ingredient, inputPotion, outputPotion), Component.translatable(description));
     }

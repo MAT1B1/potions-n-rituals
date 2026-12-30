@@ -1,7 +1,6 @@
 package com.matibi.potionsnrituals.item.custom.book;
 
 import com.matibi.potionsnrituals.book.BookStructure;
-import com.matibi.potionsnrituals.book.BookValues;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.util.BookUtils;
 import com.matibi.potionsnrituals.util.ModUtils;
@@ -34,33 +33,6 @@ public class BasicBookItem extends CustomBookItem {
                                 .page(BookUtils.createFurnacePage("sulfur", "book.potions-n-rituals.basic.nigredo.sulfur", ModItems.SULFUR_BALL, ""))
                                 .page(BookUtils.createFurnacePage("mercury", "book.potions-n-rituals.basic.nigredo.mercury", ModItems.MERCURY_BALL, ""))
                                 .page(BookUtils.createFurnacePage("salt", "book.potions-n-rituals.basic.nigredo.salt", ModItems.SALT, ""))
-                                .page(BookUtils.createCraftingPage("materia_prima", "book.potions-n-rituals.basic.nigredo.materia", ModItems.MATERIA_PRIMA, ""))
-                        )
-                        .chapter("book.potions-n-rituals.basic.miasma.chapter", c -> c
-                                .page(BookUtils.createStandardPage(
-                                        "miasma_residue",
-                                        "book.potions-n-rituals.basic.miasma.residue.title",
-                                        "book.potions-n-rituals.basic.miasma.residue.body"
-                                ))
-                                .page(BookUtils.createStandardPage(
-                                        "miasma_body",
-                                        "book.potions-n-rituals.basic.miasma.body.title",
-                                        "book.potions-n-rituals.basic.miasma.body.body",
-                                        BookValues.miasmaStages()
-                                ))
-                        )
-                        .chapter("book.potions-n-rituals.basic.aging.chapter", c -> c
-                                .page(BookUtils.createStandardPage(
-                                        "aging_basics",
-                                        "book.potions-n-rituals.basic.aging.stages.title",
-                                        "book.potions-n-rituals.basic.aging.stages.body"
-                                ))
-                                .page(BookUtils.createStandardPage(
-                                        "aging_basics_slow",
-                                        "book.potions-n-rituals.basic.aging.slow.title",
-                                        "book.potions-n-rituals.basic.aging.slow.body",
-                                        BookValues.transfusionDelay()
-                                ))
                         )
                         .chapter("book.potions-n-rituals.basic.albedo.chapter", c -> c
                                 .page(BookUtils.createStandardPage(

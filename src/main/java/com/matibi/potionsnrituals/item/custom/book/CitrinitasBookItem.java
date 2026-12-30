@@ -1,12 +1,21 @@
 package com.matibi.potionsnrituals.item.custom.book;
 
-import com.matibi.potionsnrituals.block.ModBlocks;
+import com.matibi.potionsnrituals.book.BookPage;
 import com.matibi.potionsnrituals.book.BookStructure;
+import com.matibi.potionsnrituals.book.BookValues;
+import com.matibi.potionsnrituals.item.ModItems;
+import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
+import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
 import com.matibi.potionsnrituals.util.BookUtils;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+
+import java.util.List;
 
 public class CitrinitasBookItem extends CustomBookItem {
     public CitrinitasBookItem() {
@@ -17,105 +26,137 @@ public class CitrinitasBookItem extends CustomBookItem {
                 new BookStructure("item.potions-n-rituals.alchemy_guide_citrinitas")
                         .tableOfContents("book.potions-n-rituals.basic.toc")
 
-                        // ── Chapitre : Accomplir un Rituel ──────────────────────────────
-                        .chapter("book.potions-n-rituals.citrinitas.how.chapter", c -> c
-                                .page(BookUtils.createCraftingPage("pedestal", "book.potions-n-rituals.citrinitas.how.pedestal.title", ModBlocks.PEDESTAL.asItem(), "book.potions-n-rituals.citrinitas.how.pedestal.body"))
-                                .page(BookUtils.createStandardPage("ritual_pattern", "book.potions-n-rituals.citrinitas.how.pattern.title", "book.potions-n-rituals.citrinitas.how.pattern.body"))
-                                .page(BookUtils.createStandardPage("ritual_trigger", "book.potions-n-rituals.citrinitas.how.trigger.title", "book.potions-n-rituals.citrinitas.how.trigger.body"))
-                                .page(BookUtils.createStandardPage("ritual_price", "book.potions-n-rituals.citrinitas.how.price.title", "book.potions-n-rituals.citrinitas.how.price.body"))
+                        // ── Chapitre : Les artefacts ────────────────────────────────────
+                        .chapter("book.potions-n-rituals.page.alchemy_guide_citrinitas.chapter.artifacts", c -> c
+                                .page(BookUtils.createIllustrationPage("artefact_page").onRightSide())
+                                .subChapter(ModItems.TALISMAN, "book.potions-n-rituals.page.alchemy_guide_citrinitas.chapter.talisman", sub -> sub
+                                        .page(BookUtils.createCraftingPage("talisman", "book.potions-n-rituals.page.talisman_recipe", ModItems.TALISMAN, "book.potions-n-rituals.page.talisman.desc").onLeftSide())
+                                        .page(new BookPage.TextPage(null, null, Component.translatable("book.potions-n-rituals.page.talisman.more")))
+                                )
+                                .subChapter(BookUtils.getName(ModItems.ALCHEMICAL_BAG), sub ->
+                                        BookUtils.createTalismanChapter(sub, ModItems.ALCHEMICAL_BAG,
+                                                "book.potions-n-rituals.page.artifact.alchemical_bag.desc",
+                                                "book.potions-n-rituals.page.artifact.alchemical_bag.craft"))
+                                .subChapter(BookUtils.getName(ModItems.SPIRIT_MIRROR), sub ->
+                                        BookUtils.createTalismanChapter(sub, ModItems.SPIRIT_MIRROR,
+                                                "book.potions-n-rituals.page.artifact.spirit_mirror.desc",
+                                                ""))
+                                .subChapter(BookUtils.getName(ModItems.NETHER_SEAL_BREAKER), sub ->
+                                        BookUtils.createTalismanChapter(sub, ModItems.NETHER_SEAL_BREAKER,
+                                                "book.potions-n-rituals.page.artifact.nether_seal_breaker.desc",
+                                                "book.potions-n-rituals.page.artifact.nether_seal_breaker.craft"))
+                                .subChapter(BookUtils.getName(ModItems.DECOY), sub ->
+                                        BookUtils.createTalismanChapter(sub, ModItems.DECOY,
+                                                "book.potions-n-rituals.page.artifact.decoy.desc",
+                                                ""))
+                                .subChapter(ModItems.BREAKABLE_POTION, BookUtils.getName(ModItems.BREAKABLE_POTION), sub -> sub
+                                        .page(new BookPage.ImagePage("breakable_potion", Component.literal("§l" + BookUtils.getName(ModItems.BREAKABLE_POTION)),
+                                                List.of(BookPage.Image.fromItem(PotionContents.createItemStack(ModItems.BREAKABLE_POTION, Potions.HEALING))),
+                                                Component.translatable("book.potions-n-rituals.page.artifact.breakable_potion.desc")).onLeftSide())
+                                        .page(new BookPage.TextPage(null, Component.translatable("book.potions-n-rituals.page.how_to_obtain"),
+                                                Component.translatable("book.potions-n-rituals.page.artifact.breakable_potion.more", BookValues.breakablePotion()))))
+                                .subChapter(BookUtils.getName(ModItems.ALCHEMICAL_STONE), sub ->
+                                        BookUtils.createTalismanChapter(sub, ModItems.ALCHEMICAL_STONE,
+                                                "book.potions-n-rituals.page.artifact.alchemical_stone.desc",
+                                                ""))
+                                .subChapter(BookUtils.getName(ModItems.GAUNTLET), sub ->
+                                        BookUtils.createTalismanChapter(sub, ModItems.GAUNTLET,
+                                                "book.potions-n-rituals.page.artifact.gauntlet.desc",
+                                                "book.potions-n-rituals.page.artifact.gauntlet.craft"))
+                                .subChapter(BookUtils.getName(ModItems.RING), sub ->
+                                        BookUtils.createTalismanChapter(sub, ModItems.RING,
+                                                "book.potions-n-rituals.page.artifact.invisibility_ring.desc",
+                                                ""))
+                                .subChapter(BookUtils.getName(ModItems.CLOAK), sub ->
+                                        BookUtils.createTalismanChapter(sub, ModItems.CLOAK,
+                                                "book.potions-n-rituals.page.artifact.invisibility_cloak.desc",
+                                                ""))
+                                .subChapter(BookUtils.getName(ModItems.PHOENIX_QUILL), sub ->
+                                        BookUtils.createTalismanThroughRitualChapter(sub, ModItems.PHOENIX_QUILL,
+                                                "book.potions-n-rituals.page.artifact.phoenix_quill.desc"))
+                                .subChapter(BookUtils.getName(ModItems.LOCK), sub ->
+                                        BookUtils.createTalismanChapter(sub, ModItems.LOCK,
+                                                "book.potions-n-rituals.page.artifact.lock.desc",
+                                                ""))
+                                .subChapter(BookUtils.getName(ModItems.KEY), sub ->
+                                        BookUtils.createTalismanChapter(sub, ModItems.KEY,
+                                                "book.potions-n-rituals.page.artifact.key.desc",
+                                                ""))
                         )
-                        .chapter("book.potions-n-rituals.citrinitas.chapter.rituals", c -> c
-                                .subChapter("book.potions-n-rituals.page.citrinitas.skeleton_horse", sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                            "book.potions-n-rituals.page.citrinitas.skeleton_horse",
-                                            "skeleton_horse_summon_ritual",
-                                            "book.potions-n-rituals.page.citrinitas.skeleton_horse.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.ancient_debris",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.ancient_debris",
-                                                "ancient_debris_ritual",
-                                                "book.potions-n-rituals.page.citrinitas.ancient_debris.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.random_effect",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.random_effect",
-                                                "random_effect",
-                                                "book.potions-n-rituals.page.citrinitas.random_effect.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.summon_thunderstorm",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.summon_thunderstorm",
-                                                "summon_thunderstorm",
-                                                "book.potions-n-rituals.page.citrinitas.summon_thunderstorm.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.echo_shard",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.echo_shard",
-                                                "echo_shard_ritual",
-                                                "book.potions-n-rituals.page.citrinitas.echo_shard.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.summon_night",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.summon_night",
-                                                "summon_night",
-                                                "book.potions-n-rituals.page.citrinitas.summon_night.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.nether_gate",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.nether_gate",
-                                                "nether_gate_final",
-                                                "book.potions-n-rituals.page.citrinitas.nether_gate.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.seal_nether",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.seal_nether",
-                                                "seal_nether",
-                                                "book.potions-n-rituals.page.citrinitas.seal_nether.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.phoenix_quill",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.phoenix_quill",
-                                                "phoenix_quill_ritual",
-                                                "book.potions-n-rituals.page.citrinitas.phoenix_quill.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.perm_health",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.perm_health",
-                                                "potion_perm_health_ritual",
-                                                "book.potions-n-rituals.page.citrinitas.perm_health.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.perm_strength",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.perm_strength",
-                                                "potion_perm_strength_ritual",
-                                                "book.potions-n-rituals.page.citrinitas.perm_strength.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.perm_speed",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.perm_speed",
-                                                "potion_perm_speed_ritual",
-                                                "book.potions-n-rituals.page.citrinitas.perm_speed.desc"
-                                        )
-                                )
-                                .subChapter("book.potions-n-rituals.page.citrinitas.infinity",  sub ->
-                                        BookUtils.createRitualChapter(sub,
-                                                "book.potions-n-rituals.page.citrinitas.infinity",
-                                                "potion_infinity_ritual",
-                                                "book.potions-n-rituals.page.citrinitas.infinity.desc"
-                                        )
-                                )
+                        // ── Chapitre : Les alchemical stones ────────────────────────────
+                        .chapter("item.potions-n-rituals.alchemical_stone", c -> c
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ACID)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ACID))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.PETRIFICATION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.PETRIFICATION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ALCHEMIST)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ALCHEMIST))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.IGNITION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.IGNITION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.PHOTOSYNTHESIS)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.PHOTOSYNTHESIS))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.LEVITATION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.LEVITATION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.RESURRECTION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.RESURRECTION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.FREEZING)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.FREEZING))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.HYDROPHOBIA)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.HYDROPHOBIA))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.SENESCENCE)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.SENESCENCE))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.REJUVENATION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.REJUVENATION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.PURIFICATION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.PURIFICATION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.GLOWING)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.GLOWING))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.GHOST_WALK)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.GHOST_WALK))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ACTIVATION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ACTIVATION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.MAGNETISM)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.MAGNETISM))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ZEUS)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ZEUS))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.THORNS)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.THORNS))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.UNSTABLE)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.UNSTABLE))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.DWARF)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.DWARF))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.GIANT)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.GIANT))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.OBLIVION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.OBLIVION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.MASKING)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.MASKING))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.REALITY_CHECK)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.REALITY_CHECK))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.CLUMSINESS)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.CLUMSINESS))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.XP_LIFE)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.XP_LIFE))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.XP_BOOST)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.XP_BOOST))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.XP_REDUCTION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.XP_REDUCTION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.SHORT_COOLDOWN)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.SHORT_COOLDOWN))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.LONG_COOLDOWN)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.LONG_COOLDOWN))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.REACTIVATION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.REACTIVATION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.EMPATHY)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.EMPATHY))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.NO_INTERACTION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.NO_INTERACTION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ASTHMA)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ASTHMA))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.BRAINWASHING)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.BRAINWASHING))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ZOMBIE_CONTAGION)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ZOMBIE_CONTAGION))
                         )
         );
     }

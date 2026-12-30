@@ -43,7 +43,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
     private void generateVanillaEffects() {
         registerVanilla("levitation", "de Lévitation");
         registerVanilla("glowing", "de Surbrillance");
-        registerVanilla("darkness", "de Obscurité");
+        registerVanilla("darkness", "d'Obscurité");
         registerVanilla("haste", "de Célérité");
         registerVanilla("mining_fatigue", "de Fatigue de minage");
 

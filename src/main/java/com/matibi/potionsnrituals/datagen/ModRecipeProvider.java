@@ -243,26 +243,26 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
                 shapeless(RecipeCategory.MISC, ModItems.NIGREDO_GUIDE, 1)
                         .requires(ModItems.BASIC_GUIDE)
-                        .requires(ModItems.MATERIA_PRIMA)
-                        .unlockedBy("has_materia_prima", has(ModItems.MATERIA_PRIMA))
+                        .requires(Ingredient.of(ModItems.SULFUR_BALL, ModItems.MERCURY_BALL, ModItems.SALT))
+                        .unlockedBy("has_basic_guide", has(ModItems.BASIC_GUIDE))
                         .save(output);
 
                 shapeless(RecipeCategory.MISC, ModItems.ALBEDO_GUIDE, 1)
                         .requires(ModItems.NIGREDO_GUIDE)
-                        .requires(Items.POTION)
-                        .unlockedBy("has_potion", has(Items.POTION))
+                        .requires(ModItems.MATERIA_PRIMA)
+                        .unlockedBy("has_materia_prima", has(ModItems.MATERIA_PRIMA))
                         .save(output);
 
                 shapeless(RecipeCategory.MISC, ModItems.CITRINITAS_GUIDE, 1)
                         .requires(ModItems.ALBEDO_GUIDE)
-                        .requires(ModItems.TALISMAN)
-                        .unlockedBy("has_talisman", has(ModItems.TALISMAN))
+                        .requires(Items.QUARTZ)
+                        .unlockedBy("has_quartz", has(Items.QUARTZ))
                         .save(output);
 
                 shapeless(RecipeCategory.MISC, ModItems.RUBEDO_GUIDE, 1)
                         .requires(ModItems.CITRINITAS_GUIDE)
-                        .requires(ModBlocks.PEDESTAL.asItem())
-                        .unlockedBy("has_pedestal", has(ModBlocks.PEDESTAL.asItem()))
+                        .requires(Items.END_STONE)
+                        .unlockedBy("has_end_stone", has(Items.END_STONE))
                         .save(output);
 
                 SpecialRecipeBuilder.special(FoodWithEffectRecipe::new)

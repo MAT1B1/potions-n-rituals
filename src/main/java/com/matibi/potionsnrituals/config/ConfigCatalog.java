@@ -101,6 +101,7 @@ public final class ConfigCatalog {
 
     private static Chapter potions() {
         return new Chapter("potions", 0xFF5555FF, Icon.of(ModItems.BREAKABLE_POTION), List.of(
+                page("discovery", ModItems.ALBEDO_GUIDE, toggle("discover_potions")),
                 page("durations", Items.POTION,
                         time("dur_instant", 5).from(1).restart(), time("dur_very_short", 60).from(1).restart(),
                         time("dur_short", 180).from(1).restart(), time("dur_basic", 900).from(1).restart(),

@@ -97,6 +97,7 @@ public final class ModConfigLanguageHelper {
 
     /** Pages : nom, puis nom et description dans chaque langue. */
     private static final String[][] PAGES = {
+            {"discovery", "Découverte des potions", "Potion discovery", "Dans l'Albedo, une potion reste en runes, recette comprise, tant que vous n'avez pas subi son effet.", "In the Albedo, a potion stays in runes, recipe included, until you have felt its effect."},
             {"durations", "Durée des potions", "Potion durations", "Durée de chaque famille de potions du mod, sauf celles réglées une par une.", "Length of each family of potions of the mod, except those set one by one."},
             {"durations.other", "Potions de Minecraft", "Minecraft potions", "Durée des potions dont l'effet n'a pas de page. Les autres se règlent sur la page de leur effet.", "Length of the potions whose effect has no page. The others are set on the page of their effect."},
             {"thrown", "Potions lancées", "Thrown potions", "Attente entre deux lancers.", "Wait between two throws."},
@@ -208,6 +209,7 @@ public final class ModConfigLanguageHelper {
 
     /** Réglages : nom du champ de ModConfig. */
     private static final String[][] SETTINGS = {
+            {"discover_potions", "Essayer une potion pour la découvrir", "Try a potion to discover it"},
             {"syringe_damage", "Dégâts de la piqûre", "Sting damage"},
             {"syringe_durability_loss", "Usure par utilisation", "Wear per use"},
             {"syringe_max_transfer_duration_ticks", "Durée transférée au maximum", "Longest duration transferred"},

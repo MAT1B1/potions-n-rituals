@@ -183,6 +183,8 @@ public class ModConfig {
     @SerialEntry public int pocket_dimension_height = 3;
     /** Un monde neuf laisse allumer les portails du Nether. Le rituel du Sceau peut toujours le fermer. */
     @SerialEntry public boolean nether_open = false;
+    /** Dans l'Albedo, les pages d'une potion restent scellées tant que le joueur n'en a pas subi l'effet. */
+    @SerialEntry public boolean discover_potions = true;
     @SerialEntry public int xp_command_price = 50;
     @SerialEntry public int gauntlet_cooldown = 5 * 20;
     @SerialEntry public int gauntlet_durability = 64;

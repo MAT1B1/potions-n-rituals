@@ -15,7 +15,6 @@ import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.world.item.ItemStackTemplate;
 import java.util.Optional;
-import net.minecraft.advancements.predicates.DataComponentMatchers;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.triggers.ChangeDimensionTrigger;
 import net.minecraft.advancements.triggers.Criterion;
@@ -23,9 +22,6 @@ import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.advancements.triggers.PlayerTrigger;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.component.predicates.DataComponentPredicates;
-import net.minecraft.core.component.predicates.PotionsPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
@@ -37,11 +33,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.Potions;
 import org.jspecify.annotations.NonNull;
 
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
@@ -70,7 +63,8 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                 .addCriterion("tick", PlayerTrigger.TriggerInstance.tick())
                 .save(writer, ModUtils.id("root"));
 
-        // 1. NIGREDO : Création de la matière première
+        // Chaque étape s'ouvre avec son livre, qui dit comment aller au bout.
+        // 1. NIGREDO : La matière brute, dès le premier des trois Principes
         AdvancementHolder nigredo = Advancement.Builder.advancement()
                 .parent(root)
                 .display(
@@ -82,11 +76,12 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                         true,
                         false
                 )
-                .addCriterion("has_materia_prima", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.MATERIA_PRIMA))
+                .addCriterion("has_principle", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item()
+                        .of(registries.lookupOrThrow(Registries.ITEM), ModItems.SULFUR_BALL, ModItems.MERCURY_BALL, ModItems.SALT)))
                 .rewards(getReward(ModItems.NIGREDO_GUIDE))
                 .save(writer, ModUtils.id("nigredo"));
 
-        // 2. ALBEDO : Création des premières potions
+        // 2. ALBEDO : Les potions, dès la Materia Prima
         AdvancementHolder albedo = Advancement.Builder.advancement()
                 .parent(nigredo)
                 .display(
@@ -98,8 +93,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                         true,
                         false
                 )
-                // N'importe quelle potion (étrange comprise), sauf la simple fiole d'eau
-                .addCriterion("has_potion", InventoryChangeTrigger.TriggerInstance.hasItems(anyPotionButWater(registries)))
+                .addCriterion("has_materia_prima", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.MATERIA_PRIMA))
                 .rewards(getReward(ModItems.ALBEDO_GUIDE))
                 .save(writer, ModUtils.id("albedo"));
 
@@ -228,17 +222,6 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 
     private static Criterion<?> ritual(String id) {
         return reached(MilestoneTrigger.ritual(ModUtils.id(id)));
-    }
-
-    private static ItemPredicate.Builder anyPotionButWater(HolderLookup.Provider registries) {
-        List<Holder.Reference<Potion>> potions = registries.lookupOrThrow(Registries.POTION).listElements()
-                .filter(potion -> !potion.is(Potions.WATER))
-                .toList();
-        return ItemPredicate.Builder.item()
-                .of(registries.lookupOrThrow(Registries.ITEM), Items.POTION)
-                .withComponents(DataComponentMatchers.Builder.components()
-                        .partial(DataComponentPredicates.POTIONS, PotionsPredicate.ofPotions(HolderSet.direct(potions)))
-                        .build());
     }
 
     /** Table de butin en ligne : en 26.3 une table générée dans le même passage n'est pas résolvable par clé. */

@@ -1,11 +1,13 @@
 package com.matibi.potionsnrituals.screen;
 
 import com.matibi.potionsnrituals.book.BookPage;
+import com.matibi.potionsnrituals.book.Runes;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.datacomponent.PersonalBookmark;
 import com.matibi.potionsnrituals.network.UpdateBookmarksPayload;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -22,8 +24,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
+import net.minecraft.util.StringDecomposer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import org.apache.commons.lang3.mutable.MutableFloat;
 import org.jspecify.annotations.NonNull;
@@ -31,6 +35,8 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
+import java.util.stream.Stream;
 
 public class CustomBookScreen extends Screen {
 
@@ -49,7 +55,7 @@ public class CustomBookScreen extends Screen {
     private static final int INNER_MARGIN = 18;
     private static final int TEXT_MARGIN_Y = 14;
 
-    private static final int PAGE_CONTENT_WIDTH = HALF_WIDTH - OUTER_MARGIN - INNER_MARGIN;
+    public static final int PAGE_CONTENT_WIDTH = HALF_WIDTH - OUTER_MARGIN - INNER_MARGIN;
 
     private static final int TITLE_COLOR = 0xFF1A1A1A;
     private static final int TEXT_COLOR = 0xFF000000;
@@ -58,6 +64,9 @@ public class CustomBookScreen extends Screen {
     private static final int TITLE_GAP = 6;
     private static final int IMAGE_GAP = 8;
     private static final int CAPTION_GAP = 2;
+
+    private static final int HIDDEN_COLOR = 0xFFE6D8BA;
+    private static final int HIDDEN_GLYPH_COLOR = 0xFFAA00AA;
     private static final int IMAGE_BLOCK_GAP = 6;
     private static final int MAX_IMAGE_HEIGHT = 150;
 
@@ -143,37 +152,99 @@ public class CustomBookScreen extends Screen {
             }
             this.originalToPaginatedIndex[i] = result.size();
 
-            Component text = getPageBodyText(originalPage);
-            List<FormattedCharSequence> allLines = text != null ? this.font.split(text, PAGE_CONTENT_WIDTH) : List.of();
-
-            int startY = TEXT_MARGIN_Y;
-            int textStartY = calculateTextStartY(originalPage, startY);
-            int occupiedHeight = textStartY - startY;
-            int availableHeightForFirstPage = maxTotalHeight - occupiedHeight;
-
-            int linesForFirstPage = Math.max(0, availableHeightForFirstPage / LINE_HEIGHT);
-
-            if (allLines.size() <= linesForFirstPage) {
-                result.add(originalPage);
-            } else {
-                List<FormattedCharSequence> firstPageLines = allLines.subList(0, linesForFirstPage);
-                List<FormattedCharSequence> remainingLines = allLines.subList(linesForFirstPage, allLines.size());
-
-                result.add(reconstructPageWithLines(originalPage, firstPageLines));
-
-                int linesPerPageLater = maxTotalHeight / LINE_HEIGHT;
-
-                int index = 0;
-                while (index < remainingLines.size()) {
-                    int end = Math.min(index + linesPerPageLater, remainingLines.size());
-                    List<FormattedCharSequence> subLines = remainingLines.subList(index, end);
-                    Component remainingTextComponent = linesToComponent(subLines);
-                    result.add(new BookPage.TextPage(null, null, remainingTextComponent));
-                    index = end;
-                }
-            }
+            result.addAll(paginate(originalPage, maxTotalHeight));
         }
         return result;
+    }
+
+    /** La page, suivie de celles que son texte déborde. */
+    private List<BookPage> paginate(BookPage page, int maxTotalHeight) {
+        if (page instanceof BookPage.SealedPage sealed) return paginateSealed(sealed, maxTotalHeight);
+
+        Component text = getPageBodyText(page);
+        List<FormattedCharSequence> allLines = text != null ? wrap(text) : List.of();
+        int occupiedHeight = calculateTextStartY(page, TEXT_MARGIN_Y) - TEXT_MARGIN_Y;
+        int linesForFirstPage = Math.max(0, (maxTotalHeight - occupiedHeight) / LINE_HEIGHT);
+        if (allLines.size() <= linesForFirstPage) return List.of(page);
+
+        List<BookPage> result = new ArrayList<>();
+        result.add(withBody(page, linesToComponent(allLines.subList(0, linesForFirstPage))));
+        int linesPerPageLater = maxTotalHeight / LINE_HEIGHT;
+        for (int index = linesForFirstPage; index < allLines.size(); index += linesPerPageLater) {
+            int end = Math.min(index + linesPerPageLater, allLines.size());
+            result.add(new BookPage.TextPage(null, null, linesToComponent(allLines.subList(index, end))));
+        }
+        return result;
+    }
+
+    /** Scellée, une page occupe autant de place qu'ouverte : la desceller ne décale aucun marque-page. */
+    private List<BookPage> paginateSealed(BookPage.SealedPage sealed, int maxTotalHeight) {
+        List<BookPage> result = new ArrayList<>();
+        result.add(hide(sealed, maxTotalHeight));
+        int size = paginate(sealed.page(), maxTotalHeight).size();
+        while (result.size() < size) result.add(new BookPage.EmptyPage());
+        return result;
+    }
+
+    /** La même page, en runes : titre, texte, images et recette. Rien n'y dit comment l'ouvrir. */
+    private BookPage hide(BookPage.SealedPage sealed, int maxTotalHeight) {
+        // Toujours les mêmes runes pour une même page.
+        Random runes = new Random(String.valueOf(sealed.id()).hashCode());
+        Component title = Runes.title(sealed.id(), sealed.title());
+        BookPage hidden = switch (sealed.page()) {
+            case BookPage.ImagePage i -> new BookPage.ImagePage(i.id(), title, hideImages(i.images(), runes), null);
+            case BookPage.RecipePage r -> new BookPage.RecipePage(r.id(), title, hideRecipe(r.recipe(), runes), null);
+            case BookPage page -> new BookPage.TextPage(page.id(), title, null);
+        };
+
+        Component body = getPageBodyText(sealed.page());
+        if (body == null) return hidden;
+        int lines = (maxTotalHeight - calculateTextStartY(hidden, 0)) / LINE_HEIGHT;
+        String words = Runes.scramble(body.getString(), runes);
+        // Un texte qui déborde s'arrête en bas de la page.
+        while (!words.isEmpty() && wrap(Runes.write(words)).size() > lines)
+            words = words.substring(0, Math.max(0, Math.max(words.lastIndexOf(' '), words.lastIndexOf('\n'))));
+        return withBody(hidden, Runes.write(words).withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    /** Tient la place d'un objet ou d'une image scellés. Jamais affiché tel quel : sa quantité dit quelle rune dessiner. */
+    private static ItemStack hidden(Random runes) {
+        return new ItemStack(Items.BARRIER, 1 + runes.nextInt(26));
+    }
+
+    private static boolean isHidden(@Nullable ItemStack stack) {
+        return stack != null && stack.is(Items.BARRIER);
+    }
+
+    /** Un cadre par image. Les cases vides d'un motif sont cachées aussi : elles le trahiraient. */
+    private List<BookPage.Image> hideImages(List<BookPage.Image> images, Random runes) {
+        if (images.isEmpty()) return images;
+        int slotWidth = imageSlotWidth(imageColumns(images.size()));
+        int tallest = tallestImage(images, slotWidth);
+        return images.stream().map(img -> {
+            int width = isBlank(img) ? tallest : img.width();
+            int height = isBlank(img) ? tallest : img.height();
+            return BookPage.Image.fromItem(hidden(runes), width, height, null, HIDDEN_COLOR);
+        }).toList();
+    }
+
+    private static BookPage.Recipe hideRecipe(BookPage.Recipe recipe, Random runes) {
+        int slots = recipe.type() == BookPage.Recipe.Type.CRAFTING ? 9 : 2;
+        return new BookPage.Recipe(recipe.type(), Stream.generate(() -> hidden(runes)).limit(slots).toList(), hidden(runes));
+    }
+
+    /** L'objet, ou une rune à la place de ce qui est scellé. */
+    private void drawItem(GuiGraphicsExtractor graphics, ItemStack stack) {
+        if (!isHidden(stack)) {
+            graphics.item(stack, 0, 0);
+            return;
+        }
+        FormattedCharSequence glyph = Runes.write(String.valueOf((char) ('a' + stack.getCount() - 1))).getVisualOrderText();
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(8 - this.font.width(glyph) * 0.7f, 3);
+        graphics.pose().scale(1.4f, 1.4f);
+        graphics.text(this.font, glyph, 0, 0, HIDDEN_GLYPH_COLOR, false);
+        graphics.pose().popMatrix();
     }
 
     private @Nullable Component getPageBodyText(BookPage page) {
@@ -182,17 +253,18 @@ public class CustomBookScreen extends Screen {
             case BookPage.ImagePage i -> i.bodyText();
             case BookPage.RecipePage r -> r.bodyText();
             case BookPage.SidedPage s -> getPageBodyText(s.page());
+            case BookPage.SealedPage s -> getPageBodyText(s.page());
             case BookPage.EmptyPage _ -> null;
         };
     }
 
-    private BookPage reconstructPageWithLines(BookPage page, List<FormattedCharSequence> lines) {
-        Component newText = linesToComponent(lines);
+    private BookPage withBody(BookPage page, Component body) {
         return switch (page) {
-            case BookPage.TextPage t -> new BookPage.TextPage(t.id(), t.title(), newText);
-            case BookPage.ImagePage i -> new BookPage.ImagePage(i.id(), i.title(), i.images(), newText);
-            case BookPage.RecipePage r -> new BookPage.RecipePage(r.id(), r.title(), r.recipe(), newText);
-            case BookPage.SidedPage s -> reconstructPageWithLines(s.page(), lines);
+            case BookPage.TextPage t -> new BookPage.TextPage(t.id(), t.title(), body);
+            case BookPage.ImagePage i -> new BookPage.ImagePage(i.id(), i.title(), i.images(), body);
+            case BookPage.RecipePage r -> new BookPage.RecipePage(r.id(), r.title(), r.recipe(), body);
+            case BookPage.SidedPage s -> withBody(s.page(), body);
+            case BookPage.SealedPage s -> s;
             case BookPage.EmptyPage e -> e;
         };
     }
@@ -226,7 +298,28 @@ public class CustomBookScreen extends Screen {
 
         Component text = getPageBodyText(page);
         if (text == null) return List.of();
-        return this.font.split(text, PAGE_CONTENT_WIDTH);
+        return wrap(text);
+    }
+
+    /**
+     * Les codes § deviennent de vrais styles avant la coupe : sinon, sur une ligne coupée en plein mot coloré,
+     * §r revient à cette couleur au lieu de la couleur normale.
+     */
+    private List<FormattedCharSequence> wrap(Component text) {
+        MutableComponent styled = Component.empty();
+        StringBuilder run = new StringBuilder();
+        Style[] runStyle = {Style.EMPTY};
+        StringDecomposer.iterateFormatted(text, Style.EMPTY, (_, style, codePoint) -> {
+            if (!style.equals(runStyle[0])) {
+                styled.append(Component.literal(run.toString()).withStyle(runStyle[0]));
+                run.setLength(0);
+                runStyle[0] = style;
+            }
+            run.appendCodePoint(codePoint);
+            return true;
+        });
+        styled.append(Component.literal(run.toString()).withStyle(runStyle[0]));
+        return this.font.split(styled, PAGE_CONTENT_WIDTH);
     }
 
     private boolean hasPrevSpread() {
@@ -526,25 +619,43 @@ public class CustomBookScreen extends Screen {
         return cursorY;
     }
 
+    private static int imageColumns(int count) {
+        return count > 2 ? (int) Math.sqrt(count) : count;
+    }
+
+    private static int imageSlotWidth(int columns) {
+        return (PAGE_CONTENT_WIDTH - (columns - 1) * IMAGE_GAP) / columns;
+    }
+
+    /** Une case vide d'un motif. */
+    private static boolean isBlank(BookPage.Image img) {
+        return img.texture() == null && img.itemStack() == null && img.blockState() == null;
+    }
+
+    private static int tallestImage(List<BookPage.Image> images, int slotWidth) {
+        int tallest = 0;
+        for (BookPage.Image img : images) {
+            if (isBlank(img)) continue;
+            float ratio = (float) img.height() / img.width();
+            tallest = Math.max(tallest, Math.min(MAX_IMAGE_HEIGHT, Math.round(Math.min(slotWidth, img.width()) * ratio)));
+        }
+        return tallest > 0 ? tallest : slotWidth;
+    }
+
     private int simulateDrawImages(List<BookPage.Image> images) {
-        int count = images.size();
-        int slotWidth = count == 2 ? (PAGE_CONTENT_WIDTH - IMAGE_GAP) / 2 : PAGE_CONTENT_WIDTH;
-        int maxDrawHeight = 0;
+        int columns = imageColumns(images.size());
+        int rows = Math.ceilDiv(images.size(), columns);
+        int slotWidth = imageSlotWidth(columns);
         int maxCaptionLineCount = 0;
 
         for (BookPage.Image img : images) {
-            float ratio = (float) img.height() / img.width();
-            int w = Math.min(slotWidth, img.width());
-            int h = Math.min(MAX_IMAGE_HEIGHT, Math.round(w * ratio));
-            maxDrawHeight = Math.max(maxDrawHeight, h);
-
             String caption = img.caption();
             if (caption != null && !caption.isEmpty()) {
                 maxCaptionLineCount = Math.max(maxCaptionLineCount, this.font.split(Component.translatable(caption), slotWidth).size());
             }
         }
         int captionBlockHeight = maxCaptionLineCount > 0 ? CAPTION_GAP + maxCaptionLineCount * LINE_HEIGHT : 0;
-        return maxDrawHeight + captionBlockHeight;
+        return rows * tallestImage(images, slotWidth) + (rows - 1) * IMAGE_GAP + captionBlockHeight;
     }
 
     private void drawArrows(GuiGraphicsExtractor graphics, int x, int y, int mouseX, int mouseY) {
@@ -606,7 +717,7 @@ public class CustomBookScreen extends Screen {
             }
         }
 
-        return hoveredItem;
+        return isHidden(hoveredItem) ? null : hoveredItem;
     }
 
     private @Nullable ItemStack drawRecipeLayout(GuiGraphicsExtractor graphics, BookPage.Recipe recipe, int pageX, int startY, int mouseX, int mouseY) {
@@ -645,7 +756,7 @@ public class CustomBookScreen extends Screen {
                                 graphics.pose().pushMatrix();
                                 graphics.pose().translate(slotX + itemOffset, slotY + itemOffset);
                                 graphics.pose().scale(scale, scale);
-                                graphics.item(stack, 0, 0);
+                                drawItem(graphics, stack);
                                 graphics.pose().popMatrix();
 
                                 if (isInside(mouseX, mouseY, slotX, slotY, slotSize, slotSize)) {
@@ -673,7 +784,7 @@ public class CustomBookScreen extends Screen {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(outputX + bigItemOffset, outputY + bigItemOffset);
                 graphics.pose().scale(scale * bigScale, scale * bigScale);
-                graphics.item(recipe.output(), 0, 0);
+                drawItem(graphics, recipe.output());
                 graphics.pose().popMatrix();
 
                 if (!recipe.output().isEmpty() && isInside(mouseX, mouseY, outputX, outputY, actualBigSize, actualBigSize)) {
@@ -696,7 +807,7 @@ public class CustomBookScreen extends Screen {
                     graphics.pose().pushMatrix();
                     graphics.pose().translate(startX + itemOffset, slotY + itemOffset);
                     graphics.pose().scale(scale * bigScale, scale * bigScale);
-                    graphics.item(recipe.inputs().getFirst(), 0, 0);
+                    drawItem(graphics, recipe.inputs().getFirst());
                     graphics.pose().popMatrix();
 
                     if (isInside(mouseX, mouseY, startX, slotY, actualBigSize, actualBigSize)) {
@@ -732,7 +843,7 @@ public class CustomBookScreen extends Screen {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(outputX + itemOffset, outputY + itemOffset);
                 graphics.pose().scale(scale * bigScale, scale * bigScale);
-                graphics.item(recipe.output(), 0, 0);
+                drawItem(graphics, recipe.output());
                 graphics.pose().popMatrix();
 
                 if (!recipe.output().isEmpty() && isInside(mouseX, mouseY, outputX, outputY, actualBigSize, actualBigSize)) {
@@ -759,7 +870,7 @@ public class CustomBookScreen extends Screen {
                     graphics.pose().pushMatrix();
                     graphics.pose().translate(startX + itemOffset, input1Y + itemOffset);
                     graphics.pose().scale(scale * bigScale, scale * bigScale);
-                    graphics.item(recipe.inputs().getFirst(), 0, 0);
+                    drawItem(graphics, recipe.inputs().getFirst());
                     graphics.pose().popMatrix();
 
                     if (isInside(mouseX, mouseY, startX, input1Y, actualBigSize, actualBigSize)) {
@@ -777,7 +888,7 @@ public class CustomBookScreen extends Screen {
                     graphics.pose().pushMatrix();
                     graphics.pose().translate(startX + itemOffset, input2Y + itemOffset);
                     graphics.pose().scale(scale * bigScale, scale * bigScale);
-                    graphics.item(recipe.inputs().get(1), 0, 0);
+                    drawItem(graphics, recipe.inputs().get(1));
                     graphics.pose().popMatrix();
 
                     if (isInside(mouseX, mouseY, startX, input2Y, actualBigSize, actualBigSize)) {
@@ -812,7 +923,7 @@ public class CustomBookScreen extends Screen {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(outputX + bigItemOffset, outputY + bigItemOffset);
                 graphics.pose().scale(scale * bigScale, scale * bigScale);
-                graphics.item(recipe.output(), 0, 0);
+                drawItem(graphics, recipe.output());
                 graphics.pose().popMatrix();
 
                 if (!recipe.output().isEmpty() && isInside(mouseX, mouseY, outputX, outputY, actualBigSize, actualBigSize)) {
@@ -826,10 +937,10 @@ public class CustomBookScreen extends Screen {
 
     private @Nullable ItemStack drawImages(GuiGraphicsExtractor graphics, List<BookPage.Image> images, int pageX, int startY, int mouseX, int mouseY) {
         int count = images.size();
-        int columns = count > 2 ? (int) Math.sqrt(count) : count;
-        int rows = (int) Math.ceil((double) count / columns);
+        int columns = imageColumns(count);
+        int rows = Math.ceilDiv(count, columns);
 
-        int slotWidth = (PAGE_CONTENT_WIDTH - (columns - 1) * IMAGE_GAP) / columns;
+        int slotWidth = imageSlotWidth(columns);
         int maxDrawHeight = 0;
 
         int[] drawW = new int[count];
@@ -837,7 +948,7 @@ public class CustomBookScreen extends Screen {
 
         for (int i = 0; i < count; i++) {
             BookPage.Image img = images.get(i);
-            if (img.texture() == null && img.itemStack() == null && img.blockState() == null) {
+            if (isBlank(img)) {
                 drawW[i] = slotWidth;
                 drawH[i] = slotWidth;
                 continue;
@@ -883,7 +994,7 @@ public class CustomBookScreen extends Screen {
             int imgX = cellX + (slotWidth - w) / 2;
             int imgY = cellY + (maxDrawHeight - h) / 2;
 
-            if (img.texture() == null && img.itemStack() == null && img.blockState() == null)
+            if (isBlank(img))
                 continue;
 
             if ((img.bgColor() & 0xFF000000) != 0) {
@@ -919,7 +1030,7 @@ public class CustomBookScreen extends Screen {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(imgX, imgY);
                 graphics.pose().scale(scaleX, scaleY);
-                graphics.item(img.itemStack(), 0, 0);
+                drawItem(graphics, img.itemStack());
                 graphics.pose().popMatrix();
 
                 if (isInside(mouseX, mouseY, imgX, imgY, w, h))
