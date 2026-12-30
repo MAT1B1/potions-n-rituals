@@ -6,8 +6,10 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalEntityTypeTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -34,6 +36,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class TimeBubbles {
     /** Renvoi des bulles en cours, pour qui arrive dans la dimension. */
     private static final int RENEWAL = 20;
+    public static final SoundEvent OPENING = SoundEvents.BEACON_DEACTIVATE;
+    private static final SoundEvent CLOSING = SoundEvents.BEACON_ACTIVATE;
 
     /** @param end moment du monde où le temps reprend */
     private record Bubble(UUID caster, Vec3 center, double radius, int ticks, long end) {
@@ -105,6 +109,20 @@ public final class TimeBubbles {
         return false;
     }
 
+    /** Vrai pour tout ce qui est dans une bulle, même celui qui a arrêté le temps. */
+    public static boolean surrounds(Entity entity) {
+        if (BUBBLES.isEmpty()) return false;
+        List<Bubble> bubbles = BUBBLES.get(entity.level());
+        if (bubbles == null) return false;
+        Vec3 center = entity.getBoundingBox().getCenter();
+        return bubbles.stream().anyMatch(bubble -> !bubble.isOver(entity.level()) && bubble.contains(center));
+    }
+
+    /** Le début et la fin de l'arrêt. Une vraie balise joue les mêmes sons, mais dans la catégorie des blocs. */
+    public static boolean isOwnSound(Identifier sound, SoundSource source) {
+        return source == SoundSource.PLAYERS && (sound.equals(OPENING.location()) || sound.equals(CLOSING.location()));
+    }
+
     /** Vrai si ce bloc est dans une bulle : personne ne peut le changer, pas même celui qui a arrêté le temps. */
     public static boolean holds(Level level, BlockPos pos) {
         return pause(level, pos) > 0;
@@ -147,7 +165,7 @@ public final class TimeBubbles {
         if (bubbles != null) {
             for (Bubble bubble : bubbles) {
                 if (bubble.isOver(level))
-                    level.playSound(null, bubble.center.x, bubble.center.y, bubble.center.z, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.6F);
+                    level.playSound(null, bubble.center.x, bubble.center.y, bubble.center.z, CLOSING, SoundSource.PLAYERS, 1.0F, 1.6F);
                 else if (level.getGameTime() % RENEWAL == 0) send(level, bubble);
             }
             List<Bubble> left = bubbles.stream().filter(bubble -> !bubble.isOver(level)).toList();

@@ -8,7 +8,6 @@ import com.matibi.potionsnrituals.particle.RingStyle;
 import com.matibi.potionsnrituals.particle.SparkStyle;
 import com.matibi.potionsnrituals.util.TickManager;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -34,7 +33,7 @@ public class ChronosBenedictionEffect extends MobEffect implements ActiveEffect 
         Vec3 ground = player.position().add(0, 0.12, 0);
 
         TimeBubbles.open(world, player.getUUID(), center, radius, ticks);
-        world.playSound(null, center.x, center.y, center.z, SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.5F, 0.6F);
+        world.playSound(null, center.x, center.y, center.z, TimeBubbles.OPENING, SoundSource.PLAYERS, 1.5F, 0.6F);
         show(world, ground, new RingParticleOptions(SparkStyle.GLOW, RingStyle.TRAIL, COLOR, COLOR, 0.05F)
                 .radius(0.5F, (float) radius).width(1.5F).lasting(WAVE).sparks(16, 1));
         if (ticks > WAVE) TickManager.runLater(WAVE - 4, _ -> show(world, ground,

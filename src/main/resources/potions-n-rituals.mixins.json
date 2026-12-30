@@ -106,6 +106,7 @@
     "effect.chronos.FrozenKeysMixin",
     "effect.chronos.HeldUseClientMixin",
     "effect.chronos.LevelExtractorMixin",
+    "effect.chronos.SilenceMixin",
     "aging.InventoryAgeMixin",
     "aging.ContainerScreenAccessor",
     "bans.RecipeCollectionMixin",
