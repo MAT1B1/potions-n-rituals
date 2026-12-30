@@ -140,8 +140,8 @@ public final class RitualTests {
             return inTheSky(ctx, center -> {
                 ServerLevel level = ctx.level();
                 for (DyeColor dye : DyeColor.values()) {
-                    ItemStack made = craft(level, 1, 3, new ItemStack(Items.CARPET.pick(dye)),
-                            new ItemStack(Items.STONE_SLAB), new ItemStack(Items.END_STONE_BRICK_WALL));
+                    ItemStack made = craft(level, 1, 2, new ItemStack(Items.CARPET.pick(dye)),
+                            new ItemStack(Items.PURPUR_PILLAR));
                     h.assertTrue(made.is(ModBlocks.PEDESTAL.asItem()), dye + " carpet makes a pedestal");
                     h.assertEquals(dye == DyeColor.RED ? null : DyedItemColor.applyDyes((DyedItemColor) null, List.of(dye)),
                             made.get(DataComponents.DYED_COLOR), dye + " carpet gives its colour");
