@@ -8,6 +8,7 @@ import com.matibi.potionsnrituals.command.test.tests.CoreTests;
 import com.matibi.potionsnrituals.command.test.tests.EffectTests;
 import com.matibi.potionsnrituals.command.test.tests.ItemTests;
 import com.matibi.potionsnrituals.command.test.tests.MiasmaTests;
+import com.matibi.potionsnrituals.command.test.tests.ParticleTests;
 import com.matibi.potionsnrituals.command.test.tests.RegressionTests;
 import com.matibi.potionsnrituals.command.test.tests.BlockStoneTests;
 import com.matibi.potionsnrituals.command.test.tests.StoneTests;
@@ -25,6 +26,7 @@ public final class ModTests {
             AgingTests.class,
             BanTests.class,
             ConfigTests.class,
+            ParticleTests.class,
             CoreTests.class,
             EffectTests.class,
             ItemTests.class,

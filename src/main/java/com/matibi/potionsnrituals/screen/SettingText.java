@@ -34,6 +34,7 @@ final class SettingText {
         return switch (setting.unit()) {
             case SWITCH -> I18n.get(UNIT + ((boolean) value ? "yes" : "no"));
             case COLOR -> String.format(Locale.ROOT, "#%06X", ((Double) value).intValue() & 0xFFFFFF);
+            case ONE_OF -> option((Enum<?>) value);
             case LIST -> I18n.get(UNIT + "entries", ((List<?>) value).size());
             case TIME -> time(setting, (Double) setting.shown(value));
             case AGE -> age((Double) value);
@@ -46,6 +47,11 @@ final class SettingText {
             case LEVELS -> counted("level", (Double) value);
             case NUMBER -> number((Double) value, 4);
         };
+    }
+
+    private static String option(Enum<?> value) {
+        String name = value.getDeclaringClass().getSimpleName() + "." + value.name();
+        return I18n.get("config." + PotionsNRituals.MOD_ID + ".option." + name.toLowerCase(Locale.ROOT));
     }
 
     /** Pour les colonnes étroites : sans l'unité quand elle se devine. */

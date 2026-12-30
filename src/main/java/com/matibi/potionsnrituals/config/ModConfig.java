@@ -12,6 +12,8 @@ import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.PotionsNRituals;
+import com.matibi.potionsnrituals.particle.RingStyle;
+import com.matibi.potionsnrituals.particle.SparkStyle;
 import com.matibi.potionsnrituals.util.ModUtils;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Holder;
@@ -425,12 +427,38 @@ public class ModConfig {
     // ── Resonance ─────────────────────────────────────────────────────────────
     @SerialEntry public int resonance_radius = 4;
     @SerialEntry public int resonance_radius_per_level = 2;
-    @SerialEntry public int orbit_points = 16;
-    @SerialEntry public int pulse_points = 40;
-    @SerialEntry public float scale_orbit = 0.45f;
-    @SerialEntry public float scale_pulse = 0.65f;
+    /** Mélange des effets portés ; sinon, ou sans autre effet, les couleurs choisies. */
+    @SerialEntry public boolean pulse_effect_colors = true;
+    @SerialEntry public RingStyle pulse_ring = RingStyle.TRAIL;
+    @SerialEntry public float pulse_ring_width = 1.0f;
+    @SerialEntry public float pulse_ring_speed = 0.0f;
+    @SerialEntry public int pulse_ring_color = 0xC29DC7;
     @SerialEntry public int pulse_period = 24;
+    /** Le nombre de particules est par tick, comme pour l'orbite et l'onde de choc. */
+    @SerialEntry public SparkStyle pulse_particle = SparkStyle.NONE;
+    @SerialEntry public int pulse_particles = 10;
+    @SerialEntry public float scale_pulse = 0.65f;
+    @SerialEntry public int pulse_particle_color = 0xC29DC7;
+    @SerialEntry public boolean orbit_effect_colors = true;
+    @SerialEntry public RingStyle orbit_ring = RingStyle.RUNES;
+    @SerialEntry public float orbit_ring_width = 1.0f;
     @SerialEntry public double orbit_speed_base = 0.08;
+    @SerialEntry public int orbit_ring_color = 0xC29DC7;
+    @SerialEntry public SparkStyle orbit_particle = SparkStyle.NONE;
+    @SerialEntry public int orbit_particles = 4;
+    @SerialEntry public float scale_orbit = 0.45f;
+    @SerialEntry public int orbit_particle_color = 0xC29DC7;
+
+    // ── Onde de choc des rituels ──────────────────────────────────────────────
+    @SerialEntry public boolean shockwave_ritual_color = true;
+    @SerialEntry public RingStyle shockwave_ring = RingStyle.TRAIL;
+    @SerialEntry public float shockwave_ring_width = 1.4f;
+    @SerialEntry public float shockwave_ring_speed = 0.0f;
+    @SerialEntry public int shockwave_ring_color = 0xFFC83D;
+    @SerialEntry public SparkStyle shockwave_particle = SparkStyle.GLOW;
+    @SerialEntry public int shockwave_particles = 10;
+    @SerialEntry public float shockwave_particle_size = 1.6f;
+    @SerialEntry public int shockwave_particle_color = 0xFFC83D;
 
     // ── Rust ──────────────────────────────────────────────────────────────────
     @SerialEntry public float rust_damage = 0.001f;
@@ -764,7 +792,10 @@ public class ModConfig {
             JsonElement value = json.get(field.getName());
             if (!field.isAnnotationPresent(SerialEntry.class) || value == null || value.isJsonNull()) continue;
             try {
-                field.set(config, GSON.fromJson(value, field.getGenericType()));
+                Object read = GSON.fromJson(value, field.getGenericType());
+                // Un nom inconnu dans une liste de choix se lit « null ».
+                if (read != null) field.set(config, read);
+                else PotionsNRituals.LOGGER.error("Option de config inconnue, elle reprend sa valeur d'origine : {} = {}", field.getName(), value);
             } catch (JsonParseException | IllegalStateException | NumberFormatException | IllegalAccessException e) {
                 PotionsNRituals.LOGGER.error("Option de config illisible, elle reprend sa valeur d'origine : {} = {}", field.getName(), value, e);
             }

@@ -13,6 +13,7 @@ import com.matibi.potionsnrituals.renderer.CooldownOverlayRenderer;
 import com.matibi.potionsnrituals.renderer.EcholocationOutlines;
 import com.matibi.potionsnrituals.renderer.MiasmaBorderRenderer;
 import com.matibi.potionsnrituals.renderer.OreSenseOverlayRenderer;
+import com.matibi.potionsnrituals.particle.RingParticle;
 import com.matibi.potionsnrituals.renderer.RitualControllerRenderer;
 import com.matibi.potionsnrituals.util.ModItemTintSources;
 import com.matibi.potionsnrituals.config.Bans;
@@ -60,6 +61,7 @@ public class PotionsNRitualsClient implements ClientModInitializer {
 		EcholocationOutlines.register();
 		CooldownOverlayRenderer.register();
 		MiasmaBorderRenderer.register();
+		RingParticle.register();
 		Stage.lightning = RitualControllerRenderer::strike;
 		KeyInputHandler.register();
 		ModItemTintSources.register();

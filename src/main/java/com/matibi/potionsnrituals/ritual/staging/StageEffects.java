@@ -2,6 +2,8 @@ package com.matibi.potionsnrituals.ritual.staging;
 
 import com.matibi.potionsnrituals.block.custom.flame.Flames;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
+import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.particle.RingParticleOptions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -341,7 +343,7 @@ public final class StageEffects {
         }
     }
 
-    /** Un anneau de lumière court au sol, de la couleur du rituel. */
+    /** Un anneau de lumière court au sol. Son dessin et ses particules sont choisis par chaque joueur, dans sa config. */
     public record Shockwave(Timing timing, int ticks, float range) implements StageEffect {
         public static final Type<Shockwave> TYPE = StageEffect.register("shockwave", RecordCodecBuilder.mapCodec(inst -> inst.group(
                 Timing.MOMENT.forGetter(Shockwave::timing),
@@ -357,17 +359,15 @@ public final class StageEffects {
 
         @Override
         public void tick(Stage stage) {
-            float since = stage.since(this.timing, stage.tick());
-            if (since < 0 || since >= this.ticks) return;
-            double radius = 0.6 + this.range * since / this.ticks;
-            double next = radius + this.range / this.ticks * 2;
-            int count = (int) (radius * 12);
-            for (int i = 0; i < count; i++) {
-                double angle = Math.PI * 2 * i / count;
-                Vec3 pos = stage.onCircle(angle, radius, 0.12);
-                stage.dust(pos, 1.6F);
-                stage.glow(stage.color(), pos, stage.onCircle(angle, next, 0.12), 8);
-            }
+            if (!stage.isStarting(this.timing)) return;
+            ModConfig config = ModConfig.local();
+            boolean ritual = config.shockwave_ritual_color;
+            RingParticleOptions ring = new RingParticleOptions(config.shockwave_particle, config.shockwave_ring,
+                    ritual ? stage.color() : config.shockwave_particle_color, ritual ? stage.color() : config.shockwave_ring_color,
+                    config.shockwave_ring_speed)
+                    .radius(0.6F, 0.6F + this.range).width(config.shockwave_ring_width).lasting(this.ticks)
+                    .sparks(config.shockwave_particles, config.shockwave_particle_size);
+            if (!ring.isEmpty()) stage.particle(ring, stage.center.add(0, 0.12, 0), Vec3.ZERO);
         }
     }
 

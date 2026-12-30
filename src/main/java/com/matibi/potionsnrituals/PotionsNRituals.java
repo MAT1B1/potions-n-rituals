@@ -37,6 +37,7 @@ import com.matibi.potionsnrituals.item.custom.FillEchoBottleDispenseBehavior;
 import com.matibi.potionsnrituals.miasma.MiasmaManager;
 import com.matibi.potionsnrituals.network.ModNetworking;
 import com.matibi.potionsnrituals.potion.BreakablePotions;
+import com.matibi.potionsnrituals.particle.ModParticles;
 import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.recipe.ModRecipeSerializer;
 import com.matibi.potionsnrituals.ritual.RitualManager;
@@ -69,6 +70,7 @@ public class PotionsNRituals implements ModInitializer {
 		MilestoneTrigger.register();
 		ModPotions.register();
 		ModEffects.register();
+		ModParticles.register();
 		UseStoneDispenseBehavior.register();
 		FillEchoBottleDispenseBehavior.register();
 		ModItems.register();

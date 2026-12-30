@@ -595,6 +595,7 @@ public class ConfigBookScreen extends Screen {
             case LIST -> this.pageWidth - 10;
             case SWITCH -> this.pageWidth - 22;
             case COLOR -> this.pageWidth - 84;
+            case ONE_OF -> optionBelow(p, setting) ? this.pageWidth : this.pageWidth - optionWidth(p, setting) - 8;
             default -> {
                 int value = p.width(SettingText.format(setting, value(setting)));
                 if (changed(setting)) value += p.width(SettingText.format(setting, setting.defaultValue())) + 8;
@@ -615,6 +616,7 @@ public class ConfigBookScreen extends Screen {
                 yield item.last() && !locked(setting) ? height + CHIP_HEIGHT : height;
             }
             case SWITCH -> Math.max(16, label + 6);
+            case ONE_OF -> optionBelow(p, setting) ? label + 17 : 16;
             case COLOR -> Math.max(16, label + 6) + (setting == this.openColor ? COLOR_SLIDERS_HEIGHT : 0);
             default -> label + 17;
         };
@@ -645,6 +647,7 @@ public class ConfigBookScreen extends Screen {
         switch (setting.unit()) {
             case LIST -> drawList(p, item, y + 4);
             case SWITCH -> drawSwitch(p, setting, y);
+            case ONE_OF -> drawOption(p, setting, optionBelow(p, setting) ? y + height(p, item) - 16 : y);
             case COLOR -> drawColor(p, setting, y);
             default -> {}
         }
@@ -713,6 +716,38 @@ public class ConfigBookScreen extends Screen {
             edit(setting, !on);
             play(SoundEvents.UI_BUTTON_CLICK);
         });
+    }
+
+    private static final int OPTION_ARROW = 12;
+
+    /** Place du nom le plus long, pour que les flèches ne bougent pas d'un clic à l'autre. */
+    private static int optionWidth(BookPainter p, Setting setting) {
+        return setting.options().stream().mapToInt(option -> p.width(SettingText.format(setting, option))).max().orElse(0) + 2 * OPTION_ARROW;
+    }
+
+    /** Sur une page étroite, le choix passe sous son nom. */
+    private boolean optionBelow(BookPainter p, Setting setting) {
+        return p.width(SettingText.label(setting)) > this.pageWidth - optionWidth(p, setting) - 8;
+    }
+
+    /** Un nom entre deux flèches. */
+    private void drawOption(BookPainter p, Setting setting, int y) {
+        List<Object> options = setting.options();
+        int index = options.indexOf(value(setting)), width = optionWidth(p, setting), x = this.right + this.pageWidth - width;
+        boolean locked = locked(setting), changed = changed(setting);
+        p.centered(SettingText.format(setting, value(setting)), x + width / 2, y, locked ? SOFT : changed ? RED : INK);
+        if (locked) return;
+        for (int step : new int[]{-1, 1}) {
+            int arrow = step < 0 ? x : x + width - p.width(">");
+            p.link(step < 0 ? "<" : ">", arrow, y, SOFT, () -> {
+                edit(setting, options.get(Math.floorMod(index + step, options.size())));
+                play(SoundEvents.UI_BUTTON_CLICK);
+            });
+        }
+        if (!changed) return;
+        String origin = SettingText.format(setting, setting.defaultValue());
+        p.click(x + OPTION_ARROW, y - 2, width - 2 * OPTION_ARROW, 12, () -> edit(setting, setting.defaultValue()));
+        if (p.over(x + OPTION_ARROW, y - 2, width - 2 * OPTION_ARROW, 12)) p.tooltip(ui("reset", origin));
     }
 
     private void drawBox(BookPainter p, int x, int y, boolean on, boolean locked) {

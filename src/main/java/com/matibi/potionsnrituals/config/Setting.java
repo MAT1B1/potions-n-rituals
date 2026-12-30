@@ -19,6 +19,8 @@ public final class Setting {
 
     public enum Unit {
         SWITCH, COLOR, LIST,
+        /** Une valeur parmi celles de l'énumération du champ. */
+        ONE_OF,
         /** Ticks, montrés en secondes et minutes. */
         TIME,
         /** Ticks d'âge, montrés en heures et jours du jeu. */
@@ -172,6 +174,11 @@ public final class Setting {
 
     public @Nullable Choice choice() {
         return this.choice;
+    }
+
+    /** Les valeurs possibles d'un {@link Unit#ONE_OF}, dans l'ordre. */
+    public List<Object> options() {
+        return List.of(this.field.getType().getEnumConstants());
     }
 
     public boolean isWhole() {

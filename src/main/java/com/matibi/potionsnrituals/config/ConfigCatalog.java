@@ -355,9 +355,21 @@ public final class ConfigCatalog {
                         color("lapis_color"), color("emerald_color"), color("diamond_color"), color("quartz_color"), color("ancient_debris_color"),
                         known("ore_blocks")),
                 page("display.miasma", ModItems.MIASMATIC_BUCKET, share("miasma_border_opacity").display()),
-                page("display.resonance", Icon.of(ModEffects.RESONANCE),
-                        number("orbit_points", 64), number("scale_orbit", 2), number("orbit_speed_base", 0.5),
-                        number("pulse_points", 128), number("scale_pulse", 2), time("pulse_period", 5).from(1))
+                page("display.pulse", Icon.of(ModEffects.RESONANCE),
+                        toggle("pulse_effect_colors"),
+                        oneOf("pulse_ring"), blocks("pulse_ring_width", 4), number("pulse_ring_speed", 0.5), tint("pulse_ring_color"),
+                        time("pulse_period", 5).from(1),
+                        oneOf("pulse_particle"), number("pulse_particles", 64), number("scale_pulse", 4), tint("pulse_particle_color")),
+                page("display.orbit", Icon.of(ModEffects.RESONANCE),
+                        toggle("orbit_effect_colors"),
+                        oneOf("orbit_ring"), blocks("orbit_ring_width", 4), number("orbit_speed_base", 0.5), tint("orbit_ring_color"),
+                        oneOf("orbit_particle"), number("orbit_particles", 64), number("scale_orbit", 4), tint("orbit_particle_color")),
+                page("display.shockwave", Items.NETHER_STAR,
+                        toggle("shockwave_ritual_color").display(),
+                        oneOf("shockwave_ring").display(), blocks("shockwave_ring_width", 4).display(),
+                        number("shockwave_ring_speed", 0.5).display(), color("shockwave_ring_color"),
+                        oneOf("shockwave_particle").display(), number("shockwave_particles", 64).display(),
+                        number("shockwave_particle_size", 4).display(), color("shockwave_particle_color"))
         ));
     }
 
@@ -437,7 +449,10 @@ public final class ConfigCatalog {
     }
 
     private static Setting toggle(String name) { return setting(name, Unit.SWITCH, 1); }
-    private static Setting color(String name) { return setting(name, Unit.COLOR, 0xFFFFFF).display(); }
+    private static Setting color(String name) { return tint(name).display(); }
+    /** Couleur que le serveur envoie, la même pour tous. */
+    private static Setting tint(String name) { return setting(name, Unit.COLOR, 0xFFFFFF); }
+    private static Setting oneOf(String name) { return setting(name, Unit.ONE_OF, 0); }
     private static Setting list(String name) { return setting(name, Unit.LIST, 0); }
     /** Le jeu refuse une pile de plus de 99. */
     private static Setting stack(String name) { return setting(name, Unit.NUMBER, 99).from(1).strict().restart(); }
