@@ -16,6 +16,8 @@
     "brewingNpotion.LingeringPotionItemMixin",
     "brewingNpotion.PlayerDamageMixin",
     "brewingNpotion.SplashPotionItemMixin",
+    "CloneCommandsMixin",
+    "ItemCommandsMixin",
     "effect.AdhesionMixin",
     "effect.AsthmaMixin",
     "effect.BouncingMixin",

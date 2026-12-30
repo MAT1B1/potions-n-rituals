@@ -181,10 +181,39 @@ public class CommandPricing {
         return cost;
     }
 
+    /** Chaque pile d'objets obtenue, donnée ou copiée, coûte un dixième de plus. */
+    static float itemsCost(long count) {
+        return 0.1F * (count / 64);
+    }
+
+    /** Vrai si le texte écrit copie peut-être quelque chose : son vrai prix se demande au serveur. */
+    public static boolean mayCopy(String command) {
+        List<Step> steps = split(normalize(command));
+        String last = steps.isEmpty() ? "" : steps.getLast().base();
+        return last.equals("clone") || last.equals("item");
+    }
+
+    /** Vrai si la commande recopie des blocs ou des objets qu'elle ne nomme pas. */
+    public static boolean copies(ParseResults<?> parsed) {
+        List<String> path = path(parsed.getContext().getLastChild());
+        String base = withoutNamespace(path.getFirst());
+        return base.equals("clone") && !path.getLast().equals("move") || base.equals("item") && path.contains("from");
+    }
+
+    /** Vrai si cette copie peut se jouer à blanc : un /execute qui invoque, note un score ou lance une fonction agirait avant elle. */
+    public static boolean canPreview(ParseResults<?> parsed) {
+        for (CommandContextBuilder<?> context = parsed.getContext(); context.getChild() != null; context = context.getChild()) {
+            List<String> path = path(context);
+            if (context.getRootNode() instanceof RootCommandNode<?> && !withoutNamespace(path.getFirst()).equals("execute")) return false;
+            if (path.stream().anyMatch(List.of("summon", "store", "function")::contains)) return false;
+        }
+        return copies(parsed);
+    }
+
     private static float baseCost(Step step) {
         return switch (step.base()) {
             case "function", "schedule", "execute", "return" -> 1.0F;
-            case "give" -> COMMAND_COSTS.get("give") + 0.1F * (step.count() / 64);
+            case "give" -> COMMAND_COSTS.get("give") + itemsCost(step.count());
             default -> COMMAND_COSTS.getOrDefault(step.base(), 0.5F);
         };
     }

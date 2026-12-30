@@ -476,6 +476,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("screen.potions-n-rituals.command_write.forbidden", "The Quill refuses to write this command");
         t.add("screen.potions-n-rituals.command_write.cost", "COST");
         t.add("screen.potions-n-rituals.command_write.danger", "DANGER: this price will kill you");
+        t.add("screen.potions-n-rituals.command_write.unsure", "What it copies will add to this price");
         t.add("screen.potions-n-rituals.command_write.execute", "Pay the Price");
     }
 

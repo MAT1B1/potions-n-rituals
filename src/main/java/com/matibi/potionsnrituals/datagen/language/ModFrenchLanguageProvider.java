@@ -472,6 +472,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("screen.potions-n-rituals.command_write.forbidden", "La Plume refuse d'écrire cette commande");
         t.add("screen.potions-n-rituals.command_write.cost", "COÛT");
         t.add("screen.potions-n-rituals.command_write.danger", "DANGER : ce prix vous tuera");
+        t.add("screen.potions-n-rituals.command_write.unsure", "Le contenu copié s'ajoutera à ce prix");
         t.add("screen.potions-n-rituals.command_write.execute", "Payer le Prix");
     }
 

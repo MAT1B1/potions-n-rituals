@@ -21,7 +21,9 @@ import com.matibi.potionsnrituals.util.ModItemTintSources;
 import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.network.ServerSyncPayload;
+import com.matibi.potionsnrituals.network.QuillPricePayload;
 import com.matibi.potionsnrituals.network.TimeBubblePayload;
+import com.matibi.potionsnrituals.screen.CommandWriteScreen;
 import com.matibi.potionsnrituals.ritual.RitualManager;
 import com.matibi.potionsnrituals.ritual.staging.Stage;
 import com.matibi.potionsnrituals.ritual.staging.StagingManager;
@@ -52,6 +54,9 @@ public class PotionsNRitualsClient implements ClientModInitializer {
 			StagingManager.useRemote(payload.stagings());
 			RitualManager.useRemote(payload.rituals(), context.player().registryAccess());
 			ModItemGroups.refresh();
+		});
+		ClientPlayNetworking.registerGlobalReceiver(QuillPricePayload.TYPE, (payload, context) -> {
+			if (context.client().gui.screen() instanceof CommandWriteScreen screen) screen.receivePrice(payload);
 		});
 		ClientPlayNetworking.registerGlobalReceiver(TimeBubblePayload.TYPE, (payload, context) ->
 				TimeBubbles.receive(context.player().level(), payload));

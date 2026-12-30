@@ -1,6 +1,3 @@
-À rajouter sur les effets :
-    – saut avec LiquidWalker
-
 ajouter nouveau effet:
     - metamorphose : transforme le joueur en un autre mob (avec une hotkey)
 

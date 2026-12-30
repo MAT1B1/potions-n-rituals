@@ -23,12 +23,16 @@ import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone
 import com.matibi.potionsnrituals.item.custom.talisman.AlchemicalBagItem;
 import com.matibi.potionsnrituals.miasma.MiasmaManager;
 import com.matibi.potionsnrituals.network.ModNetworking;
+import com.matibi.potionsnrituals.network.QuillPricePayload;
 import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.util.AttributeUtils;
 import com.matibi.potionsnrituals.util.CombinationUtils;
 import com.matibi.potionsnrituals.util.CommandPricing;
 import com.matibi.potionsnrituals.world.data.ModAttachments;
 import com.matibi.potionsnrituals.world.dimension.ModDimensions;
+import net.minecraft.server.permissions.PermissionSet;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -80,6 +84,7 @@ public final class RegressionTests {
         TestRegistry.register("ghost_walk_survives_removal", RegressionTests::testGhostWalkRemoval);
         TestRegistry.register("quill_price_reads_the_real_command", RegressionTests::testQuillPrice);
         TestRegistry.register("quill_is_paid_even_in_creative", RegressionTests::testQuillPayment);
+        TestRegistry.register("quill_clone_pays_what_it_copies", RegressionTests::testQuillClone);
         TestRegistry.register("infinity_takes_its_full_price", RegressionTests::testInfinityPrice);
         TestRegistry.register("infinity_ignores_cheating_effects", RegressionTests::testInfinityRefusals);
         TestRegistry.register("strong_potions_fill_fewer_arrows_and_stones", RegressionTests::testAmounts);
@@ -214,6 +219,114 @@ public final class RegressionTests {
             }
             return TestResult.pass();
         }));
+    }
+
+    /** Ce qu'un coffre contient est jugé comme si c'était écrit dans la commande. */
+    private static TestResult testQuillClone(TestContext ctx) {
+        ServerPlayer player = ctx.player();
+        ServerLevel level = ctx.level();
+        var h = ctx.helper();
+        int levels = player.experienceLevel;
+        float progress = player.experienceProgress, max = player.getMaxHealth();
+        BlockPos from = player.blockPosition().above(20), to = from.east(3);
+        String clone = "clone " + at(from) + " " + at(from) + " " + at(to);
+        ItemStack hidden = new ItemStack(Items.SHULKER_BOX);
+        hidden.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(ModItems.PHOENIX_QUILL))));
+        ItemStack full = new ItemStack(Items.SHULKER_BOX);
+        full.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.DIRT, 64))));
+        return AgingTests.withRestoredAging(player, () -> MiasmaTests.inSurvival(ctx, () -> {
+            try {
+                h.assertEquals(0.5F, paid(ctx, clone, from, to, List.of(new ItemStack(Items.DIRT, 63))), "a few items change nothing");
+                h.assertTrue(level.getBlockState(to).is(Blocks.CHEST), "the chest is copied");
+                h.assertEquals(0.7F, paid(ctx, clone, from, to, List.of(new ItemStack(Items.DIRT, 64), new ItemStack(Items.DIRT, 64))), "each stack costs as with /give");
+                h.assertEquals(0.6F, paid(ctx, clone, from, to, List.of(full)), "even inside a shulker box");
+                h.assertEquals(0.7F, paid(ctx, "execute as @s run " + clone, from, to, List.of(full)), "even behind /execute");
+                h.assertEquals(0.5F, paid(ctx, clone + " replace move", from, to, List.of(new ItemStack(Items.DIRT, 64))), "moving copies nothing");
+
+                for (ItemStack forbidden : List.of(new ItemStack(ModItems.PHOENIX_QUILL), hidden)) {
+                    h.assertEquals(0.0F, paid(ctx, clone, from, to, List.of(forbidden)), "a refused copy is free");
+                    h.assertTrue(player.getMainHandItem().is(ModItems.PHOENIX_QUILL), "the quill is kept");
+                    h.assertEquals(ModConfig.get().xp_command_price, player.experienceLevel, "so are the levels");
+                    h.assertTrue(level.getBlockState(to).isAir(), "and nothing is copied");
+                    h.assertEquals(0.0F, paid(ctx, "execute as @s run " + clone, from, to, List.of(forbidden)), "free behind /execute too");
+                    h.assertTrue(level.getBlockState(to).isAir(), "nor behind /execute");
+                }
+                paid(ctx, clone + " replace move", from, to, List.of(new ItemStack(ModItems.PHOENIX_QUILL)));
+                h.assertTrue(level.getBlockState(to).is(Blocks.CHEST) && level.getBlockState(from).isAir(), "a chest of quills can be moved");
+
+                String item = "item replace block " + at(to) + " container.0 from block " + at(from) + " container.0";
+                for (ItemStack forbidden : List.of(new ItemStack(ModItems.PHOENIX_QUILL), hidden)) {
+                    h.assertEquals(0.0F, paid(ctx, item, from, to, List.of(forbidden), true), "/item is refused too");
+                    h.assertTrue(((ChestBlockEntity) level.getBlockEntity(to)).isEmpty(), "nothing moves from chest to chest");
+                }
+                h.assertEquals(0.5F, paid(ctx, item, from, to, List.of(new ItemStack(Items.DIRT, 64)), true), "/item keeps its price");
+                h.assertFalse(((ChestBlockEntity) level.getBlockEntity(to)).isEmpty(), "and copies the rest");
+
+                h.assertTrue(quote(player, "execute summon minecraft:pig run " + clone).unsure(), "a price that cannot be known is announced as such");
+                h.assertFalse(quote(player, clone).unsure(), "the others are known");
+                chest(level, from, List.of(new ItemStack(ModItems.PHOENIX_QUILL)));
+                h.assertTrue(quote(player, clone).refused(), "a refused content is announced");
+
+                // Un opérateur, sans la Plume, copie ce qu'il veut.
+                chest(level, from, List.of(new ItemStack(ModItems.PHOENIX_QUILL)));
+                level.removeBlockEntity(to);
+                level.setBlockAndUpdate(to, Blocks.AIR.defaultBlockState());
+                level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack().withPermission(PermissionSet.ALL_PERMISSIONS), clone);
+                h.assertTrue(level.getBlockState(to).is(Blocks.CHEST), "commands typed without the quill are free");
+            } finally {
+                for (BlockPos pos : List.of(from, to)) {
+                    level.removeBlockEntity(pos);
+                    level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+                }
+                player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                AttributeUtils.changeHealthBy(player, max - player.getMaxHealth());
+                player.setExperienceLevels(levels);
+                player.experienceProgress = progress;
+            }
+            return TestResult.pass();
+        }));
+    }
+
+    private static QuillPricePayload quote(ServerPlayer player, String command) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PHOENIX_QUILL));
+        return ModNetworking.quillPrice(player, command);
+    }
+
+    private static String at(BlockPos pos) {
+        return pos.getX() + " " + pos.getY() + " " + pos.getZ();
+    }
+
+    private static void chest(ServerLevel level, BlockPos pos, List<ItemStack> content) {
+        level.removeBlockEntity(pos);
+        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(pos, Blocks.CHEST.defaultBlockState());
+        var chest = (ChestBlockEntity) level.getBlockEntity(pos);
+        for (int i = 0; i < content.size(); i++) chest.setItem(i, content.get(i).copy());
+    }
+
+    /** Copie un coffre avec la Plume et rend la part de vie max payée. */
+    private static float paid(TestContext ctx, String command, BlockPos from, BlockPos to, List<ItemStack> content) {
+        return paid(ctx, command, from, to, content, false);
+    }
+
+    private static float paid(TestContext ctx, String command, BlockPos from, BlockPos to, List<ItemStack> content, boolean target) {
+        ServerPlayer player = ctx.player();
+        chest(ctx.level(), from, content);
+        ctx.level().removeBlockEntity(to);
+        ctx.level().setBlockAndUpdate(to, Blocks.AIR.defaultBlockState());
+        if (target) chest(ctx.level(), to, List.of());
+        player.setExperienceLevels(ModConfig.get().xp_command_price);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PHOENIX_QUILL));
+        double before = player.getAttributeValue(Attributes.MAX_HEALTH);
+        BlockState untouched = ctx.level().getBlockState(to);
+        QuillPricePayload quote = ModNetworking.quillPrice(player, command);
+        ctx.helper().assertTrue(ctx.level().getBlockState(to) == untouched && player.getMainHandItem().is(ModItems.PHOENIX_QUILL), "asking the price does nothing");
+        ModNetworking.useQuill(player, command);
+        double lost = before - player.getAttributeValue(Attributes.MAX_HEALTH);
+        AttributeUtils.changeHealthBy(player, lost);
+        float share = Math.round(lost / before * 100) / 100F;
+        ctx.helper().assertEquals(quote.refused() ? 0 : Math.round(quote.cost() / before * 100) / 100F, share, "the price shown is the price paid");
+        return share;
     }
 
     private static TestResult testInfinityPrice(TestContext ctx) {
