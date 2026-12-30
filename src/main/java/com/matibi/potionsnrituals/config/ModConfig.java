@@ -647,6 +647,14 @@ public class ModConfig {
     @SerialEntry public int medusa_cooldown = 20 * 10;
     @SerialEntry public int medusa_long_cooldown = 20 * 20;
 
+    /** Rayon de la bulle, autour de celui qui arrête le temps. */
+    @SerialEntry public double chronos_range = 8.0;
+    @SerialEntry public double chronos_range_per_level = 2.0;
+    @SerialEntry public int chronos_duration = 20 * 5;
+    @SerialEntry public int chronos_short_cooldown = 20 * 30;
+    @SerialEntry public int chronos_cooldown = 20 * 60;
+    @SerialEntry public int chronos_long_cooldown = 20 * 120;
+
     @SerialEntry public double active_teleport_range = 64.0;
     @SerialEntry public double active_teleport_range_per_level = 16.0;
     @SerialEntry public int active_teleport_short_cooldown = 20;

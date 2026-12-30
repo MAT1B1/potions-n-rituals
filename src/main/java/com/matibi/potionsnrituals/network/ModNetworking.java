@@ -4,6 +4,7 @@ import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.aging.AgingManager;
 import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.helper.TimeBubbles;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
 import com.matibi.potionsnrituals.datacomponent.PersonalBookmark;
 import com.matibi.potionsnrituals.item.ModItems;
@@ -36,6 +37,7 @@ public final class ModNetworking {
         PayloadTypeRegistry.clientboundPlay().register(OreSensePayload.TYPE, OreSensePayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(EcholocationPayload.TYPE, EcholocationPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(CooldownSyncPayload.TYPE, CooldownSyncPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(TimeBubblePayload.TYPE, TimeBubblePayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(UpdateBookmarksPayload.TYPE, UpdateBookmarksPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ServerSyncPayload.TYPE, ServerSyncPayload.CODEC);
 
@@ -73,7 +75,7 @@ public final class ModNetworking {
         ItemStack quillStack = player.getMainHandItem().is(ModItems.PHOENIX_QUILL)
                 ? player.getMainHandItem()
                 : player.getOffhandItem().is(ModItems.PHOENIX_QUILL) ? player.getOffhandItem() : ItemStack.EMPTY;
-        if (quillStack.isEmpty() || Bans.refuses(quillStack, player)) return;
+        if (quillStack.isEmpty() || Bans.refuses(quillStack, player) || TimeBubbles.freezes(player)) return;
 
         String command = CommandPricing.normalize(written);
         if (command.isEmpty()) return;

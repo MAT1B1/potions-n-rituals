@@ -57,8 +57,9 @@ public final class MachinePace {
         return isMachine(level.getBlockEntity(pos), fast);
     }
 
-    /** Combien de fois cette machine doit travailler pendant ce tick : 0, 1 ou 2. */
+    /** Combien de fois cette machine doit travailler pendant ce tick : 0, 1 ou 2. Dans une bulle de Chronos, rien ne travaille. */
     public static int runs(Level level, BlockEntity machine) {
+        if (TimeBubbles.holds(level, machine.getBlockPos())) return 0;
         if (FAST.isEmpty() && FROZEN.isEmpty() || !(level instanceof ServerLevel server)) return 1;
         if (isActive(FROZEN, server, machine) && isMachine(machine, false)) return 0;
         return isActive(FAST, server, machine) && isMachine(machine, true) ? 2 : 1;

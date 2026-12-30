@@ -20,6 +20,7 @@ import com.matibi.potionsnrituals.effect.helper.MachinePace;
 import com.matibi.potionsnrituals.effect.helper.MagnetBlocks;
 import com.matibi.potionsnrituals.effect.helper.RedstoneAura;
 import com.matibi.potionsnrituals.effect.helper.SealedBlocks;
+import com.matibi.potionsnrituals.effect.helper.TimeBubbles;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientMobHandler;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientVillagerHandler;
 import com.matibi.potionsnrituals.effect.custom.ResurrectionEffect;
@@ -129,6 +130,7 @@ public class PotionsNRituals implements ModInitializer {
 		MachinePace.register();
 		MagnetBlocks.register();
 		SealedBlocks.register();
+		TimeBubbles.register();
 		ModMobDrops.register();
 	}
 }

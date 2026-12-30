@@ -28,6 +28,7 @@ public class ActiveEffectHandler {
                     if (instance == null) return;
                     // Invulnérable et capable de frapper, une statue serait sans défaut.
                     if (player.hasEffect(ModEffects.PETRIFICATION)) return;
+                    if (TimeBubbles.freezes(player)) return;
                     if (isOnCooldown(player, effectId)) return;
 
                     int amplifier = Math.max(0, instance.getAmplifier());

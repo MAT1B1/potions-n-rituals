@@ -88,6 +88,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         register("xp_life", "XP Life");
         register("zeus", "Zeus Benediction");
         register("medusa", "Medusa Benediction");
+        register("chronos", "Chronos Benediction");
         register("midas", "Midas Benediction");
         register("xp_reduction", "XP Reduction");
         register("clumsiness", "Clumsiness");

@@ -6,6 +6,7 @@ import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlock;
 import com.matibi.potionsnrituals.block.custom.disguise.DisguiseModel;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlockEntityRenderer;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
+import com.matibi.potionsnrituals.effect.helper.TimeBubbles;
 import com.matibi.potionsnrituals.entity.ModEntities;
 import com.matibi.potionsnrituals.group.ModItemGroups;
 import com.matibi.potionsnrituals.keybind.KeyInputHandler;
@@ -19,6 +20,7 @@ import com.matibi.potionsnrituals.util.ModItemTintSources;
 import com.matibi.potionsnrituals.config.Bans;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.network.ServerSyncPayload;
+import com.matibi.potionsnrituals.network.TimeBubblePayload;
 import com.matibi.potionsnrituals.ritual.RitualManager;
 import com.matibi.potionsnrituals.ritual.staging.Stage;
 import com.matibi.potionsnrituals.ritual.staging.StagingManager;
@@ -50,11 +52,14 @@ public class PotionsNRitualsClient implements ClientModInitializer {
 			RitualManager.useRemote(payload.rituals(), context.player().registryAccess());
 			ModItemGroups.refresh();
 		});
+		ClientPlayNetworking.registerGlobalReceiver(TimeBubblePayload.TYPE, (payload, context) ->
+				TimeBubbles.receive(context.player().level(), payload));
 		ClientPlayConnectionEvents.DISCONNECT.register((_, _) -> {
 			ServerSyncPayload.clientRecipes = List.of();
 			ModConfig.forgetRemote();
 			RitualManager.forgetRemote();
 			StagingManager.forgetRemote();
+			TimeBubbles.forgetRemote();
 			ModItemGroups.refresh();
 		});
 		OreSenseOverlayRenderer.register();

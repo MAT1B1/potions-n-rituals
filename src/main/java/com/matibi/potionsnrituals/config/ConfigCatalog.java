@@ -248,6 +248,8 @@ public final class ConfigCatalog {
                         time("fireball_cooldown", 60), time("fireball_short_cooldown", 60), time("fireball_long_cooldown", 60)),
                 effect("power", ModEffects.MEDUSA_BENEDICTION, blocks("medusa_range", 64), blocks("medusa_range_per_level", 32),
                         time("medusa_cooldown", 60), time("medusa_short_cooldown", 60), time("medusa_long_cooldown", 60)),
+                effect("power", ModEffects.CHRONOS_BENEDICTION, blocks("chronos_range", 32), blocks("chronos_range_per_level", 8), time("chronos_duration", 60).from(1),
+                        time("chronos_cooldown", 300), time("chronos_short_cooldown", 300), time("chronos_long_cooldown", 300)),
                 effect("power", ModEffects.ACTIVE_TP, blocks("active_teleport_range", 256), blocks("active_teleport_range_per_level", 64),
                         time("active_teleport_cooldown", 60), time("active_teleport_short_cooldown", 60), time("active_teleport_long_cooldown", 60)),
                 effect("power", ModEffects.ZEUS_BENEDICTION, blocks("zeus_range", 256), blocks("zeus_range_per_level", 64),
@@ -288,6 +290,7 @@ public final class ConfigCatalog {
         table("xp_boost_multiplier", "xp_boost_multiplier_per_level");
         table("xp_reduction_divisor", "xp_reduction_divisor_per_level");
         table("medusa_range", "medusa_range_per_level");
+        table("chronos_range", "chronos_range_per_level");
         table("active_teleport_range", "active_teleport_range_per_level");
         table("zeus_range", "zeus_range_per_level");
         return new Chapter("effects", 0xFFAA00AA, Icon.of(ModEffects.VAMPIRISM), List.copyOf(pages));

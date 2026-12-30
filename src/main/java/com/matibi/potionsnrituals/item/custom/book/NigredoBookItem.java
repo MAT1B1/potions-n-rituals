@@ -347,6 +347,12 @@ public class NigredoBookItem extends CustomBookItem {
                                                 "book.potions-n-rituals.page.medusa.explanation",
                                                 "book.potions-n-rituals.page.medusa.brew")
                                 )
+                                .subChapter(BookUtils.getEffectName(ModPotions.CHRONOS), sub ->
+                                        BookUtils.createPotionChapter(sub, ModPotions.CHRONOS,
+                                                "book.potions-n-rituals.page.chronos.resume",
+                                                "book.potions-n-rituals.page.chronos.explanation",
+                                                "book.potions-n-rituals.page.chronos.brew")
+                                )
                                 .subChapter(BookUtils.getEffectName(ModPotions.MIDAS), sub ->
                                         BookUtils.createPotionChapter(sub, ModPotions.MIDAS,
                                                 "book.potions-n-rituals.page.midas.resume",

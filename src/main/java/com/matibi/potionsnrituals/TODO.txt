@@ -2,6 +2,5 @@
     – saut avec LiquidWalker
 
 ajouter nouveau effet:
-    - Bénédiction de Chronos (active): Rappel + Materia Prima: Fige mobs et projectiles autour de vous quelques secondes. long cooldown de base (60sec)
     - metamorphose : transforme le joueur en un autre mob (avec une hotkey)
 

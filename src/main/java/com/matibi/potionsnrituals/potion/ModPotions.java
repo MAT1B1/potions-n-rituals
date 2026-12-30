@@ -202,6 +202,9 @@ public class ModPotions {
             MEDUSA = reg(ModEffects.MEDUSA_BENEDICTION, ModConfig.get().dur_basic, 0, "medusa", "medusa"),
             LONG_MEDUSA = reg(ModEffects.MEDUSA_BENEDICTION, ModConfig.get().dur_long, 0, "medusa", "long_medusa"),
 
+            CHRONOS = reg(ModEffects.CHRONOS_BENEDICTION, ModConfig.get().dur_basic, 0, "chronos", "chronos"),
+            LONG_CHRONOS = reg(ModEffects.CHRONOS_BENEDICTION, ModConfig.get().dur_long, 0, "chronos", "long_chronos"),
+
             MIDAS = reg(ModEffects.MIDAS_BENEDICTION, ModConfig.get().dur_basic, 0, "midas", "midas"),
             LONG_MIDAS = reg(ModEffects.MIDAS_BENEDICTION, ModConfig.get().dur_long, 0, "midas", "long_midas"),
 
@@ -393,6 +396,7 @@ public class ModPotions {
 
             addMix(Potions.AWKWARD, Items.SLIME_BALL, ModPotions.BOUNCING);
             addMix(ModPotions.TELEPORTATION, Items.CLOCK, ModPotions.RECALL);
+            addMix(ModPotions.RECALL, ModItems.MATERIA_PRIMA, ModPotions.CHRONOS);
             addMix(Potions.AWKWARD, Items.REDSTONE_BLOCK, ModPotions.ACTIVATION);
             addMix(Potions.AWKWARD, ModItems.BAT_WING, ModPotions.ECHOLOCATION);
             addMix(Potions.SLOW_FALLING, Items.FERMENTED_SPIDER_EYE, ModPotions.WEIGHT);
@@ -454,6 +458,7 @@ public class ModPotions {
 
             addLong(ModPotions.BOUNCING, ModPotions.LONG_BOUNCING);
             addLong(ModPotions.RECALL, ModPotions.LONG_RECALL);
+            addLong(ModPotions.CHRONOS, ModPotions.LONG_CHRONOS);
             addLong(ModPotions.ACTIVATION, ModPotions.LONG_ACTIVATION);
             addLong(ModPotions.ECHOLOCATION, ModPotions.LONG_ECHOLOCATION);
             addLong(ModPotions.WARDEN_ECHO, ModPotions.LONG_WARDEN_ECHO);

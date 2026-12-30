@@ -3,6 +3,7 @@ package com.matibi.potionsnrituals.entity;
 import com.matibi.potionsnrituals.advancement.MilestoneTrigger;
 import com.matibi.potionsnrituals.datacomponent.CapturedMob;
 import com.matibi.potionsnrituals.datacomponent.ModDataComponents;
+import com.matibi.potionsnrituals.effect.helper.TimeBubbles;
 import com.matibi.potionsnrituals.item.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -95,6 +96,7 @@ public class CaptureSphereEntity extends ThrowableItemProjectile {
     private void captureMob(@NonNull ServerLevel level, @NonNull Entity target) {
         EntityType<?> type = target.getType();
         boolean capturable = target instanceof LivingEntity
+                && !TimeBubbles.freezes(target)
                 && !(target instanceof net.minecraft.world.entity.player.Player)
                 && type.canSummon()
                 && type != net.minecraft.world.entity.EntityTypes.ENDER_DRAGON

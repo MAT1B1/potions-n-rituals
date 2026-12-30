@@ -318,6 +318,10 @@ public class ModBookLanguageHelper {
                 "\nNe la regardez pas dans les yeux !\n\nElle a le §2regard§r qui tue...",
                 "Pétrifie, si vous le souhaitez, toute entité qui croise votre regard.",
                 "Catalysez une puissante potion de §7pétrification§r avec de la §7Materia Prima§r pour transmettre la malédiction.");
+        registerPotionLines(t, "chronos",
+                "\nLe temps n'attend personne.\n\nSauf §3vous§r...",
+                "Arrête le temps autour de vous, si vous le souhaitez : créatures, joueurs, objets et blocs s'y figent. Rien ne peut y être cassé, posé ni blessé, pas même par vous.\n\nLes §3boss§r y échappent.",
+                "Mêlez de la §7Materia Prima§r à une §7potion de rappel§r : ce n'est plus vous qui remontez le temps, c'est lui qui s'arrête.");
         registerPotionLines(t, "midas",
                 "\nTout ce qui §6brille§r... coûte cher.",
                 "Transforme les armures et armes dans leurs version dorée...\n\nL'§6or§r pèse déjà lourd dans la main : impossible de sauter ou de nager.",
@@ -870,6 +874,10 @@ public class ModBookLanguageHelper {
                 "\nDo not look her in the eyes!\n\nShe has looks that §2kill§r...",
                 "Petrifies, if you wish, any entity that meets your gaze.",
                 "Catalyze a strong §7petrification potion§r with §7Materia Prima§r to transmit the curse.");
+        registerPotionLines(t, "chronos",
+                "\nTime waits for no one.\n\nExcept §3you§r...",
+                "Stops time around you, if you wish: creatures, players, items and blocks freeze. Nothing there can be broken, placed or hurt, not even by you.\n\n§3Bosses§r are not affected.",
+                "Blend §7Materia Prima§r into a §7recall potion§r: you no longer go back in time, time itself stops.");
         registerPotionLines(t, "midas",
                 "\nAll that §6glitters§r... is expensive.",
                 "Transforms armors and weapons into their golden versions...\n\n§6Gold§r already weighs on your hand: you cannot jump or swim.",

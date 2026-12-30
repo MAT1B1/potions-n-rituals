@@ -89,6 +89,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         register("xp_life", "Vie d'XP");
         register("zeus", "Bénédiction de Zeus");
         register("medusa", "Bénédiction de Méduse");
+        register("chronos", "Bénédiction de Chronos");
         register("midas", "Bénédiction de Midas");
         register("xp_reduction", "Réduction d'XP");
         register("clumsiness", "Maladresse");

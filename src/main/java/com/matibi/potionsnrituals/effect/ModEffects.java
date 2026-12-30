@@ -4,6 +4,7 @@ import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.effect.custom.*;
 import com.matibi.potionsnrituals.effect.custom.ActiveTeleportationEffect;
 import com.matibi.potionsnrituals.effect.custom.LoveEffect;
+import com.matibi.potionsnrituals.effect.custom.ChronosBenedictionEffect;
 import com.matibi.potionsnrituals.effect.custom.MedusaBenedictionEffect;
 import com.matibi.potionsnrituals.effect.custom.WardenEchoEffect;
 import com.matibi.potionsnrituals.effect.custom.ZeusBenedictionEffect;
@@ -74,6 +75,7 @@ public class ModEffects {
             XP_LIFE             = reg("xp_life",            new XpLifeEffect()),
             ZEUS_BENEDICTION    = reg("zeus",               new ZeusBenedictionEffect()),
             MEDUSA_BENEDICTION  = reg("medusa",             new MedusaBenedictionEffect()),
+            CHRONOS_BENEDICTION = reg("chronos",            new ChronosBenedictionEffect()),
             ACTIVE_TP           = reg("active_tp",          new ActiveTeleportationEffect()),
             CLUMSINESS          = reg("clumsiness",         new ClumsinessEffect()),
             COLD                = reg("cold",               new ColdEffect()),
