@@ -20,7 +20,7 @@ public class ClumsinessEffect extends MobEffect implements TerrainEffect {
     /** Le bloc glisse comme la glace, un moment. Voir DisguiseBlock. */
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
-        int ticks = Math.max(1, ModConfig.get().clumsiness_stone_duration);
+        int ticks = durationOnBlock();
         int radius = ModConfig.get().clumsiness_stone_reach + amplifier * ModConfig.get().clumsiness_stone_reach_per_level;
         for (BlockPos pos : TerrainEffect.cube(block, radius)) {
             if (isBlockNonApplicable(world, pos)) continue;
@@ -35,5 +35,10 @@ public class ClumsinessEffect extends MobEffect implements TerrainEffect {
     public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
         return !DisguiseBlock.canDisguise(world, block)
                 || !world.getBlockState(block.above()).getCollisionShape(world, block.above()).isEmpty();
+    }
+
+    @Override
+    public int durationOnBlock() {
+        return Math.max(1, ModConfig.get().clumsiness_stone_duration);
     }
 }

@@ -9,6 +9,7 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.StringUtil;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
@@ -108,16 +109,23 @@ public record AlchemicalStone(Identifier id, Holder<MobEffect> effect, int ampli
                 new ItemLore(List.of(effectName.withStyle(s -> s.withColor(color).withItalic(false)))));
     }
 
-    /** Ajoute sous l'effet ce que la pierre fait au terrain. Calculé à l'affichage : les pierres déjà possédées l'ont aussi. */
+    /** Ajoute la durée à côté de l'effet et, dessous, ce que la pierre fait au terrain. Calculé à l'affichage : les pierres déjà possédées l'ont aussi. */
     public static void registerTooltip() {
-        ItemTooltipCallback.EVENT.register((stack, _, _, lines) -> {
+        ItemTooltipCallback.EVENT.register((stack, context, _, lines) -> {
             if (!stack.is(ModItems.ALCHEMICAL_STONE)) return;
             PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
             MobEffectInstance effect = contents == null || !contents.hasEffects() ? null : contents.getAllEffects().iterator().next();
+            int ticks = effect == null || TerrainEffect.of(effect.getEffect()) == null ? 0 : TerrainEffect.of(effect.getEffect()).durationOnBlock();
+            if (ticks > 0 && lines.size() > 1) lines.set(1, withDuration(lines.get(1), ticks, context.tickRate()));
             String key = effect == null ? DESCRIPTION + "empty" : descriptionKey(effect.getEffect(), effect.getAmplifier());
             if (Language.getInstance().has(key))
                 lines.add(Math.min(2, lines.size()), Component.translatable(key).withStyle(ChatFormatting.GRAY));
         });
+    }
+
+    /** « Effet (01:00) », comme sur une potion. */
+    private static Component withDuration(Component effect, int ticks, float tickRate) {
+        return Component.translatable("potion.withDuration", effect, StringUtil.formatTickDuration(ticks, tickRate)).withStyle(effect.getStyle());
     }
 
     /** Les pierres renforcées dont l'action change ont leur propre texte, « .strong ». À n'appeler que côté client. */

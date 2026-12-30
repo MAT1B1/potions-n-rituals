@@ -50,6 +50,11 @@ public interface TerrainEffect {
         useOnBlock(world, block, duration, amplifier);
     }
 
+    /** Ticks pendant lesquels le bloc reste changé, affichés à côté de l'effet comme sur une potion. 0 : l'action est immédiate ou définitive. */
+    default int durationOnBlock() {
+        return 0;
+    }
+
     /** Vrai si l'action vise le joueur lui-même : un distributeur ne peut alors rien en faire. */
     default boolean needsPlayer() {
         return false;

@@ -83,4 +83,9 @@ public class MaskingEffect extends MobEffect implements TerrainEffect {
     public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
         return !SpectralBlock.canFade(world, block);
     }
+
+    @Override
+    public int durationOnBlock() {
+        return Math.max(1, ModConfig.get().masking_passage_duration);
+    }
 }

@@ -93,4 +93,9 @@ public class ThornsEffect extends MobEffect implements TerrainEffect {
         if (!world.getBlockState(pos).isAir()) world.destroyBlock(pos, false);
         world.setBlock(pos, spike, Block.UPDATE_ALL);
     }
+
+    @Override
+    public int durationOnBlock() {
+        return Math.max(1, ModConfig.get().thorns_stone_duration);
+    }
 }

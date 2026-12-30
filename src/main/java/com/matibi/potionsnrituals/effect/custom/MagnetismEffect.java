@@ -1,7 +1,12 @@
 package com.matibi.potionsnrituals.effect.custom;
 
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.TerrainEffect;
+import com.matibi.potionsnrituals.effect.helper.MagnetBlocks;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,7 +17,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
-public class MagnetismEffect extends MobEffect {
+public class MagnetismEffect extends MobEffect implements TerrainEffect {
     public MagnetismEffect() {
         super(MobEffectCategory.BENEFICIAL, 0xCC4444);
     }
@@ -45,5 +50,23 @@ public class MagnetismEffect extends MobEffect {
         }
 
         return true;
+    }
+
+    /** Le bloc touché attire à son tour les objets, pendant un moment. */
+    @Override
+    public void useOnBlock(ServerLevel level, BlockPos block, int duration, int amplifier) {
+        ModConfig cfg = ModConfig.get();
+        MagnetBlocks.magnetize(level, block, cfg.magnetism_stone_range + amplifier * cfg.magnetism_stone_range_per_level, durationOnBlock());
+        level.playSound(null, block, SoundEvents.LODESTONE_COMPASS_LOCK, SoundSource.BLOCKS, 1.0F, 0.8F);
+    }
+
+    @Override
+    public boolean isBlockNonApplicable(ServerLevel level, BlockPos block) {
+        return level.getBlockState(block).isAir();
+    }
+
+    @Override
+    public int durationOnBlock() {
+        return Math.max(1, ModConfig.get().magnetism_stone_duration);
     }
 }

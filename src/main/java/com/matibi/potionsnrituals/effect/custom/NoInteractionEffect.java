@@ -47,12 +47,17 @@ public class NoInteractionEffect extends MobEffect implements TerrainEffect {
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
         int radius = ModConfig.get().no_interaction_stone_reach + amplifier * ModConfig.get().no_interaction_stone_reach_per_level;
-        SealedBlocks.seal(world, block, radius, ModConfig.get().no_interaction_stone_duration);
+        SealedBlocks.seal(world, block, radius, durationOnBlock());
         world.playSound(null, block, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.5F, 0.6F);
     }
 
     @Override
     public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
         return !SealedBlocks.isUsable(world, block);
+    }
+
+    @Override
+    public int durationOnBlock() {
+        return Math.max(1, ModConfig.get().no_interaction_stone_duration);
     }
 }

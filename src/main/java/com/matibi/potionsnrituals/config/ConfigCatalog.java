@@ -235,7 +235,8 @@ public final class ConfigCatalog {
                 effect("mind", ModEffects.OBLIVION, share("inventory_forgotten")),
                 effect("mind", ModEffects.REALITY_CHECK, share("reality_check_max_slowdown")),
                 effect("mind", ModEffects.MAGNETISM,
-                        blocks("magnetism_range", 32), blocks("magnetism_range_per_level", 16), number("magnetism_pull_strength", 1)),
+                        blocks("magnetism_range", 32), blocks("magnetism_range_per_level", 16), number("magnetism_pull_strength", 1),
+                        blocks("magnetism_stone_range", 32), blocks("magnetism_stone_range_per_level", 16), time("magnetism_stone_duration", 600).from(1)),
                 effect("mind", ModEffects.ACTIVATION, number("activation_signal", 15).from(1).strict(), time("activation_stone_duration", 300).from(1)),
                 effect("mind", ModEffects.XP_BOOST, factor("xp_boost_multiplier", 10), factor("xp_boost_multiplier_per_level", 10), number("xp_boost_stone_multiplier", 20).from(1)),
                 effect("mind", ModEffects.XP_REDUCTION, factor("xp_reduction_divisor", 10).from(1), factor("xp_reduction_divisor_per_level", 10), number("xp_reduction_stone_divisor", 20).from(1), number("xp_reduction_stone_items", 8).from(1)),
@@ -283,6 +284,7 @@ public final class ConfigCatalog {
         table("warden_echo_detection_range", "warden_echo_detection_range_per_level");
         table("warden_echo_attack_range", "warden_echo_attack_range_per_level");
         table("magnetism_range", "magnetism_range_per_level");
+        table("magnetism_stone_range", "magnetism_stone_range_per_level");
         table("xp_boost_multiplier", "xp_boost_multiplier_per_level");
         table("xp_reduction_divisor", "xp_reduction_divisor_per_level");
         table("medusa_range", "medusa_range_per_level");

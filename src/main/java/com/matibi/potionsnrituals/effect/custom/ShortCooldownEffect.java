@@ -17,12 +17,17 @@ public class ShortCooldownEffect extends MobEffect implements TerrainEffect {
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
         int radius = ModConfig.get().short_cooldown_stone_reach + amplifier * ModConfig.get().short_cooldown_stone_reach_per_level;
-        MachinePace.apply(world, block, radius, ModConfig.get().short_cooldown_stone_duration, true);
+        MachinePace.apply(world, block, radius, durationOnBlock(), true);
         world.playSound(null, block, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.8F, 1.8F);
     }
 
     @Override
     public boolean isBlockNonApplicable(ServerLevel world, BlockPos block) {
         return !MachinePace.isMachine(world, block, true);
+    }
+
+    @Override
+    public int durationOnBlock() {
+        return Math.max(1, ModConfig.get().short_cooldown_stone_duration);
     }
 }

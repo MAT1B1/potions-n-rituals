@@ -484,6 +484,10 @@ public class ModConfig {
     @SerialEntry public float magnetism_range = 5.0f;
     @SerialEntry public float magnetism_range_per_level = 5.0f;
     @SerialEntry public double magnetism_pull_strength = 0.1D;
+    /** Portée du bloc aimanté par la pierre, toujours seul : un niveau de plus attire de plus loin. */
+    @SerialEntry public float magnetism_stone_range = 5.0f;
+    @SerialEntry public float magnetism_stone_range_per_level = 5.0f;
+    @SerialEntry public int magnetism_stone_duration = 20 * 60;
 
     // ── Bouncing ──────────────────────────────────────────────────────────────
     @SerialEntry public double bouncing_restitution = 0.75D;

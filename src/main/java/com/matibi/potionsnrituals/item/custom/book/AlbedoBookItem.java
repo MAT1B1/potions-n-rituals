@@ -128,6 +128,8 @@ public class AlbedoBookItem extends CustomBookItem {
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.GHOST_WALK))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ACTIVATION)),
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ACTIVATION))
+                                .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.MAGNETISM)),
+                                        s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.MAGNETISM))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.ZEUS)),
                                         s -> BookUtils.createStoneChapter(s, ModAlchemicalStone.ZEUS))
                                 .subChapter(BookUtils.getName(AlchemicalStone.getItemStack(ModAlchemicalStone.THORNS)),

@@ -17,6 +17,7 @@ import com.matibi.potionsnrituals.effect.custom.LoveEffect;
 import com.matibi.potionsnrituals.effect.custom.PetrificationEffect;
 import com.matibi.potionsnrituals.effect.helper.ActiveEffectHandler;
 import com.matibi.potionsnrituals.effect.helper.MachinePace;
+import com.matibi.potionsnrituals.effect.helper.MagnetBlocks;
 import com.matibi.potionsnrituals.effect.helper.RedstoneAura;
 import com.matibi.potionsnrituals.effect.helper.SealedBlocks;
 import com.matibi.potionsnrituals.effect.custom.brainwashing.DisorientMobHandler;
@@ -124,6 +125,7 @@ public class PotionsNRituals implements ModInitializer {
 		HeldEffects.register();
 		RedstoneAura.register();
 		MachinePace.register();
+		MagnetBlocks.register();
 		SealedBlocks.register();
 		ModMobDrops.register();
 	}

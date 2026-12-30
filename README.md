@@ -26,7 +26,7 @@ This Mod is a rework of **The Alchemist's Touch**
 
 ### Main Features
 - **60+ new potions** with new unique effects.
-- **35 Alchemical Stones**: apply some effects to the **terrain**, by hand or with a dispenser.
+- **36 Alchemical Stones**: apply some effects to the **terrain**, by hand or with a dispenser.
 - New potions uses:
   - Mix up to 3 potions into a cauldron to get a multi-effect brew (durations are shared between the bottles).
   - **Breakable potions**: keep them in your inventory, they break and apply their effect when you get hurt.
@@ -271,9 +271,11 @@ Charge them in a cauldron of potion, or in a Crafting Table: one potion surround
 
 A **dispenser** uses a charged stone on the block in front of it. If the block is not suitable, or if there is none, it keeps the stone. A dropper just drops it. The Resurrection, XP Life and Empathy Stones only work in a player's hand.
 
+When a stone changes a block for a limited time, its tooltip shows how long next to the effect, like a potion.
+
 <div align="center">
 
-A stone changes **one block**: the one you touch. A **Strong** stone does the same to every suitable block in the **3×3×3 cube** around it. Petrification and Unstable always change a single block, while Freezing and Hydrophobia start with a 3×3×3 cube and reach 5×5×5 when Strong. The config has almost always two settings for each stone: its radius, and the radius added per level. The two halves of a door or a double chest count as one.
+A stone changes **one block**: the one you touch. A **Strong** stone does the same to every suitable block in the **3×3×3 cube** around it. Petrification, Unstable and Magnetism always change a single block, while Freezing and Hydrophobia start with a 3×3×3 cube and reach 5×5×5 when Strong. The config has almost always two settings for each stone: its radius, and the radius added per level. The two halves of a door or a double chest count as one.
 
 | Stone         | Effect on Terrain                                                                       |
 |---------------|-----------------------------------------------------------------------------------------|
@@ -292,6 +294,7 @@ A stone changes **one block**: the one you touch. A **Strong** stone does the sa
 | Glowing       | The block gives light on all its free sides, underwater too, until it is broken or moved |
 | Ghost Walk    | The block looks the same, but anyone can walk through it: a secret door. It drops the original block when broken |
 | Activation    | The block acts as a block of redstone for 10 s |
+| Magnetism     | The block attracts the dropped items within 5 blocks for 1 min. They gather on top of it: on a hopper (sneak to use the stone on it), they are picked up. Strong: within 10 blocks |
 | Zeus          | Lightning strikes the block after 2 s. On a lightning rod, it gives Charged Copper |
 | Thorns        | Raises a stalagmite. It hurts and slows whoever touches it, then crumbles after 3 s. Strong: more damage |
 | Unstable      | Turns the block into lit TNT that keeps its look and explodes after 2 s. Chests and blocks as hard as obsidian are refused. To charge it in a cauldron, be quick: it smokes, then explodes. The Crafting Table is safe. Strong: bigger explosion, still a single block |

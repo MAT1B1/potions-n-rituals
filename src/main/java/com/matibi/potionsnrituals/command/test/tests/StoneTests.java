@@ -9,10 +9,12 @@ import com.matibi.potionsnrituals.command.test.TestHelper;
 import com.matibi.potionsnrituals.command.test.TestRegistry;
 import com.matibi.potionsnrituals.command.test.TestResult;
 import com.matibi.potionsnrituals.config.ModConfig;
+import com.matibi.potionsnrituals.effect.helper.MagnetBlocks;
 import com.matibi.potionsnrituals.effect.helper.RedstoneAura;
 import com.matibi.potionsnrituals.effect.ModEffects;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
+import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.recipe.AlchemicalStoneRecipe;
@@ -56,6 +58,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 /** Ce que les pierres alchimiques font au terrain. */
@@ -67,6 +70,8 @@ public final class StoneTests {
         TestRegistry.register("glowing_stone_lights_a_block", StoneTests::testGlowing);
         TestRegistry.register("masking_stone_opens_a_wall", StoneTests::testMasking);
         TestRegistry.registerAsync("activation_stone_powers_a_block", StoneTests::testActivation);
+        TestRegistry.register("magnetism_stone_attracts_items", StoneTests::testMagnetism);
+        TestRegistry.register("timed_stones_tell_their_duration", StoneTests::testDurations);
         TestRegistry.register("zeus_stone_strikes_the_block", StoneTests::testZeus);
         TestRegistry.register("thorns_stone_raises_stalagmites", StoneTests::testThorns);
         TestRegistry.register("unstable_stone_primes_a_block", StoneTests::testUnstable);
@@ -219,6 +224,80 @@ public final class StoneTests {
             helper.assertFalse(stillLit || stillPowered, "and goes out afterwards");
             cb.accept(TestResult.pass());
         });
+    }
+
+    private static TestResult testMagnetism(TestContext ctx) {
+        return MiasmaTests.onPlatform(ctx, pos -> {
+            ServerLevel level = ctx.level();
+            TestHelper h = ctx.helper();
+            ModConfig cfg = ModConfig.get();
+            TerrainEffect stone = stone(ctx, ModEffects.MAGNETISM);
+            int duration = cfg.magnetism_stone_duration;
+            float range = cfg.magnetism_stone_range, perLevel = cfg.magnetism_stone_range_per_level;
+            BlockPos magnet = pos.east(2);
+            set(ctx, magnet, Blocks.STONE.defaultBlockState());
+            Vec3 start = Vec3.atBottomCenterOf(pos.west(2));
+            ItemEntity item = new ItemEntity(level, start.x, start.y, start.z, new ItemStack(Items.APPLE), 0.0, 0.0, 0.0);
+            level.addFreshEntity(item);
+            try {
+                h.assertTrue(stone.isBlockNonApplicable(level, magnet.above()), "air keeps the stone");
+                cfg.magnetism_stone_duration = 60;
+                cfg.magnetism_stone_range = 2;
+                cfg.magnetism_stone_range_per_level = 3;
+                stone.useOnBlock(level, magnet, 1, 0);
+                run(level, item, 20);
+                h.assertTrue(item.position().distanceTo(start) < 0.1, "too far for a normal stone");
+
+                stone.useOnBlock(level, magnet, 1, 1);
+                h.assertFalse(MagnetBlocks.isMagnet(level, magnet.west()), "strong: still a single block");
+                run(level, item, 59);
+                h.assertTrue(MagnetBlocks.isMagnet(level, magnet), "the new stone gives its whole time");
+                h.assertEquals(magnet.above(), item.blockPosition(), "a strong one brings it on top of the block");
+                run(level, item, 2);
+                h.assertFalse(MagnetBlocks.isMagnet(level, magnet), "then it stops");
+
+                set(ctx, magnet, Blocks.HOPPER.defaultBlockState());
+                for (Vec3 from : List.of(start, Vec3.atBottomCenterOf(magnet.north()), Vec3.atBottomCenterOf(magnet.south(2).east()))) {
+                    ItemEntity dropped = new ItemEntity(level, from.x, from.y, from.z, new ItemStack(Items.APPLE), 0.0, 0.0, 0.0);
+                    level.addFreshEntity(dropped);
+                    stone.useOnBlock(level, magnet, 1, 1);
+                    for (int tick = 0; tick < 59 && !dropped.isRemoved(); tick++) run(level, dropped, 1);
+                    boolean collected = dropped.isRemoved();
+                    dropped.discard();
+                    h.assertTrue(collected, "an item from " + from + " goes round the rim of a hopper, which takes it: " + dropped.position());
+                }
+
+                stone.useOnBlock(level, magnet, 1, 0);
+                set(ctx, magnet, Blocks.AIR.defaultBlockState());
+                run(level, item, 1);
+                h.assertFalse(MagnetBlocks.isMagnet(level, magnet), "breaking the block frees the items");
+                return TestResult.pass();
+            } finally {
+                item.discard();
+                cfg.magnetism_stone_duration = duration;
+                cfg.magnetism_stone_range = range;
+                cfg.magnetism_stone_range_per_level = perLevel;
+            }
+        });
+    }
+
+    private static void run(ServerLevel level, ItemEntity item, int ticks) {
+        for (int i = 0; i < ticks; i++) {
+            item.tick();
+            MagnetBlocks.tick(level);
+        }
+    }
+
+    private static TestResult testDurations(TestContext ctx) {
+        ModConfig cfg = ModConfig.get();
+        Map<Holder<MobEffect>, Integer> timed = Map.of(
+                ModEffects.ACTIVATION, cfg.activation_stone_duration, ModEffects.MASKING, cfg.masking_passage_duration,
+                ModEffects.THORNS, cfg.thorns_stone_duration, ModEffects.CLUMSINESS, cfg.clumsiness_stone_duration,
+                ModEffects.SHORT_COOLDOWN, cfg.short_cooldown_stone_duration, ModEffects.LONG_COOLDOWN, cfg.long_cooldown_stone_duration,
+                ModEffects.NO_INTERACTION, cfg.no_interaction_stone_duration, ModEffects.MAGNETISM, cfg.magnetism_stone_duration);
+        for (AlchemicalStone stone : ModAlchemicalStone.ALCHEMICAL_STONE_REGISTRY)
+            ctx.helper().assertEquals(timed.getOrDefault(stone.effect(), 0), stone(ctx, stone.effect()).durationOnBlock(), stone.id() + ": duration shown");
+        return TestResult.pass();
     }
 
     private static TestResult testZeus(TestContext ctx) {

@@ -124,6 +124,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.effect.rejuvenation", "Pierre de Rajeunissement");
         addItem("alchemical_stone.effect.ghost_walk", "Pierre de Marche spectrale");
         addItem("alchemical_stone.effect.activation", "Pierre d'Activation");
+        addItem("alchemical_stone.effect.magnetism", "Pierre de Magnétisme");
         addItem("alchemical_stone.effect.zeus", "Pierre de Zeus");
         addItem("alchemical_stone.effect.thorns", "Pierre d'Épines");
         addItem("alchemical_stone.effect.unstable", "Pierre Instable");
@@ -325,6 +326,8 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.glowing", "Un bloc éclaire jusqu'à ce qu'on le casse");
         addItem("alchemical_stone.desc.ghost_walk", "Un bloc garde son aspect, mais se laisse traverser");
         addItem("alchemical_stone.desc.activation", "Un bloc alimente la redstone un moment");
+        addItem("alchemical_stone.desc.magnetism", "Un bloc attire les objets au sol, un moment");
+        addItem("alchemical_stone.desc.magnetism.strong", "Attire les objets de plus loin");
         addItem("alchemical_stone.desc.zeus", "Appelle la foudre sur un bloc. Reculez vite");
         addItem("alchemical_stone.desc.thorns", "Fait surgir une stalagmite, un court instant");
         addItem("alchemical_stone.desc.thorns.strong", "En fait surgir aussi autour, toutes plus blessantes");

@@ -128,6 +128,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.effect.rejuvenation", "Rejuvenation Stone");
         addItem("alchemical_stone.effect.ghost_walk", "Ghost Walk Stone");
         addItem("alchemical_stone.effect.activation", "Activation Stone");
+        addItem("alchemical_stone.effect.magnetism", "Magnetism Stone");
         addItem("alchemical_stone.effect.zeus", "Zeus Stone");
         addItem("alchemical_stone.effect.thorns", "Thorns Stone");
         addItem("alchemical_stone.effect.unstable", "Unstable Stone");
@@ -329,6 +330,8 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.glowing", "A block gives light until it is broken");
         addItem("alchemical_stone.desc.ghost_walk", "A block looks the same, but lets you walk through it");
         addItem("alchemical_stone.desc.activation", "A block powers redstone for a while");
+        addItem("alchemical_stone.desc.magnetism", "A block attracts dropped items for a while");
+        addItem("alchemical_stone.desc.magnetism.strong", "Attracts items from further");
         addItem("alchemical_stone.desc.zeus", "Calls lightning on a block. Step back quickly");
         addItem("alchemical_stone.desc.thorns", "Raises a stalagmite, which soon crumbles to dust");
         addItem("alchemical_stone.desc.thorns.strong", "Raises more around it, all of them sharper");

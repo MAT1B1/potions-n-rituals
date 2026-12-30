@@ -40,9 +40,14 @@ public class ActivationEffect extends MobEffect implements TerrainEffect {
         List<BlockPos> zone = TerrainEffect.cube(block, radius);
         for (BlockPos pos : zone) {
             if (level.getBlockState(pos).isAir()) continue;
-            RedstoneAura.powerBlock(level, pos, Math.max(1, ModConfig.get().activation_stone_duration));
+            RedstoneAura.powerBlock(level, pos, durationOnBlock());
             StoneParticles.around(level, DustParticleOptions.REDSTONE, pos, 20, 0.0, zone.size());
         }
         level.playSound(null, block, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.5F, 0.8F);
+    }
+
+    @Override
+    public int durationOnBlock() {
+        return Math.max(1, ModConfig.get().activation_stone_duration);
     }
 }

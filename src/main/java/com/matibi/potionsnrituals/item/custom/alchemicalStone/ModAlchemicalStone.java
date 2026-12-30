@@ -42,6 +42,8 @@ public class ModAlchemicalStone {
             GLOWING = register("glowing", MobEffects.GLOWING, 0),
             GHOST_WALK = register("ghost_walk", ModEffects.GHOST_WALK, 0),
             ACTIVATION = register("activation", ModEffects.ACTIVATION, 0),
+            MAGNETISM = register("magnetism", ModEffects.MAGNETISM, 0),
+            STRONG_MAGNETISM = register("strong_magnetism", ModEffects.MAGNETISM, 1),
             ZEUS = register("zeus", ModEffects.ZEUS_BENEDICTION, 0),
             THORNS = register("thorns", ModEffects.THORNS, 0),
             STRONG_THORNS = register("strong_thorns", ModEffects.THORNS, 1),
