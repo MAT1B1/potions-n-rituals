@@ -309,7 +309,7 @@ A stone changes **one block**: the one you touch. A **Strong** stone does the sa
 | Reactivation  | Restarts a resting trial spawner at once. Wears the Gauntlet by 8 |
 | Empathy       | Links two blocks, one stone on each: opening, lighting or pressing one does the same to the other. Works with doors, trapdoors, gates, levers, buttons, lamps, campfires and candles of the same dimension. Only works in a player's hand |
 | Hands Bound   | Nobody can use the door, chest, lever, button or workstation for 30 s |
-| Asthma        | Smothers the fire, campfire or candle you touch, or the one on top of the block |
+| Asthma        | Smothers the fire, campfire, candle, torch or lantern you touch, or the one on top of the block |
 | Brain Washing | The villager working at this block gets new trades, and keeps its level |
 | Zombie Contagion | A zombie rises from dirt or grass, a husk from sand. Kept in Peaceful |
 
@@ -393,6 +393,9 @@ Times are fractions of the ritual: `"from": 0.2, "to": 0.8` for a period, `"at":
 | `circle`     | Draws a glowing circle around the pattern                | `trace`                                                                     |
 | `blood_glow` | Lights the blood from the edge to the center             | `spread`, `color`                                                           |
 | `snuff`      | Puts out the pedestal flames                             |                                                                             |
+| `douse`      | Puts out the torches and lanterns around, from the edge to the center | `reach`                                                        |
+| `light`      | Lights those that are out, from the center to the edge   | `reach`, `soul` (`true` for blue, `false` for orange, nothing for the flame they had), `ticks` |
+| `change_flame` | Turns burning flames blue, or back to orange. Copper stays green | `reach`, `soul`                                                   |
 | `lift`       | Raises the items, spinning faster and faster             | `height`, `turns`                                                           |
 | `streams`    | Threads of light from the ingredients to the focus       |                                                                             |
 | `orb`        | A growing ball of light at the focus                     | `size`                                                                      |
@@ -404,6 +407,8 @@ Times are fractions of the ritual: `"from": 0.2, "to": 0.8` for a period, `"at":
 | `sound`      | Any sound, once or repeated                              | `sound`, `volume`, `pitch`, `pitch_end`, `every`, `every_end`               |
 
 The height of the focus is set by `focus`, in blocks.
+
+`reach` is how far past the circle torches and lanterns react, in blocks. Without it, the config decides: 8 blocks past the circle, 3 below the ritual floor and 7 above. When the ritual succeeds, they keep the state the last effect left them in: with the presets, everything around ends up lit. If it fails, every flame is back to what it was.
 
 ### Ritual trials
 
@@ -465,7 +470,9 @@ Five in-game books with custom GUI, recipes, lore, and illustrations - no wiki r
 | Syringe                 | Extract/inject potion effects from/to entities; if no potions effect is found, give a blood bag | Craft                                        |
 | Blood Bag               | Stores blood, places Blood Trail blocks                                                         | Syringe use                                  |
 | Young Blood Bag         | Blood of a baby mob. Transfused with a Syringe, it rejuvenates slightly (side effects: Paranoia) | Syringe use on a baby mob                    |
-| Echo Bottle             | Right-click an XP Life block to store up to 100 of its XP points in a Bottle o' Enchanting. Thrown, it gives them all back to the thrower; from a dispenser, it drops them as orbs. XP Boost never multiplies them | Brew an Echo Shard into a Glass Bottle. Sculk drops an Echo Shard as often as gravel drops flint (10%, more with Fortune) |
+| Torch Stick             | A torch that was never lit. Light it with a Flint and Steel once placed                         | Craft (wool + stick, no coal needed)         |
+| Unlit Torch / Lantern / Copper Lantern | Gives no light. A Flint and Steel lights it again: orange, or green for a copper lantern. A lantern also takes the flame of the torch you hold (blue from a Soul Torch) | Asthma stone. Water also puts torches out instead of breaking them |
+| Echo Bottle             | Right-click an XP Life block, or put the bottle in a dispenser facing it, to store up to 100 of its XP points in a Bottle o' Enchanting. Thrown, it gives them all back to the thrower; from a dispenser, it drops them as orbs. XP Boost never multiplies them | Brew an Echo Shard into a Glass Bottle. Sculk drops an Echo Shard as often as gravel drops flint (10%, more with Fortune) |
 | Alchemist's Ashes       | Ingredient of the Philosopher's Stone ritual                                                    | Left on the body of a player who died of old age |
 | Philosopher's Stone     | Consume it to return to Adulthood and become Ageless                                            | Ritual                                       |
 | Alchemical Nail         | Binds a mob, an item or a block to your soul (Horcrux)                                          | Craft (Philosopher's Stone + Iron Ingot)     |

@@ -221,6 +221,10 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
 
     private void generateBlocks() {
         t.add("block.potions-n-rituals.pedestal", "Piédestal");
+        t.add("block.potions-n-rituals.torch_stick", "Bâton de torche");
+        t.add("block.potions-n-rituals.unlit_torch", "Torche éteinte");
+        t.add("block.potions-n-rituals.unlit_lantern", "Lanterne éteinte");
+        t.add("block.potions-n-rituals.unlit_copper_lantern", "Lanterne de cuivre éteinte");
         t.add("block.potions-n-rituals.brewing_cauldron", "Chaudron alchimique");
         t.add("block.potions-n-rituals.miasmatic_residue", "Dépôt Miasmatique");
         t.add("block.potions-n-rituals.stalagmite", "Stalagmite");
@@ -346,7 +350,7 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.reactivation", "Relance aussitôt un générateur d'épreuve au repos");
         addItem("alchemical_stone.desc.empathy", "Une par bloc : deux portes, leviers ou lampes agissent ensemble");
         addItem("alchemical_stone.desc.no_interaction", "Une porte, un coffre ou un levier ne répond plus, un moment");
-        addItem("alchemical_stone.desc.asthma", "Étouffe un feu, un feu de camp ou une bougie");
+        addItem("alchemical_stone.desc.asthma", "Éteint feu, feu de camp, bougie, torche ou lanterne");
         addItem("alchemical_stone.desc.brainwashing", "Le villageois qui travaille à ce bloc change ses échanges");
         addItem("alchemical_stone.desc.zombie_contagion", "Un zombie sort de terre");
         addItem("alchemical_stone.block_only", "Les pierres alchimiques ne peuvent être utilisées que sur des blocs");

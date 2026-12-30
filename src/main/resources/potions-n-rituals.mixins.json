@@ -53,6 +53,8 @@
     "lock.LockHopperMixin",
     "lock.LockGolemMixin",
     "world.LivingEntityMixin",
+    "world.BucketDousesTorchMixin",
+    "world.WaterDousesTorchMixin",
     "ZombieVillagerAccessor",
     "VillagerAccessor",
     "DropExperienceBlockAccessor",

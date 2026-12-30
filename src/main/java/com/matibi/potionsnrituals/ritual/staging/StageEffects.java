@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.ritual.staging;
 
+import com.matibi.potionsnrituals.block.custom.flame.Flames;
 import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -15,6 +16,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -113,6 +115,83 @@ public final class StageEffects {
                 level.setBlock(cell, state.setValue(PedestalBlock.LIT, false), Block.UPDATE_ALL);
                 level.playSound(null, cell, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.15F, 1.4F);
             }
+        }
+    }
+
+    private static final Codec<Float> REACH = Codec.floatRange(0, 16);
+
+    /** Les torches et les lanternes des alentours s'éteignent, du bord vers le centre. {@code reach} : distance au cercle, sinon celle de la config. */
+    public record Douse(Timing timing, Optional<Float> reach) implements StageFlames.Effect {
+        public static final Type<Douse> TYPE = StageEffect.register("douse", RecordCodecBuilder.mapCodec(inst -> inst.group(
+                Timing.PERIOD.forGetter(Douse::timing),
+                REACH.optionalFieldOf("reach").forGetter(Douse::reach)
+        ).apply(inst, Douse::new)));
+
+        @Override
+        public Type<?> type() { return TYPE; }
+
+        @Override
+        public void tick(Stage stage) {
+            stage.flames.sweep(this, 0, true, pos -> stage.flames.douse(this, pos));
+        }
+
+        @Override
+        public @Nullable BlockState next(BlockState real, BlockState current) {
+            return Flames.doused(current);
+        }
+    }
+
+    /**
+     * Les torches et les lanternes éteintes s'allument, du centre vers le bord.
+     *
+     * @param soul  flamme bleue ou ordinaire ; sans précision, chacune reprend la sienne
+     * @param ticks durée de la vague au-delà de son moment
+     */
+    public record Light(Timing timing, Optional<Float> reach, Optional<Boolean> soul, int ticks) implements StageFlames.Effect {
+        public static final Type<Light> TYPE = StageEffect.register("light", RecordCodecBuilder.mapCodec(inst -> inst.group(
+                Timing.MOMENT.forGetter(Light::timing),
+                REACH.optionalFieldOf("reach").forGetter(Light::reach),
+                Codec.BOOL.optionalFieldOf("soul").forGetter(Light::soul),
+                TICKS.optionalFieldOf("ticks", 10).forGetter(Light::ticks)
+        ).apply(inst, Light::new)));
+
+        @Override
+        public Type<?> type() { return TYPE; }
+
+        @Override
+        public int lingering() { return this.ticks; }
+
+        @Override
+        public void tick(Stage stage) {
+            stage.flames.sweep(this, this.ticks, false, pos -> stage.flames.light(this, pos));
+        }
+
+        @Override
+        public @Nullable BlockState next(BlockState real, BlockState current) {
+            if (Flames.doused(current) != null) return null;
+            return this.soul.isEmpty() && Flames.doused(real) != null ? real : Flames.burning(real, this.soul.orElse(false));
+        }
+    }
+
+    /** Les flammes allumées passent au bleu ({@code soul}) ou reviennent à l'orange, du centre vers le bord. */
+    public record ChangeFlame(Timing timing, Optional<Float> reach, boolean soul) implements StageFlames.Effect {
+        public static final Type<ChangeFlame> TYPE = StageEffect.register("change_flame", RecordCodecBuilder.mapCodec(inst -> inst.group(
+                Timing.PERIOD.forGetter(ChangeFlame::timing),
+                REACH.optionalFieldOf("reach").forGetter(ChangeFlame::reach),
+                Codec.BOOL.optionalFieldOf("soul", true).forGetter(ChangeFlame::soul)
+        ).apply(inst, ChangeFlame::new)));
+
+        @Override
+        public Type<?> type() { return TYPE; }
+
+        @Override
+        public void tick(Stage stage) {
+            stage.flames.sweep(this, 0, false, pos -> stage.flames.change(this, pos, this.soul));
+        }
+
+        @Override
+        public @Nullable BlockState next(BlockState real, BlockState current) {
+            return Flames.doused(current) == null ? null : Flames.burning(current, this.soul);
         }
     }
 
@@ -345,7 +424,7 @@ public final class StageEffects {
     /** Charge les effets du mod : une classe imbriquée ne s'enregistre qu'une fois chargée. */
     private static final class Loaded {
         private static final List<StageEffect.Type<?>> TYPES = List.of(
-                Circle.TYPE, BloodGlow.TYPE, Snuff.TYPE, Lift.TYPE, Streams.TYPE, Orb.TYPE,
+                Circle.TYPE, BloodGlow.TYPE, Snuff.TYPE, Douse.TYPE, Light.TYPE, ChangeFlame.TYPE, Lift.TYPE, Streams.TYPE, Orb.TYPE,
                 Converge.TYPE, Lightning.TYPE, Beam.TYPE, Shockwave.TYPE, Burst.TYPE, Sound.TYPE);
     }
 }

@@ -33,12 +33,17 @@ public class EchoBottleItem extends Item {
                 || !(context.getLevel().getBlockEntity(pos) instanceof DisguiseBlockEntity disguise) || disguise.xp() <= 0)
             return InteractionResult.PASS;
 
-        if (context.getLevel() instanceof ServerLevel level) {
-            ItemStack filled = new ItemStack(Items.EXPERIENCE_BOTTLE);
-            filled.set(ModDataComponents.STORED_XP, DisguiseBlock.drainXp(level, pos, disguise, Math.max(1, ModConfig.get().xp_bottle_points)));
-            player.setItemInHand(context.getHand(), ItemUtils.createFilledResult(stack, player, filled));
-            level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 1.0F, 1.0F);
-        }
+        if (context.getLevel() instanceof ServerLevel level)
+            player.setItemInHand(context.getHand(), ItemUtils.createFilledResult(stack, player, fillFrom(level, pos)));
         return InteractionResult.SUCCESS;
+    }
+
+    /** Retire de quoi remplir une fiole à la réserve d'XP en {@code pos}, ou ne rend rien si ce n'en est pas une. */
+    static ItemStack fillFrom(ServerLevel level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof DisguiseBlockEntity disguise) || disguise.xp() <= 0) return ItemStack.EMPTY;
+        ItemStack filled = new ItemStack(Items.EXPERIENCE_BOTTLE);
+        filled.set(ModDataComponents.STORED_XP, DisguiseBlock.drainXp(level, pos, disguise, Math.max(1, ModConfig.get().xp_bottle_points)));
+        level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+        return filled;
     }
 }

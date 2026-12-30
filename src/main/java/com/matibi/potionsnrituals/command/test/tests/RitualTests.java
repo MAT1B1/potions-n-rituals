@@ -23,6 +23,7 @@ import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import com.matibi.potionsnrituals.ritual.staging.Stage;
 import com.matibi.potionsnrituals.ritual.staging.StageEffect;
 import com.matibi.potionsnrituals.ritual.staging.StageEffects;
+import com.matibi.potionsnrituals.ritual.staging.StageFlames;
 import com.matibi.potionsnrituals.ritual.staging.Staging;
 import com.matibi.potionsnrituals.ritual.staging.StagingManager;
 import com.matibi.potionsnrituals.ritual.staging.Timing;
@@ -46,14 +47,19 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public final class RitualTests {
 
@@ -72,6 +78,7 @@ public final class RitualTests {
         TestRegistry.register("ritual_trial_defend", RitualTests::testTrialDefend);
         TestRegistry.register("ritual_locks_pedestals", RitualTests::testPedestalLock);
         TestRegistry.register("ritual_night_takes_any_bed", RitualTests::testNightBeds);
+        TestRegistry.register("ritual_staging_flames", RitualTests::testStagingFlames);
         TestRegistry.registerAsync("ritual_staging_plays", RitualTests::testStagingPlays);
         //TestRegistry.registerAsync("ritual_json_loads", RitualTests::testJsonLoad);
         //TestRegistry.registerAsync("ritual_pattern_matches", RitualTests::testPatternMatch);
@@ -203,6 +210,84 @@ public final class RitualTests {
         return TestResult.pass();
     }
 
+    /** Autour du cercle, les flammes bleuissent, s'éteignent, se rallument, et gardent leur état final si le rituel aboutit. */
+    private static TestResult testStagingFlames(TestContext ctx) {
+        return inTheSky(ctx, center -> {
+            var h = ctx.helper();
+            ServerLevel level = ctx.level();
+            Ritual night = RitualManager.getAllRituals().get(ModUtils.id("summon_night"));
+            List<BlockPos> spots = List.of(center, center.east(), center.west(), center.south(), center.north());
+            List<BlockState> real = List.of(Blocks.TORCH.defaultBlockState(), Blocks.LANTERN.defaultBlockState(), Blocks.SOUL_LANTERN.defaultBlockState(),
+                    Blocks.COPPER_LANTERN.weathering().exposed().defaultBlockState(), ModBlocks.UNLIT_LANTERN.defaultBlockState());
+            for (int i = 0; i < spots.size(); i++) {
+                level.setBlockAndUpdate(spots.get(i).below(), Blocks.STONE.defaultBlockState());
+                level.setBlockAndUpdate(spots.get(i), real.get(i));
+            }
+            Supplier<List<Block>> seen = () -> spots.stream().map(pos -> level.getBlockState(pos).getBlock()).toList();
+            Block copper = real.get(3).getBlock();
+            List<Block> out = List.of(ModBlocks.UNLIT_TORCH, ModBlocks.UNLIT_LANTERN, ModBlocks.UNLIT_LANTERN, ModBlocks.UNLIT_COPPER_LANTERN, ModBlocks.UNLIT_LANTERN);
+
+            Stage stage = new Stage(level, night, center, 100, 0);
+            for (int tick = 1; tick <= 30; tick++) stage.advance(tick);
+            h.assertEquals(List.of(Blocks.SOUL_TORCH, Blocks.SOUL_LANTERN, Blocks.SOUL_LANTERN, copper, ModBlocks.UNLIT_LANTERN), seen.get(), "blue, except copper and what does not burn");
+            stage.advance(96);
+            h.assertEquals(out, seen.get(), "all out before the end, even after a jump in time");
+            for (int tick = 97; tick <= 114; tick++) stage.advance(tick);
+            h.assertEquals(List.of(Blocks.TORCH, Blocks.LANTERN, Blocks.SOUL_LANTERN, copper, Blocks.LANTERN), seen.get(), "lit again, each with its own flame");
+            List<BlockState> settled = new ArrayList<>(real.subList(0, 4));
+            settled.add(Blocks.LANTERN.defaultBlockState());
+            stage.end(true);
+            h.assertEquals(settled, spots.stream().map(level::getBlockState).toList(), "a success keeps the last state");
+
+            // Le serveur arrive au même état depuis les vrais blocs, y compris quand un rituel finit au bleu ou dans le noir.
+            double radius = Stage.radius(Stage.cells(night, center), center);
+            level.setBlockAndUpdate(spots.getLast(), real.getLast());
+            StageFlames.settle(level, stage.staging, center, radius);
+            h.assertEquals(settled, spots.stream().map(level::getBlockState).toList(), "the server agrees");
+            StageFlames.settle(level, new Staging(0, 3, List.of(new StageEffects.ChangeFlame(Timing.at(1), Optional.empty(), true))), center, radius);
+            h.assertEquals(List.of(Blocks.SOUL_TORCH, Blocks.SOUL_LANTERN, Blocks.SOUL_LANTERN, copper, Blocks.SOUL_LANTERN), seen.get(), "blue stays blue");
+            Staging dark = new Staging(0, 3, List.of(new StageEffects.Douse(Timing.at(1), Optional.empty())));
+            StageFlames.settle(level, dark, center, radius);
+            h.assertEquals(out, seen.get(), "out stays out");
+
+            // La portée vient de la config, sauf si la mise en scène en demande une.
+            ModConfig config = ModConfig.get();
+            int reach = config.ritual_flame_reach, below = config.ritual_flame_below;
+            BlockPos aside = center.offset(2, 0, 0), under = center.offset(2, -1, 2);
+            try {
+                config.ritual_flame_reach = 1;
+                config.ritual_flame_below = 0;
+                level.setBlockAndUpdate(aside, Blocks.LANTERN.defaultBlockState());
+                level.setBlockAndUpdate(under, Blocks.LANTERN.defaultBlockState());
+                StageFlames.settle(level, dark, center, 0.5);
+                h.assertTrue(level.getBlockState(aside).is(Blocks.LANTERN), "too far");
+                StageFlames.settle(level, new Staging(0, 3, List.of(new StageEffects.Douse(Timing.at(1), Optional.of(3F)))), center, 0.5);
+                h.assertTrue(level.getBlockState(aside).is(ModBlocks.UNLIT_LANTERN), "the staging asks for more");
+                h.assertTrue(level.getBlockState(under).is(Blocks.LANTERN), "too low");
+                config.ritual_flame_reach = 8;
+                config.ritual_flame_below = 1;
+                StageFlames.settle(level, dark, center, 0.5);
+                h.assertTrue(level.getBlockState(under).is(ModBlocks.UNLIT_LANTERN), "within reach again");
+            } finally {
+                config.ritual_flame_reach = reach;
+                config.ritual_flame_below = below;
+            }
+            for (int i = 0; i < spots.size(); i++) level.setBlockAndUpdate(spots.get(i), real.get(i));
+
+            // Un rituel interrompu à côté d'un autre : les vrais blocs reviennent, sauf celui qu'on a remplacé.
+            Stage first = new Stage(level, night, center, 100, 0), second = new Stage(level, night, center, 100, 0);
+            first.advance(30);
+            second.advance(30);
+            second.advance(96);
+            h.assertEquals(out, seen.get(), "the second one puts out the flames of the first");
+            level.setBlockAndUpdate(center, Blocks.GLASS.defaultBlockState());
+            first.end(false);
+            second.end(false);
+            h.assertEquals(Blocks.GLASS, level.getBlockState(center).getBlock(), "a replaced block stays");
+            h.assertEquals(real.subList(1, 5), spots.subList(1, 5).stream().map(level::getBlockState).toList(), "the others are back");
+        });
+    }
+
     /** Le rituel de la nuit : flammes éteintes en route, résultat à l'heure, puis un final qui n'empêche pas de recommencer. */
     private static void testStagingPlays(TestContext ctx, Consumer<TestResult> cb) {
         ServerLevel level = ctx.level();
@@ -214,6 +299,8 @@ public final class RitualTests {
         }
         for (BlockPos cell : cells)
             pedestal(level, cell, new ItemStack(cell.equals(center) ? Items.BED.red() : Items.INK_SAC));
+        BlockPos lantern = center.offset(1, 0, 1);
+        level.setBlock(lantern, ModBlocks.UNLIT_LANTERN.defaultBlockState(), Block.UPDATE_CLIENTS);
         BlockPos first = cells.getFirst();
         level.setBlockAndUpdate(first, level.getBlockState(first).setValue(PedestalBlock.LIT, true));
         RitualTriggerManager.tryTriggerRitual(level, first, Ritual.Catalysts.IGNITE);
@@ -224,6 +311,7 @@ public final class RitualTests {
                 if (level.getBlockEntity(cell) instanceof PedestalBlockEntity pedestal) pedestal.clearItem();
                 level.setBlock(cell, Blocks.AIR.defaultBlockState(), 2);
             }
+            level.setBlock(lantern, Blocks.AIR.defaultBlockState(), 2);
             cb.accept(result);
         };
         if (controllers(level, center).size() != 1 || !level.getBlockState(center).getValue(PedestalBlock.LIT)) {
@@ -242,8 +330,11 @@ public final class RitualTests {
                     done.accept(TestResult.fail("The ritual should be over, with its ending playing"));
                     return;
                 }
-                ctx.helper().waitTicks(80, () -> done.accept(controllers(level, center).isEmpty()
-                        ? TestResult.pass() : TestResult.fail("The controller stays after the ending")));
+                ctx.helper().waitTicks(80, () -> {
+                    if (!controllers(level, center).isEmpty()) done.accept(TestResult.fail("The controller stays after the ending"));
+                    else done.accept(level.getBlockState(lantern).is(Blocks.LANTERN)
+                            ? TestResult.pass() : TestResult.fail("The lantern should stay lit"));
+                });
             });
         });
     }

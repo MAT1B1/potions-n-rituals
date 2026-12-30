@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.datagen;
 
+import net.minecraft.tags.ItemTags;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.item.ModItems;
@@ -70,6 +71,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                                 .of(Fluids.WATER))
                     ))
                     .save(output);
+
+                // Sans charbon, contrairement à la torche : il reste à l'allumer.
+                shaped(RecipeCategory.DECORATIONS, ModBlocks.TORCH_STICK, 4)
+                        .pattern("W").pattern("S")
+                        .define('W', ItemTags.WOOL)
+                        .define('S', Items.STICK)
+                        .unlockedBy("has_wool", has(ItemTags.WOOL))
+                        .save(output);
 
                 shapeless(RecipeCategory.MISC, ModItems.MATERIA_PRIMA, 8)
                         .requires(ModItems.SALT)

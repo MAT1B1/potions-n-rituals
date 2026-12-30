@@ -1,0 +1,8 @@
+[
+  {
+    "type": "potions-n-rituals:fill_echo_bottle"
+  },
+  {
+    "type": "minecraft:drop_item"
+  }
+]

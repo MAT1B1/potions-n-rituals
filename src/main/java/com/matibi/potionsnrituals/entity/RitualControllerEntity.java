@@ -12,6 +12,7 @@ import com.matibi.potionsnrituals.ritual.RitualManager;
 import com.matibi.potionsnrituals.ritual.datagen.Ritual;
 import com.matibi.potionsnrituals.ritual.staging.Stage;
 import com.matibi.potionsnrituals.ritual.staging.StageEffect;
+import com.matibi.potionsnrituals.ritual.staging.StageFlames;
 import com.matibi.potionsnrituals.ritual.staging.Staging;
 import com.matibi.potionsnrituals.ritual.staging.StagingManager;
 import com.matibi.potionsnrituals.ritual.trial.Trial;
@@ -109,7 +110,10 @@ public class RitualControllerEntity extends Entity {
         }
 
         if (this.isAccomplished()) {
-            if (--this.afterglow <= 0) this.discard();
+            if (--this.afterglow <= 0) {
+                this.settleFlames();
+                this.discard();
+            }
             return;
         }
 
@@ -172,6 +176,13 @@ public class RitualControllerEntity extends Entity {
         for (StageEffect effect : this.staging.effects())
             if (effect.timing().start(duration) == this.currentTicks)
                 effect.begin(level, Stage.cells(ritual, this.centerPos));
+    }
+
+    /** Les torches et les lanternes gardent l'état où la mise en scène les laisse. */
+    private void settleFlames() {
+        Ritual ritual = this.recipeId == null ? null : RitualManager.getAllRituals().get(this.recipeId);
+        if (ritual == null || this.centerPos == null || !(this.level() instanceof ServerLevel level)) return;
+        StageFlames.settle(level, StagingManager.of(ritual), this.centerPos, Stage.radius(Stage.cells(ritual, this.centerPos), this.centerPos));
     }
 
     private TrialScene scene(ServerLevel level, Ritual ritual) {
@@ -249,7 +260,7 @@ public class RitualControllerEntity extends Entity {
     @Override
     public void onClientRemoval() {
         super.onClientRemoval();
-        if (this.stage != null) this.stage.end();
+        if (this.stage != null) this.stage.end(this.isAccomplished());
     }
 
     @Override
@@ -346,6 +357,7 @@ public class RitualControllerEntity extends Entity {
                 this.entityData.set(ACCOMPLISHED, true);
                 this.afterglow = StagingManager.of(ritual).afterglow(this.entityData.get(MAX_DURATION));
                 if (this.afterglow > 0) return;
+                this.settleFlames();
             } else {
                 this.breakRitual(serverLevel, failure);
             }

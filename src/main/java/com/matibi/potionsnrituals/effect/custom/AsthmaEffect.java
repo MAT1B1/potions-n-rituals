@@ -1,5 +1,6 @@
 package com.matibi.potionsnrituals.effect.custom;
 
+import com.matibi.potionsnrituals.block.custom.flame.Flames;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.TerrainEffect;
 import net.minecraft.core.BlockPos;
@@ -19,7 +20,7 @@ public class AsthmaEffect extends MobEffect implements TerrainEffect {
         super(MobEffectCategory.HARMFUL, 0x5A5A5A);
     }
 
-    /** Étouffe un feu, un feu de camp ou une bougie. */
+    /** Étouffe un feu, un feu de camp, une bougie, une torche ou une lanterne. */
     @Override
     public void useOnBlock(ServerLevel world, BlockPos block, int duration, int amplifier) {
         int radius = ModConfig.get().asthma_stone_reach + amplifier * ModConfig.get().asthma_stone_reach_per_level;
@@ -32,7 +33,8 @@ public class AsthmaEffect extends MobEffect implements TerrainEffect {
                     world.setBlockAndUpdate(pos, state.setValue(CampfireBlock.LIT, false));
                 }
                 case AbstractCandleBlock _ -> AbstractCandleBlock.extinguish(null, state, world, pos);
-                default -> world.removeBlock(pos, false);
+                case BaseFireBlock _ -> world.removeBlock(pos, false);
+                default -> world.setBlockAndUpdate(pos, Flames.doused(state));
             }
             world.sendParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 5, 0.25, 0.2, 0.25, 0.01);
         }
@@ -50,6 +52,7 @@ public class AsthmaEffect extends MobEffect implements TerrainEffect {
     }
 
     private static boolean isBurning(BlockState state) {
-        return state.getBlock() instanceof BaseFireBlock || CampfireBlock.isLitCampfire(state) || AbstractCandleBlock.isLit(state);
+        return state.getBlock() instanceof BaseFireBlock || CampfireBlock.isLitCampfire(state) || AbstractCandleBlock.isLit(state)
+                || Flames.doused(state) != null;
     }
 }

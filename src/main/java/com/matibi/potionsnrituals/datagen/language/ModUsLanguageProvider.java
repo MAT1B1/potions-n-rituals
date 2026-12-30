@@ -225,6 +225,10 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
 
     private void generateBlocks() {
         t.add("block.potions-n-rituals.pedestal", "Pedestal");
+        t.add("block.potions-n-rituals.torch_stick", "Torch Stick");
+        t.add("block.potions-n-rituals.unlit_torch", "Unlit Torch");
+        t.add("block.potions-n-rituals.unlit_lantern", "Unlit Lantern");
+        t.add("block.potions-n-rituals.unlit_copper_lantern", "Unlit Copper Lantern");
         t.add("block.potions-n-rituals.brewing_cauldron", "Brewing Cauldron");
         t.add("block.potions-n-rituals.miasmatic_residue", "Miasmatic Residue");
         t.add("block.potions-n-rituals.stalagmite", "Stalagmite");
@@ -350,7 +354,7 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         addItem("alchemical_stone.desc.reactivation", "Restarts a resting trial spawner at once");
         addItem("alchemical_stone.desc.empathy", "One per block: two doors, levers or lamps act together");
         addItem("alchemical_stone.desc.no_interaction", "A door, chest or lever stops responding for a while");
-        addItem("alchemical_stone.desc.asthma", "Smothers a fire, campfire or candle");
+        addItem("alchemical_stone.desc.asthma", "Smothers a fire, campfire, candle, torch or lantern");
         addItem("alchemical_stone.desc.brainwashing", "The villager working at this block changes its trades");
         addItem("alchemical_stone.desc.zombie_contagion", "A zombie rises from the ground");
         addItem("alchemical_stone.block_only", "Runes can only be used on blocks");

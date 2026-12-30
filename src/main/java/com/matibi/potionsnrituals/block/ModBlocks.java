@@ -1,5 +1,12 @@
 package com.matibi.potionsnrituals.block;
 
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.core.Direction;
+import com.matibi.potionsnrituals.block.custom.flame.UnlitCopperLanternBlock;
+import com.matibi.potionsnrituals.block.custom.flame.UnlitLanternBlock;
+import com.matibi.potionsnrituals.block.custom.flame.UnlitWallTorchBlock;
+import com.matibi.potionsnrituals.block.custom.flame.UnlitTorchBlock;
 import com.matibi.potionsnrituals.PotionsNRituals;
 import com.matibi.potionsnrituals.block.custom.BagExitBlock;
 import com.matibi.potionsnrituals.block.custom.BagWallBlock;
@@ -106,7 +113,41 @@ public class ModBlocks {
 
     public static final List<DisguiseBlock> DISGUISES = List.of(VEILED, SLIPPERY, XP_STORE, XP_ORE, LOOT_ORE);
 
-    private static DisguiseBlock regDisguise(String name, UnaryOperator<BlockBehaviour.Properties> settings) {
+/** Torches et lanternes sans flamme : tout de l'original, sauf la lumière. */
+public static final Block
+        TORCH_STICK = regUnlit("torch_stick", Blocks.TORCH, UnlitTorchBlock::new),
+        TORCH_STICK_WALL = regUnlit("torch_stick_wall", Blocks.TORCH, properties -> new UnlitWallTorchBlock(likeStanding(properties, TORCH_STICK))),
+        UNLIT_TORCH = regUnlit("unlit_torch", Blocks.TORCH, UnlitTorchBlock::new),
+        UNLIT_WALL_TORCH = regUnlit("unlit_wall_torch", Blocks.TORCH, properties -> new UnlitWallTorchBlock(likeStanding(properties, UNLIT_TORCH))),
+        UNLIT_LANTERN = regUnlit("unlit_lantern", Blocks.LANTERN, UnlitLanternBlock::new),
+        UNLIT_COPPER_LANTERN = regUnlit("unlit_copper_lantern", Blocks.COPPER_LANTERN.waxed().unaffected(), UnlitCopperLanternBlock::new);
+
+static {
+    registerTorchItem("torch_stick", TORCH_STICK, TORCH_STICK_WALL);
+    registerTorchItem("unlit_torch", UNLIT_TORCH, UNLIT_WALL_TORCH);
+    Registry.register(BuiltInRegistries.ITEM, ModUtils.id("unlit_lantern"), new BlockItem(UNLIT_LANTERN, blockItem("unlit_lantern")));
+    Registry.register(BuiltInRegistries.ITEM, ModUtils.id("unlit_copper_lantern"), new BlockItem(UNLIT_COPPER_LANTERN,
+            blockItem("unlit_copper_lantern").component(DataComponents.BLOCK_STATE, UnlitCopperLanternBlock.NEW)));
+}
+
+private static Block regUnlit(String name, Block original, Function<BlockBehaviour.Properties, Block> function) {
+    return Registry.register(BuiltInRegistries.BLOCK, ModUtils.id(name), function.apply(BlockBehaviour.Properties.ofFullCopy(original)
+            .lightLevel(_ -> 0).setId(ResourceKey.create(Registries.BLOCK, ModUtils.id(name)))));
+}
+
+private static BlockBehaviour.Properties likeStanding(BlockBehaviour.Properties properties, Block standing) {
+    return properties.overrideLootTable(standing.getLootTable()).overrideDescription(standing.getDescriptionId());
+}
+
+private static Item.Properties blockItem(String name) {
+    return new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, ModUtils.id(name)));
+}
+
+private static void registerTorchItem(String name, Block standing, Block wall) {
+    Registry.register(BuiltInRegistries.ITEM, ModUtils.id(name), new StandingAndWallBlockItem(standing, wall, Direction.DOWN, blockItem(name)));
+}
+
+private static DisguiseBlock regDisguise(String name, UnaryOperator<BlockBehaviour.Properties> settings) {
         return regDisguise(name, settings, DisguiseBlock::new);
     }
 

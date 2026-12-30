@@ -93,6 +93,10 @@ public class ModItemGroups {
                         entries.accept(ModItems.CAPTURE_SPHERE);
 
                         entries.accept(ModBlocks.PEDESTAL);
+                        entries.accept(ModBlocks.TORCH_STICK);
+                        entries.accept(ModBlocks.UNLIT_TORCH);
+                        entries.accept(ModBlocks.UNLIT_LANTERN);
+                        entries.accept(ModBlocks.UNLIT_COPPER_LANTERN);
 
                         entries.accept(ModItems.SYRINGE);
                         entries.accept(ModItems.BLOOD_BAG);

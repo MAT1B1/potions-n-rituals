@@ -46,6 +46,9 @@ public final class Stage {
     private final List<BlockPos> blood = new ArrayList<>();
     private final List<BlockPos> others = new ArrayList<>();
 
+    /** Les torches et les lanternes des alentours. */
+    final StageFlames flames = new StageFlames(this);
+
     private static final int ALERT_COLOR = 0xFF2010;
     /** Part du chemin que l'objet fait en un tick, en retombant ou en remontant. */
     private static final float SINKING = 0.12F;
@@ -103,6 +106,7 @@ public final class Stage {
         if (tick <= this.now) return;
         this.now = tick;
         this.readCells();
+        this.flames.nextTick();
         for (StageEffect effect : this.staging.effects())
             effect.tick(this);
         this.showTrials();
@@ -133,8 +137,9 @@ public final class Stage {
             }
     }
 
-    public void end() {
+    public void end(boolean accomplished) {
         this.over = true;
+        this.flames.restore(accomplished);
     }
 
     /** Les objets des piédestaux suivent-ils encore ce rituel ? */
@@ -162,6 +167,10 @@ public final class Stage {
 
     public int tick() {
         return this.now;
+    }
+
+    int previousTick() {
+        return this.previous;
     }
 
     public float time(float partialTicks) {

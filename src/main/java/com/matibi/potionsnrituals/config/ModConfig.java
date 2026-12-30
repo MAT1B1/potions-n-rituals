@@ -222,6 +222,12 @@ public class ModConfig {
     @SerialEntry public int aging_quill_penalty = 12000;
     @SerialEntry public int aging_ritual_penalty = 12000;
 
+    // ── Rituels ─────────────────────────────────────────────────────────────────────────
+    /** Jusqu'où les torches et les lanternes réagissent : au-delà du cercle, sous le sol du rituel et au-dessus. */
+    @SerialEntry public int ritual_flame_reach = 8;
+    @SerialEntry public int ritual_flame_below = 3;
+    @SerialEntry public int ritual_flame_above = 7;
+
     // ── Miasma ──────────────────────────────────────────────────────────────────────────
     // Tous les taux sont en points de pourcentage (jauge de 0 à 100).
     @SerialEntry public boolean miasma_enabled = true;

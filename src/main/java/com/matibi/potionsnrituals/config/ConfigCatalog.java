@@ -138,6 +138,8 @@ public final class ConfigCatalog {
                         blocks("pocket_dimension_width", 16).from(1), blocks("pocket_dimension_length", 16).from(1),
                         blocks("pocket_dimension_height", 16).from(1)),
                 page("nether", ModItems.NETHER_SEAL_BREAKER, toggle("nether_open")),
+                page("rituals", ModBlocks.UNLIT_LANTERN.asItem(),
+                        blocks("ritual_flame_reach", 16), blocks("ritual_flame_below", 16), blocks("ritual_flame_above", 16)),
                 page("lightning", ModItems.CHARGED_COPPER,
                         time("lightning_attractor_min_threshold", 120), time("lightning_attractor_max_threshold", 120))
         ));
