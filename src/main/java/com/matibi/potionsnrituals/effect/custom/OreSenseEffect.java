@@ -1,9 +1,7 @@
 package com.matibi.potionsnrituals.effect.custom;
 
-import com.matibi.potionsnrituals.block.custom.disguise.DisguiseBlock;
 import com.matibi.potionsnrituals.config.ModConfig;
-import com.matibi.potionsnrituals.effect.helper.Ore;
-import com.matibi.potionsnrituals.effect.helper.OreBlocks;
+import com.matibi.potionsnrituals.effect.helper.OreScan;
 import com.matibi.potionsnrituals.network.OreSensePayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
@@ -16,11 +14,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
-
-import java.util.Map;
+import org.jspecify.annotations.Nullable;
 
 public class OreSenseEffect extends MobEffect {
 
@@ -39,70 +35,27 @@ public class OreSenseEffect extends MobEffect {
 
         int range = ModConfig.get().ore_scan_range + amplifier * ModConfig.get().ore_scan_range_per_level;
 
-        ScanResult[] scan = scanForOres(world, player, range);
-        ScanResult inView  = scan[0];
-        ScanResult offView = scan[1];
-        float angle = computeAngle(player, offView.closestPos());
+        OreScan.Result scan = OreScan.closest(world, player.blockPosition(), player.getEyePosition(), player.getLookAngle(), range);
+        OreScan.Found inView = scan.inView(), offView = scan.offView();
 
         ServerPlayNetworking.send(player, new OreSensePayload(
-                inView.intensity(),  inView.block(),
-                offView.intensity(), offView.block(), angle
+                intensity(inView, range),  block(inView),
+                intensity(offView, range), block(offView), offView == null ? 0.0f : computeAngle(player, offView.pos())
         ));
         return true;
     }
 
-    /**
-     * Une seule passe sur le cube : [0] = meilleur minerai dans le cône de regard (dot > 0.3), [1] = hors du cône.
-     * Les blocs hors des chunks chargés sont ignorés pour ne jamais forcer leur chargement.
-     */
-    private static ScanResult[] scanForOres(ServerLevel world, ServerPlayer player, int range) {
-        Vec3 eyePos  = player.getEyePosition();
-        Vec3 lookVec = player.getLookAngle();
-        BlockPos playerPos = player.blockPosition();
+    /** De 1 au contact à 0 en limite de portée, ou sans minerai. */
+    private static float intensity(OreScan.@Nullable Found ore, int range) {
+        if (ore == null) return 0.0f;
+        return range <= 1 ? 1.0f : (float) Math.clamp(1.0 - (Math.sqrt(ore.distSq()) - 1.0) / (range - 1.0), 0.0, 1.0);
+    }
 
-        double[] closestDistSq = {Double.MAX_VALUE, Double.MAX_VALUE};
-        Block[] closestBlock = {Blocks.AIR, Blocks.AIR};
-        Map<Block, Integer> added = OreBlocks.of(ModConfig.get());
-        BlockPos[] closestPos = {null, null};
-
-        for (BlockPos pos : BlockPos.betweenClosed(
-                playerPos.offset(-range, -range, -range),
-                playerPos.offset(range, range, range)
-        )) {
-            if (!world.hasChunkAt(pos)) continue;
-
-            BlockState state = world.getBlockState(pos);
-            // Un minerai chargé par une pierre se détecte comme les autres.
-            if (state.getBlock() instanceof DisguiseBlock) state = DisguiseBlock.original(world, pos);
-            if (Ore.of(state) == null && !added.containsKey(state.getBlock())) continue;
-
-            Vec3 center = Vec3.atCenterOf(pos);
-            int index = center.subtract(eyePos).normalize().dot(lookVec) > 0.3 ? 0 : 1;
-
-            double distSq = eyePos.distanceToSqr(center);
-            if (distSq < closestDistSq[index]) {
-                closestDistSq[index] = distSq;
-                closestBlock[index]  = state.getBlock();
-                closestPos[index]    = pos.immutable();
-            }
-        }
-
-        ScanResult[] results = new ScanResult[2];
-        for (int i = 0; i < 2; i++) {
-            if (closestPos[i] == null) {
-                results[i] = new ScanResult(0.0f, closestBlock[i], null);
-                continue;
-            }
-            double dist = Math.sqrt(closestDistSq[i]);
-            float intensity = range <= 1 ? 1.0f
-                    : (float) Math.clamp(1.0 - (dist - 1.0) / (range - 1.0), 0.0, 1.0);
-            results[i] = new ScanResult(intensity, closestBlock[i], closestPos[i]);
-        }
-        return results;
+    private static Block block(OreScan.@Nullable Found ore) {
+        return ore == null ? Blocks.AIR : ore.block();
     }
 
     private static float computeAngle(ServerPlayer player, BlockPos pos) {
-        if (pos == null) return 0.0f;
         Vec3 toOre = Vec3.atCenterOf(pos).subtract(player.getEyePosition());
         double oreYaw    = Math.atan2(-toOre.x, toOre.z);
         double playerYaw = Math.toRadians(player.getYRot());
@@ -126,6 +79,4 @@ public class OreSenseEffect extends MobEffect {
 
         super.onMobRemoved(level, mob, amplifier, reason);
     }
-
-    private record ScanResult(float intensity, Block block, BlockPos closestPos) {}
 }

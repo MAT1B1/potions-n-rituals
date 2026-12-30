@@ -7,6 +7,7 @@ import com.matibi.potionsnrituals.command.test.TestRegistry;
 import com.matibi.potionsnrituals.command.test.TestResult;
 import com.matibi.potionsnrituals.command.test.TestContext;
 import com.matibi.potionsnrituals.command.test.TestHelper;
+import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.config.ModConfig;
 import com.matibi.potionsnrituals.effect.ActiveEffect;
 import com.matibi.potionsnrituals.effect.ModEffects;
@@ -14,6 +15,8 @@ import com.matibi.potionsnrituals.effect.custom.EcholocationEffect;
 import com.matibi.potionsnrituals.effect.custom.LoveEffect;
 import com.matibi.potionsnrituals.effect.custom.WardenEchoEffect;
 import com.matibi.potionsnrituals.effect.helper.ActiveEffectHandler;
+import com.matibi.potionsnrituals.effect.helper.Ore;
+import com.matibi.potionsnrituals.effect.helper.OreScan;
 import com.matibi.potionsnrituals.item.ModItems;
 import com.matibi.potionsnrituals.potion.ModPotions;
 import com.matibi.potionsnrituals.recipe.CombinationRecipe;
@@ -21,6 +24,8 @@ import com.matibi.potionsnrituals.util.CombinationUtils;
 import com.matibi.potionsnrituals.world.data.ModAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -62,6 +67,7 @@ public final class EffectTests {
         // Normal effects
         TestRegistry.registerAsync("ghost_walk_phases_blocks", EffectTests::testGhostWalkPhasing);
         TestRegistry.register("ore_sense_detects_ores", EffectTests::testOreSenseDetection);
+        TestRegistry.register("ore_scan_finds_what_reading_every_block_finds", EffectTests::testOreScan);
         TestRegistry.registerAsync("berserk_increases_damage", EffectTests::testBerserkDamage);
         TestRegistry.register("vampirism_heals_on_hit", EffectTests::testVampirismHeal);
         TestRegistry.register("thorns_damages_attacker", EffectTests::testThornsDamage);
@@ -245,6 +251,56 @@ public final class EffectTests {
         helper.assertTrue(stunInst.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL, "STUN should be harmful");
         helper.clearEffects();
         return TestResult.pass();
+    }
+
+    /** Des minerais semés au hasard, sur plusieurs zones de 16 blocs : la recherche rapide trouve les mêmes qu'une lecture bloc par bloc. */
+    private static TestResult testOreScan(TestContext ctx) {
+        var h = ctx.helper();
+        ServerLevel level = ctx.level();
+        RandomSource random = RandomSource.create(7);
+        BlockPos center = ctx.player().blockPosition().above(30);
+        Vec3 eye = Vec3.atCenterOf(center).add(0, 0.62, 0);
+        List<BlockPos> placed = new ArrayList<>();
+        try {
+            for (int count = 0; count < 40; count++) {
+                BlockPos pos = center.offset(random.nextInt(25) - 12, random.nextInt(25) - 12, random.nextInt(25) - 12);
+                if (level.isEmptyBlock(pos)) {
+                    level.setBlock(pos, (count % 3 == 0 ? Blocks.COAL_ORE : count % 3 == 1 ? Blocks.ANCIENT_DEBRIS : Blocks.STONE).defaultBlockState(), 2);
+                    placed.add(pos);
+                }
+                if (count % 8 != 0) continue;
+                for (int range : new int[]{0, 5, 12, 20})
+                    for (Vec3 look : List.of(new Vec3(1, 0, 0), new Vec3(0, -1, 0), new Vec3(-0.6, 0, 0.8))) {
+                        OreScan.Result found = OreScan.closest(level, center, eye, look, range);
+                        String where = count + " blocks, range " + range + ", look " + look;
+                        h.assertEquals(everyBlock(level, center, eye, look, range, true), found.inView() == null ? null : found.inView().pos(), "in view: " + where);
+                        h.assertEquals(everyBlock(level, center, eye, look, range, false), found.offView() == null ? null : found.offView().pos(), "elsewhere: " + where);
+                    }
+            }
+            // Un minerai chargé par une pierre, tout contre les yeux.
+            BlockPos hidden = center.above();
+            level.setBlock(hidden, Blocks.IRON_ORE.defaultBlockState(), 2);
+            placed.add(hidden);
+            ModBlocks.VEILED.disguise(level, hidden, 0);
+            OreScan.Found iron = OreScan.closest(level, center, eye, new Vec3(0, 1, 0), 5).inView();
+            h.assertTrue(iron != null && iron.pos().equals(hidden) && iron.block() == Blocks.IRON_ORE, "an ore hidden by a stone");
+        } finally {
+            placed.forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2));
+        }
+        return TestResult.pass();
+    }
+
+    private static BlockPos everyBlock(ServerLevel level, BlockPos center, Vec3 eye, Vec3 look, int range, boolean inView) {
+        BlockPos closest = null;
+        double best = Double.MAX_VALUE;
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-range, -range, -range), center.offset(range, range, range))) {
+            Vec3 middle = Vec3.atCenterOf(pos);
+            if (Ore.of(level.getBlockState(pos)) == null || middle.subtract(eye).normalize().dot(look) > 0.3 != inView) continue;
+            if (eye.distanceToSqr(middle) >= best) continue;
+            best = eye.distanceToSqr(middle);
+            closest = pos.immutable();
+        }
+        return closest;
     }
 
     private static TestResult testOreSenseDetection(TestContext ctx) {
