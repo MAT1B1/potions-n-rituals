@@ -225,7 +225,7 @@ public final class RitualTests {
             }
             Supplier<List<Block>> seen = () -> spots.stream().map(pos -> level.getBlockState(pos).getBlock()).toList();
             Block copper = real.get(3).getBlock();
-            List<Block> out = List.of(ModBlocks.UNLIT_TORCH, ModBlocks.UNLIT_LANTERN, ModBlocks.UNLIT_LANTERN, ModBlocks.UNLIT_COPPER_LANTERN, ModBlocks.UNLIT_LANTERN);
+            List<Block> out = List.of(ModBlocks.UNLIT_TORCH, ModBlocks.UNLIT_LANTERN, ModBlocks.UNLIT_LANTERN, ModBlocks.UNLIT_COPPER_LANTERN.weathering().exposed(), ModBlocks.UNLIT_LANTERN);
 
             Stage stage = new Stage(level, night, center, 100, 0);
             for (int tick = 1; tick <= 30; tick++) stage.advance(tick);

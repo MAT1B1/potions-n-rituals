@@ -230,6 +230,13 @@ public class ModUsLanguageProvider extends FabricLanguageProvider {
         t.add("block.potions-n-rituals.unlit_torch", "Unlit Torch");
         t.add("block.potions-n-rituals.unlit_lantern", "Unlit Lantern");
         t.add("block.potions-n-rituals.unlit_copper_lantern", "Unlit Copper Lantern");
+        t.add("block.potions-n-rituals.unlit_exposed_copper_lantern", "Unlit Exposed Copper Lantern");
+        t.add("block.potions-n-rituals.unlit_weathered_copper_lantern", "Unlit Weathered Copper Lantern");
+        t.add("block.potions-n-rituals.unlit_oxidized_copper_lantern", "Unlit Oxidized Copper Lantern");
+        t.add("block.potions-n-rituals.unlit_waxed_copper_lantern", "Unlit Waxed Copper Lantern");
+        t.add("block.potions-n-rituals.unlit_waxed_exposed_copper_lantern", "Unlit Waxed Exposed Copper Lantern");
+        t.add("block.potions-n-rituals.unlit_waxed_weathered_copper_lantern", "Unlit Waxed Weathered Copper Lantern");
+        t.add("block.potions-n-rituals.unlit_waxed_oxidized_copper_lantern", "Unlit Waxed Oxidized Copper Lantern");
         t.add("block.potions-n-rituals.brewing_cauldron", "Brewing Cauldron");
         t.add("block.potions-n-rituals.miasmatic_residue", "Miasmatic Residue");
         t.add("block.potions-n-rituals.stalagmite", "Stalagmite");

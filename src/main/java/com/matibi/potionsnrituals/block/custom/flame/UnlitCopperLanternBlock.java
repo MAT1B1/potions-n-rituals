@@ -1,42 +1,34 @@
 package com.matibi.potionsnrituals.block.custom.flame;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.BlockItemStateProperties;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.WeatheringCopper;
 import org.jspecify.annotations.NonNull;
 
-/** Un seul bloc pour les huit lanternes de cuivre : il retient, posé comme en objet, l'oxydation et la cire de celle qu'on a éteinte. */
-public class UnlitCopperLanternBlock extends UnlitLanternBlock {
+/** Déclaré comme cuivre : Minecraft s'occupe de l'oxydation, de la hache, de la cire et de la foudre. Les cirées sont de simples UnlitLanternBlock. */
+public class UnlitCopperLanternBlock extends UnlitLanternBlock implements WeatheringCopper {
 
-    public static final EnumProperty<WeatherState> OXIDATION = EnumProperty.create("oxidation", WeatherState.class);
-    public static final BooleanProperty WAXED = BooleanProperty.create("waxed");
+    private final WeatherState oxidation;
 
-    /** Porté d'office par l'objet : une lanterne neuve et une lanterne ramassée s'empilent. */
-    public static final BlockItemStateProperties NEW = BlockItemStateProperties.EMPTY.with(OXIDATION, WeatherState.UNAFFECTED).with(WAXED, false);
-
-    public UnlitCopperLanternBlock(Properties properties) {
+    public UnlitCopperLanternBlock(WeatherState oxidation, Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(OXIDATION, WeatherState.UNAFFECTED).setValue(WAXED, false));
+        this.oxidation = oxidation;
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.@NonNull Builder<Block, BlockState> builder) {
-        super.createBlockStateDefinition(builder);
-        builder.add(OXIDATION, WAXED);
+    protected void randomTick(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, @NonNull RandomSource random) {
+        changeOverTime(state, level, pos, random);
     }
 
     @Override
-    protected @NonNull ItemStack getCloneItemStack(@NonNull LevelReader level, @NonNull BlockPos pos, @NonNull BlockState state, boolean includeData) {
-        ItemStack stack = super.getCloneItemStack(level, pos, state, includeData);
-        stack.set(DataComponents.BLOCK_STATE, NEW.with(OXIDATION, state).with(WAXED, state));
-        return stack;
+    protected boolean isRandomlyTicking(@NonNull BlockState state) {
+        return WeatheringCopper.getNext(this).isPresent();
+    }
+
+    @Override
+    public @NonNull WeatherState getAge() {
+        return oxidation;
     }
 }

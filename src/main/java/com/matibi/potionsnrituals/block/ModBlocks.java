@@ -20,6 +20,7 @@ import com.matibi.potionsnrituals.block.custom.pedestal.PedestalBlock;
 import com.matibi.potionsnrituals.block.custom.cauldron.BrewingCauldronBlock;
 import com.matibi.potionsnrituals.block.custom.spectral.SpectralBlock;
 import com.matibi.potionsnrituals.util.ModUtils;
+import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,6 +34,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.WeatheringCopperCollection;
 import net.minecraft.world.level.material.PushReaction;
 
 import java.util.ArrayList;
@@ -119,15 +121,24 @@ public static final Block
         TORCH_STICK_WALL = regUnlit("torch_stick_wall", Blocks.TORCH, properties -> new UnlitWallTorchBlock(likeStanding(properties, TORCH_STICK))),
         UNLIT_TORCH = regUnlit("unlit_torch", Blocks.TORCH, UnlitTorchBlock::new),
         UNLIT_WALL_TORCH = regUnlit("unlit_wall_torch", Blocks.TORCH, properties -> new UnlitWallTorchBlock(likeStanding(properties, UNLIT_TORCH))),
-        UNLIT_LANTERN = regUnlit("unlit_lantern", Blocks.LANTERN, UnlitLanternBlock::new),
-        UNLIT_COPPER_LANTERN = regUnlit("unlit_copper_lantern", Blocks.COPPER_LANTERN.waxed().unaffected(), UnlitCopperLanternBlock::new);
+        UNLIT_LANTERN = regUnlit("unlit_lantern", Blocks.LANTERN, UnlitLanternBlock::new);
+
+/** Une par oxydation, cirée ou non, comme les lanternes de cuivre allumées. */
+private static final WeatheringCopperCollection<String> UNLIT_COPPER_LANTERNS =
+        WeatheringCopperCollection.prefixWithState(WeatheringCopperCollection.create("copper_lantern")).map("unlit_"::concat);
+public static final WeatheringCopperCollection<Block> UNLIT_COPPER_LANTERN = WeatheringCopperCollection.registerBlocks(UNLIT_COPPER_LANTERNS,
+        (name, block, properties) -> Registry.register(BuiltInRegistries.BLOCK, ModUtils.id(name),
+                block.apply(properties.setId(ResourceKey.create(Registries.BLOCK, ModUtils.id(name))))),
+        (_, properties) -> new UnlitLanternBlock(properties), UnlitCopperLanternBlock::new,
+        oxidation -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_LANTERN.weathering().pick(oxidation)).lightLevel(_ -> 0));
 
 static {
     registerTorchItem("torch_stick", TORCH_STICK, TORCH_STICK_WALL);
     registerTorchItem("unlit_torch", UNLIT_TORCH, UNLIT_WALL_TORCH);
     Registry.register(BuiltInRegistries.ITEM, ModUtils.id("unlit_lantern"), new BlockItem(UNLIT_LANTERN, blockItem("unlit_lantern")));
-    Registry.register(BuiltInRegistries.ITEM, ModUtils.id("unlit_copper_lantern"), new BlockItem(UNLIT_COPPER_LANTERN,
-            blockItem("unlit_copper_lantern").component(DataComponents.BLOCK_STATE, UnlitCopperLanternBlock.NEW)));
+    WeatheringCopperCollection.registerItems(UNLIT_COPPER_LANTERNS, UNLIT_COPPER_LANTERN,
+            (name, block) -> Registry.register(BuiltInRegistries.ITEM, ModUtils.id(name), new BlockItem(block, blockItem(name))));
+    OxidizableBlocksRegistry.registerWeatheringCopperBlocks(UNLIT_COPPER_LANTERN);
 }
 
 private static Block regUnlit(String name, Block original, Function<BlockBehaviour.Properties, Block> function) {

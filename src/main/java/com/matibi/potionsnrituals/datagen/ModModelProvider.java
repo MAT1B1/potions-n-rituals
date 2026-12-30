@@ -1,13 +1,6 @@
 package com.matibi.potionsnrituals.datagen;
 
-import java.util.EnumMap;
-import java.util.Map;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
-import net.minecraft.client.renderer.item.ItemModel;
-import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TextureMapping;
-import com.matibi.potionsnrituals.block.custom.flame.UnlitCopperLanternBlock;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import com.matibi.potionsnrituals.block.custom.BloodTrailBlock;
 import com.matibi.potionsnrituals.block.custom.MiasmaticResidueBlock;
@@ -61,7 +54,7 @@ public class ModModelProvider extends FabricModelProvider {
         generateUnlitTorchModels(gen, ModBlocks.TORCH_STICK, ModBlocks.TORCH_STICK_WALL);
         generateUnlitTorchModels(gen, ModBlocks.UNLIT_TORCH, ModBlocks.UNLIT_WALL_TORCH);
         gen.createLantern(ModBlocks.UNLIT_LANTERN);
-        generateUnlitCopperLanternModels(gen);
+        ModBlocks.UNLIT_COPPER_LANTERN.zipUnwaxedWaxed(gen::createCopperLantern);
         // Invisibles : un modèle vide suffit, sans aucune texture. Les blocs déguisés prennent celui de leur original : voir DisguiseModel.
         List<Block> unseenBlocks = new ArrayList<>(ModBlocks.DISGUISES);
         unseenBlocks.addAll(List.of(ModBlocks.STONE_GLOW, ModBlocks.SPECTRAL));
@@ -330,28 +323,6 @@ private static void generateUnlitTorchModels(BlockModelGenerators gen, Block sta
             BlockModelGenerators.plainVariant(ModelTemplates.WALL_TORCH_UNLIT.create(wall, texture, gen.modelOutput)))
             .with(BlockModelGenerators.ROTATION_TORCH));
     gen.registerSimpleFlatItemModel(standing);
-}
-
-/** Une image par oxydation, pour le bloc comme pour l'objet ; la cire ne se voit pas. */
-private static void generateUnlitCopperLanternModels(BlockModelGenerators gen) {
-    Map<WeatherState, ItemModel.Unbaked> items = new EnumMap<>(WeatherState.class);
-    for (WeatherState state : WeatherState.values()) {
-        String name = unlitCopperLantern(state);
-        TextureMapping texture = new TextureMapping().put(TextureSlot.LANTERN, new Material(ModUtils.id("block/" + name)));
-        ModelTemplates.LANTERN.create(ModUtils.id("block/" + name), texture, gen.modelOutput);
-        ModelTemplates.HANGING_LANTERN.create(ModUtils.id("block/" + name + "_hanging"), texture, gen.modelOutput);
-        Identifier item = ModUtils.id("item/" + name);
-        items.put(state, ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(item, TextureMapping.layer0(new Material(item)), gen.modelOutput)));
-    }
-    gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.UNLIT_COPPER_LANTERN)
-            .with(PropertyDispatch.initial(BlockStateProperties.HANGING, UnlitCopperLanternBlock.OXIDATION).generate((hanging, state) ->
-                    BlockModelGenerators.plainVariant(ModUtils.id("block/" + unlitCopperLantern(state) + (hanging ? "_hanging" : ""))))));
-    gen.itemModelOutput.accept(ModBlocks.UNLIT_COPPER_LANTERN.asItem(),
-            ItemModelUtils.selectBlockItemProperty(UnlitCopperLanternBlock.OXIDATION, items.get(WeatherState.UNAFFECTED), items));
-}
-
-private static String unlitCopperLantern(WeatherState state) {
-    return "unlit_" + (state == WeatherState.UNAFFECTED ? "" : state.getSerializedName() + "_") + "copper_lantern";
 }
 
 private static Identifier createPedestalFireModel(BlockModelGenerators gen) {

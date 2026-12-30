@@ -1,6 +1,13 @@
 {
   "values": [
     "potions-n-rituals:unlit_lantern",
-    "potions-n-rituals:unlit_copper_lantern"
+    "potions-n-rituals:unlit_copper_lantern",
+    "potions-n-rituals:unlit_exposed_copper_lantern",
+    "potions-n-rituals:unlit_weathered_copper_lantern",
+    "potions-n-rituals:unlit_oxidized_copper_lantern",
+    "potions-n-rituals:unlit_waxed_copper_lantern",
+    "potions-n-rituals:unlit_waxed_exposed_copper_lantern",
+    "potions-n-rituals:unlit_waxed_weathered_copper_lantern",
+    "potions-n-rituals:unlit_waxed_oxidized_copper_lantern"
   ]
 }

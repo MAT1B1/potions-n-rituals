@@ -226,6 +226,13 @@ public class ModFrenchLanguageProvider extends FabricLanguageProvider {
         t.add("block.potions-n-rituals.unlit_torch", "Torche éteinte");
         t.add("block.potions-n-rituals.unlit_lantern", "Lanterne éteinte");
         t.add("block.potions-n-rituals.unlit_copper_lantern", "Lanterne de cuivre éteinte");
+        t.add("block.potions-n-rituals.unlit_exposed_copper_lantern", "Lanterne de cuivre exposé éteinte");
+        t.add("block.potions-n-rituals.unlit_weathered_copper_lantern", "Lanterne de cuivre érodé éteinte");
+        t.add("block.potions-n-rituals.unlit_oxidized_copper_lantern", "Lanterne de cuivre oxydé éteinte");
+        t.add("block.potions-n-rituals.unlit_waxed_copper_lantern", "Lanterne de cuivre ciré éteinte");
+        t.add("block.potions-n-rituals.unlit_waxed_exposed_copper_lantern", "Lanterne de cuivre exposé ciré éteinte");
+        t.add("block.potions-n-rituals.unlit_waxed_weathered_copper_lantern", "Lanterne de cuivre érodé ciré éteinte");
+        t.add("block.potions-n-rituals.unlit_waxed_oxidized_copper_lantern", "Lanterne de cuivre oxydé ciré éteinte");
         t.add("block.potions-n-rituals.brewing_cauldron", "Chaudron alchimique");
         t.add("block.potions-n-rituals.miasmatic_residue", "Dépôt Miasmatique");
         t.add("block.potions-n-rituals.stalagmite", "Stalagmite");

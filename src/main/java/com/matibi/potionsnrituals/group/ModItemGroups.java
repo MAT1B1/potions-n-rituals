@@ -7,6 +7,7 @@ import com.matibi.potionsnrituals.item.custom.alchemicalStone.AlchemicalStone;
 import com.matibi.potionsnrituals.item.custom.alchemicalStone.ModAlchemicalStone;
 import com.matibi.potionsnrituals.mixin.CreativeModeTabsAccessor;
 import com.matibi.potionsnrituals.util.ModUtils;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -15,6 +16,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -94,9 +96,6 @@ public class ModItemGroups {
 
                         entries.accept(ModBlocks.PEDESTAL);
                         entries.accept(ModBlocks.TORCH_STICK);
-                        entries.accept(ModBlocks.UNLIT_TORCH);
-                        entries.accept(ModBlocks.UNLIT_LANTERN);
-                        entries.accept(ModBlocks.UNLIT_COPPER_LANTERN);
 
                         entries.accept(ModItems.SYRINGE);
                         entries.accept(ModItems.BLOOD_BAG);
@@ -122,6 +121,12 @@ public class ModItemGroups {
 
     public static void register() {
         PotionsNRituals.LOGGER.info("Registering mod groups for " + PotionsNRituals.MOD_ID);
+        // Chaque version éteinte suit la dernière des versions allumées qui la donnent.
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
+            entries.insertAfter(Items.COPPER_TORCH, ModBlocks.UNLIT_TORCH);
+            entries.insertAfter(Items.SOUL_LANTERN, ModBlocks.UNLIT_LANTERN);
+            entries.insertAfter(Items.COPPER_LANTERN.waxed().oxidized(), ModBlocks.UNLIT_COPPER_LANTERN.map(ItemStack::new).asList());
+        });
     }
 
     /** Fait relire la config aux onglets du mode créatif, la prochaine fois qu'on les ouvre. */

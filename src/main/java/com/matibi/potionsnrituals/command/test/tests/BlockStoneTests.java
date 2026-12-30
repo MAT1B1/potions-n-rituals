@@ -3,8 +3,6 @@ package com.matibi.potionsnrituals.command.test.tests;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.item.BucketItem;
-import net.minecraft.core.component.DataComponents;
-import com.matibi.potionsnrituals.block.custom.flame.UnlitCopperLanternBlock;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownExperienceBottle;
 import net.minecraft.world.level.block.entity.BrewingStandBlockEntity;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -74,6 +72,7 @@ import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.entity.trialspawner.TrialSpawner;
 import net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState;
 import net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -84,6 +83,7 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import java.util.ArrayList;
 
 import java.util.List;
 import java.util.Map;
@@ -110,6 +110,7 @@ public final class BlockStoneTests {
         TestRegistry.register("no_interaction_stone_seals_blocks", BlockStoneTests::testNoInteraction);
         TestRegistry.register("asthma_stone_smothers_fires", BlockStoneTests::testAsthma);
         TestRegistry.register("torches_and_lanterns_go_out_and_light_again", BlockStoneTests::testUnlit);
+        TestRegistry.register("unlit_copper_lantern_ages_like_copper", BlockStoneTests::testUnlitCopper);
         TestRegistry.register("water_puts_torches_out", BlockStoneTests::testDrownedTorch);
         TestRegistry.register("brainwashing_stone_changes_trades", BlockStoneTests::testBrainwashing);
         TestRegistry.register("zombie_contagion_stone_raises_zombies", BlockStoneTests::testZombies);
@@ -909,21 +910,16 @@ public final class BlockStoneTests {
 
             for (Object[] step : new Object[][]{
                     {ModBlocks.UNLIT_LANTERN, Items.SOUL_TORCH, Blocks.SOUL_LANTERN}, {ModBlocks.UNLIT_LANTERN, Items.TORCH, Blocks.LANTERN},
-                    {ModBlocks.UNLIT_LANTERN, Items.COPPER_TORCH, Blocks.LANTERN}, {ModBlocks.UNLIT_COPPER_LANTERN, Items.SOUL_TORCH, copper.weathering().unaffected()},
+                    {ModBlocks.UNLIT_LANTERN, Items.COPPER_TORCH, Blocks.LANTERN}, {ModBlocks.UNLIT_COPPER_LANTERN.weathering().unaffected(), Items.SOUL_TORCH, copper.weathering().unaffected()},
                     {ModBlocks.TORCH_STICK, Items.FLINT_AND_STEEL, Blocks.TORCH}}) {
                 set(ctx, pos, (Block) step[0]);
                 h.assertEquals(1, use(ctx, pos, (Item) step[1]).getCount(), "the flame is not used up");
                 h.assertEquals(step[2], at(ctx, pos), step[0] + " lit with " + step[1]);
             }
 
-            StoneTests.set(ctx, pos, unlitCopper(WeatherState.WEATHERED, true));
-            List<ItemStack> drops = Block.getDrops(level.getBlockState(pos), level, pos, null, ctx.player(), ItemStack.EMPTY);
-            h.assertEquals(1, drops.size(), "it drops itself");
-            h.assertEquals(level.getBlockState(pos), drops.getFirst().get(DataComponents.BLOCK_STATE).apply(ModBlocks.UNLIT_COPPER_LANTERN.defaultBlockState()), "with its oxidation and wax");
-            StoneTests.set(ctx, pos, unlitCopper(WeatherState.UNAFFECTED, false));
-            h.assertTrue(ItemStack.isSameItemSameComponents(new ItemStack(ModBlocks.UNLIT_COPPER_LANTERN),
-                    Block.getDrops(level.getBlockState(pos), level, pos, null, ctx.player(), ItemStack.EMPTY).getFirst()), "a new one stacks with a mined one");
-            for (Block unlit : List.of(ModBlocks.TORCH_STICK, ModBlocks.TORCH_STICK_WALL, ModBlocks.UNLIT_TORCH, ModBlocks.UNLIT_WALL_TORCH, ModBlocks.UNLIT_LANTERN))
+            List<Block> unlitBlocks = new ArrayList<>(ModBlocks.UNLIT_COPPER_LANTERN.asList());
+            unlitBlocks.addAll(List.of(ModBlocks.TORCH_STICK, ModBlocks.TORCH_STICK_WALL, ModBlocks.UNLIT_TORCH, ModBlocks.UNLIT_WALL_TORCH, ModBlocks.UNLIT_LANTERN));
+            for (Block unlit : unlitBlocks)
                 h.assertTrue(Block.getDrops(unlit.defaultBlockState(), level, pos, null, ctx.player(), ItemStack.EMPTY).getFirst().is(unlit.asItem()), unlit + " drops itself");
             return TestResult.pass();
         }));
@@ -962,8 +958,39 @@ public final class BlockStoneTests {
     }
 
     private static BlockState unlitCopper(WeatherState oxidation, boolean waxed) {
-        return ModBlocks.UNLIT_COPPER_LANTERN.defaultBlockState()
-                .setValue(UnlitCopperLanternBlock.OXIDATION, oxidation).setValue(UnlitCopperLanternBlock.WAXED, waxed);
+        return (waxed ? ModBlocks.UNLIT_COPPER_LANTERN.waxed() : ModBlocks.UNLIT_COPPER_LANTERN.weathering()).pick(oxidation).defaultBlockState();
+    }
+
+    /** Éteinte, une lanterne de cuivre reste du cuivre : hache, rayon de miel, foudre, temps qui passe et pierres. */
+    private static TestResult testUnlitCopper(TestContext ctx) {
+        return MiasmaTests.onPlatform(ctx, pos -> MiasmaTests.inSurvival(ctx, () -> {
+            ServerLevel level = ctx.level();
+            TestHelper h = ctx.helper();
+            BlockState hanging = unlitCopper(WeatherState.WEATHERED, false).setValue(LanternBlock.HANGING, true);
+            set(ctx, pos.above(), Blocks.STONE);
+            StoneTests.set(ctx, pos, hanging);
+            use(ctx, pos, Items.HONEYCOMB);
+            h.assertEquals(unlitCopper(WeatherState.WEATHERED, true).setValue(LanternBlock.HANGING, true), level.getBlockState(pos), "a honeycomb waxes it");
+            use(ctx, pos, Items.IRON_AXE);
+            h.assertEquals(hanging, level.getBlockState(pos), "an axe takes the wax off first");
+            use(ctx, pos, Items.IRON_AXE);
+            h.assertEquals(unlitCopper(WeatherState.EXPOSED, false).setValue(LanternBlock.HANGING, true), level.getBlockState(pos), "then one stage of oxidation");
+            use(ctx, pos, ModItems.OXYDATION);
+            h.assertEquals(hanging, level.getBlockState(pos), "an oxidation fragment puts it back");
+            StoneTests.stone(ctx, ModEffects.SENESCENCE).useOnBlock(level, pos, 1, 0);
+            h.assertTrue(at(ctx, pos) == ModBlocks.UNLIT_COPPER_LANTERN.weathering().oxidized(), "senescence oxidizes it");
+            StoneTests.stone(ctx, ModEffects.REJUVENATION).useOnBlock(level, pos, 1, 0);
+            h.assertEquals(hanging, level.getBlockState(pos), "rejuvenation cleans it");
+            set(ctx, pos.above(), Blocks.AIR);
+
+            BlockState fresh = unlitCopper(WeatherState.UNAFFECTED, false);
+            StoneTests.set(ctx, pos, fresh);
+            for (int i = 0; i < 5000 && level.getBlockState(pos) == fresh; i++) fresh.randomTick(level, pos, level.getRandom());
+            h.assertEquals(unlitCopper(WeatherState.EXPOSED, false), level.getBlockState(pos), "time oxidizes it");
+            h.assertFalse(unlitCopper(WeatherState.OXIDIZED, false).isRandomlyTicking() || unlitCopper(WeatherState.EXPOSED, true).isRandomlyTicking(), "not beyond the last stage, nor under wax");
+            collect(ctx, pos);
+            return TestResult.pass();
+        }));
     }
 
     /** Clic droit sur le bloc avec cet objet, rendu ensuite. */

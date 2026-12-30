@@ -1,5 +1,7 @@
 package com.matibi.potionsnrituals.block.custom.flame;
 
+import com.google.common.collect.BiMap;
+import com.google.common.collect.HashBiMap;
 import com.matibi.potionsnrituals.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -16,15 +18,21 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.WeatheringCopperCollection;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** Passe les torches et les lanternes de l'état allumé à l'état éteint, et retour. */
 public final class Flames {
+
+    /** Chaque lanterne de cuivre allumée et son éteinte, de même oxydation et de même cire. */
+    private static final BiMap<Block, Block> COPPER_LANTERNS = HashBiMap.create();
+    static {
+        WeatheringCopperCollection.zipApply(Blocks.COPPER_LANTERN, ModBlocks.UNLIT_COPPER_LANTERN, COPPER_LANTERNS::put);
+    }
 
     private Flames() {}
 
@@ -40,23 +48,15 @@ public final class Flames {
     /** La torche ou la lanterne éteinte correspondante, ou null si rien n'y brûle. */
     public static @Nullable BlockState doused(BlockState state) {
         if (state.is(Blocks.LANTERN) || state.is(Blocks.SOUL_LANTERN)) return ModBlocks.UNLIT_LANTERN.withPropertiesOf(state);
-        if (state.getBlock() instanceof LanternBlock)
-            for (WeatherState weather : WeatherState.values()) {
-                boolean waxed = state.is(Blocks.COPPER_LANTERN.waxed().pick(weather));
-                if (waxed || state.is(Blocks.COPPER_LANTERN.weathering().pick(weather)))
-                    return ModBlocks.UNLIT_COPPER_LANTERN.withPropertiesOf(state)
-                            .setValue(UnlitCopperLanternBlock.OXIDATION, weather).setValue(UnlitCopperLanternBlock.WAXED, waxed);
-            }
+        if (COPPER_LANTERNS.containsKey(state.getBlock())) return COPPER_LANTERNS.get(state.getBlock()).withPropertiesOf(state);
         return dousedTorch(state);
     }
 
     /** Le cuivre brûle toujours vert. */
     private static BlockState lit(BlockState unlit, boolean soul) {
         Block block;
-        if (unlit.is(ModBlocks.UNLIT_COPPER_LANTERN)) {
-            var lanterns = unlit.getValue(UnlitCopperLanternBlock.WAXED) ? Blocks.COPPER_LANTERN.waxed() : Blocks.COPPER_LANTERN.weathering();
-            block = lanterns.pick(unlit.getValue(UnlitCopperLanternBlock.OXIDATION));
-        } else if (unlit.is(ModBlocks.UNLIT_LANTERN)) block = soul ? Blocks.SOUL_LANTERN : Blocks.LANTERN;
+        if (COPPER_LANTERNS.containsValue(unlit.getBlock())) block = COPPER_LANTERNS.inverse().get(unlit.getBlock());
+        else if (unlit.is(ModBlocks.UNLIT_LANTERN)) block = soul ? Blocks.SOUL_LANTERN : Blocks.LANTERN;
         else if (unlit.getBlock() instanceof UnlitWallTorchBlock) block = soul ? Blocks.SOUL_WALL_TORCH : Blocks.WALL_TORCH;
         else block = soul ? Blocks.SOUL_TORCH : Blocks.TORCH;
         return block.withPropertiesOf(unlit);
@@ -64,7 +64,7 @@ public final class Flames {
 
     private static boolean isUnlit(BlockState state) {
         return state.getBlock() instanceof UnlitTorchBlock || state.getBlock() instanceof UnlitWallTorchBlock
-                || state.is(ModBlocks.UNLIT_LANTERN) || state.is(ModBlocks.UNLIT_COPPER_LANTERN);
+                || state.is(ModBlocks.UNLIT_LANTERN) || COPPER_LANTERNS.containsValue(state.getBlock());
     }
 
     /** Une torche ou une lanterne, allumée ou non. */

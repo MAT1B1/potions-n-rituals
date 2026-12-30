@@ -107,6 +107,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.MATERIA_PRIMA), has(ModItems.MATERIA_PRIMA))
                         .save(output, "alchemical_stone_from_nether_wart");
 
+                ModBlocks.UNLIT_COPPER_LANTERN.zipUnwaxedWaxed((lantern, waxed) ->
+                        shapeless(RecipeCategory.BUILDING_BLOCKS, waxed)
+                                .requires(lantern)
+                                .requires(Items.HONEYCOMB)
+                                .group("waxed_unlit_copper_lantern")
+                                .unlockedBy(getHasName(lantern), has(lantern))
+                                .save(output));
+
                 shaped(RecipeCategory.BREWING, ModItems.TALISMAN, 1)
                         .pattern(" G ").pattern("GQG").pattern(" G ")
                         .define('G', Items.GOLD_INGOT)
