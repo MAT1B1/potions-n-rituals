@@ -151,8 +151,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     CustomCraftingRecipeBuilder.customCrafting(RecipeCategory.BUILDING_BLOCKS, (commonInfo, bookInfo) ->
                                     new ShapedRecipe(commonInfo, bookInfo, ShapedRecipePattern.of(Map.of(
                                             'C', Ingredient.of(Items.CARPET.pick(dye)),
-                                            'S', Ingredient.of(Items.STONE_SLAB),
-                                            'W', Ingredient.of(Items.END_STONE_BRICK_WALL)), " C ", " S ", " W "),
+                                            'S', Ingredient.of(Items.PURPUR_SLAB),
+                                            'W', Ingredient.of(Items.PURPUR_PILLAR)), " C ", " S ", " W "),
                                             new ItemStackTemplate(ModBlocks.PEDESTAL.asItem(), cloth)))
                             .group("pedestal")
                             .unlockedBy(getHasName(Items.END_STONE), has(Items.END_STONE))

@@ -95,7 +95,6 @@ public class ModItemGroups {
                         entries.accept(ModItems.CAPTURE_SPHERE);
 
                         entries.accept(ModBlocks.PEDESTAL);
-                        entries.accept(ModBlocks.TORCH_STICK);
 
                         entries.accept(ModItems.SYRINGE);
                         entries.accept(ModItems.BLOOD_BAG);
@@ -122,7 +121,9 @@ public class ModItemGroups {
     public static void register() {
         PotionsNRituals.LOGGER.info("Registering mod groups for " + PotionsNRituals.MOD_ID);
         // Chaque version éteinte suit la dernière des versions allumées qui la donnent.
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+                .register(entries -> {
+            entries.insertBefore(Items.TORCH, ModBlocks.TORCH_STICK);
             entries.insertAfter(Items.COPPER_TORCH, ModBlocks.UNLIT_TORCH);
             entries.insertAfter(Items.SOUL_LANTERN, ModBlocks.UNLIT_LANTERN);
             entries.insertAfter(Items.COPPER_LANTERN.waxed().oxidized(), ModBlocks.UNLIT_COPPER_LANTERN.map(ItemStack::new).asList());
